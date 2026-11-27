@@ -1,0 +1,400 @@
+"use strict";
+
+const $ = (selector) => document.querySelector(selector);
+const casesCore = globalThis.RecruitmentCasesCore;
+const investigationCore = globalThis.InvestigationCore;
+const catalogue = globalThis.ScoutingCatalogue;
+const searchState = globalThis.ScoutingSearchState;
+const local = location.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+let store = null, investigationStore = null, current = null, expectedToken = null;
+let dirty = false, saving = false, generation = 0;
+let incomingId = new URLSearchParams(location.search).get("investigation");
+
+function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    })[character]);
+}
+
+function message(element, error) {
+    element.textContent = error instanceof Error ? error.message : String(error);
+    element.hidden = false;
+}
+
+function markDirty() {
+    dirty = true;
+    generation++;
+    $("#save-status").textContent = "Unsaved changes.";
+}
+
+function canLeave() {
+    return !saving && (!dirty || confirm("Discard unsaved case changes?"));
+}
+
+function investigations() {
+    try {
+        const result = investigationStore.list();
+        $("#candidate-error").hidden = true;
+        return result;
+    } catch (error) {
+        message($("#candidate-error"), `Investigation library could not be read: ${error.message}`);
+        return null;
+    }
+}
+
+function renderList() {
+    const search = $("#case-search").value.trim().toLocaleLowerCase();
+    const status = $("#case-filter").value;
+    const priority = $("#case-priority-filter").value;
+    const priorityOrder = { High: 3, Medium: 2, Low: 1, "": 0 };
+    const entries = store.list().filter((doc) =>
+        (!status || doc.status === status) && (!priority || doc.priority === priority) &&
+        [doc.title, doc.position, doc.description, doc.questions].join(" ").toLocaleLowerCase().includes(search)
+    );
+    entries.sort((a, b) => $("#case-sort").value === "title" ? a.title.localeCompare(b.title) :
+        $("#case-sort").value === "priority" ? priorityOrder[b.priority] - priorityOrder[a.priority] || a.title.localeCompare(b.title) :
+            b.updatedAt.localeCompare(a.updatedAt));
+    $("#case-list").innerHTML = entries.length ? entries.map((doc) => `<article class="investigation-record">
+        <div><strong>${escapeHtml(doc.title)}</strong><p>${escapeHtml(doc.position || "Position not specified")} · ${escapeHtml(doc.status)} · Priority: ${escapeHtml(doc.priority || "Not set")}</p>
+        <p>${doc.candidates.length} linked ${doc.candidates.length === 1 ? "investigation" : "investigations"} · Updated ${escapeHtml(doc.updatedAt)}</p>
+        <p>Research questions: ${escapeHtml(doc.questions || "None recorded")}</p></div>
+        <button class="button button-secondary" type="button" data-open-case="${escapeHtml(doc.id)}">Open case</button></article>`).join("") :
+        "<p class=\"empty-note\">No cases match. Create a case to begin your own recruitment research.</p>";
+    $("#library-status").textContent = `${entries.length} ${entries.length === 1 ? "case" : "cases"} shown.`;
+}
+
+function renderAssessment() {
+    const evidence = current.assessment;
+    $("#legacy-assessment").hidden = !evidence;
+    $("#assessment-saved").innerHTML = evidence ? `<article class="investigation-entry">
+        <strong>${escapeHtml(evidence.title)}</strong>
+        <p class="chart-caption">Source: squad assessment · ${escapeHtml(evidence.sourceWindow)} · Captured ${escapeHtml(evidence.capturedAt)}</p>
+        <p><strong>Limitations and conditions:</strong> ${escapeHtml(evidence.limitations)}</p>
+        ${evidence.excerpts.map((item) => `<p><strong>${escapeHtml(item.heading)}:</strong> ${escapeHtml(item.text)}</p>`).join("")}
+        <button class="button button-secondary" id="assessment-remove" type="button">Remove saved evidence</button></article>` : "";
+}
+
+function renderCaseSearch() {
+    const criteria = current.searchCriteria;
+    $("#case-unsupported").value = current.unsupportedCriteria || "";
+    $("#case-search-open").disabled = !criteria;
+    $("#case-search-preview").innerHTML = criteria
+        ? `<p class="chart-caption">Captured Discovery settings (preview before applying):</p><ul>${searchState.describe(criteria).map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul><p class="chart-caption">Captured datasets: ${criteria.datasets?.length || "unknown"}. Exact dataset availability will be checked in Discovery.</p>`
+        : "<p class=\"empty-note\">No Discovery search captured for this case.</p>";
+}
+
+function renderCandidates() {
+    const docs = investigations();
+    const select = $("#candidate-choice");
+    select.innerHTML = "";
+    select.add(new Option(docs === null ? "Investigation library unavailable" : "Choose a saved investigation", ""));
+    if (docs) {
+        const linked = new Set(current.candidates.map((entry) => entry.investigationId));
+        for (const doc of docs.filter((item) => !linked.has(item.id)).sort((a, b) => a.source.name.localeCompare(b.source.name))) {
+            select.add(new Option(`${doc.source.name} · ${doc.source.team} · ${doc.source.source} · ${doc.source.season} · ${doc.id}`, doc.id));
+        }
+    }
+    $("#candidate-add").disabled = !docs || select.options.length === 1;
+    const rows = casesCore.shortlist(current.candidates, docs || []);
+    $("#candidate-list").innerHTML = rows.length ? rows.map(({ candidate, investigation, duplicateSource }, index) => {
+        const source = investigation?.source;
+        const summary = source ? `${source.name} · ${source.team} · ${source.league} · ${source.season} · ${source.source}` :
+            docs === null ? "Investigation library unavailable; reference preserved." : "Investigation unavailable; reference preserved. Restore its investigation backup.";
+        return `<article class="investigation-entry" data-candidate="${escapeHtml(candidate.investigationId)}">
+            <strong>${escapeHtml(summary)}</strong><p class="chart-caption">Investigation ID: ${escapeHtml(candidate.investigationId)}</p>
+            ${duplicateSource ? '<p class="notice notice-warm">Another linked investigation references the exact same source record. This does not establish a player identity.</p>' : ""}
+            <div class="investigation-grid"><label>Case-specific status<select data-field="status">${casesCore.candidateStatuses.map((status) => `<option${status === candidate.status ? " selected" : ""}>${escapeHtml(status)}</option>`).join("")}</select></label>
+            <label>Case-specific notes<textarea data-field="notes" rows="2">${escapeHtml(candidate.notes)}</textarea></label></div>
+            <div class="investigation-actions"><button class="button button-secondary" type="button" data-move="up"${index === 0 ? " disabled" : ""}>Move up</button>
+            <button class="button button-secondary" type="button" data-move="down"${index === rows.length - 1 ? " disabled" : ""}>Move down</button>
+            <button class="button button-secondary" type="button" data-remove-candidate>Remove from case</button>
+            ${investigation ? `<a class="button button-secondary" href="/player-investigation.html#${escapeHtml(candidate.investigationId)}" target="_blank" rel="noopener noreferrer">Open investigation ↗</a>` : ""}</div></article>`;
+    }).join("") : "<p class=\"empty-note\">No investigations linked yet.</p>";
+}
+
+function renderIncoming() {
+    const panel = $("#incoming-investigation");
+    panel.hidden = incomingId === null;
+    if (incomingId === null) return;
+    const add = $("#incoming-add");
+    add.disabled = true;
+    $("#incoming-error").hidden = true;
+    $("#incoming-context").textContent = "";
+    $("#incoming-status").textContent = "";
+    try {
+        if (!investigationStore) throw new Error("The investigation library is unavailable on this origin.");
+        const doc = investigationStore.list().find((item) => item.id === incomingId);
+        if (!doc) throw new Error("Saved investigation not found on this origin. Return to the investigation or restore its backup.");
+        $("#incoming-context").textContent = `${doc.source.name} · ${doc.source.team} · ${doc.source.league} · ${doc.source.season} · ${doc.source.source}`;
+        const linked = current && current.candidates.some((entry) => entry.investigationId === doc.id);
+        $("#incoming-status").textContent = !current ? "Create or open a case to continue." : linked ? "This investigation is already in the open case." : "Ready to add to the open case.";
+        add.disabled = !current || linked || saving;
+    } catch (error) { message($("#incoming-error"), error); }
+}
+
+function renderEditor() {
+    $("#case-editor").hidden = !current;
+    renderIncoming();
+    if (!current) return;
+    for (const [selector, key] of [
+        ["#case-title", "title"], ["#case-position", "position"], ["#case-role", "role"],
+        ["#case-description", "description"], ["#case-priority", "priority"], ["#case-status", "status"],
+        ["#case-conditions", "conditions"], ["#case-uncertainties", "uncertainties"], ["#case-questions", "questions"],
+    ]) $(selector).value = current[key];
+    if (current.role && ![...$("#case-role").options].some((option) => option.value === current.role)) {
+        $("#case-role").add(new Option(`${current.role} (not available)`, current.role));
+        $("#case-role").value = current.role;
+    }
+    $("#editor-heading").textContent = current.title || "New case";
+    $("#case-delete").textContent = expectedToken === null ? "Discard new case" : "Delete case";
+    $("#case-search-error").hidden = true;
+    renderAssessment();
+    renderCaseSearch();
+    renderCandidates();
+}
+
+function openCase(doc) {
+    current = doc;
+    expectedToken = doc ? (doc.revision ? doc.token : null) : null;
+    dirty = !!doc && expectedToken === null;
+    generation = 0;
+    $("#save-error").hidden = true;
+    $("#save-status").textContent = dirty ? "New case; not saved yet." : doc ? `Saved ${doc.updatedAt}.` : "";
+    renderEditor();
+}
+
+async function saveCase() {
+    if (!current || saving) return;
+    saving = true;
+    $("#case-save").disabled = true;
+    renderIncoming();
+    const snapshot = JSON.parse(JSON.stringify(current));
+    const startGeneration = generation;
+    try {
+        const saved = await store.save(snapshot, expectedToken, new Date().toISOString());
+        current.revision = saved.revision;
+        current.token = saved.token;
+        current.updatedAt = saved.updatedAt;
+        expectedToken = saved.token;
+        dirty = generation !== startGeneration;
+        $("#save-status").textContent = dirty ? "An earlier version was saved; newer edits are unsaved." : `Saved ${saved.updatedAt} in this browser.`;
+        $("#case-delete").textContent = "Delete case";
+        $("#save-error").hidden = true;
+        renderList();
+    } catch (error) {
+        message($("#save-error"), error);
+        $("#save-status").textContent = "Not saved. Your edits remain on this page.";
+    } finally {
+        saving = false;
+        $("#case-save").disabled = false;
+        renderIncoming();
+    }
+}
+
+if (local) {
+    try {
+        store = casesCore.createStore(localStorage, navigator.locks, () => crypto.randomUUID());
+        investigationStore = investigationCore.createStore(localStorage, navigator.locks);
+        for (const status of casesCore.caseStatuses) {
+            $("#case-status").add(new Option(status, status));
+            $("#case-filter").add(new Option(status, status));
+        }
+        for (const role of catalogue.roles) $("#case-role").add(new Option(role.label, role.id));
+        renderList();
+        renderIncoming();
+    } catch (error) {
+        message($("#library-error"), error);
+        $("#case-new").disabled = true;
+        $("#case-export").disabled = true;
+        $("#case-import").disabled = true;
+        renderIncoming();
+    }
+} else {
+    message($("#library-error"), "Recruitment cases are available only on a local HTTP origin.");
+    $("#case-new").disabled = true;
+    $("#case-export").disabled = true;
+    $("#case-import").disabled = true;
+    renderIncoming();
+}
+
+$("#incoming-add").addEventListener("click", () => {
+    if (!current || saving || incomingId === null) return;
+    const docs = investigations();
+    if (!docs || !docs.some((doc) => doc.id === incomingId)) {
+        message($("#incoming-error"), "The saved investigation is no longer available. Restore it before adding it.");
+        return;
+    }
+    if (current.candidates.some((entry) => entry.investigationId === incomingId)) {
+        renderIncoming();
+        return;
+    }
+    current.candidates.push({ investigationId: incomingId, status: "Identified", notes: "" });
+    markDirty();
+    renderCandidates();
+    renderIncoming();
+    $("#incoming-status").textContent = "Added to the open case. Save the case to keep this link.";
+});
+$("#incoming-dismiss").addEventListener("click", () => {
+    const url = new URL(location.href);
+    url.searchParams.delete("investigation");
+    history.replaceState(null, "", url);
+    incomingId = null;
+    renderIncoming();
+});
+for (const selector of ["#case-search", "#case-filter", "#case-priority-filter", "#case-sort"]) {
+    $(selector).addEventListener(selector === "#case-search" ? "input" : "change", () => {
+        try { renderList(); $("#library-error").hidden = true; } catch (error) { message($("#library-error"), error); }
+    });
+}
+$("#case-new").addEventListener("click", () => {
+    if (canLeave()) openCase(casesCore.create(crypto.randomUUID(), new Date().toISOString()));
+});
+$("#case-list").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-open-case]");
+    if (!button || !canLeave()) return;
+    try {
+        const doc = store.list().find((entry) => entry.id === button.dataset.openCase);
+        if (!doc) throw new Error("This case is no longer available.");
+        openCase(doc);
+    } catch (error) { message($("#library-error"), error); }
+});
+for (const [selector, key] of [
+    ["#case-title", "title"], ["#case-position", "position"], ["#case-role", "role"],
+    ["#case-description", "description"], ["#case-priority", "priority"], ["#case-status", "status"],
+    ["#case-conditions", "conditions"], ["#case-uncertainties", "uncertainties"], ["#case-questions", "questions"],
+]) {
+    $(selector).addEventListener($(selector).tagName === "SELECT" ? "change" : "input", (event) => {
+        if (!current) return;
+        current[key] = event.target.value;
+        if (key === "title") $("#editor-heading").textContent = current.title || "New case";
+        markDirty();
+    });
+}
+$("#case-close").addEventListener("click", () => { if (canLeave()) openCase(null); });
+$("#case-save").addEventListener("click", saveCase);
+$("#case-unsupported").addEventListener("input", (event) => {
+    if (!current) return;
+    current.unsupportedCriteria = event.target.value;
+    markDirty();
+});
+$("#case-search-capture").addEventListener("click", () => {
+    if (!current) return;
+    try {
+        const raw = localStorage.getItem(searchState.storageKey);
+        if (!raw) throw new Error("No saved Discovery search exists on this origin. Set up a search in Player Discovery first.");
+        const criteria = searchState.capture(JSON.parse(raw));
+        if (current.searchCriteria && !confirm("Replace this case's captured Discovery criteria?")) return;
+        current.searchCriteria = criteria;
+        markDirty();
+        renderCaseSearch();
+        $("#case-search-error").hidden = true;
+    } catch (error) { message($("#case-search-error"), error); }
+});
+$("#case-search-open").addEventListener("click", () => {
+    if (!current || !current.searchCriteria || saving) return;
+    try {
+        if (dirty || expectedToken === null) throw new Error("Save the case before opening its Discovery search.");
+        searchState.validate(current.searchCriteria);
+        if (sessionStorage.getItem(searchState.sessionKey) || sessionStorage.getItem(searchState.handoffKey)) {
+            throw new Error("This tab already has a protected or pending case search. Return to Discovery and restore or cancel it first.");
+        }
+        sessionStorage.setItem(searchState.handoffKey, JSON.stringify({
+            version: 1, caseId: current.id, title: current.title,
+            criteria: current.searchCriteria, unsupported: current.unsupportedCriteria || "",
+        }));
+        location.href = "/scouting-data.html";
+    } catch (error) { message($("#case-search-error"), error); }
+});
+$("#case-delete").addEventListener("click", async () => {
+    if (!current || saving || !confirm(expectedToken === null ? "Discard this unsaved case?" : "Delete this case and its shortlist? Investigations will not be deleted.")) return;
+    if (expectedToken === null) { openCase(null); return; }
+    saving = true;
+    try {
+        await store.remove(current.id, expectedToken);
+        openCase(null);
+        renderList();
+        $("#library-status").textContent = "Case deleted. Investigations were not changed.";
+    } catch (error) { message($("#save-error"), error); }
+    finally { saving = false; }
+});
+$("#assessment-saved").addEventListener("click", (event) => {
+    if (event.target.closest("#assessment-remove") && confirm("Remove the attached assessment evidence from this case?")) {
+        current.assessment = null;
+        markDirty();
+        renderAssessment();
+    }
+});
+$("#candidate-add").addEventListener("click", () => {
+    const id = $("#candidate-choice").value;
+    const docs = investigations();
+    if (!docs || !docs.some((doc) => doc.id === id)) { message($("#candidate-error"), "Choose an available saved investigation."); return; }
+    if (current.candidates.some((entry) => entry.investigationId === id)) { message($("#candidate-error"), "This investigation is already linked."); return; }
+    current.candidates.push({ investigationId: id, status: "Identified", notes: "" });
+    markDirty();
+    renderCandidates();
+    renderIncoming();
+});
+$("#candidate-list").addEventListener("input", (event) => {
+    const entry = event.target.closest("[data-candidate]");
+    if (!entry || !event.target.dataset.field) return;
+    const candidate = current.candidates.find((item) => item.investigationId === entry.dataset.candidate);
+    if (!candidate) return;
+    candidate[event.target.dataset.field] = event.target.value;
+    markDirty();
+});
+$("#candidate-list").addEventListener("click", (event) => {
+    const entry = event.target.closest("[data-candidate]");
+    if (!entry) return;
+    const index = current.candidates.findIndex((item) => item.investigationId === entry.dataset.candidate);
+    if (index < 0) return;
+    const move = event.target.closest("[data-move]");
+    if (move) {
+        const other = index + (move.dataset.move === "up" ? -1 : 1);
+        if (other < 0 || other >= current.candidates.length) return;
+        [current.candidates[index], current.candidates[other]] = [current.candidates[other], current.candidates[index]];
+    } else if (event.target.closest("[data-remove-candidate]")) current.candidates.splice(index, 1);
+    else return;
+    markDirty();
+    renderCandidates();
+    renderIncoming();
+});
+$("#case-export").addEventListener("click", () => {
+    try {
+        const url = URL.createObjectURL(new Blob([store.export()], { type: "application/json" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "tottenham-recruitment-cases-backup.json";
+        link.click();
+        URL.revokeObjectURL(url);
+        $("#library-status").textContent = "Case backup download requested. Unsaved edits and investigations are not included.";
+        $("#library-error").hidden = true;
+    } catch (error) { message($("#library-error"), error); }
+});
+$("#case-import").addEventListener("change", async (event) => {
+    const file = event.target.files[0];
+    event.target.value = "";
+    if (!file) return;
+    try {
+        if (file.size > 5 * 1024 * 1024) throw new Error("The backup exceeds the 5 MB import limit.");
+        const count = await store.import(await file.text());
+        renderList();
+        $("#library-status").textContent = `Imported ${count} cases. Restore investigations separately if needed.`;
+        $("#library-error").hidden = true;
+    } catch (error) { message($("#library-error"), error); }
+});
+window.addEventListener("beforeunload", (event) => {
+    if (dirty || saving) { event.preventDefault(); event.returnValue = ""; }
+});
+window.addEventListener("storage", (event) => {
+    if (event.key === casesCore.storageKey) {
+        try {
+            renderList();
+            if (current && expectedToken !== null) {
+                const latest = store.list().find((doc) => doc.id === current.id);
+                if (!latest || latest.token !== expectedToken) message($("#save-error"), "This case changed in another tab. Your edits will not overwrite it; copy them before reopening.");
+            }
+        } catch (error) { message($("#library-error"), error); }
+    }
+    if (event.key === investigationCore.storageKey && current) renderCandidates();
+    if (event.key === investigationCore.storageKey) renderIncoming();
+});

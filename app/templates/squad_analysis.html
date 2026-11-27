@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block title %}Squad Overview | Tottenham Analytics{% endblock %}
+
+{% block content %}
+<main class="page-shell">
+    <section class="page-heading heading-row">
+        <div>
+            <p class="eyebrow">Tottenham · squad research</p>
+            <h1>Squad overview</h1>
+            <p class="hero-copy">Explore players by role, compare their reported statistics, and identify questions for recruitment research.</p>
+        </div>
+        <span class="season-pill">2026/27 · local sources</span>
+    </section>
+
+    <section class="panel squad-priorities" aria-labelledby="investment-heading">
+        <div class="section-heading">
+            <div><p class="eyebrow">Recruitment outlook</p><h2 id="investment-heading">Where to investigate investment</h2></div>
+            <span class="quiet-label">Provisional · snapshot review</span>
+        </div>
+        <p>Start with a striker who can link play and contest aerial balls, then examine right-back balance. Review goalkeeper options if the full squad and video evidence indicate a need.</p>
+        <p class="chart-caption">This is a manual assessment of the 9 Nov 2026 player-report snapshot and nine team matches through 31 Oct 2026—not an automatically updated ranking or a confirmed transfer plan.</p>
+        <div class="squad-priority-grid">
+            <article>
+                <h3>1 · Striker</h3>
+                <p>Marmoush recorded 0.14 non-penalty xG per 90 in 659 minutes; Solanke recorded 0.35 in 490. Their reported aerial success was 23.1% and 28.6%, respectively. The team scored 10 goals from 11.63 xG across nine matches.</p>
+                <p><strong>Recruitment brief:</strong> investigate a striker with box threat, link play and aerial presence. Check shot locations, aerial attempts, hold-up play and pressing on video before concluding the squad needs one.</p>
+            </article>
+            <article>
+                <h3>2 · Right-back</h3>
+                <p>Porro's report shows 74.8% pass completion and 38.5% duels won in 334 minutes. Gray is also source-listed at right-back, but his report does not separate his minutes by position.</p>
+                <p><strong>Recruitment brief:</strong> investigate a fullback who can progress possession and defend one-on-one. Review pass difficulty, duel attempts and match roles before making a decision.</p>
+            </article>
+            <article>
+                <h3>3 · Goalkeeper, if needed</h3>
+                <p>Kinsky is the only goalkeeper with a current report in this sample: 66.7% saves and −1.91 goals prevented in 900 minutes. Two other keepers have older reports, not current ones.</p>
+                <p><strong>Recruitment brief:</strong> verify the full goalkeeper group, then review shot quality and distribution under pressure. The sample alone does not establish a performance problem or lack of cover.</p>
+            </article>
+        </div>
+        <p class="chart-caption">These figures are short-sample observations, not role-matched ratings. The reports are OCR-derived and do not establish the full squad or actual match positions; check consequential figures against the original PDFs.</p>
+    </section>
+
+    <section class="context-note" aria-label="Squad data context">
+        <p>{{ report_player_count }} current player reports · {{ supplemental_count }} additional players without a current report</p>
+        <details><summary>Sources and coverage</summary>
+            <p>Full squad census unavailable. {{ sample_status }} Additional players' positions come from older or different-competition reports; their current statistics and deployment are unknown. OCR values may be wrong: verify important figures against the original PDFs. Supplied player reports are for local use.</p>
+        </details>
+    </section>
+
+    <section class="panel evidence-panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Players by role</p>
+                <h2>Squad evidence</h2>
+            </div>
+            <label class="filter-control" for="role-filter">
+                <span>Position / tactical role</span>
+                <select id="role-filter">
+                    <option value="all">All roles</option>
+                    {% for role in roles %}
+                    <option value="{{ role.key }}">{{ role.label }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label class="filter-control" for="player-filter">
+                <span>Focus on player</span>
+                <select id="player-filter">
+                    <option value="all">All supplied players</option>
+                    {% for player in player_options %}
+                    <option value="{{ player.id }}">{{ player.name }} · {{ player.position }}{% if not player.current_report_available %} · no current report{% endif %}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+        <p class="chart-caption">Open a role, then a player, to see the same metrics for each person. Roles reflect source-listed positions, not confirmed match assignments; values are descriptive, not ratings.</p>
+        <details class="context-note"><summary>How to read the metrics</summary><p>Players may appear in more than one role. Counts depend on minutes and opportunity, percentages can have small samples, and higher is not always better. Missing data is not a weakness.</p></details>
+
+        <div class="role-depth-grid" id="role-depth-grid">
+            {% for role in roles %}
+            <details class="role-depth-card" data-role-card data-role="{{ role.key }}">
+                <summary class="role-depth-heading">
+                    <div>
+                        <h3>{{ role.label }}</h3>
+                        <p class="role-summary">{{ role.candidate_count }} current {{ "report" if role.candidate_count == 1 else "reports" }}{% if role.supplemental_count %} · {{ role.supplemental_count }} without a current report{% endif %}</p>
+                    </div>
+                </summary>
+                <p class="role-summary">{{ role.summary }}</p>
+                <div class="notice">
+                    <strong>Recruitment research questions</strong>
+                    <p>Could the current options meet these role requirements? Review match footage and a complete roster before deciding whether recruitment is needed.</p>
+                    <ul>{% for requirement in role.requirements %}<li>{{ requirement }}</li>{% endfor %}</ul>
+                    <p><strong>Evidence still needed:</strong> {{ role.unmeasured_signals|join(", ") }}. These cannot be inferred from the available statistics.</p>
+                    <p><a href="/scouting-data.html">Explore potential players in Player Discovery</a></p>
+                </div>
+
+                {% if role.candidates %}
+                <div class="role-player-list">
+                    {% for player in role.candidates %}
+                    <details class="role-player" data-player-id="{{ player.id }}" data-player-name="{{ player.name|lower }}">
+                        <summary class="role-player-heading">
+                            <div>
+                                <strong>{{ player.name }}</strong>
+                                <small>{{ player.position }}{% if player.secondary_positions != "Not reported" %} · also {{ player.secondary_positions }}{% endif %}</small>
+                            </div>
+                            <span>{{ player.minutes }} min · {{ player.appearances }} apps</span>
+                        </summary>
+                        {% if not player.current_report_available %}
+                        <p class="notice notice-warm">No current Premier League report. Position is from a different report; current statistics and deployment are unknown.</p>
+                        {% endif %}
+                        <div class="table-wrap">
+                            <table class="evidence-table">
+                                <caption>{{ player.name }} · {{ role.label }} evidence</caption>
+                                <thead><tr><th scope="col">Metric / signal</th><th scope="col">Reported</th><th scope="col">Per 90</th></tr></thead>
+                                <tbody>
+                                    {% for signal in player.signals %}
+                                    <tr>
+                                        <th scope="row">{{ signal.label }}<small class="cell-note">{{ signal.why }}{% if signal.limitation %} {{ signal.limitation }}{% endif %}</small></th>
+                                        <td>{{ signal.value }}</td>
+                                        <td>{{ signal.per90 or "—" }}</td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="chart-caption">{{ player.coverage_label }} · <a href="{{ url_for('player_profile', player_id=player.id, role=role.key) }}">Open full profile and other seasons</a></p>
+                    </details>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="empty-note">No source-listed candidate appears in this report sample. This does not establish a squad shortage.</p>
+                {% endif %}
+            </details>
+            {% endfor %}
+        </div>
+        <p class="no-results" id="role-no-results" hidden>No roles match that selection.</p>
+        <section class="unmapped-player-panel" id="unmapped-player-panel"{% if not unmapped_players %} hidden{% endif %}>
+            <h3>Source position is too broad for a role mapping</h3>
+            {% for player in unmapped_players %}
+            <p data-unmapped-player="{{ player.id }}"><a href="{{ url_for('player_profile', player_id=player.id) }}">{{ player.name }}</a> · {{ player.primary_position }}{% if not player.current_report_available|default(true) %} · No current report; position from another report{% endif %} · No specific role inferred.</p>
+            {% endfor %}
+        </section>
+    </section>
+
+    <details class="panel squad-team-details">
+        <summary>Team results and further evidence</summary>
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Tactical principles · not a team grade</p>
+                <h2>Can the squad execute the key functions?</h2>
+            </div>
+        </div>
+        <p class="section-intro">Each section separates the role requirement from what Tottenham's available evidence actually demonstrates. Candidate lists use report-listed positions, not confirmed tactical deployment.</p>
+        <div class="principle-grid">
+            {% for principle in principles %}
+            <article class="principle-card" data-principle="{{ principle.key }}">
+                <span class="evidence-tag">Evidence incomplete</span>
+                <h3>{{ principle.label }}</h3>
+                <h4>What the system requires</h4>
+                <p>{{ principle.requirement }}</p>
+                <h4>Possible Tottenham candidates</h4>
+                <p>{% if principle.candidate_names %}{{ principle.candidate_names|join(", ") }}{% else %}No candidates in the reviewed reports.{% endif %}</p>
+                <h4>What the data shows</h4>
+                <p>{{ principle.team_evidence }}</p>
+                <h4>What remains unmeasured</h4>
+                <p>{{ principle.gaps }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Team performance · normalized coverage</p>
+                <h2>Football-Data match sample</h2>
+            </div>
+            <span class="quiet-label">{{ team.match_count }} completed rows</span>
+        </div>
+        <p class="chart-caption">Source: {{ team.source }}. Tottenham-only match rows from {{ team.date_from }} through {{ team.date_to }}. Totals and per-match averages are shown separately; they are descriptive outcomes, not tactical explanations.</p>
+        <div class="team-stat-grid">
+            <article><span>Record</span><strong>{{ team.totals.wins }}–{{ team.totals.draws }}–{{ team.totals.losses }}</strong><small>W–D–L</small></article>
+            <article><span>Goals</span><strong>{{ team.totals.goals_for }}–{{ team.totals.goals_against }}</strong><small>{{ "%.2f"|format(team.averages.goals_for) }}–{{ "%.2f"|format(team.averages.goals_against) }} per match</small></article>
+            <article><span>Expected goals</span><strong>{{ "%.2f"|format(team.totals.xg_for) }}–{{ "%.2f"|format(team.totals.xg_against) }}</strong><small>xG for – xG against</small></article>
+            <article><span>Shots</span><strong>{{ team.totals.shots }} · {{ team.totals.shots_on_target }} on target</strong><small>{{ "%.2f"|format(team.averages.shots) }} · {{ "%.2f"|format(team.averages.shots_on_target) }} per match</small></article>
+            <article><span>Clean sheets</span><strong>{{ team.totals.clean_sheets }}</strong><small>of {{ team.match_count }} E0 matches</small></article>
+            <article><span>Discipline / corners</span><strong>{{ team.totals.corners }} corners</strong><small>{{ team.totals.fouls }} fouls · {{ team.totals.yellow_cards }} yellow · {{ team.totals.red_cards }} red</small></article>
+        </div>
+        <div class="table-wrap">
+            <table class="evidence-table">
+                <thead><tr><th>Match date</th><th>Venue</th><th>Opponent</th><th>Score</th><th>xG</th><th>Shots</th><th>Shots on target</th></tr></thead>
+                <tbody>
+                    {% for match in team.matches %}
+                    <tr><td>{{ match.date_display }}</td><td>{{ match.venue }}</td><td>{{ match.opponent }}</td><td>{{ match.goals_for }}–{{ match.goals_against }}</td><td>{{ "%.2f"|format(match.xg_for) }}–{{ "%.2f"|format(match.xg_against) }}</td><td>{{ match.shots }}</td><td>{{ match.shots_on_target }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Supporting team snapshot · not match-verified</p>
+                <h2>FotMob 2026/27 season-to-date values</h2>
+            </div>
+            <span class="source-tag">SNAPSHOT ONLY</span>
+        </div>
+        <p class="notice notice-warm">Values below come from the supplied FotMob team HTML audit. The saved page does not expose a reliable fixture count/cutoff for every metric or a capture date. Source: {{ team_snapshot[0].source }} ({{ team_snapshot[0].source_url }}); the source season is {{ team_snapshot[0].season }}. Do not treat these as verified match-by-match figures or merge their totals with the E0 sample.</p>
+        <div class="snapshot-group-grid">
+            {% for group in snapshot_groups %}
+            <section class="snapshot-group">
+                <h3>{{ group }}</h3>
+                <div class="snapshot-metric-grid">
+                    {% for metric in team_snapshot if metric.group == group %}
+                    <article class="snapshot-metric">
+                        <span>{{ metric.metric }}</span>
+                        <strong>{{ metric.value }} <small>{{ metric.unit }}</small></strong>
+                        <p>{{ metric.aggregation }} · {{ metric.definition_note }}</p>
+                    </article>
+                    {% endfor %}
+                </div>
+            </section>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Cross-source check</p>
+                <h2>FotMob snapshot beside Football-Data</h2>
+            </div>
+        </div>
+        <p class="section-intro">Per-match rates are placed beside one another only as a rough check. The FotMob date/fixture window is unknown; totals with uncertain windows are explicitly not compared as deltas.</p>
+        <div class="table-wrap">
+            <table class="evidence-table">
+                <thead><tr><th>Metric</th><th>Football-Data · {{ team.match_count }} matches</th><th>FotMob snapshot</th><th>Interpretation</th></tr></thead>
+                <tbody>{% for row in team_comparisons %}<tr><td><strong>{{ row.metric }}</strong></td><td>{{ row.football_data }}</td><td>{{ row.fotmob }}</td><td>{{ row.note }}</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel findings-panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Evidence-led conclusions</p>
+                <h2>What is known, suspected, and missing</h2>
+            </div>
+        </div>
+        <div class="finding-grid">
+            <article class="finding-card finding-confirmed">
+                <span class="evidence-tag">Confirmed in this sample</span>
+                <h3>Team output is measurable; its cause is not</h3>
+                <p>Across {{ team.match_count }} E0 matches, Tottenham recorded {{ team.totals.goals_for }} goals from {{ "%.2f"|format(team.totals.xg_for) }} xG, {{ team.totals.goals_against }} conceded from {{ "%.2f"|format(team.totals.xg_against) }} xG against, and {{ team.totals.shots_on_target }} shots on target. These totals do not identify which tactical or personnel factor produced them.</p>
+            </article>
+            <article class="finding-card finding-hypothesis">
+                <span class="evidence-tag">Hypothesis · low confidence</span>
+                <h3>Goals are below the E0 xG total</h3>
+                <p>The team scored {{ "%.2f"|format(team.totals.xg_for - team.totals.goals_for) }} fewer goals than the recorded xG total in this nine-match sample. This could reflect chance conversion variance, model differences, or chance quality; it is not evidence of a persistent finishing problem or a transfer requirement.</p>
+            </article>
+            <article class="finding-card finding-gap">
+                <span class="evidence-tag">Evidence gap</span>
+                <h3>Positional shortages cannot be established</h3>
+                <p>The complete verified roster, match lineups, player positions by phase, pressure resistance, progression, pressing actions, and transition coverage are not available from a cleared and consistent Tottenham source. No positional recruitment need is confirmed.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="panel recruitment-panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Recruitment needs · preliminary only</p>
+                <h2>Diagnose before recommending transfers</h2>
+            </div>
+            <span class="source-tag">NO TARGETS</span>
+        </div>
+        <p class="notice">No specific recruitment need is supported strongly enough to recommend a position or target. The following are evaluation priorities, not claims that current players are unsuitable.</p>
+        <div class="table-wrap">
+            <table class="evidence-table">
+                <thead><tr><th>Role</th><th>Current sample candidates</th><th>Evidence available</th><th>Critical missing evidence</th><th>Recruitment status</th></tr></thead>
+                <tbody>
+                    {% for role in roles %}
+                    <tr data-role-row="{{ role.key }}">
+                        <td><strong>{{ role.label }}</strong></td>
+                        <td>{% set current_candidates = role.candidates|selectattr("current_report_available")|list %}{% if current_candidates %}{{ current_candidates|map(attribute="name")|join(", ") }}{% else %}None in current report sample{% endif %}</td>
+                        <td>{{ role.covered_candidate_count }} of {{ role.candidate_count }} candidates have one or more role-linked observations; not a fit assessment.</td>
+                        <td>{{ role.requirements|join(" ") }} Full-squad depth and match usage are not verified.</td>
+                        <td>Not assessable; no need confirmed.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    </details>
+
+    <p class="page-footnote">Source records are kept separate: Football-Data is a nine-match, match-level Premier League sample; FotMob team metrics are a season-level HTML snapshot with unknown fixture coverage; player metrics are OCR-derived local reports. No FPL values or production database tables are used.</p>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/squad_analysis.js" defer></script>
+{% endblock %}

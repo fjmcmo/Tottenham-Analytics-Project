@@ -1,0 +1,165 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const { randomUUID } = require("node:crypto");
+const dataCore = require("../public/scouting-data-core.js");
+const catalogue = require("../public/scouting-catalogue.js");
+const investigationCore = require("../public/investigation-core.js");
+const casesCore = require("../public/recruitment-cases-core.js");
+const searchState = require("../public/scouting-search-state.js");
+
+const locks = { request: async (_name, operation) => operation() };
+const now = "2026-01-01T00:00:00.000Z";
+const csv = "source_provider,comp,season,team_id,team,player_id,player,minutes_played,primary_starting_position,goals,assists\nopenplay,eng,2223,2,Brighton,7,Example Player,90,MC,1,0\n";
+
+function storage() {
+    const values = new Map();
+    return {
+        getItem: (key) => values.get(key) ?? null,
+        setItem: (key, value) => values.set(key, value),
+        removeItem: (key) => values.delete(key),
+    };
+}
+
+class Element {
+    constructor(id) {
+        this.id = id;
+        this.tagName = /(?:status|role|filter|choice|priority|sort)$/.test(id) ? "SELECT" : "INPUT";
+        this.options = [];
+        this.handlers = {};
+        this.textContent = "";
+        this.value = "";
+        this.hidden = false;
+        this.disabled = false;
+    }
+    set innerHTML(value) { this.html = value; this.options = []; }
+    get innerHTML() { return this.html || ""; }
+    insertAdjacentHTML(_position, value) { this.html = `${this.html || ""}${value}`; }
+    focus() { this.focused = true; }
+    add(option) { this.options.push(option); }
+    addEventListener(type, handler) { this.handlers[type] = handler; }
+    async trigger(type, event = {}) { return this.handlers[type](event); }
+}
+
+function page(scriptName, sharedStorage, location, session = storage()) {
+    const elements = new Map();
+    const element = (id) => {
+        if (!elements.has(id)) elements.set(id, new Element(id));
+        return elements.get(id);
+    };
+    const context = vm.createContext({
+        ScoutingDataCore: dataCore, ScoutingCatalogue: catalogue, InvestigationCore: investigationCore,
+        RecruitmentCasesCore: casesCore, ScoutingSearchState: searchState,
+        location, localStorage: sharedStorage, sessionStorage: session, navigator: { locks },
+        document: { querySelector: (selector) => element(selector.slice(1)) },
+        window: { addEventListener() {} }, history: { replaceState() {} },
+        Option: function Option(label, value) { this.label = label; this.value = value; },
+        URL, URLSearchParams, crypto: { randomUUID }, confirm: () => true,
+        fetch: () => new Promise(() => {}), console,
+    });
+    vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "public", scriptName), "utf8"), context);
+    return { element, run: (code) => vm.runInContext(code, context) };
+}
+
+async function savedInvestigation(sharedStorage) {
+    const row = (await dataCore.prepareDataset(csv)).rows[0];
+    const doc = investigationCore.create(row, randomUUID(), now);
+    return investigationCore.createStore(sharedStorage, locks).save(doc, null, now);
+}
+
+test("a new investigation opens the player and shows usable source statistics", async () => {
+    const shared = storage(), session = storage(), id = randomUUID();
+    const merged = "player,team,league,season_label,pos,age,multi_club,playing_time_min,playing_time_mp,playing_time_starts,fb_gls,fb_ast,fb_sh,fb_sot,us_np_xg,us_xa,us_minutes\nExample,Club,League,2024/25,FW,22,False,900,10,10,5,1,20,10,4,2,900\n";
+    const row = (await dataCore.prepareDataset(merged)).rows[0];
+    session.setItem(`tottenham-investigation-handoff:${id}`, JSON.stringify(row));
+    const location = { protocol: "http:", hostname: "127.0.0.1", hash: `#${id}`, pathname: "/player-investigation.html", href: "" };
+    const ui = page("player-investigation.js", shared, location, session);
+    assert.equal(ui.element("investigation-editor").hidden, false);
+    assert.equal(ui.element("editor-title").textContent, "Example");
+    assert.equal(ui.element("editor-title").focused, true);
+    assert.equal(ui.element("investigation-library").open, false);
+    assert.match(ui.element("statistical-profile").innerHTML, /Non-penalty xG \/ 90<\/span><strong>0\.40/);
+    assert.match(ui.element("statistical-profile").innerHTML, /Goals<\/span><strong>5/);
+    assert.equal(ui.element("save-status").textContent, "New investigation; not saved yet.");
+    assert.equal(ui.element("library-error").textContent, "");
+});
+
+test("investigation handoff requires saved edits and refuses a stale revision", async () => {
+    const shared = storage();
+    const doc = await savedInvestigation(shared);
+    const location = { protocol: "http:", hostname: "127.0.0.1", hash: `#${doc.id}`, pathname: "/player-investigation.html", href: "" };
+    const ui = page("player-investigation.js", shared, location);
+    assert.equal(ui.element("investigation-case").disabled, false);
+    await ui.element("editor-notes").trigger("input", { target: { value: "New note" } });
+    assert.equal(ui.element("investigation-case").disabled, true);
+    await ui.element("investigation-case").trigger("click");
+    assert.equal(location.href, "");
+    await ui.element("investigation-save").trigger("click");
+    assert.equal(investigationCore.createStore(shared, locks).list()[0].personalNotes, "New note");
+    assert.equal(ui.element("investigation-case").disabled, false);
+    const latest = investigationCore.createStore(shared, locks).list()[0];
+    await investigationCore.createStore(shared, locks).save({ ...latest, verdict: "Another edit" }, latest.revision, now);
+    await ui.element("investigation-case").trigger("click");
+    assert.match(ui.element("save-error").textContent, /changed or was removed/);
+    assert.equal(location.href, "");
+});
+
+test("a case receives the exact saved investigation only after adding and saving", async () => {
+    const shared = storage();
+    const doc = await savedInvestigation(shared);
+    const location = { protocol: "http:", hostname: "127.0.0.1", search: `?investigation=${doc.id}`, href: "http://127.0.0.1/recruitment-intelligence.html" };
+    const ui = page("recruitment-intelligence.js", shared, location);
+    assert.match(ui.element("incoming-context").textContent, /Example Player/);
+    assert.equal(ui.element("incoming-add").disabled, true);
+    await ui.element("case-new").trigger("click");
+    await ui.element("case-title").trigger("input", { target: { value: "Research" } });
+    await ui.element("incoming-add").trigger("click");
+    await ui.element("incoming-add").trigger("click");
+    assert.equal(ui.run("current.candidates.length"), 1);
+    assert.equal(shared.getItem(casesCore.storageKey), null);
+    await ui.element("case-save").trigger("click");
+    const saved = casesCore.createStore(shared, locks, randomUUID).list()[0];
+    assert.equal(saved.candidates[0].investigationId, doc.id);
+    assert.equal(saved.candidates[0].status, "Identified");
+});
+
+test("a missing handoff is reported without modifying saved work", async () => {
+    const shared = storage();
+    const doc = await savedInvestigation(shared);
+    const before = shared.getItem(investigationCore.storageKey);
+    const location = { protocol: "http:", hostname: "127.0.0.1", search: `?investigation=${randomUUID()}`, href: "http://127.0.0.1/recruitment-intelligence.html" };
+    const ui = page("recruitment-intelligence.js", shared, location);
+    assert.match(ui.element("incoming-error").textContent, /not found/);
+    assert.equal(ui.element("incoming-add").disabled, true);
+    assert.equal(shared.getItem(investigationCore.storageKey), before);
+    assert.equal(investigationCore.createStore(shared, locks).list()[0].id, doc.id);
+});
+
+test("previously saved assessment evidence survives case editing without a broken page link", async () => {
+    const shared = storage();
+    const store = casesCore.createStore(shared, locks, randomUUID);
+    const doc = casesCore.create(randomUUID(), now);
+    doc.title = "Existing research";
+    doc.assessment = {
+        key: "striker", title: "Striker", sourceWindow: "Previous report",
+        limitations: "Not verified", capturedAt: now,
+        excerpts: [{ heading: "Notes", text: "Previously saved evidence" }],
+    };
+    const original = await store.save(doc, null, now);
+    const ui = page("recruitment-intelligence.js", shared, {
+        protocol: "http:", hostname: "127.0.0.1", search: "", href: "http://127.0.0.1/recruitment-intelligence.html",
+    });
+    ui.run("openCase(store.list()[0])");
+    assert.equal(ui.element("legacy-assessment").hidden, false);
+    assert.match(ui.element("assessment-saved").innerHTML, /Previously saved evidence/);
+    assert.doesNotMatch(ui.element("assessment-saved").innerHTML, /href="\/squad-assessment/);
+    await ui.element("case-description").trigger("input", { target: { value: "Updated" } });
+    await ui.element("case-save").trigger("click");
+    assert.deepEqual(store.list()[0].assessment, original.assessment);
+    await ui.element("assessment-saved").trigger("click", { target: { closest: () => true } });
+    assert.equal(ui.element("legacy-assessment").hidden, true);
+});

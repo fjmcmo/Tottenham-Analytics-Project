@@ -1,7 +1,29 @@
 {% extends "base.html" %}
 
+{% block title %}About | Tottenham Analytics{% endblock %}
+
 {% block content %}
-    <h1>About</h1>
-    <p>This project explores Tottenham Hotspur performance data.</p>
-    <p><a href="{{ url_for('hello') }}">Back to home</a></p>
+<main class="page-shell">
+    <section class="page-heading">
+        <p class="eyebrow">Project notes</p>
+        <h1>About the squad workspace</h1>
+        <p class="hero-copy">
+            Squad stats uses the supplied FotMob player reports, including
+            earlier seasons and a Premier League 2 report where available.
+            It does not use TiDB or cached FPL values and does not claim complete
+            squad coverage.
+        </p>
+    </section>
+    <section class="panel prose-panel">
+        <h2>Evidence policy</h2>
+        <ul class="plain-list">
+            <li>Player stats remain provider-specific and OCR-derived.</li>
+            <li>Blank source values display as unavailable, not zero.</li>
+            <li>Per-90 values are calculated only from reported totals and reported minutes.</li>
+            <li>Role evidence coverage is not a suitability rating.</li>
+            <li>The player-report data is restricted to local use and disabled on Vercel.</li>
+        </ul>
+        <a class="text-link" href="{{ url_for('scouting') }}">Return to squad stats →</a>
+    </section>
+</main>
 {% endblock %}

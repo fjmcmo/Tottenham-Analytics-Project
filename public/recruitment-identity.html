@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#00133b">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Recruitment Identity | Tottenham Analytics</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/design-system.css">
+    <link rel="stylesheet" href="/tottenham-analysis.css">
+    <link rel="stylesheet" href="/recruitment-identity.css">
+    <script src="/tottenham-analysis-nav.js" defer></script>
+    <script src="/recruitment-identity-core.js" defer></script>
+    <script src="/recruitment-identity.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TA</span><span>Tottenham <strong>Analytics</strong></span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Overview</a><a href="/squad-analysis">Squad overview</a><a href="/tottenham-analysis.html" aria-current="location">Tottenham Analysis</a><a href="/about">About</a>
+        </nav>
+    </header>
+    <nav class="analysis-nav" aria-label="Tottenham Analysis tools" data-analysis-navigation><a href="/tottenham-analysis.html">Tottenham Analysis</a></nav>
+    <main class="page-shell identity-page">
+        <section class="page-heading">
+            <p class="eyebrow">Tottenham Analysis / historical research</p>
+            <h1>Tottenham Recruitment Identity</h1>
+            <p class="hero-copy">An evidence-led starting point for investigating the club’s signings.</p>
+        </section>
+        <section class="context-note" aria-label="Sample context">
+            <p>Five selected signings from 2023–2024; not a full transfer history.</p>
+            <details><summary>About this sample</summary><p>This is not a complete window, season or representative sample. Counts and percentages describe only these records and cannot establish club preferences or changes over time.</p></details>
+        </section>
+        <p id="identity-error" class="identity-error" role="alert" hidden></p>
+        <div id="identity-content" hidden>
+            <section aria-labelledby="sample-heading">
+                <div class="identity-heading"><div><p class="eyebrow">01 / The selected sample</p><h2 id="sample-heading">Demographics and experience</h2></div><p id="identity-summary"></p></div>
+                <p>Age is calculated from date of birth and the club’s recorded join date. Previous league means the previous club’s league in its last completed season before signing; this is not the same as prior Premier League experience.</p>
+                <div class="identity-charts">
+                    <section><h3>Age at signing</h3><div id="age-chart"></div></section>
+                    <section><h3>Previous league</h3><div id="league-chart"></div></section>
+                    <section><h3>Position</h3><div id="position-chart"></div></section>
+                    <section><h3>Nationality</h3><div id="nationality-chart"></div></section>
+                    <section><h3>Prior Premier League experience</h3><p class="identity-caption">An unknown is not a no. A matchday squad without an appearance does not count.</p><div id="experience-chart"></div></section>
+                </div>
+            </section>
+            <section class="identity-section" aria-labelledby="records-heading">
+                <p class="eyebrow">02 / Check the evidence</p><h2 id="records-heading">Selected signings</h2>
+                <p>Club profile links support dates of birth, join dates and nationality. Signing announcements support the previous club and context. Eligibility was checked individually; this is not a census.</p>
+                <div class="identity-table-wrap"><table><thead><tr><th>Player</th><th>Joined</th><th>Age</th><th>Previous club</th><th>Previous league / season</th><th>Sources</th></tr></thead><tbody id="identity-records"></tbody></table></div>
+            </section>
+            <section class="identity-section" aria-labelledby="limits-heading">
+                <p class="eyebrow">03 / Evidence gaps</p><h2 id="limits-heading">What this sample cannot tell us</h2>
+                <ul>
+                    <li><strong>Fees and spending:</strong> no fees have been verified for this sample. Average, median, highest fees, spending by season or position, fee distribution, sales and net spending are unavailable—not zero. Reported fees, confirmed fees and add-ons must remain distinct.</li>
+                    <li><strong>Transaction types:</strong> these five records are selected permanent signings. The sample does not cover loans, loan-to-buy agreements, free transfers or sales, so their frequencies cannot be measured.</li>
+                    <li><strong>Recruitment eras and outcomes:</strong> sporting-director or ownership-era comparisons and recruitment success cannot be assessed from these selected records. No pattern is attributed to a manager.</li>
+                    <li><strong>Risk and background:</strong> age alone is not recruitment risk. Club level, reputation, resale potential, international status at signing, European competition and positional versatility need consistent, dated evidence before comparison.</li>
+                </ul>
+            </section>
+            <section class="identity-section" aria-labelledby="discovery-heading">
+                <p class="eyebrow">04 / Research, not a rule</p><h2 id="discovery-heading">Use this in Player Discovery</h2>
+                <p>Investigate age, prior league experience and underlying performance as separate questions. This sample does not justify a default age or domestic-experience requirement. Discovery’s available age field is season-relative and is not a verified age at signing; inspect and verify records before making decisions.</p>
+                <a class="button button-secondary" href="/scouting-data.html">Open Player Discovery</a>
+                <p class="identity-caption">This link does not change your saved search, filters or roles.</p>
+            </section>
+        </div>
+        <noscript><p class="identity-error">JavaScript is required to calculate and display the selected sample.</p></noscript>
+    </main>
+</body>
+</html>

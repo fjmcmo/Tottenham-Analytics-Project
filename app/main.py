@@ -1,4 +1,14 @@
-from flask import Flask, render_template
+from flask import Flask, abort, render_template, request
+
+from app.scouting import (
+    PLAYER_STATS_PATH,
+    ROLE_PROFILES,
+    attach_dashboard_fields,
+    evaluate_player_for_role,
+    is_local_scouting_enabled,
+    load_scouting_players,
+)
+from app.squad_analysis import build_squad_analysis
 
 app = Flask(__name__, static_folder="../public", static_url_path="")
 
@@ -6,6 +16,92 @@ app = Flask(__name__, static_folder="../public", static_url_path="")
 @app.route("/")
 def hello():
     return render_template("index.html")
+
+
+def _local_players_or_unavailable(*, include_supplemental=False):
+    if not is_local_scouting_enabled():
+        abort(404)
+    try:
+        if include_supplemental:
+            players = load_scouting_players(include_supplemental=True)
+        else:
+            players = load_scouting_players()
+        return attach_dashboard_fields(players), None
+    except FileNotFoundError:
+        return None, f"Local scouting file not found: {PLAYER_STATS_PATH}"
+
+
+@app.route("/scouting")
+def scouting():
+    players, error = _local_players_or_unavailable(include_supplemental=True)
+    if error:
+        return render_template("scouting_unavailable.html", message=error), 503
+
+    positions = ["All positions", "Goalkeeper", "Defence", "Midfield", "Forward"]
+    position_counts = {
+        position: sum(player["position_group"] == position for player in players)
+        for position in positions[1:]
+    }
+    minutes_leaders = [
+        player for player in players if player["minutes"] is not None
+    ][:10]
+    return render_template(
+        "scouting.html",
+        players=players,
+        positions=positions,
+        position_counts=position_counts,
+        minutes_leaders=minutes_leaders,
+        total_players=len(players),
+        current_report_count=sum(player.get("current_report_available", True) for player in players),
+    )
+
+
+@app.route("/squad-analysis")
+def squad_analysis():
+    players, error = _local_players_or_unavailable(include_supplemental=True)
+    if error:
+        return render_template("scouting_unavailable.html", message=error), 503
+    current_players = [player for player in players if player.get("current_report_available", True)]
+    supplemental_players = [player for player in players if not player.get("current_report_available", True)]
+    try:
+        analysis = build_squad_analysis(current_players, supplemental_players=supplemental_players)
+    except FileNotFoundError as error:
+        missing_source = error.filename or str(error)
+        return (
+            render_template(
+                "scouting_unavailable.html",
+                message=f"Required local squad-analysis source file not found: {missing_source}",
+            ),
+            503,
+        )
+    return render_template("squad_analysis.html", **analysis)
+
+
+@app.route("/scouting/players/<int:player_id>")
+def player_profile(player_id: int):
+    players, error = _local_players_or_unavailable(include_supplemental=True)
+    if error:
+        return render_template("scouting_unavailable.html", message=error), 503
+    player = next((item for item in players if item["id"] == player_id), None)
+    if player is None:
+        abort(404)
+
+    requested_role = request.args.get("role")
+    if requested_role and requested_role not in ROLE_PROFILES:
+        abort(400, description="Unknown scouting role.")
+    selected_role = requested_role or player["preferred_role"]
+    evaluation = (
+        evaluate_player_for_role(player, selected_role)
+        if selected_role
+        else None
+    )
+    return render_template(
+        "player_profile.html",
+        player=player,
+        roles=ROLE_PROFILES,
+        evaluation=evaluation,
+        selected_role=selected_role,
+    )
 
 
 @app.route("/about")

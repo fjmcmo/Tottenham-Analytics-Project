@@ -5,3 +5,7 @@
 *.pyc
 .vercel
 .env*
+
+# Large local-only source snapshots (licensing not cleared for redistribution)
+data/raw/
+data/derived/

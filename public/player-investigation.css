@@ -1,0 +1,28 @@
+.investigation-filters, .investigation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.investigation label { display: grid; gap: 0.4rem; color: var(--muted); font-size: 0.8rem; }
+.investigation input:not([type="file"]), .investigation select, .investigation textarea {
+    width: 100%; min-width: 0; padding: 0.65rem; border: 1px solid #2a4059;
+    border-radius: 8px; background: #091626; color: var(--text); font: inherit;
+}
+.investigation textarea { resize: vertical; }
+.investigation-field { margin: 1rem 0; }
+.investigation-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1rem 0; }
+.investigation-import { cursor: pointer; }
+.investigation-import input { max-width: 14rem; font-size: 0.7rem; }
+.investigation-record { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding: 1rem 0; }
+.investigation-record p { margin: 0.2rem 0; color: var(--muted); font-size: 0.8rem; overflow-wrap: anywhere; }
+.investigation-entry { border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin: 0.8rem 0; background: rgba(7, 18, 31, 0.68); }
+.investigation-entry .button { margin-top: 0.8rem; }
+.investigation .evidence-table td { overflow-wrap: anywhere; }
+.investigation .source-tag { white-space: normal; }
+.investigation-library > summary, .investigation-extra > summary { cursor: pointer; font-weight: 700; color: var(--text); }
+.investigation-library > summary { font-size: 1.15rem; }
+.investigation-extra { border-top: 1px solid var(--line); padding: 1rem 0; }
+.investigation-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; }
+.investigation-stat { display: grid; gap: 0.25rem; padding: 1rem; background: #f5f7fa; border: 1px solid var(--line); }
+.investigation-stat span { color: var(--muted); font-size: 0.8rem; }
+.investigation-stat strong { color: var(--text); font-size: 1.3rem; }
+@media (max-width: 700px) {
+    .investigation-filters, .investigation-grid { grid-template-columns: 1fr; }
+    .investigation-record { align-items: flex-start; flex-direction: column; }
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07111f">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:51244; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Player Investigation | Tottenham Analytics</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/recruitment.css">
+    <link rel="stylesheet" href="/scouting-data.css">
+    <link rel="stylesheet" href="/player-investigation.css">
+    <link rel="stylesheet" href="/design-system.css">
+    <link rel="stylesheet" href="/tottenham-analysis.css">
+    <script src="/tottenham-analysis-nav.js" defer></script>
+    <script src="/scouting-data-core.js" defer></script>
+    <script src="/scouting-catalogue.js" defer></script>
+    <script src="/investigation-core.js" defer></script>
+    <script src="/player-investigation.js" defer></script>
+</head>
+<body class="recruitment-page">
+    <header class="site-header">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TA</span><span>Tottenham <strong>Analytics</strong></span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Overview</a><a href="/squad-analysis">Squad overview</a><a href="/tottenham-analysis.html" aria-current="location">Tottenham Analysis</a><a href="/about">About</a>
+        </nav>
+    </header>
+    <nav class="analysis-nav" aria-label="Tottenham Analysis tools" data-analysis-navigation><a href="/tottenham-analysis.html">Tottenham Analysis</a></nav>
+    <main class="page-shell recruitment investigation">
+        <section class="page-heading">
+            <p class="eyebrow">Local research / scouting workspace</p>
+            <h1>Player investigations</h1>
+            <p class="hero-copy">Review a player's source statistics, add your own notes, and save your assessment.</p>
+            <a class="button button-secondary" href="/scouting-data.html">← Back to Player Discovery</a>
+        </section>
+        <section class="context-note" aria-label="Investigation context">
+            <p>Your notes are saved locally in this browser.</p>
+            <details><summary>Sources and data notes</summary><p>Source records are not verified identities. Statistics do not establish tactical fit. Personal observations and verdicts are your own, not generated from the data; no automatic tactical suitability score is calculated.</p></details>
+        </section>
+        <details class="panel recruitment-search investigation-library" id="investigation-library" open>
+            <summary id="investigation-list-heading">Saved investigations</summary>
+            <p class="chart-caption">Open a saved assessment, or start a new one from Player Discovery.</p>
+            <div class="investigation-filters">
+                <label>Search player, club, source or competition<input type="search" id="investigation-search"></label>
+                <label>Status<select id="investigation-filter"><option value="">All statuses</option></select></label>
+            </div>
+            <div class="investigation-actions">
+                <button class="button button-secondary" id="investigation-export" type="button">Export backup</button>
+                <label class="button button-secondary investigation-import">Import backup<input id="investigation-import" type="file" accept=".json,application/json"></label>
+            </div>
+            <p class="chart-caption">Saved in this browser on this local origin. Back up your work; clearing browser data removes it. Backups contain personal notes.</p>
+            <p id="library-status" class="chart-caption" role="status"></p>
+            <p id="library-error" class="notice notice-warm" role="alert" hidden></p>
+            <div id="investigation-list"></div>
+        </details>
+        <section id="investigation-editor" hidden>
+            <section class="panel recruitment-section">
+                <div class="section-heading"><div><p class="eyebrow">Player investigation</p><h2 id="editor-title" tabindex="-1"></h2></div><span class="source-tag">SOURCE-REPORTED</span></div>
+                <p id="editor-context" class="chart-caption"></p>
+                <p id="source-status" class="notice notice-warm" role="status"></p>
+                <p id="source-error" class="notice notice-warm" role="alert" hidden></p>
+                <div id="source-details"></div>
+                <details id="source-reload">
+                    <summary>Reload the original data file</summary>
+                    <p class="chart-caption">If the statistics are unavailable, select the exact original CSV. A source row is not a verified player identity; names and providers are not automatically matched.</p>
+                    <label class="dataset-file">Original player-season CSV
+                        <input type="file" id="source-file" accept=".csv,text/csv">
+                    </label>
+                </details>
+            </section>
+            <section class="panel recruitment-section">
+                <div class="section-heading"><div><p class="eyebrow">1 / Review the numbers</p><h2>Player statistics</h2></div></div>
+                <p class="chart-caption">These figures describe the selected record, not a tactical-fit rating. Sources and definitions may differ; missing values are not zero.</p>
+                <div id="statistical-profile"></div>
+            </section>
+            <section class="panel recruitment-section">
+                <div class="section-heading"><div><p class="eyebrow">2 / Add your assessment</p><h2>Your notes</h2></div><span class="source-tag">USER-WRITTEN</span></div>
+                <div class="investigation-grid">
+                    <label>Review status<select id="editor-status"></select></label>
+                    <label>Role to consider (optional)<select id="editor-role"><option value="">No role selected</option></select></label>
+                </div>
+                <p class="chart-caption">The role is a research lens, not an assigned position or a fit score.</p>
+                <div id="role-evidence" class="chart-caption"></div>
+                <label class="investigation-field">Scouting notes<textarea id="editor-notes" rows="4" placeholder="What stands out? What would you like to watch next?"></textarea></label>
+                <details class="investigation-extra" id="assessment-details">
+                <summary>Detailed observations and tactical notes (optional)</summary>
+                <label class="investigation-field">Information you have verified and its supporting source
+                    <textarea id="editor-verified" rows="3" placeholder="Record the claim and how you verified it."></textarea>
+                </label>
+                <p class="chart-caption">These are your own checks; the app does not independently verify them.</p>
+                <div class="section-heading"><h3>Scouting observations</h3><button class="button button-secondary" id="observation-add" type="button">Add observation</button></div>
+                <p class="chart-caption">Add individual strengths, weaknesses or questions with supporting evidence.</p>
+                <div id="observation-list"></div>
+                <label class="investigation-field">Tactical questions<textarea id="editor-questions" rows="3"></textarea></label>
+                <label class="investigation-field">Personal tactical interpretation<textarea id="editor-interpretation" rows="4"></textarea></label>
+                </details>
+                <details class="investigation-extra" id="video-details">
+                <summary>Video references (optional)</summary>
+                <p class="chart-caption">Add links and timestamps for footage you want to review. No video is uploaded; use lawful sources.</p>
+                <button class="button button-secondary" id="video-add" type="button">Add video</button>
+                <div id="video-list"></div>
+                </details>
+                <label class="investigation-field">Your overall view (optional)<textarea id="editor-verdict" rows="3" placeholder="Your conclusion so far, not an automatic rating."></textarea></label>
+                <details class="investigation-extra" id="next-steps">
+                    <summary>Next steps (optional)</summary>
+                    <label class="investigation-field">Outstanding questions<textarea id="editor-outstanding" rows="3"></textarea></label>
+                    <label class="investigation-field">Recruitment priority<select id="editor-priority"><option value="">Not set</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+                </details>
+                <div class="investigation-actions">
+                    <button class="button button-primary" id="investigation-save" type="button">Save investigation</button>
+                    <button class="button button-secondary" id="investigation-case" type="button" disabled>Use in recruitment case</button>
+                    <a class="button button-secondary" href="/scouting-data.html">Back to Player Discovery</a>
+                </div>
+                <p class="chart-caption">Save to keep your notes in this browser. Saving also enables the case button; it does not automatically verify or match a player.</p>
+                <p id="save-status" class="chart-caption" role="status">Unsaved changes.</p>
+                <p id="save-error" class="notice notice-warm" role="alert" hidden></p>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#07111f">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>Recruitment Intelligence | Tottenham Analytics</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/recruitment.css">
+    <link rel="stylesheet" href="/scouting-data.css">
+    <link rel="stylesheet" href="/player-investigation.css">
+    <link rel="stylesheet" href="/design-system.css">
+    <link rel="stylesheet" href="/recruitment-intelligence.css">
+    <link rel="stylesheet" href="/tottenham-analysis.css">
+    <script src="/tottenham-analysis-nav.js" defer></script>
+    <script src="/scouting-data-core.js" defer></script>
+    <script src="/scouting-catalogue.js" defer></script>
+    <script src="/scouting-search-state.js" defer></script>
+    <script src="/investigation-core.js" defer></script>
+    <script src="/recruitment-cases-core.js" defer></script>
+    <script src="/recruitment-intelligence.js" defer></script>
+</head>
+<body class="recruitment-page">
+    <header class="site-header">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TA</span><span>Tottenham <strong>Analytics</strong></span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="/">Overview</a><a href="/squad-analysis">Squad overview</a><a href="/tottenham-analysis.html" aria-current="location">Tottenham Analysis</a><a href="/about">About</a>
+        </nav>
+    </header>
+    <nav class="analysis-nav" aria-label="Tottenham Analysis tools" data-analysis-navigation><a href="/tottenham-analysis.html">Tottenham Analysis</a></nav>
+    <main class="page-shell recruitment investigation">
+        <section class="page-heading">
+            <p class="eyebrow">Local research / recruitment intelligence</p>
+            <h1>Recruitment cases</h1>
+            <p class="hero-copy">Define a question. Gather evidence. Organize your investigations.</p>
+        </section>
+        <section class="context-note" aria-label="Recruitment context">
+            <p>Cases contain your own research and are saved locally in this browser.</p>
+            <details><summary>About case evidence</summary><p>Cases are your research questions, not automatic squad needs. Linked investigations are source records, not verified people; no tactical suitability score is calculated.</p></details>
+        </section>
+        <section class="panel recruitment-section" id="incoming-investigation" hidden aria-labelledby="incoming-heading">
+            <h2 id="incoming-heading">Investigation to add</h2>
+            <p id="incoming-context"></p>
+            <p class="chart-caption">Open or create a case, then add this saved investigation. Its source reference is not a verified player identity; save the case to keep the link.</p>
+            <div class="investigation-actions">
+                <button class="button button-secondary" id="incoming-add" type="button" disabled>Add to open case</button>
+                <button class="button button-secondary" id="incoming-dismiss" type="button">Dismiss</button>
+            </div>
+            <p id="incoming-status" class="chart-caption" role="status"></p>
+            <p id="incoming-error" class="notice notice-warm" role="alert" hidden></p>
+        </section>
+        <section class="panel recruitment-search" aria-labelledby="case-library-heading">
+            <div class="section-heading"><div><p class="eyebrow">01 / Case library</p><h2 id="case-library-heading">Recruitment cases</h2></div><button class="button button-primary" id="case-new" type="button">New case</button></div>
+            <div class="investigation-grid">
+                <label>Search cases<input id="case-search" type="search" placeholder="Title, position or description"></label>
+                <label>Filter by status<select id="case-filter"><option value="">All statuses</option></select></label>
+                <label>Filter by priority<select id="case-priority-filter"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+                <label>Sort cases<select id="case-sort"><option value="updated">Recently updated</option><option value="title">Title A–Z</option><option value="priority">Priority: high to low</option></select></label>
+            </div>
+            <div class="investigation-actions">
+                <button class="button button-secondary" id="case-export" type="button">Export case backup</button>
+                <label class="button button-secondary investigation-import">Import case backup<input id="case-import" type="file" accept=".json,application/json"></label>
+            </div>
+            <p class="chart-caption">Case backups contain case notes and investigation references, not investigations or CSVs. Export investigations separately from the investigation library. Browser storage is local to this origin and can be cleared.</p>
+            <p id="library-status" class="chart-caption" role="status"></p><p id="library-error" class="notice notice-warm" role="alert" hidden></p>
+            <div id="case-list"></div>
+        </section>
+        <section id="case-editor" hidden>
+            <section class="panel recruitment-section">
+                <div class="section-heading"><div><p class="eyebrow">02 / Recruitment question</p><h2 id="editor-heading">Case details</h2></div><span class="source-tag">USER-WRITTEN</span></div>
+                <div class="investigation-grid">
+                    <label>Case title (required)<input id="case-title" maxlength="200"></label>
+                    <label>Position or need<input id="case-position" placeholder="Any position or recruitment need"></label>
+                    <label>Optional role lens<select id="case-role"><option value="">No role selected</option></select></label>
+                    <label>Priority<select id="case-priority"><option value="">Not set</option><option>Low</option><option>Medium</option><option>High</option></select></label>
+                    <label>Case status<select id="case-status"></select></label>
+                </div>
+                <p class="chart-caption">A role is a research lens, not an assignment to any player.</p>
+                <label class="investigation-field">Description of the recruitment question<textarea id="case-description" rows="3"></textarea></label>
+                <label class="investigation-field">Conditions<textarea id="case-conditions" rows="2"></textarea></label>
+                <label class="investigation-field">Uncertainties<textarea id="case-uncertainties" rows="2"></textarea></label>
+                <label class="investigation-field">Outstanding research questions<textarea id="case-questions" rows="3"></textarea></label>
+            </section>
+            <section class="panel recruitment-section" id="legacy-assessment" hidden>
+                <div class="section-heading"><div><p class="eyebrow">Saved context</p><h2>Previously saved assessment evidence</h2></div><span class="source-tag">ATTRIBUTED SNAPSHOT</span></div>
+                <p class="chart-caption">This previously saved excerpt is preserved, but its original assessment page is no longer available.</p>
+                <div id="assessment-saved"></div>
+            </section>
+            <section class="panel recruitment-section">
+                <div class="section-heading"><div><p class="eyebrow">03 / Search brief</p><h2>Player Discovery criteria</h2></div><span class="source-tag">CASE-SPECIFIC</span></div>
+                <p class="chart-caption">Define or edit filters, role templates and thresholds in Player Discovery, then capture its saved search here. Tab-only protected case searches are not captured. Comparison selections are not copied. Save this case after capturing.</p>
+                <div class="investigation-actions"><a class="button button-secondary" href="/scouting-data.html" target="_blank" rel="noopener noreferrer">Edit search in Player Discovery ↗</a><button class="button button-secondary" id="case-search-capture" type="button">Capture saved Discovery search</button><button class="button button-secondary" id="case-search-open" type="button">Open in Player Discovery</button></div>
+                <p id="case-search-error" class="notice notice-warm" role="alert" hidden></p>
+                <div id="case-search-preview"></div>
+                <label class="investigation-field">Descriptive or unsupported criteria — not applied in Discovery<textarea id="case-unsupported" rows="3" placeholder="For example: preferred tactical behaviours, age range or availability requirements"></textarea></label>
+                <p class="chart-caption">These notes are not filters. The case position, role and other case notes are not automatically applied.</p>
+            </section>
+            <section class="panel recruitment-section">
+                <div class="section-heading"><div><p class="eyebrow">04 / Research pipeline</p><h2>Candidate investigations</h2></div><span class="source-tag">EXACT REFERENCES</span></div>
+                <p class="chart-caption">Add saved investigations, not player identities. The same investigation can be linked to different cases with separate status and notes. Candidate order is manual and is not a suitability ranking.</p>
+                <div class="investigation-actions"><label>Saved investigation<select id="candidate-choice"></select></label><button class="button button-secondary" id="candidate-add" type="button">Add investigation</button><a class="button button-secondary" href="/player-investigation.html" target="_blank" rel="noopener noreferrer">Open investigation library ↗</a></div>
+                <p id="candidate-error" class="notice notice-warm" role="alert" hidden></p>
+                <div id="candidate-list"></div>
+            </section>
+            <section class="panel recruitment-section">
+                <div class="investigation-actions"><button class="button button-primary" id="case-save" type="button">Save case</button><button class="button button-secondary" id="case-delete" type="button">Delete case</button><button class="button button-secondary" id="case-close" type="button">Close editor</button></div>
+                <p id="save-status" class="chart-caption" role="status"></p><p id="save-error" class="notice notice-warm" role="alert" hidden></p>
+            </section>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,212 @@
+:root {
+    color-scheme: light;
+    --page: #fff;
+    --surface: #f5f7fa;
+    --surface-raised: #fff;
+    --line: #dce2e9;
+    --text: #071b3d;
+    --muted: #536176;
+    --subtle: #667387;
+    --accent: #071b3d;
+    --accent-soft: #edf1f6;
+    --blue: #204e86;
+    --amber: #80540c;
+    --green: #17684e;
+}
+
+body { background: var(--page); color: var(--text); }
+.site-header { background: #fff; border-bottom: 1px solid var(--line); backdrop-filter: none; }
+.brand { color: var(--text); letter-spacing: 0; }
+.brand-mark { border: 0; border-radius: 0; background: var(--text); color: #fff; }
+.site-nav { gap: clamp(0.7rem, 1.6vw, 1.65rem); }
+.site-nav a { color: #425169; font-weight: 600; }
+.site-nav a:hover, .site-nav a:focus-visible, .site-nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-underline-offset: 0.45rem; }
+.page-shell { width: min(1320px, calc(100% - 3rem)); }
+.page-heading { margin-bottom: 2rem; }
+.eyebrow, .panel-index { color: #345476; }
+h1 { font-size: clamp(2.7rem, 5vw, 4.5rem); font-weight: 800; letter-spacing: -0.045em; }
+h2 { font-size: clamp(1.25rem, 2vw, 1.7rem); font-weight: 750; }
+.hero-copy { font-size: 1.05rem; }
+.panel, .stat-tile { background: #fff; border: 1px solid var(--line); border-radius: 2px; box-shadow: none; }
+.panel { padding: clamp(1.25rem, 2.5vw, 2rem); }
+.source-banner { background: #f3f6f9; border: 0; border-left: 3px solid #244e78; border-radius: 0; }
+.source-banner p, .season-pill, .position-chip, .age-chip { color: var(--muted); }
+.source-tag { color: #674805; border-color: #dfcfab; background: #faf6ea; }
+.button { border-radius: 2px; min-height: 44px; padding: 0.65rem 1rem; cursor: pointer; }
+.button-primary { background: var(--text); color: #fff; }
+.button-primary:hover { background: #1c3e69; }
+.button-secondary { border-color: #aab6c5; background: #fff; color: var(--text); }
+.button-secondary:hover { border-color: var(--text); background: #f1f4f8; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+select, textarea, .investigation input:not([type="file"]), .investigation select, .investigation textarea,
+.data-metric-controls select, .data-metric-controls input, .data-query-controls input {
+    min-width: 0; min-height: 44px; padding: 0.6rem 0.75rem;
+    border: 1px solid #b8c2ce; border-radius: 2px; background: #fff; color: var(--text); font: inherit;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible {
+    outline: 2px solid #32639a; outline-offset: 2px;
+}
+input[type="range"] { accent-color: #0a2b58; cursor: pointer; }
+.table-wrap, .comparison-table-wrap { border-color: var(--line); border-radius: 2px; }
+.evidence-table th, .comparison-table thead th { background: #f1f4f7; color: #42536b; }
+.evidence-table td:first-child, .evidence-table td:nth-child(2), .value-cell { color: var(--text); }
+.evidence-table th, .evidence-table td, .comparison-table th, .comparison-table td { border-color: #e4e9ef; }
+.notice { background: #eff4f9; color: #243f5c; }
+.notice-warm { background: #fff8e9; color: #654509; }
+.player-card, .recruitment-profile-box, .investigation-entry, .assessment-stat,
+.assessment-role-card, .investment-card, .cohort-details, .assessment-method {
+    background: #fff; border-color: var(--line); border-radius: 2px;
+}
+.role-detail-block, .side-depth-card, .investment-grid article, .outlook-card,
+.coverage-box, .interpretation-grid article, .metric-evidence, .candidate-chip,
+.role-depth-card, .principle-card, .finding-card, .snapshot-group,
+.team-stat-grid article, .snapshot-metric { background: #f5f7fa; border-color: var(--line); border-radius: 2px; }
+.card-metrics strong, .minute-name, .minute-value, .profile-position, .role-intro p,
+.requirement-list, .detail-list dd, .candidate-role-list a, .back-link,
+.assessment-page .heading-accent, .role-card-options, .role-card-footer, .assessment-list,
+.confidence-note, .investment-timing, .assessment-conclusion { color: var(--text); }
+.role-player-heading a, .unmapped-player-panel a, .principle-card h4,
+.team-stat-grid strong, .snapshot-group h3, .snapshot-metric strong { color: var(--text); }
+.role-player-heading a:hover, .unmapped-player-panel a:hover, .role-metric-chips b { color: #234f80; }
+.role-count, .role-metric-chips span { color: #244e78; }
+.role-count-track span, .participation-track span { background: #173c6d; }
+.minute-track, .recruitment-track { background: #e0e6ee; }
+.minute-fill, .recruitment-fill { background: #173c6d; }
+.text-link, .text-link:hover, .candidate-role-list a:hover, .back-link:hover { color: #234f80; }
+.context-note { margin: 0.8rem 0 1.2rem; color: var(--muted); font-size: 0.8rem; }
+.context-note p { margin: 0.35rem 0; }
+.context-note summary { width: fit-content; color: #345476; cursor: pointer; font-weight: 650; }
+.squad-priority-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin: 1rem 0; }
+.squad-priority-grid article { min-width: 0; padding: 1rem; background: var(--surface); border: 1px solid var(--line); }
+.squad-priority-grid h3 { margin: 0 0 0.5rem; color: var(--text); font-size: 1rem; }
+.squad-priority-grid p { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.85rem; line-height: 1.5; }
+.evidence-panel .role-depth-grid { grid-template-columns: 1fr; }
+.role-depth-card > summary, .squad-team-details > summary { cursor: pointer; font-weight: 700; }
+.role-depth-card > summary::after { content: "+"; font-size: 1.3rem; }
+.role-depth-card[open] > summary::after { content: "-"; }
+.role-player > summary { cursor: pointer; }
+.role-player-list { grid-template-columns: minmax(0, 1fr); }
+.role-player { min-width: 0; }
+.role-player-heading strong { color: var(--text); font-size: 0.9rem; }
+.role-player > summary::after { content: "+"; color: var(--muted); }
+.role-player[open] > summary::after { content: "-"; }
+.role-player .table-wrap { margin-top: 0.6rem; }
+.role-player .evidence-table { min-width: 0; table-layout: fixed; }
+.role-player .evidence-table th:first-child { width: 50%; }
+.role-player .evidence-table th, .role-player .evidence-table td { overflow-wrap: anywhere; }
+.role-player .evidence-table caption { padding: 0.55rem; text-align: left; font-weight: 700; color: var(--text); }
+.role-player .evidence-table tbody th { background: #fff; color: var(--text); text-align: left; font-weight: 650; text-transform: none; letter-spacing: normal; }
+.role-player .evidence-table .cell-note { display: block; color: var(--muted); font-weight: 400; }
+.squad-team-details > section { margin-top: 1rem; }
+.highlight-chip { background: #edf3fa; color: var(--text); }
+.highlight-chip b, .evidence-tag, .observed-tag, .metric-evidence .metric-status { color: #24517f; }
+.evidence-tag.not-reported, .evidence-tag.not-measured-in-this-dataset,
+.metric-evidence.status-not-reported .metric-status, .metric-evidence.status-missing .metric-status,
+.unknown-label { color: #75530d; }
+.evidence-tag.review-source, .metric-evidence.status-review-source .metric-status { color: #8a333b; }
+.assessment-status { background: #f3f6f9; color: #2b4564; }
+.status-investment .assessment-status, .status-text-investment { color: #76500b; }
+.status-strength .assessment-status, .status-text-strength { color: #17684e; }
+.status-covered .assessment-status, .status-text-covered { color: #24517f; }
+.status-succession .assessment-status, .status-text-succession { color: #8a333b; }
+.hero-panel { border: 0; border-radius: 0; background: #f2f5f8; }
+.hero-panel h1 span { color: #365b84; }
+
+.discovery-page .page-shell { max-width: 1160px; }
+.discovery-page .page-shell { padding-top: 2rem; }
+.discovery-page .page-heading { padding: 0; margin-bottom: 1.1rem; }
+.discovery-page h1 { font-size: clamp(2.5rem, 4vw, 3.6rem); }
+.discovery-page .source-banner { margin: 0 0 1rem; padding: 0.7rem 1rem; }
+.discovery-page .source-banner summary { color: var(--muted); font-size: 0.75rem; }
+.discovery-page .source-banner details p { margin-top: 0.4rem; }
+.discovery-page #role-library, .discovery-page #player-search {
+    padding: 1.4rem 0; margin: 0; border: 0; border-top: 1px solid var(--line); background: transparent;
+}
+.discovery-page #player-search {
+    display: grid; grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+    grid-template-areas: "heading heading" "intro intro" "file-error file-error" "reference profile";
+    column-gap: 2rem;
+}
+#player-search > .discovery-section-heading { grid-area: heading; }
+#player-search > .profile-intro { grid-area: intro; }
+#player-search > #file-error { grid-area: file-error; }
+#player-search > .reference-panel { grid-area: reference; }
+#player-search > .data-query { grid-area: profile; min-width: 0; margin-top: 0; }
+.reference-panel { padding: 0 1rem 1rem 0; border-right: 1px solid var(--line); }
+.discovery-section-heading { display: flex; align-items: flex-start; gap: 1.1rem; margin-bottom: 1rem; }
+.discovery-section-heading .eyebrow { display: none; }
+.discovery-section-heading h2 { margin: 0; }
+.discovery-step { color: #647a95; font-size: 0.8rem; font-weight: 800; padding-top: 0.3rem; }
+#role-library > .data-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 850px; }
+#role-library > .data-filters select { min-height: 54px; font-size: 1rem; font-weight: 700; }
+.role-overview { max-width: 850px; margin: 0.8rem 0 0.3rem; font-size: 1rem; }
+.discovery-page summary { cursor: pointer; font-weight: 700; }
+.discovery-page #role-library > details { margin-top: 1rem; }
+.discovery-data-status { padding: 0.8rem 0; border-top: 1px solid var(--line); }
+.discovery-data-status h2 { display: inline; margin-right: 1rem; font-size: 0.85rem; }
+.discovery-data-status > details { display: inline; font-size: 0.8rem; }
+.discovery-data-status > details[open] { display: block; margin: 0.7rem 0; }
+.discovery-data-status > p { margin: 0.35rem 0; }
+.profile-intro { color: var(--muted); }
+.reference-heading, .profile-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin: 1rem 0 0.6rem; }
+.reference-heading h3, .profile-title h3 { margin: 0; font-size: 1.05rem; }
+.reference-heading span, .profile-title span { color: var(--muted); font-size: 0.75rem; }
+.reference-filters { grid-template-columns: 1fr; }
+.result-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.2rem; }
+.discovery-page .data-query { margin: 1rem 0 0; }
+.discovery-page .data-metric-row { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.metric-heading strong { font-size: 1rem; }
+.metric-heading button { min-height: 34px; padding: 0.3rem 0.7rem; }
+.metric-definition { margin: 0.25rem 0 0; color: var(--muted); font-size: 0.82rem; }
+.profile-metric-controls { display: grid; grid-template-columns: minmax(180px, 2fr) minmax(150px, 1fr) minmax(110px, 0.8fr); gap: 1rem; align-items: end; margin-top: 1rem; }
+.profile-metric-controls label { display: grid; gap: 0.35rem; margin: 0; color: var(--muted); font-size: 0.75rem; font-weight: 650; }
+.profile-metric-controls select, .profile-metric-controls input:not([type="range"]) { width: 100%; }
+.profile-metric-controls .metric-slider { grid-template-columns: 1fr auto; }
+.metric-slider > span[data-percentile-level] { color: var(--text); text-align: right; }
+.metric-slider input, .slider-ends { grid-column: 1 / -1; width: 100%; }
+.metric-slider input { margin: 0.45rem 0 0; }
+.slider-ends { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.15rem; color: var(--subtle); font-size: 0.6rem; font-weight: 400; line-height: 1.2; text-align: center; }
+.slider-ends span:first-child { text-align: left; }
+.slider-ends span:last-child { text-align: right; }
+.metric-threshold { margin: 0.5rem 0 0; color: #244e78; font-size: 0.76rem; font-weight: 700; }
+.role-advanced { margin-top: 1.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.role-advanced > summary { padding: 1rem 0; }
+.role-advanced[open] { padding-bottom: 1rem; }
+.metric-advanced-row { padding: 1rem 0; border-top: 1px solid var(--line); }
+.metric-advanced-row h4 { margin: 0; }
+.find-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 1.5rem 0 0; }
+.find-button { min-width: 240px; justify-content: space-between; padding: 0.85rem 1.1rem; }
+.discovery-page #matching-results { margin-top: 2rem; }
+
+@media (min-width: 1100px) {
+    .discovery-workflow { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 2rem; align-items: start; border-top: 1px solid var(--line); }
+    .discovery-page .discovery-workflow #role-library, .discovery-page .discovery-workflow #player-search { border-top: 0; }
+    .discovery-page .discovery-workflow #role-library { padding-right: 1.5rem; border-right: 1px solid var(--line); }
+    .discovery-workflow #role-library > .data-filters { grid-template-columns: 1fr; }
+    .discovery-workflow #player-search { grid-template-columns: minmax(180px, 210px) minmax(0, 1fr); column-gap: 1.5rem; }
+    .discovery-workflow:has(#role-library > details[open]) { grid-template-columns: 1fr; gap: 0; }
+    .discovery-workflow:has(#role-library > details[open]) #role-library { padding-right: 0; border-right: 0; }
+    .discovery-workflow:has(#role-library > details[open]) #role-library > .data-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+    .discovery-page #player-search { display: block; }
+    .reference-panel { padding: 0; border: 0; }
+    .reference-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+    .site-header { position: static; padding: 0.8rem 1rem; }
+    .site-nav { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding: 0.25rem 0 0.55rem; }
+    .site-nav a { flex: 0 0 auto; font-size: 0.78rem; }
+    .source-banner > div { flex: 1 1 calc(100% - 2rem); }
+    .page-shell { width: calc(100% - 2rem); }
+    .discovery-page .page-heading { padding-top: 0; }
+    .profile-metric-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .metric-slider { grid-column: 1 / -1; }
+    .result-filters { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+    .recruitment-page .site-nav { flex-wrap: nowrap; }
+    #role-library > .data-filters, .reference-filters { grid-template-columns: 1fr; }
+    .discovery-page #role-library, .discovery-page #player-search { padding: 1.5rem 0; }
+    .find-button { width: 100%; }
+}

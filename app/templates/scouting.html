@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Squad Stats | Tottenham Analytics{% endblock %}
+
+{% block content %}
+<main class="page-shell">
+    <section class="page-heading heading-row">
+        <div>
+            <p class="eyebrow">Squad intelligence · Premier League</p>
+            <h1>Squad stats</h1>
+            <p class="hero-copy">Browse the supplied player-report sample and open a role-specific evidence profile.</p>
+        </div>
+        <span class="season-pill">Reports · Snapshot 09 Nov 2026</span>
+    </section>
+
+    <section class="context-note" aria-label="Dataset coverage">
+        <p>{{ total_players }} supplied player identities · {{ current_report_count }} current Premier League reports</p>
+        <details><summary>Sources and coverage</summary><p>Subset only, not a complete squad census. Some players have only an older season or Premier League 2 report; no current Premier League report does not mean they have never played. Club attribution is cross-checked against the supplied report cards and PDF integration audit; the CSV has no team ID. Source: user-supplied FotMob PDFs, OCR-extracted for local use. Blank values are unknown; verify important figures against the source report.</p></details>
+    </section>
+
+    <section class="overview-grid" aria-label="Squad snapshot">
+        <article class="stat-tile">
+            <span class="stat-label">Players in reports</span>
+            <strong>{{ total_players }}</strong>
+            <small>{{ current_report_count }} current Premier League reports</small>
+        </article>
+        <article class="stat-tile">
+            <span class="stat-label">Goalkeepers</span>
+            <strong>{{ position_counts.get("Goalkeeper", 0) }}</strong>
+            <small>Source-listed position</small>
+        </article>
+        <article class="stat-tile">
+            <span class="stat-label">Defenders</span>
+            <strong>{{ position_counts.get("Defence", 0) }}</strong>
+            <small>Source-listed position</small>
+        </article>
+        <article class="stat-tile">
+            <span class="stat-label">Midfielders / forwards</span>
+            <strong>{{ position_counts.get("Midfield", 0) }} / {{ position_counts.get("Forward", 0) }}</strong>
+            <small>Broad positional groups</small>
+        </article>
+    </section>
+
+    <section class="panel minutes-panel">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Participation context</p>
+                <h2>Minutes in supplied reports</h2>
+            </div>
+            <span class="quiet-label">Not a quality ranking</span>
+        </div>
+        <div class="minutes-chart" role="img" aria-label="Horizontal comparison of reported minutes among the ten most-used players in the supplied report sample">
+            {% for player in minutes_leaders %}
+            <div class="minute-row">
+                <a class="minute-name" href="{{ url_for('player_profile', player_id=player.id) }}">{{ player.name }}</a>
+                <span class="minute-track"><span class="minute-fill" style="width: {{ player.minutes_bar_percent }}%"></span></span>
+                <span class="minute-value">{{ player.minutes_display }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        <p class="chart-caption">Minutes are from individual FotMob report snapshots, not a reconciled match log. The 2026/27 season is in progress.</p>
+    </section>
+
+    <section class="panel squad-panel">
+        <div class="section-heading squad-heading">
+            <div>
+                <p class="eyebrow">Player index</p>
+                <h2>Tottenham report sample</h2>
+            </div>
+            <span class="quiet-label" id="visible-count" aria-live="polite">{{ total_players }} players</span>
+        </div>
+        <div class="filters">
+            <label class="search-control">
+                <span>Search player</span>
+                <input id="player-search" type="search" placeholder="Name or source position" autocomplete="off">
+            </label>
+            <label class="filter-control">
+                <span>Position group</span>
+                <select id="position-filter">
+                    {% for position in positions %}
+                    <option value="{{ position }}">{{ position }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        </div>
+
+        <div class="player-grid" id="player-grid">
+            {% for player in players %}
+            <article class="player-card" data-player-card data-name="{{ player.search_text }}" data-position="{{ player.position_group }}">
+                <div class="player-card-top">
+                    <span class="position-chip">{{ player.primary_position }}</span>
+                    {% if player.age is not none %}<span class="age-chip">{{ player.age_display }} yrs</span>{% endif %}
+                </div>
+                <h3>{{ player.name }}</h3>
+                {% if not player.current_report_available|default(true) %}
+                <p class="notice notice-warm">No 2026/27 Premier League report. Position is from a different report; see profile for its season and competition.</p>
+                {% endif %}
+                {% if player.secondary_positions != "Not reported" %}
+                <p class="secondary-position">Also: {{ player.secondary_positions }}</p>
+                {% else %}
+                <p class="secondary-position">Additional position not reported</p>
+                {% endif %}
+                <div class="card-metrics">
+                    <div><span>Minutes</span><strong>{{ player.minutes_display }}</strong></div>
+                    <div><span>Apps</span><strong>{{ player.appearances_display }}</strong></div>
+                    <div><span>Starts</span><strong>{{ player.starts_display }}</strong></div>
+                </div>
+                {% if player.highlights %}
+                <div class="highlight-list" aria-label="Available role-related statistics">
+                    {% for item in player.highlights %}
+                    <span class="highlight-chip"><b>{{ item.label }}</b> {{ item.value }}{% if item.per90 %}<small>{{ item.per90 }}</small>{% endif %}</span>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="empty-note">No role-related values were confidently extracted for this report.</p>
+                {% endif %}
+                <div class="card-footer">
+                    <span>{{ player.coverage_label }}</span>
+                    <a href="{{ url_for('player_profile', player_id=player.id) }}">Open profile <span aria-hidden="true">→</span></a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="no-results" id="no-results" hidden>No reports match those filters.</p>
+    </section>
+
+    <p class="page-footnote">All profile metrics are source-reported or explicitly marked as missing. No player receives a numerical suitability score.</p>
+</main>
+{% endblock %}
+
+{% block scripts %}
+<script src="/scouting.js" defer></script>
+{% endblock %}

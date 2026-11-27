@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block title %}{{ player.name }} | Squad Stats{% endblock %}
+
+{% block content %}
+<main class="page-shell">
+    <a class="back-link" href="{{ url_for('squad_analysis') }}">← Back to squad overview</a>
+
+    <section class="profile-hero">
+        <div>
+            <p class="eyebrow">Tottenham report cohort · 2026/27 Premier League</p>
+            <h1>{{ player.name }}</h1>
+            <p class="profile-position">{{ player.primary_position }}{% if player.secondary_positions != "Not reported" %}<span> · Also {{ player.secondary_positions }}</span>{% endif %}</p>
+        </div>
+        <div class="profile-status">
+            <span class="status-label">Evidence status</span>
+            <strong>Descriptive only</strong>
+            <small>OCR snapshot · not a full-season record</small>
+        </div>
+    </section>
+
+    {% if not player.current_report_available|default(true) %}
+    <p class="notice notice-warm">No 2026/27 Premier League report was supplied for this player. Current minutes and statistics are unknown, not zero. The position and age shown come from a different report and do not establish current deployment.</p>
+    {% endif %}
+    <section class="overview-grid profile-overview" aria-label="Player overview">
+        <article class="stat-tile"><span class="stat-label">Age at report</span><strong>{{ player.age_display }}</strong><small>Years{% if player.age is none %} · not reported{% endif %}</small></article>
+        <article class="stat-tile"><span class="stat-label">Minutes</span><strong>{{ player.minutes_display }}</strong><small>As reported by FotMob</small></article>
+        <article class="stat-tile"><span class="stat-label">Appearances</span><strong>{{ player.appearances_display }}</strong><small>Blank means unreported</small></article>
+        <article class="stat-tile"><span class="stat-label">Starts</span><strong>{{ player.starts_display }}</strong><small>Blank means unreported</small></article>
+    </section>
+
+    <section class="context-note" aria-label="Player report context">
+        <p>FotMob player report · snapshot {{ player.snapshot_at }}</p>
+        <details><summary>Source details</summary><p>Tottenham attribution is cross-checked against the supplied report cards and integration audit; the CSV has no team ID. Latest match shown {{ player.latest_match_date or "not reported" }}. OCR values can be incomplete or misread; confirm consequential figures against the original PDF. The report is for local use.</p></details>
+    </section>
+
+    <section class="profile-layout">
+        <div class="profile-main">
+            <section class="panel">
+                <div class="section-heading">
+                    <div><p class="eyebrow">Season evidence · supplied reports</p><h2>Other seasons and competitions</h2></div>
+                </div>
+                <p class="chart-caption">Historical figures describe the reported player and competition, not necessarily Tottenham: the source has no season-specific club ID. Reports are OCR-derived and must not be combined across seasons or competitions.</p>
+                {% for season in ["2024/2025", "2025/2026"] %}
+                    {% set reports = player.other_reports|default([])|selectattr("season", "equalto", season)|selectattr("competition", "equalto", "Premier League")|list %}
+                    {% if not reports %}<p><strong>{{ season }} Premier League:</strong> No report supplied; statistics unknown.</p>{% endif %}
+                {% endfor %}
+                {% for report in player.other_reports|default([]) %}
+                <article class="snapshot-group">
+                    <h3>{{ report.season }} · {{ report.competition }}</h3>
+                    <p class="chart-caption">Club for this season not verified · {{ report.minutes_display }} minutes · {{ report.appearances_display }} appearances · {{ report.starts_display }} starts</p>
+                    {% if report.display_metrics %}
+                    <div class="highlight-list">
+                        {% for metric in report.display_metrics %}
+                        <span class="highlight-chip"><b>{{ metric.label }}</b> {{ metric.value }}</span>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="empty-note">No detailed statistics confidently extracted.</p>
+                    {% endif %}
+                </article>
+                {% endfor %}
+            </section>
+            <section class="panel role-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Tactical comparison</p>
+                        <h2>Compare against a De Zerbi role</h2>
+                    </div>
+                </div>
+                <form class="role-selector" method="get" action="{{ url_for('player_profile', player_id=player.id) }}">
+                    <label for="role-select">Role profile</label>
+                    <select id="role-select" name="role">
+                        {% if not selected_role %}
+                        <option value="" selected disabled>Choose a role</option>
+                        {% endif %}
+                        {% for role_key, role in roles.items() %}
+                        <option value="{{ role_key }}" {% if selected_role == role_key %}selected{% endif %}>{{ role.label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button class="button button-secondary" type="submit">Compare evidence</button>
+                </form>
+
+                {% if evaluation %}
+                {% if not evaluation.position_match %}
+                <p class="notice notice-warm">This role is not represented by the source-listed position. Treat the comparison as exploratory; it is not an observed tactical assignment.</p>
+                {% else %}
+                <p class="notice">The source-listed position is compatible with this role category, but does not confirm how the player was deployed.</p>
+                {% endif %}
+                <div class="role-intro">
+                    <div>
+                        <span class="role-kicker">Role requirement</span>
+                        <p>{{ evaluation.summary }}</p>
+                    </div>
+                    <div class="coverage-box">
+                        <span>Data coverage</span>
+                        <strong>{{ evaluation.coverage_label }}</strong>
+                        <small>Coverage counts reported fields only; it is not a suitability score.</small>
+                    </div>
+                </div>
+                <ul class="requirement-list">
+                    {% for requirement in evaluation.requirements %}
+                    <li>{{ requirement }}</li>
+                    {% endfor %}
+                </ul>
+                <div class="table-wrap">
+                    <table class="evidence-table">
+                        <thead>
+                            <tr><th>Role quality</th><th>Why it matters</th><th>Available evidence</th><th>Per 90</th><th>Evidence status</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for signal in evaluation.signals %}
+                            <tr>
+                                <td><strong>{{ signal.quality }}</strong><br>{{ signal.label }}</td>
+                                <td>{{ signal.why }}{% if signal.limitation %}<small class="cell-note">{{ signal.limitation }}</small>{% endif %}</td>
+                                <td class="value-cell">{{ signal.value }}</td>
+                                <td class="value-cell">{{ signal.per90 or "—" }}</td>
+                                <td><span class="evidence-tag {{ signal.status|replace(' ', '-')|lower }}">{{ signal.status }}</span></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="notice notice-warm">The report does not provide a specific position mapping. Select a role to view its required evidence, but do not treat it as a player assignment.</p>
+                {% endif %}
+            </section>
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">Interpretation</p>
+                        <h2>What this profile can—and cannot—say</h2>
+                    </div>
+                </div>
+                <div class="interpretation-grid">
+                    <article>
+                        <h3>Observed signals</h3>
+                        <p>Values shown above are available source observations. Higher or lower values are not labeled strengths without a validated role-matched benchmark, attempt denominator, and sufficient context.</p>
+                    </article>
+                    <article>
+                        <h3>Unassessed qualities</h3>
+                        <p>Missing pressure, positioning, pressing, transition, and off-ball evidence is a data gap—not evidence that the player is weak at those tasks.</p>
+                    </article>
+                </div>
+                {% if player.extraction_note %}
+                <p class="extraction-note">{{ player.extraction_note }}</p>
+                {% endif %}
+            </section>
+        </div>
+
+        <aside class="profile-aside">
+            <section class="panel">
+                <p class="eyebrow">Player record</p>
+                <h2>Report details</h2>
+                <dl class="detail-list">
+                    <div><dt>Source position</dt><dd>{{ player.primary_position }}</dd></div>
+                    <div><dt>Other listed positions</dt><dd>{{ player.secondary_positions }}</dd></div>
+                    <div><dt>Season</dt><dd>{{ player.season }}</dd></div>
+                    <div><dt>Competition</dt><dd>{{ player.competition }}</dd></div>
+                    <div><dt>FotMob player ID</dt><dd>{{ player.id }}</dd></div>
+                </dl>
+            </section>
+            <section class="panel">
+                <p class="eyebrow">Candidate categories</p>
+                <h2>Source-listed role options</h2>
+                {% if player.candidate_roles %}
+                <ul class="candidate-role-list">
+                    {% for role_key in player.candidate_roles %}
+                    <li><a href="{{ url_for('player_profile', player_id=player.id, role=role_key) }}">{{ roles[role_key].label }} <span aria-hidden="true">↗</span></a></li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="empty-note">No specific tactical role can be inferred from the source position.</p>
+                {% endif %}
+                <p class="aside-note">These are source-position matches to broad role categories, not match-by-match tactical assignments.</p>
+            </section>
+        </aside>
+    </section>
+    <p class="page-footnote">No numerical fit score is calculated. OCR data is for local research use and is not served on Vercel.</p>
+</main>
+{% endblock %}

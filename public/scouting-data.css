@@ -1,0 +1,83 @@
+.recruitment-page { min-width: 0; }
+.dataset-file { display: grid; gap: 0.6rem; color: var(--muted); font-size: 0.85rem; }
+.dataset-file input { color: var(--text); max-width: 100%; }
+.recruitment-search code { overflow-wrap: anywhere; }
+.data-filters input[type="number"] {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #2a4059;
+    border-radius: 8px;
+    background: #091626;
+    color: var(--text);
+}
+.data-table { min-width: 850px; }
+.data-table td, .data-table th { vertical-align: middle; }
+.data-table small { display: block; color: var(--muted); }
+.data-table code, #data-comparison-table code { overflow-wrap: anywhere; }
+#data-source-options, #data-provider-options { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; }
+.data-provider-filter { margin: 0.7rem 0; }
+.data-provider-filter summary { cursor: pointer; }
+.data-columns { margin: 1rem 0; }
+.data-columns summary { cursor: pointer; font-weight: 700; }
+.result-column-item { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding: 0.35rem 0; }
+.result-column-item span { flex: 1 1 16rem; }
+.result-column-item button { padding: 0.3rem 0.55rem; }
+.result-sort-button { border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; padding: 0; }
+.data-table .result-active { background: rgba(68, 153, 130, 0.14); }
+#record-inspection code { overflow-wrap: anywhere; }
+#record-inspection details { margin: 0.8rem 0; }
+.percentile-row { margin: 0.65rem 0; }
+.percentile-track { display: block; width: 100%; height: 1rem; max-width: 36rem; margin-top: 0.25rem; }
+.percentile-track::-webkit-meter-bar { background: #dce5ef; border: 0; }
+.percentile-track::-webkit-meter-optimum-value { background: #005ea8; }
+.percentile-track::-moz-meter-bar { background: #005ea8; }
+.radar-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.radar-chart { width: min(100%, 28rem); height: auto; flex: 1 1 18rem; }
+.radar-chart text { fill: #263c55; font-size: 13px; font-weight: 700; }
+.radar-grid { fill: none; stroke: #9aaec2; stroke-width: 1; }
+.radar-legend { list-style: none; padding: 0; }
+.radar-key { display: inline-block; width: 0.85rem; height: 0.85rem; margin-right: 0.4rem; }
+.radar-key-0 { background: #005ea8; }
+.radar-key-1 { background: #c23b22; }
+.radar-key-2 { background: #7045a4; }
+.data-pagination { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; color: var(--muted); font-size: 0.8rem; }
+.data-pagination button:disabled { opacity: 0.45; cursor: not-allowed; }
+.data-compare-button { padding: 0.4rem 0.6rem; font-size: 0.75rem; }
+.data-compare-button[aria-pressed="true"] { border-color: var(--green); color: var(--green); }
+.data-query { margin: 1.25rem 0; }
+.data-query label { display: block; margin-bottom: 0.5rem; }
+.data-query-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.data-query-controls input { flex: 1 1 18rem; min-width: 0; min-height: 42px; padding: 0.55rem 0.75rem; border: 1px solid #2a4059; border-radius: 8px; background: #091626; color: var(--text); }
+.data-advanced { margin: 1.25rem 0; }
+.data-advanced summary { cursor: pointer; font-weight: 700; }
+.data-metric-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+.data-query > .data-metric-actions { align-items: end; }
+.data-query > .data-metric-actions label { display: grid; flex: 1 1 14rem; gap: 0.35rem; min-width: 0; }
+.data-query > .data-metric-actions select, .data-query > .data-metric-actions input { width: 100%; }
+#case-search-panel [hidden] { display: none; }
+.data-metric-row { border-top: 1px solid #2a4059; padding: 0.65rem 0; }
+.data-metric-row h4 { margin: 0 0 0.35rem; }
+.data-metric-row .chart-caption { margin: 0.25rem 0; }
+.metric-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.metric-heading button { padding: 0.3rem 0.55rem; }
+.data-metric-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 0.6rem; }
+.data-metric-controls label { flex: 1 1 10rem; margin: 0; }
+.data-metric-controls select, .data-metric-controls input {
+    width: 100%; min-height: 42px; padding: 0.55rem 0.75rem;
+    border: 1px solid #2a4059; border-radius: 8px; background: #091626; color: var(--text);
+}
+.role-library-list {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+.role-recommendation { margin-top: 0.4rem; font-size: 0.75rem; color: #334d6c; }
+.role-recommendation[hidden] { display: none; }
+.role-recommendation summary { display: inline-block; cursor: pointer; border: 1px solid #cbd6e2; border-radius: 999px; padding: 0.2rem 0.55rem; background: #f3f6fa; font-weight: 600; }
+.role-recommendation summary:focus-visible { outline: 2px solid #334d6c; outline-offset: 2px; }
+.role-recommendation p { margin: 0.4rem 0 0; line-height: 1.4; }
+
+#library-editor {
+    margin-top: 1rem;
+}

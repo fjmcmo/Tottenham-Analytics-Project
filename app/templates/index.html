@@ -1,8 +1,37 @@
 <!doctype html>
-{% extends "base.html" %}
-
-{% block content %}
-    <h1>Tottenham Hotspur</h1>
-    <p>it works</p>
-    <p><a href="{{ url_for('about') }}">About this project</a></p>
-{% endblock %}
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <title>Tottenham Analytics</title>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/design-system.css">
+    <link rel="stylesheet" href="/workspace.css">
+    <script src="/workspace.js" defer></script>
+</head>
+<body class="workspace">
+    <header class="workspace-header">
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TA</span><span>Tottenham <strong>Analytics</strong></span></a>
+        <span class="workspace-caption">Your football research workspace</span>
+    </header>
+    <div class="workspace-layout">
+        <nav class="workspace-nav" aria-label="Workspace sections">
+            <p>Players</p>
+            <a href="/scouting-data.html" target="workspace-content" data-workspace-path="/scouting-data.html" aria-current="page">Player discovery</a>
+            <a href="/player-investigation.html" target="workspace-content" data-workspace-path="/player-investigation.html">Player investigations</a>
+            <a href="/recruitment-intelligence.html" target="workspace-content" data-workspace-path="/recruitment-intelligence.html">Research cases</a>
+            <p>Tottenham</p>
+            <a href="/squad-analysis" target="workspace-content" data-workspace-path="/squad-analysis">Squad overview</a>
+            <a href="/recruitment-identity.html" target="workspace-content" data-workspace-path="/recruitment-identity.html">Recruitment history</a>
+            <p>More</p>
+            <a href="/recruitment.html" target="workspace-content" data-workspace-path="/recruitment.html">Fictional demo</a>
+            <a href="/about" target="workspace-content" data-workspace-path="/about">About</a>
+            <div class="workspace-note">Save edits before changing sections. Manually loaded files may need to be selected again. Export backups before switching devices or clearing browser data.</div>
+        </nav>
+        <main class="workspace-main">
+            <iframe name="workspace-content" id="workspace-content" title="Research workspace" src="/scouting-data.html"></iframe>
+        </main>
+    </div>
+</body>
+</html>
