@@ -168,8 +168,8 @@ async function findSource(text, version) {
 async function loadAutomatic(version) {
     if (current.source.source !== "Merged player seasons") return;
     try {
-        const response = await fetch("http://127.0.0.1:51244/player-seasons", { cache: "no-store" });
-        if (!response.ok) throw new Error(`Local data service returned HTTP ${response.status}.`);
+        const response = await fetch("/data/player_seasons.csv");
+        if (!response.ok) throw new Error(`Player data returned HTTP ${response.status}.`);
         await findSource(await response.text(), version);
     } catch (error) {
         if (version !== loadVersion) return;
@@ -359,7 +359,7 @@ $("#investigation-case").addEventListener("click", () => {
     try {
         const latest = store.list().find((doc) => doc.id === current.id);
         if (!latest || latest.revision !== expectedRevision) throw new Error("This investigation changed or was removed in another tab. Reopen it before continuing.");
-        location.href = `/recruitment-intelligence.html?investigation=${encodeURIComponent(current.id)}`;
+        location.href = `/cases?investigation=${encodeURIComponent(current.id)}`;
     } catch (error) { message(saveError, error); }
 });
 $("#investigation-export").addEventListener("click", () => {

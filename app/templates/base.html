@@ -4,30 +4,36 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#07111f">
+    {% set csp %}{% block csp %}{% endblock %}{% endset %}
+    {% if csp %}<meta http-equiv="Content-Security-Policy" content="{{ csp }}">{% endif %}
+    <meta name="description" content="Independent Tottenham Hotspur analytics: squad research, player discovery and recruitment notes.">
     <title>{% block title %}Tottenham Analytics{% endblock %}</title>
+    {% block styles %}
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/design-system.css">
-    <link rel="stylesheet" href="/tottenham-analysis.css">
-    <script src="/tottenham-analysis-nav.js" defer></script>
+    {% endblock %}
+    <link rel="stylesheet" href="/site.css">
     {% block head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-        <a class="brand" href="{{ url_for('hello') }}">
+        <a class="brand" href="{{ url_for('home') }}">
             <span class="brand-mark" aria-hidden="true">TA</span>
             <span>Tottenham <strong>Analytics</strong></span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-            <a href="{{ url_for('hello') }}">Overview</a>
-            <a href="{{ url_for('squad_analysis') }}">Squad overview</a>
-            <a href="/tottenham-analysis.html"{% if request.endpoint == 'squad_analysis' %} aria-current="location"{% endif %}>Tottenham Analysis</a>
-            <a href="{{ url_for('about') }}">About</a>
+            {% for endpoint, label in nav_links %}
+            <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint or (endpoint == 'squad_analysis' and request.endpoint in ('scouting', 'player_profile')) %} aria-current="page"{% endif %}>{{ label }}</a>
+            {% endfor %}
         </nav>
     </header>
-    {% if request.endpoint == 'squad_analysis' %}
-    <nav class="analysis-nav" aria-label="Tottenham Analysis tools" data-analysis-navigation><a href="/tottenham-analysis.html">Tottenham Analysis</a></nav>
-    {% endif %}
+    <div id="main">
     {% block content %}{% endblock %}
+    </div>
+    <footer class="site-footer">
+        <p>Independent fan project, not affiliated with Tottenham Hotspur. Statistics come from third-party sources and may contain errors. <a href="{{ url_for('about') }}">About the data and methods</a>.</p>
+    </footer>
     {% block scripts %}{% endblock %}
 </body>
 </html>

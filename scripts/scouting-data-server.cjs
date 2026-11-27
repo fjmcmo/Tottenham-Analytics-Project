@@ -6,7 +6,7 @@ const path = require("node:path");
 
 const dataRoot = path.join(__dirname, "..", "data");
 const datasets = {
-    merged: { label: "Merged player seasons", file: path.join(dataRoot, "player_seasons.csv") },
+    merged: { label: "Merged player seasons", file: path.join(__dirname, "..", "public", "data", "player_seasons.csv") },
     openplay: { label: "OpenPlay player seasons", file: path.join(dataRoot, "derived", "openplay", "player_season_stats.csv") },
     fotmob: { label: "FotMob PDF extracts", file: path.join(dataRoot, "derived", "fotmob_pdf", "player_season_stats.csv") },
     fpl: { label: "FPL snapshot", file: path.join(dataRoot, "derived", "fpl", "2026-2027", "premier_league_player_season_stats.csv") },

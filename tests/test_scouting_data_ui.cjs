@@ -179,7 +179,7 @@ test("fresh population defaults and confirmed profiles persist, refresh filters 
     await page.element("data-results").trigger("click", clickData({ row: "1" }));
     assert.equal(page.run("selected.size"), 1);
     await page.element("data-results").trigger("click", clickData({ investigate: "0" }));
-    assert.match(page.run("location.href"), /player-investigation/);
+    assert.match(page.run("location.href"), /^\/investigations#/);
     assert.ok(session.getItem(`tottenham-investigation-handoff:${page.run('location.href.split("#")[1]')}`));
     page.element("data-season").value = "2024/25";
     await page.element("data-season").trigger("change");
@@ -652,25 +652,41 @@ test("multiple added metrics and individual modes can be saved as a reusable rol
     assert.equal(reload.run(`metricSelections[${initial}].mode`), "percentile");
 });
 
-test("local dataset inventory loads multiple sources automatically again after reload", async () => {
+test("bundled player data loads automatically, plus local-service extras, again after reload", async () => {
     const store = storage();
     const fetchData = async (url) => {
+        if (url === "/data/player_seasons.csv") return { ok: true, text: async () => merged };
         if (url.endsWith("/datasets")) return { ok: true, json: async () => ({ datasets: [
             { id: "merged", label: "Merged player seasons", available: true, modified: "2026-01-01" },
             { id: "openplay", label: "OpenPlay player seasons", available: true, modified: "2026-01-02" },
             { id: "fpl", label: "FPL snapshot", available: false, error: "File not found." },
         ] }) };
-        return { ok: true, text: async () => url.endsWith("/merged") ? merged : openplay };
+        if (url.endsWith("/openplay")) return { ok: true, text: async () => openplay };
+        throw new Error(`Unexpected fetch ${url}`);
     };
     for (let i = 0; i < 2; i++) {
         const page = createPage(store, storage(), fetchData);
-        for (let attempt = 0; attempt < 50 && !page.element("file-status").textContent.includes("Last successful"); attempt++) {
+        for (let attempt = 0; attempt < 50 && !page.element("file-status").textContent.includes("records loaded"); attempt++) {
             await new Promise((resolve) => setTimeout(resolve, 10));
         }
-        assert.match(page.element("file-status").textContent, /2 records loaded automatically/);
-        assert.match(page.element("population-status").textContent, /FPL snapshot: unavailable/);
+        assert.match(page.element("file-status").textContent, /2 player-season records loaded/);
+        assert.match(page.element("population-status").textContent, /1 extra local dataset/);
+        assert.match(page.element("data-sources-status").textContent, /Merged player seasons: 1 records/);
         assert.match(page.element("data-sources-status").textContent, /OpenPlay player seasons: 1 records/);
     }
+});
+
+test("bundled player data still loads when the optional local service is offline", async () => {
+    const fetchData = async (url) => {
+        if (url === "/data/player_seasons.csv") return { ok: true, text: async () => merged };
+        throw new TypeError("Failed to fetch");
+    };
+    const page = createPage(storage(), storage(), fetchData);
+    for (let attempt = 0; attempt < 50 && !page.element("file-status").textContent.includes("records loaded"); attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    assert.match(page.element("file-status").textContent, /1 player-season records loaded/);
+    assert.equal(page.element("file-error").hidden, true);
 });
 
 test("multiple sources, club and source-specific criteria persist and remain strict", async () => {

@@ -25,8 +25,9 @@
     <section class="overview-grid profile-overview" aria-label="Player overview">
         <article class="stat-tile"><span class="stat-label">Age at report</span><strong>{{ player.age_display }}</strong><small>Years{% if player.age is none %} · not reported{% endif %}</small></article>
         <article class="stat-tile"><span class="stat-label">Minutes</span><strong>{{ player.minutes_display }}</strong><small>As reported by FotMob</small></article>
-        <article class="stat-tile"><span class="stat-label">Appearances</span><strong>{{ player.appearances_display }}</strong><small>Blank means unreported</small></article>
-        <article class="stat-tile"><span class="stat-label">Starts</span><strong>{{ player.starts_display }}</strong><small>Blank means unreported</small></article>
+        {# Only show tiles that have a value; a big "Not reported" reads like a stat. #}
+        {% if player.appearances_display != "Not reported" %}<article class="stat-tile"><span class="stat-label">Appearances</span><strong>{{ player.appearances_display }}</strong></article>{% endif %}
+        {% if player.starts_display != "Not reported" %}<article class="stat-tile"><span class="stat-label">Starts</span><strong>{{ player.starts_display }}</strong></article>{% endif %}
     </section>
 
     <section class="context-note" aria-label="Player report context">
@@ -36,6 +37,7 @@
 
     <section class="profile-layout">
         <div class="profile-main">
+            {% if player.other_reports|default([]) %}
             <section class="panel">
                 <div class="section-heading">
                     <div><p class="eyebrow">Season evidence · supplied reports</p><h2>Other seasons and competitions</h2></div>
@@ -61,6 +63,7 @@
                 </article>
                 {% endfor %}
             </section>
+            {% endif %}
             <section class="panel role-panel">
                 <div class="section-heading">
                     <div>

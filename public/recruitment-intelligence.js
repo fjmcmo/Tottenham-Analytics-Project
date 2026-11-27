@@ -108,7 +108,7 @@ function renderCandidates() {
             <div class="investigation-actions"><button class="button button-secondary" type="button" data-move="up"${index === 0 ? " disabled" : ""}>Move up</button>
             <button class="button button-secondary" type="button" data-move="down"${index === rows.length - 1 ? " disabled" : ""}>Move down</button>
             <button class="button button-secondary" type="button" data-remove-candidate>Remove from case</button>
-            ${investigation ? `<a class="button button-secondary" href="/player-investigation.html#${escapeHtml(candidate.investigationId)}" target="_blank" rel="noopener noreferrer">Open investigation ↗</a>` : ""}</div></article>`;
+            ${investigation ? `<a class="button button-secondary" href="/investigations#${escapeHtml(candidate.investigationId)}" target="_blank" rel="noopener noreferrer">Open investigation ↗</a>` : ""}</div></article>`;
     }).join("") : "<p class=\"empty-note\">No investigations linked yet.</p>";
 }
 
@@ -302,7 +302,7 @@ $("#case-search-open").addEventListener("click", () => {
             version: 1, caseId: current.id, title: current.title,
             criteria: current.searchCriteria, unsupported: current.unsupportedCriteria || "",
         }));
-        location.href = "/scouting-data.html";
+        location.href = "/discovery";
     } catch (error) { message($("#case-search-error"), error); }
 });
 $("#case-delete").addEventListener("click", async () => {

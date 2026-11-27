@@ -90,7 +90,7 @@
                     <p>Could the current options meet these role requirements? Review match footage and a complete roster before deciding whether recruitment is needed.</p>
                     <ul>{% for requirement in role.requirements %}<li>{{ requirement }}</li>{% endfor %}</ul>
                     <p><strong>Evidence still needed:</strong> {{ role.unmeasured_signals|join(", ") }}. These cannot be inferred from the available statistics.</p>
-                    <p><a href="/scouting-data.html">Explore potential players in Player Discovery</a></p>
+                    <p><a href="{{ url_for('discovery') }}">Explore potential players in Player Discovery</a></p>
                 </div>
 
                 {% if role.candidates %}

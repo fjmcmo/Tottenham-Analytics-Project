@@ -1314,37 +1314,45 @@ if (!local) {
         populationStatus.textContent = "Loaded datasets cleared. Search criteria and comparison selections are retained.";
     });
 
+    // Extra datasets from the optional local service (node scripts/scouting-data-server.cjs).
+    // Only tried on your own machine; the bundled CSV already covers "merged".
+    async function loadLocalExtras() {
+        if (!["127.0.0.1", "localhost"].includes(location.hostname)) return [];
+        try {
+            const response = await fetch("http://127.0.0.1:51244/datasets", { cache: "no-store" });
+            if (!response.ok) return [];
+            const inventory = await response.json();
+            const extras = (inventory.datasets || []).filter((entry) => entry.available && /^(openplay|fotmob|fpl)$/.test(entry.id));
+            return await Promise.all(extras.map(async (entry) => {
+                const result = await fetch(`http://127.0.0.1:51244/datasets/${entry.id}`, { cache: "no-store" });
+                if (!result.ok) throw new Error(`${entry.label}: local service returned HTTP ${result.status}.`);
+                return core.prepareDataset(await result.text());
+            }));
+        } catch {
+            return []; // The local service is optional; the bundled data is enough to use the page.
+        }
+    }
+
     async function loadAutomatic() {
         const version = ++loadVersion;
         fileInput.disabled = true;
-        fileStatus.textContent = "Loading available local datasets...";
+        fileStatus.textContent = "Loading player data...";
         try {
-            const response = await fetch("http://127.0.0.1:51244/datasets", { cache: "no-store" });
-            if (!response.ok) throw new Error(`Local data service returned HTTP ${response.status}.`);
-            const inventory = await response.json();
-            if (!Array.isArray(inventory.datasets)) throw new Error("Local dataset inventory is invalid.");
-            const available = inventory.datasets.filter((entry) => entry.available);
-            if (!available.length) throw new Error("No local datasets are available.");
-            const datasets = await Promise.all(available.map(async (entry) => {
-                if (!/^(merged|openplay|fotmob|fpl)$/.test(entry.id)) throw new Error("Unexpected local dataset ID.");
-                const result = await fetch(`http://127.0.0.1:51244/datasets/${entry.id}`, { cache: "no-store" });
-                if (!result.ok) throw new Error(`${entry.label}: local service returned HTTP ${result.status}.`);
-                try { return await core.prepareDataset(await result.text()); }
-                catch (error) { throw new Error(`${entry.label}: ${error.message}`); }
-            }));
+            const response = await fetch("/data/player_seasons.csv");
+            if (!response.ok) throw new Error(`Player data returned HTTP ${response.status}.`);
+            const bundled = await core.prepareDataset(await response.text());
+            const extras = await loadLocalExtras();
             if (version !== loadVersion) return;
-            if (new Set(datasets.map((dataset) => dataset.fingerprint)).size !== datasets.length) throw new Error("Two local datasets contain identical records.");
+            const datasets = [bundled, ...extras.filter((dataset) => dataset.fingerprint !== bundled.fingerprint)];
             automaticDatasets = datasets;
             setRecords(datasets.flatMap((dataset) => dataset.rows));
-            fileStatus.textContent = `${records.length.toLocaleString()} records loaded automatically. Last successful refresh: ${new Date().toLocaleString()}.`;
-            populationStatus.textContent = inventory.datasets.map((entry) => entry.available
-                ? `${entry.label}: available, file modified ${entry.modified}`
-                : `${entry.label}: unavailable (${entry.error})`).join("; ");
+            fileStatus.textContent = `${records.length.toLocaleString()} player-season records loaded.`;
+            populationStatus.textContent = extras.length ? `Includes ${extras.length} extra local dataset(s) from the local data service.` : "";
             fileError.hidden = true;
         } catch (error) {
             if (version !== loadVersion) return;
-            fileStatus.textContent = "Automatic loading failed; select the CSV manually below.";
-            fileError.textContent = `${error instanceof Error ? error.message : "Local data service unavailable."} Start or restart the local service with node scripts\\scouting-data-server.cjs, or select files manually.`;
+            fileStatus.textContent = "Player data could not be loaded.";
+            fileError.textContent = `${error instanceof Error ? error.message : "Unable to load player data."} Refresh the page, or add a CSV under "Add your own data".`;
             fileError.hidden = false;
             setRecords([]);
         } finally {
@@ -1454,7 +1462,7 @@ function openInvestigation(row) {
     try {
         const id = crypto.randomUUID();
         sessionStorage.setItem(`tottenham-investigation-handoff:${id}`, JSON.stringify({ ...row, possibleDuplicateCount: possibleDuplicates(row) }));
-        location.href = `/player-investigation.html#${id}`;
+        location.href = `/investigations#${id}`;
     } catch (error) {
         showStorageError(`Could not open the investigation: ${error.message}`);
     }

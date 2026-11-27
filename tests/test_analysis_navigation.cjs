@@ -7,89 +7,33 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const publicDir = path.join(__dirname, "..", "public");
-const script = fs.readFileSync(path.join(publicDir, "tottenham-analysis-nav.js"), "utf8");
-const destinations = [
-    "/tottenham-analysis.html", "/squad-analysis", "/scouting-data.html",
-    "/player-investigation.html", "/recruitment-intelligence.html", "/recruitment-identity.html",
-];
+const templateDir = path.join(__dirname, "..", "app", "templates");
 
-test("workspace navigation links every tool and identifies the current page", () => {
-    for (const pathname of destinations) {
-        const home = { href: destinations[0], attributes: {}, setAttribute(key, value) { this.attributes[key] = value; } };
-        const nav = { children: [home], append(link) { this.children.push(link); }, querySelector() { return home; } };
-        const document = {
-            querySelector: () => nav,
-            createElement: () => ({ attributes: {}, setAttribute(key, value) { this.attributes[key] = value; } }),
-        };
-        vm.runInNewContext(script, { document, location: { pathname } });
-        assert.deepEqual(nav.children.map((link) => link.href), destinations);
-        assert.deepEqual(nav.children.filter((link) => link.attributes["aria-current"] === "page").map((link) => link.href), [pathname]);
+test("tool pages share the base layout instead of copying their own header", () => {
+    for (const file of ["discovery.html", "investigations.html", "cases.html", "recruitment_history.html", "demo.html"]) {
+        const html = fs.readFileSync(path.join(templateDir, file), "utf8");
+        assert.match(html, /^\{% extends "base\.html" %\}/, file);
+        assert.doesNotMatch(html, /site-header|analysis-nav/, file);
+    }
+    for (const file of ["scouting-data.html", "player-investigation.html", "recruitment-intelligence.html", "tottenham-analysis.html"]) {
+        assert.equal(fs.existsSync(path.join(publicDir, file)), false, `${file} should be served by Flask now`);
     }
 });
 
-test("hub and static tools retain a direct fallback link and shared navigation", () => {
-    for (const file of ["tottenham-analysis.html", "scouting-data.html", "player-investigation.html", "recruitment-intelligence.html", "recruitment.html", "recruitment-identity.html"]) {
-        const html = fs.readFileSync(path.join(publicDir, file), "utf8");
-        assert.match(html, /src="\/tottenham-analysis-nav\.js"/, file);
-        assert.match(html, /data-analysis-navigation><a href="\/tottenham-analysis\.html">/, file);
-    }
-    const hub = fs.readFileSync(path.join(publicDir, "tottenham-analysis.html"), "utf8");
-    for (const href of destinations.slice(1)) assert.ok(hub.includes(`href="${href}"`), href);
-    assert.doesNotMatch(hub, /\/squad-assessment/);
-});
-
-test("top-level data context is available without masking material sample labels", () => {
-    for (const [file, summary] of [
-        ["scouting-data.html", "Sources and data notes"],
-        ["player-investigation.html", "Sources and data notes"],
-        ["recruitment-intelligence.html", "About case evidence"],
-        ["recruitment-identity.html", "About this sample"],
-    ]) {
-        const html = fs.readFileSync(path.join(publicDir, file), "utf8");
-        assert.ok(html.includes(`<summary>${summary}</summary>`), file);
-        assert.ok(!html.includes("<section class=\"source-banner demo-banner\""), file);
-    }
-    const identity = fs.readFileSync(path.join(publicDir, "recruitment-identity.html"), "utf8");
+test("sample labels stay visible on pages with partial or fictional data", () => {
+    const identity = fs.readFileSync(path.join(templateDir, "recruitment_history.html"), "utf8");
     assert.match(identity, /Five selected signings.*not a full transfer history/);
-    const demo = fs.readFileSync(path.join(publicDir, "recruitment.html"), "utf8");
+    const demo = fs.readFileSync(path.join(templateDir, "demo.html"), "utf8");
     assert.match(demo, /all players, clubs and numbers are fictional/);
+    const discovery = fs.readFileSync(path.join(templateDir, "discovery.html"), "utf8");
+    assert.match(discovery, /url_for\('about'\)/);
 });
 
-test("workspace follows internal handoffs and leaves external links alone", () => {
-    const handlers = {};
-    const pageHandlers = {};
-    const links = ["/scouting-data.html", "/player-investigation.html", "/squad-analysis"].map((pathname) => ({
-        dataset: { workspacePath: pathname },
-        attributes: {},
-        setAttribute(name, value) { this.attributes[name] = value; },
-        removeAttribute(name) { delete this.attributes[name]; },
-    }));
-    const page = {
-        documentElement: { classList: { add(name) { assert.equal(name, "in-workspace"); } } },
-        addEventListener(name, handler) { pageHandlers[name] = handler; },
-    };
-    const frame = {
-        contentDocument: page,
-        contentWindow: { location: { pathname: "/scouting/players/123", href: "" } },
-        addEventListener(name, handler) { handlers[name] = handler; },
-    };
-    const document = { querySelector: () => frame, querySelectorAll: () => links };
-    const workspaceScript = fs.readFileSync(path.join(publicDir, "workspace.js"), "utf8");
-    vm.runInNewContext(workspaceScript, { document, location: { origin: "http://localhost" }, URL });
-    handlers.load();
-    assert.equal(links[2].attributes["aria-current"], "page");
-    assert.equal(links[0].attributes["aria-current"], undefined);
-
-    function click(href) {
-        const link = { href, target: "_blank" };
-        const event = { target: { closest: () => link }, button: 0, preventDefault() { this.prevented = true; } };
-        pageHandlers.click(event);
-        return event;
+test("scripts link to the new page addresses", () => {
+    for (const file of ["scouting-data.js", "player-investigation.js", "recruitment-intelligence.js"]) {
+        const script = fs.readFileSync(path.join(publicDir, file), "utf8");
+        assert.doesNotMatch(script, /(scouting-data|player-investigation|recruitment-intelligence)\.html/, file);
     }
-    const handoff = click("http://localhost/player-investigation.html#abc");
-    assert.equal(handoff.prevented, true);
-    assert.equal(frame.contentWindow.location.href, "http://localhost/player-investigation.html#abc");
-    assert.equal(click("https://example.com/").prevented, undefined);
 });
 
 test("squad filters reveal matching roles and preserve unmapped players", () => {

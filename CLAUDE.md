@@ -1,0 +1,56 @@
+# CLAUDE.md
+
+Read this before doing anything in this repo.
+
+## The project
+
+A Tottenham Hotspur recruitment-research website. It's a resume/portfolio project, and I use it myself, so it also has to be genuinely usable by other people (Spurs fans, people interested in scouting).
+
+Visitors can:
+- find players by role and statistical profile (Player discovery)
+- keep notes on players (Investigations)
+- group needs and shortlists into recruitment cases (Research cases)
+- read a squad review of where Spurs should strengthen (local only, see below)
+
+## The stack
+
+- Python 3.12, Flask
+- Plain HTML and CSS in Jinja templates, plain JavaScript files in `public/`. No React, no Tailwind, no build step.
+- Deployed on Vercel (`app.main:app`, see `pyproject.toml`).
+- TiDB Cloud (MySQL-compatible) via PyMySQL is set up in `app/db.py` but no page uses it yet.
+
+Do not suggest Django, FastAPI, SQLite, Postgres, or an ORM unless I ask.
+
+## The structure
+
+- `app/main.py`: Flask routes, one per page. The nav menu is defined once here (`navigation()`).
+- `app/templates/`: every page extends `base.html`.
+- `app/scouting.py`, `app/squad_analysis.py`: load and shape the local FotMob squad data.
+- `app/db.py`: the only file that opens a database connection.
+- `public/`: CSS, JS and `public/data/player_seasons.csv` (served as static files; Flask's static folder).
+- `scripts/`: one-off data acquisition/audit scripts and the optional local data server.
+- `fpl_draft/`: separate FPL Draft analysis package.
+- `tests/`: Python tests (`python -m unittest discover -s tests`) and JS tests (`node --test "tests/*.cjs"`).
+- `data/`: research reports (committed). `data/raw/` and `data/derived/` are large local-only snapshots and are git-ignored.
+
+## The data and what can be published
+
+- `public/data/player_seasons.csv`: about 5,700 player-seasons from the top-five leagues, 2024/25 and 2025/26. Published on the site and loaded automatically by Player discovery and Investigations.
+- FotMob PDF/OCR player reports (squad pages): **local only**. `is_local_scouting_enabled()` turns them off on Vercel. Don't publish them.
+- OpenPlay, FPL and Football-Data snapshots in `data/derived/`: **local only** until rights are confirmed (see `data/FREE_DATA_SOURCE_REPORT.md`). Visitors can add their own copies under "Advanced: add your own data". Locally, `node scripts/scouting-data-server.cjs` serves them to Discovery automatically.
+- Do not guess column names. Check the CSV header.
+
+## Rules
+
+- Never read, edit, print, or echo `.env`. If a credential ends up anywhere outside `.env`, stop and tell me.
+- Explain what you are about to change, and which files, before changing it.
+- Prefer the simplest version that works. One file over three. No config systems, no abstractions, no "for later" code.
+- Ask before adding a library to `requirements.txt`.
+- Don't refactor files I didn't ask about.
+- If you are unsure about the data, the question, or what I meant, ask.
+- Write code I can read. I am learning. Clear beats clever, always.
+- Put data caveats on the About page, not repeated on every page.
+
+## How I work
+
+I am a student learning this. When you write something non-obvious, add one short comment saying why, not what.

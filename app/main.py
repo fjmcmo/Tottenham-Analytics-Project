@@ -1,4 +1,4 @@
-from flask import Flask, abort, render_template, request
+from flask import Flask, abort, redirect, render_template, request, url_for
 
 from app.scouting import (
     PLAYER_STATS_PATH,
@@ -13,14 +13,82 @@ from app.squad_analysis import build_squad_analysis
 app = Flask(__name__, static_folder="../public", static_url_path="")
 
 
+@app.context_processor
+def navigation():
+    """One list of nav links for every page, so the menu can't drift between pages."""
+    links = [("home", "Home")]
+    # The squad pages use FotMob reports that are only cleared for local use.
+    if is_local_scouting_enabled():
+        links.append(("squad_analysis", "Squad"))
+    links += [
+        ("discovery", "Player discovery"),
+        ("investigations", "Investigations"),
+        ("cases", "Research cases"),
+        ("recruitment_history", "Recruitment history"),
+        ("about", "About"),
+    ]
+    return {"nav_links": links, "local_data": is_local_scouting_enabled()}
+
+
 @app.route("/")
-def hello():
+def home():
     return render_template("index.html")
+
+
+@app.route("/discovery")
+def discovery():
+    return render_template("discovery.html")
+
+
+@app.route("/investigations")
+def investigations():
+    return render_template("investigations.html")
+
+
+@app.route("/cases")
+def cases():
+    return render_template("cases.html")
+
+
+@app.route("/recruitment-history")
+def recruitment_history():
+    return render_template("recruitment_history.html")
+
+
+@app.route("/demo")
+def demo():
+    return render_template("demo.html")
+
+
+@app.route("/about")
+def about():
+    return render_template("about.html")
+
+
+# Old static-page addresses, kept working so saved bookmarks and links still land somewhere.
+OLD_PAGE_ADDRESSES = {
+    "/scouting-data.html": "discovery",
+    "/player-investigation.html": "investigations",
+    "/recruitment-intelligence.html": "cases",
+    "/recruitment-identity.html": "recruitment_history",
+    "/recruitment.html": "demo",
+    "/tottenham-analysis.html": "home",
+}
+for old_path, endpoint in OLD_PAGE_ADDRESSES.items():
+    app.add_url_rule(
+        old_path,
+        endpoint=f"old_{endpoint}",
+        # Default argument pins this loop's endpoint; the query string carries handoff IDs.
+        view_func=lambda endpoint=endpoint: redirect(
+            url_for(endpoint) + (f"?{request.query_string.decode()}" if request.query_string else ""),
+            code=301,
+        ),
+    )
 
 
 def _local_players_or_unavailable(*, include_supplemental=False):
     if not is_local_scouting_enabled():
-        abort(404)
+        abort(404, description="local-only")
     try:
         if include_supplemental:
             players = load_scouting_players(include_supplemental=True)
@@ -29,6 +97,12 @@ def _local_players_or_unavailable(*, include_supplemental=False):
         return attach_dashboard_fields(players), None
     except FileNotFoundError:
         return None, f"Local scouting file not found: {PLAYER_STATS_PATH}"
+
+
+@app.errorhandler(404)
+def not_found(error):
+    local_only = getattr(error, "description", "") == "local-only"
+    return render_template("not_found.html", local_only=local_only), 404
 
 
 @app.route("/scouting")
@@ -102,11 +176,6 @@ def player_profile(player_id: int):
         evaluation=evaluation,
         selected_role=selected_role,
     )
-
-
-@app.route("/about")
-def about():
-    return render_template("about.html")
 
 
 if __name__ == "__main__":

@@ -347,7 +347,7 @@ test("numeric column filters discover mixed columns, retain raw precision, and e
 });
 
 test("catalogue covers each current merged CSV field once without promoting unsafe fields", () => {
-    const text = fs.readFileSync(path.join(__dirname, "..", "data", "player_seasons.csv"), "utf8");
+    const text = fs.readFileSync(path.join(__dirname, "..", "public", "data", "player_seasons.csv"), "utf8");
     const headers = Object.keys(core.parseCsv(text)[0]);
     const fields = catalogue.datasets["merged-player-seasons"].fields;
     assert.equal(new Set(fields.map((entry) => entry.id)).size, fields.length);

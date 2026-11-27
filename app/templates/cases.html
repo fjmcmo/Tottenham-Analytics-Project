@@ -1,34 +1,26 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#07111f">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <title>Recruitment Intelligence | Tottenham Analytics</title>
+{% extends "base.html" %}
+
+{% block title %}Recruitment Intelligence | Tottenham Analytics{% endblock %}
+{% block body_class %}recruitment-page{% endblock %}
+{% block csp %}default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'{% endblock %}
+{% block styles %}
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/recruitment.css">
     <link rel="stylesheet" href="/scouting-data.css">
     <link rel="stylesheet" href="/player-investigation.css">
     <link rel="stylesheet" href="/design-system.css">
     <link rel="stylesheet" href="/recruitment-intelligence.css">
-    <link rel="stylesheet" href="/tottenham-analysis.css">
-    <script src="/tottenham-analysis-nav.js" defer></script>
+{% endblock %}
+{% block head %}
     <script src="/scouting-data-core.js" defer></script>
     <script src="/scouting-catalogue.js" defer></script>
     <script src="/scouting-search-state.js" defer></script>
     <script src="/investigation-core.js" defer></script>
     <script src="/recruitment-cases-core.js" defer></script>
     <script src="/recruitment-intelligence.js" defer></script>
-</head>
-<body class="recruitment-page">
-    <header class="site-header">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TA</span><span>Tottenham <strong>Analytics</strong></span></a>
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="/">Overview</a><a href="/squad-analysis">Squad overview</a><a href="/tottenham-analysis.html" aria-current="location">Tottenham Analysis</a><a href="/about">About</a>
-        </nav>
-    </header>
-    <nav class="analysis-nav" aria-label="Tottenham Analysis tools" data-analysis-navigation><a href="/tottenham-analysis.html">Tottenham Analysis</a></nav>
+{% endblock %}
+
+{% block content %}
     <main class="page-shell recruitment investigation">
         <section class="page-heading">
             <p class="eyebrow">Local research / recruitment intelligence</p>
@@ -90,7 +82,7 @@
             <section class="panel recruitment-section">
                 <div class="section-heading"><div><p class="eyebrow">03 / Search brief</p><h2>Player Discovery criteria</h2></div><span class="source-tag">CASE-SPECIFIC</span></div>
                 <p class="chart-caption">Define or edit filters, role templates and thresholds in Player Discovery, then capture its saved search here. Tab-only protected case searches are not captured. Comparison selections are not copied. Save this case after capturing.</p>
-                <div class="investigation-actions"><a class="button button-secondary" href="/scouting-data.html" target="_blank" rel="noopener noreferrer">Edit search in Player Discovery ↗</a><button class="button button-secondary" id="case-search-capture" type="button">Capture saved Discovery search</button><button class="button button-secondary" id="case-search-open" type="button">Open in Player Discovery</button></div>
+                <div class="investigation-actions"><a class="button button-secondary" href="{{ url_for('discovery') }}" target="_blank" rel="noopener noreferrer">Edit search in Player Discovery ↗</a><button class="button button-secondary" id="case-search-capture" type="button">Capture saved Discovery search</button><button class="button button-secondary" id="case-search-open" type="button">Open in Player Discovery</button></div>
                 <p id="case-search-error" class="notice notice-warm" role="alert" hidden></p>
                 <div id="case-search-preview"></div>
                 <label class="investigation-field">Descriptive or unsupported criteria — not applied in Discovery<textarea id="case-unsupported" rows="3" placeholder="For example: preferred tactical behaviours, age range or availability requirements"></textarea></label>
@@ -99,7 +91,7 @@
             <section class="panel recruitment-section">
                 <div class="section-heading"><div><p class="eyebrow">04 / Research pipeline</p><h2>Candidate investigations</h2></div><span class="source-tag">EXACT REFERENCES</span></div>
                 <p class="chart-caption">Add saved investigations, not player identities. The same investigation can be linked to different cases with separate status and notes. Candidate order is manual and is not a suitability ranking.</p>
-                <div class="investigation-actions"><label>Saved investigation<select id="candidate-choice"></select></label><button class="button button-secondary" id="candidate-add" type="button">Add investigation</button><a class="button button-secondary" href="/player-investigation.html" target="_blank" rel="noopener noreferrer">Open investigation library ↗</a></div>
+                <div class="investigation-actions"><label>Saved investigation<select id="candidate-choice"></select></label><button class="button button-secondary" id="candidate-add" type="button">Add investigation</button><a class="button button-secondary" href="{{ url_for('investigations') }}" target="_blank" rel="noopener noreferrer">Open investigation library ↗</a></div>
                 <p id="candidate-error" class="notice notice-warm" role="alert" hidden></p>
                 <div id="candidate-list"></div>
             </section>
@@ -109,5 +101,4 @@
             </section>
         </section>
     </main>
-</body>
-</html>
+{% endblock %}

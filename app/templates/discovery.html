@@ -1,17 +1,15 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#00133b">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:51244; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <title>Player Discovery | Tottenham Analytics</title>
+{% extends "base.html" %}
+
+{% block title %}Player Discovery | Tottenham Analytics{% endblock %}
+{% block body_class %}recruitment-page discovery-page{% endblock %}
+{% block csp %}default-src 'self'; connect-src 'self' http://127.0.0.1:51244; object-src 'none'; base-uri 'none'; form-action 'none'{% endblock %}
+{% block styles %}
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/recruitment.css">
     <link rel="stylesheet" href="/scouting-data.css">
     <link rel="stylesheet" href="/design-system.css">
-    <link rel="stylesheet" href="/tottenham-analysis.css">
-    <script src="/tottenham-analysis-nav.js" defer></script>
+{% endblock %}
+{% block head %}
     <script src="/scouting-data-core.js" defer></script>
     <script src="/scouting-catalogue.js" defer></script>
     <script src="/scouting-search-state.js" defer></script>
@@ -19,25 +17,16 @@
     <script src="/scouting-results-core.js" defer></script>
     <script src="/scouting-charts.js" defer></script>
     <script src="/scouting-data.js" defer></script>
-</head>
-<body class="recruitment-page discovery-page">
-    <header class="site-header">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TA</span><span>Tottenham <strong>Analytics</strong></span></a>
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="/">Overview</a><a href="/squad-analysis">Squad overview</a><a href="/tottenham-analysis.html" aria-current="location">Tottenham Analysis</a><a href="/about">About</a>
-        </nav>
-    </header>
-    <nav class="analysis-nav" aria-label="Tottenham Analysis tools" data-analysis-navigation><a href="/tottenham-analysis.html">Tottenham Analysis</a></nav>
+{% endblock %}
+
+{% block content %}
     <main class="page-shell recruitment">
         <section class="page-heading">
             <p class="eyebrow">Independent scouting research</p>
             <h1>Player Discovery</h1>
-            <p class="hero-copy">Define the player you are looking for, one statistical requirement at a time.</p>
+            <p class="hero-copy">Pick a position and role to load a starting profile, then adjust the requirements and find the players who match.</p>
         </section>
-        <section class="context-note" aria-label="Data context">
-            <p>Source records stay separate; results are not tactical-fit ratings.</p>
-            <details><summary>Sources and data notes</summary><p>Names are not joined and statistics are not added together. Identity, transfer scope, definitions and usage rights need review. Files stay in this browser; verify your permission for local analysis and derived metrics.</p></details>
-        </section>
+        <p class="context-note">About 5,700 player-seasons from the top five European leagues. Results are statistical filters, not ratings. <a href="{{ url_for('about') }}">How to read the data</a></p>
         <section class="panel recruitment-section" id="case-search-panel" hidden aria-labelledby="case-search-heading">
             <div class="section-heading"><div><p class="eyebrow">Recruitment / search handoff</p><h2 id="case-search-heading">Case search preview</h2></div></div>
             <p id="case-search-context" class="chart-caption"></p>
@@ -67,7 +56,7 @@
                 </div>
             </div>
             <p id="role-overview" class="role-overview" aria-live="polite">Choose a position and role to load a starting profile.</p>
-            <p class="chart-caption">Tactical roles are research lenses. The comparison population uses the broader recorded GK, DF, MF or FW code, not a verified tactical position.</p>
+            <p class="chart-caption">Roles compare players within their broad position (GK, DF, MF or FW).</p>
             <details>
             <summary>Manage roles and positions</summary>
             <div class="recruitment-filters data-filters">
@@ -108,11 +97,7 @@
         </section>
         <section class="panel recruitment-search" id="player-search">
             <div class="discovery-section-heading"><span class="discovery-step">02</span><div><p class="eyebrow">Set the requirements</p><h2 id="role-heading">Define the player</h2></div></div>
-            <p class="profile-intro">Choose the comparison population, then adjust the requirements below. Moving a slider creates a relative condition; enter a number for an exact condition.</p>
-            <details>
-                <summary>Screen underlying performance against production</summary>
-                <p class="chart-caption">For an individual season, add OpenPlay xG and goals per 90, or xA and assists per 90, using the same source. Set both conditions to AND and choose your own relative levels: higher/lower screens strong underlying performance with weaker production; higher/higher, lower/higher and lower/lower screen the other combinations. These are statistical filters, not player classifications. Calculations use only the audited local OpenPlay snapshot: other files cannot be checked for missing match observations. OpenPlay has limited club-season coverage, source-specific definitions and expanded minutes; its xG model differs from other providers. At least 900 expanded minutes are required. Some event xG is missing; xG per shot is unavailable because its shot denominator cannot be verified against observed xG. Broad source positions and player identities are not verified. OpenPlay comparisons cannot be used in Merged Average.</p>
-            </details>
+            <p class="profile-intro">Sliders set a level relative to the comparison group on the left. Type a number for an exact cutoff.</p>
             <p id="file-error" class="notice notice-warm" role="alert" hidden></p>
             <div class="reference-panel">
             <div class="reference-heading"><h3>Reference population</h3><span>Used to calculate relative levels</span></div>
@@ -123,7 +108,7 @@
                 <label>Season<select id="data-season"><option value="2024/25">2024/25</option><option value="2025/26">2025/26</option><option value="__merged_average__" selected>Merged Average (2024/25 + 2025/26)</option></select></label>
                 <label>Minimum minutes<input id="data-minutes" type="number" min="0" step="1" value="900"></label>
             </div>
-            <p id="file-status" class="chart-caption" role="status">No file loaded. Data is read locally and not sent to a server.</p>
+            <p id="file-status" class="chart-caption" role="status">Loading player data...</p>
             <p id="data-sources-status" class="chart-caption" role="status">No sources loaded.</p>
             <p id="pair-status" class="chart-caption" role="status"></p>
             <p id="pair-error" class="notice notice-warm" role="alert" hidden></p>
@@ -150,8 +135,7 @@
             <p id="storage-error" class="notice notice-warm" role="alert" hidden></p>
             </div>
             <section class="data-query" aria-labelledby="role-heading">
-                <div class="profile-title"><h3>Statistical profile</h3><span>Relative levels are not player ratings</span></div>
-                <p class="chart-caption">Choose a direction for each slider; it is never assumed. Levels use observed percentiles, not fixed scores. Blank suggestions do not filter results.</p>
+                <div class="profile-title"><h3>Statistical profile</h3></div>
                 <div id="data-metrics"></div>
                 <p id="data-metric-status" class="chart-caption" role="status">No metric thresholds active.</p>
                 <p id="data-metric-error" class="notice notice-warm" role="alert" hidden></p>
@@ -159,15 +143,17 @@
                     <label>Add a metric<select id="data-metric-add"><option value="">Choose a metric</option></select></label>
                     <button id="data-metric-add-button" class="button button-secondary" type="button">Add metric</button>
                 </div>
-                <p class="chart-caption">Add as many metrics as you need. Options are grouped by topic and retain their source and classification; high regains are not direct pressing measurements.</p>
                 <div class="data-metric-actions">
                     <label>New role name<input id="data-role-name" type="text" maxlength="120" placeholder="Name a custom role"></label>
                     <button id="data-role-create" class="button button-secondary" type="button">Create role from criteria</button>
                     <button id="data-role-save" class="button button-secondary" type="button">Save criteria to selected role</button>
                 </div>
-                <p class="chart-caption">Save explicitly to use these criteria as a role later; search edits do not automatically overwrite a saved role.</p>
                 <p id="data-role-status" class="chart-caption" role="status"></p>
                 <p id="data-role-error" class="notice notice-warm" role="alert" hidden></p>
+                <details class="role-advanced">
+                <summary>Screen underlying performance against production</summary>
+                <p class="chart-caption">For an individual season, add OpenPlay xG and goals per 90, or xA and assists per 90, using the same source. Set both conditions to AND and choose your own relative levels: higher/lower screens strong underlying performance with weaker production; higher/higher, lower/higher and lower/lower screen the other combinations. These are statistical filters, not player classifications. Calculations use only the audited local OpenPlay snapshot: other files cannot be checked for missing match observations. OpenPlay has limited club-season coverage, source-specific definitions and expanded minutes; its xG model differs from other providers. At least 900 expanded minutes are required. Some event xG is missing; xG per shot is unavailable because its shot denominator cannot be verified against observed xG. Broad source positions and player identities are not verified. OpenPlay comparisons cannot be used in Merged Average.</p>
+                </details>
                 <details class="role-advanced" id="role-advanced-settings">
                 <summary>Advanced Role Settings</summary>
                 <p class="chart-caption">Combine conditions, reload or manage role templates, and review metric definitions.</p>
@@ -217,27 +203,26 @@
         </section>
         </div>
         <section class="discovery-data-status">
-            <h2>Local data</h2>
-            <details><summary>Manual CSV loading and recovery</summary>
-            <p class="chart-caption">Available local datasets load automatically when the local data service is running. Files are read locally and never modified.</p>
-            <label class="dataset-file">Add one or more supported player-season CSV files
+            <details><summary>Advanced: add your own data</summary>
+            <p class="chart-caption">The built-in player data loads automatically. You can add more player-season CSV files here. They're read in your browser and never uploaded.</p>
+            <label class="dataset-file">Add player-season CSV files
                 <input type="file" id="dataset-file" accept=".csv,text/csv" multiple>
             </label>
-            <p class="chart-caption">Supported: <code>data\player_seasons.csv</code>, <code>data\derived\openplay\player_season_stats.csv</code>, <code>data\derived\fotmob_pdf\player_season_stats.csv</code>, and <code>data\derived\fpl\2026-2027\premier_league_player_season_stats.csv</code>. Add files from different folders one at a time; each selection adds to the current search.</p>
-            <button type="button" class="button button-secondary" id="clear-files">Clear loaded files</button>
+            <p class="chart-caption">Supported formats: the OpenPlay, FotMob PDF and FPL player-season exports in the repository's <code>data/derived</code> folder. Each file adds to the current search.</p>
+            <button type="button" class="button button-secondary" id="clear-files">Remove added files</button>
             </details>
             <p id="population-status" class="chart-caption" role="status"></p>
         </section>
         <div id="matching-results" hidden>
         <section class="panel recruitment-search" aria-labelledby="results-heading">
-            <div class="section-heading"><div><p class="eyebrow">03 / Results</p><h2 id="results-heading" tabindex="-1">Matching player records</h2></div><a class="button button-secondary" href="/player-investigation.html">Saved investigations</a><span class="quiet-label" id="data-count" aria-live="polite">0 records</span></div>
+            <div class="section-heading"><div><p class="eyebrow">03 / Results</p><h2 id="results-heading" tabindex="-1">Matching player records</h2></div><a class="button button-secondary" href="{{ url_for('investigations') }}">Saved investigations</a><span class="quiet-label" id="data-count" aria-live="polite">0 records</span></div>
             <div class="recruitment-filters data-filters result-filters">
                 <label>Player or club<input id="data-search" type="search" placeholder="Search name or club"></label>
                 <label>Club<select id="data-club"><option value="">All clubs</option></select></label>
                 <label>Sort by<select id="data-sort"><option value="name">Name A–Z</option><option value="minutes">Minutes</option><option value="goals90">Goals / 90</option><option value="assists90">Assists / 90</option><option value="shots90">Shots / 90</option></select></label>
             </div>
             <p class="chart-caption" id="sort-note">Per-90 estimates are shown only for merged-file rows. Their source and matching scope are not independently verified.</p>
-            <p class="chart-caption">The default minimum is 900 minutes; set it to 0 to include short or unreported samples. Broad-position filtering covers merged and FPL codes only; OpenPlay and PDF position labels remain as recorded. FPL teams are current at snapshot time, not necessarily the club for every minute. PDF club is not reported in this file.</p>
+            <p class="chart-caption">Only players with at least 900 minutes are shown by default. Lower the minimum minutes to include smaller samples.</p>
             <details class="data-columns">
                 <summary>Customize result columns</summary>
                 <p class="chart-caption">Player, club, source, season, league and position always remain visible. Active search metrics are added automatically unless you remove them. Source-specific raw columns are not harmonized.</p>
@@ -271,7 +256,6 @@
             <div id="data-observations"></div>
         </section>
         </div>
-        <p class="page-footnote">Sources: local service and user-selected files. Original merged-file per-field providers and observation scopes are not established. Raw source fields can include fantasy or video-game data that are not real-world performance metrics. No canonical data or database is modified.</p>
+        
     </main>
-</body>
-</html>
+{% endblock %}

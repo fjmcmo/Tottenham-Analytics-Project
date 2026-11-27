@@ -510,7 +510,7 @@ def main() -> None:
         )
     ]
     existing.append(manifest_entry)
-    legacy_path = ROOT / "data" / "player_seasons.csv"
+    legacy_path = ROOT / "public" / "data" / "player_seasons.csv"
     if legacy_path.exists():
         with legacy_path.open(encoding="utf-8-sig", newline="") as file:
             legacy_reader = csv.DictReader(file)

@@ -1,37 +1,29 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#07111f">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src http://127.0.0.1:51244; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <title>Player Investigation | Tottenham Analytics</title>
+{% extends "base.html" %}
+
+{% block title %}Player Investigation | Tottenham Analytics{% endblock %}
+{% block body_class %}recruitment-page{% endblock %}
+{% block csp %}default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'{% endblock %}
+{% block styles %}
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/recruitment.css">
     <link rel="stylesheet" href="/scouting-data.css">
     <link rel="stylesheet" href="/player-investigation.css">
     <link rel="stylesheet" href="/design-system.css">
-    <link rel="stylesheet" href="/tottenham-analysis.css">
-    <script src="/tottenham-analysis-nav.js" defer></script>
+{% endblock %}
+{% block head %}
     <script src="/scouting-data-core.js" defer></script>
     <script src="/scouting-catalogue.js" defer></script>
     <script src="/investigation-core.js" defer></script>
     <script src="/player-investigation.js" defer></script>
-</head>
-<body class="recruitment-page">
-    <header class="site-header">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TA</span><span>Tottenham <strong>Analytics</strong></span></a>
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="/">Overview</a><a href="/squad-analysis">Squad overview</a><a href="/tottenham-analysis.html" aria-current="location">Tottenham Analysis</a><a href="/about">About</a>
-        </nav>
-    </header>
-    <nav class="analysis-nav" aria-label="Tottenham Analysis tools" data-analysis-navigation><a href="/tottenham-analysis.html">Tottenham Analysis</a></nav>
+{% endblock %}
+
+{% block content %}
     <main class="page-shell recruitment investigation">
         <section class="page-heading">
             <p class="eyebrow">Local research / scouting workspace</p>
             <h1>Player investigations</h1>
             <p class="hero-copy">Review a player's source statistics, add your own notes, and save your assessment.</p>
-            <a class="button button-secondary" href="/scouting-data.html">← Back to Player Discovery</a>
+            <a class="button button-secondary" href="{{ url_for('discovery') }}">← Back to Player Discovery</a>
         </section>
         <section class="context-note" aria-label="Investigation context">
             <p>Your notes are saved locally in this browser.</p>
@@ -109,7 +101,7 @@
                 <div class="investigation-actions">
                     <button class="button button-primary" id="investigation-save" type="button">Save investigation</button>
                     <button class="button button-secondary" id="investigation-case" type="button" disabled>Use in recruitment case</button>
-                    <a class="button button-secondary" href="/scouting-data.html">Back to Player Discovery</a>
+                    <a class="button button-secondary" href="{{ url_for('discovery') }}">Back to Player Discovery</a>
                 </div>
                 <p class="chart-caption">Save to keep your notes in this browser. Saving also enables the case button; it does not automatically verify or match a player.</p>
                 <p id="save-status" class="chart-caption" role="status">Unsaved changes.</p>
@@ -117,5 +109,4 @@
             </section>
         </section>
     </main>
-</body>
-</html>
+{% endblock %}

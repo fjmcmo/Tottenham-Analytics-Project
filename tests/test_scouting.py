@@ -156,11 +156,10 @@ class ScoutingRouteTests(unittest.TestCase):
             dashboard = self.client.get("/scouting")
 
         self.assertEqual(overview.status_code, 200)
-        self.assertIn(b'iframe name="workspace-content"', overview.data)
+        self.assertIn(b'<a href="/discovery">Player discovery</a>', overview.data)
+        self.assertIn(b'<a href="/squad-analysis">Squad</a>', overview.data)
         self.assertEqual(dashboard.status_code, 200)
         self.assertIn(b"<h1>Squad stats</h1>", dashboard.data)
-        self.assertIn(b'href="/squad-analysis" target="workspace-content"', overview.data)
-        self.assertNotIn(b'href="/scouting" target="workspace-content"', overview.data)
         self.assertIn(b"24 supplied player identities", dashboard.data)
         self.assertIn(b"not a complete squad census", dashboard.data)
 
@@ -191,6 +190,7 @@ class ScoutingRouteTests(unittest.TestCase):
                 response = self.client.get("/scouting")
 
         self.assertEqual(response.status_code, 404)
+        self.assertIn(b"only runs on the project owner", response.data)
         load_data.assert_not_called()
 
     def test_missing_local_file_is_reported(self):

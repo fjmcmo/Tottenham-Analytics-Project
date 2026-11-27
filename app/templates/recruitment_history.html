@@ -1,27 +1,18 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#00133b">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-    <title>Recruitment Identity | Tottenham Analytics</title>
+{% extends "base.html" %}
+
+{% block title %}Recruitment Identity | Tottenham Analytics{% endblock %}
+{% block csp %}default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'{% endblock %}
+{% block styles %}
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/design-system.css">
-    <link rel="stylesheet" href="/tottenham-analysis.css">
     <link rel="stylesheet" href="/recruitment-identity.css">
-    <script src="/tottenham-analysis-nav.js" defer></script>
+{% endblock %}
+{% block head %}
     <script src="/recruitment-identity-core.js" defer></script>
     <script src="/recruitment-identity.js" defer></script>
-</head>
-<body>
-    <header class="site-header">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TA</span><span>Tottenham <strong>Analytics</strong></span></a>
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="/">Overview</a><a href="/squad-analysis">Squad overview</a><a href="/tottenham-analysis.html" aria-current="location">Tottenham Analysis</a><a href="/about">About</a>
-        </nav>
-    </header>
-    <nav class="analysis-nav" aria-label="Tottenham Analysis tools" data-analysis-navigation><a href="/tottenham-analysis.html">Tottenham Analysis</a></nav>
+{% endblock %}
+
+{% block content %}
     <main class="page-shell identity-page">
         <section class="page-heading">
             <p class="eyebrow">Tottenham Analysis / historical research</p>
@@ -62,11 +53,10 @@
             <section class="identity-section" aria-labelledby="discovery-heading">
                 <p class="eyebrow">04 / Research, not a rule</p><h2 id="discovery-heading">Use this in Player Discovery</h2>
                 <p>Investigate age, prior league experience and underlying performance as separate questions. This sample does not justify a default age or domestic-experience requirement. Discovery’s available age field is season-relative and is not a verified age at signing; inspect and verify records before making decisions.</p>
-                <a class="button button-secondary" href="/scouting-data.html">Open Player Discovery</a>
+                <a class="button button-secondary" href="{{ url_for('discovery') }}">Open Player Discovery</a>
                 <p class="identity-caption">This link does not change your saved search, filters or roles.</p>
             </section>
         </div>
         <noscript><p class="identity-error">JavaScript is required to calculate and display the selected sample.</p></noscript>
     </main>
-</body>
-</html>
+{% endblock %}

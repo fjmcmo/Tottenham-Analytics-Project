@@ -1,29 +1,18 @@
-<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#07111f">
-    <title>Player Scouting Demo | Tottenham Analytics</title>
+{% extends "base.html" %}
+
+{% block title %}Player Scouting Demo | Tottenham Analytics{% endblock %}
+{% block body_class %}recruitment-page{% endblock %}
+{% block styles %}
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/recruitment.css">
     <link rel="stylesheet" href="/design-system.css">
-    <link rel="stylesheet" href="/tottenham-analysis.css">
-    <script src="/tottenham-analysis-nav.js" defer></script>
+{% endblock %}
+{% block head %}
     <script src="/recruitment-demo-data.js" defer></script>
     <script src="/recruitment.js" defer></script>
-</head>
-<body class="recruitment-page">
-    <header class="site-header">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">TA</span><span>Tottenham <strong>Analytics</strong></span></a>
-        <nav class="site-nav" aria-label="Main navigation">
-            <a href="/">Overview</a>
-            <a href="/squad-analysis">Squad overview</a>
-            <a href="/tottenham-analysis.html" aria-current="location">Tottenham Analysis</a>
-            <a href="/about">About</a>
-        </nav>
-    </header>
-    <nav class="analysis-nav" aria-label="Tottenham Analysis tools" data-analysis-navigation><a href="/tottenham-analysis.html">Tottenham Analysis</a></nav>
+{% endblock %}
+
+{% block content %}
     <main class="page-shell recruitment">
         <section class="page-heading heading-row">
             <div>
@@ -39,7 +28,7 @@
             <div>
                 <strong>Demonstration only: all players, clubs and numbers are fictional.</strong>
                 <p>Scores and percentiles are placeholders, not calculated evaluations or transfer recommendations. No real player or database data is used. League names and seasons provide filter examples only.</p>
-                <p><a class="text-link" href="/scouting-data.html">Open the local real-data explorer →</a></p>
+                <p><a class="text-link" href="{{ url_for('discovery') }}">Try it with real players in Player discovery →</a></p>
             </div>
             <span class="source-tag">MOCK DATA</span>
         </section>
@@ -89,5 +78,4 @@
         </section>
         <p class="page-footnote">Interface prototype only. No suitability model, real player metrics, database connection, or recruitment recommendations are implemented.</p>
     </main>
-</body>
-</html>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found | Tottenham Analytics{% endblock %}
+
+{% block content %}
+<main class="page-shell">
+    <section class="panel unavailable-panel">
+        {% if local_only %}
+        <p class="eyebrow">Local only</p>
+        <h1>This page only runs on the project owner's computer.</h1>
+        <p>The squad pages use player reports that can't be republished online. The rest of the site works here, including player discovery across about 5,700 player-seasons.</p>
+        <a class="button button-primary" href="{{ url_for('discovery') }}">Go to player discovery</a>
+        {% else %}
+        <p class="eyebrow">404</p>
+        <h1>That page doesn't exist.</h1>
+        <p>It may have moved when the site was reorganized.</p>
+        <a class="button button-secondary" href="{{ url_for('home') }}">Back to home</a>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
