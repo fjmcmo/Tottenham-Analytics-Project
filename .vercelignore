@@ -1,1 +1,7 @@
 data/**
+
+# Secrets and local-only folders never go to Vercel
+.env*
+.venv/
+tests/
+fpl_draft/.cache/
