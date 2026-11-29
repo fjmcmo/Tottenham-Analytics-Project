@@ -4,7 +4,8 @@ const dataCore = globalThis.ScoutingDataCore;
 const catalogue = globalThis.ScoutingCatalogue;
 const investigationCore = globalThis.InvestigationCore;
 const $ = (selector) => document.querySelector(selector);
-const local = location.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+// Any web address works (local or deployed); notes are saved in this site's browser storage.
+const local = ["http:", "https:"].includes(location.protocol);
 const editor = $("#investigation-editor");
 const libraryError = $("#library-error");
 const saveError = $("#save-error");

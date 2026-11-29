@@ -66,3 +66,12 @@ test("squad filters reveal matching roles and preserve unmapped players", () => 
     assert.equal(unmappedPanel.hidden, true);
     assert.equal(noResults.hidden, false);
 });
+
+test("research tools run on the deployed https site, not only on localhost", () => {
+    for (const file of ["scouting-data.js", "player-investigation.js", "recruitment-intelligence.js"]) {
+        const script = fs.readFileSync(path.join(publicDir, file), "utf8");
+        const line = script.split(/\r?\n/).find((text) => text.startsWith("const local ="));
+        const local = vm.runInNewContext(line.replace("const local =", ""), { location: { protocol: "https:", hostname: "tottenham-analytics-project.vercel.app" } });
+        assert.equal(local, true, file);
+    }
+});

@@ -5,7 +5,8 @@ const casesCore = globalThis.RecruitmentCasesCore;
 const investigationCore = globalThis.InvestigationCore;
 const catalogue = globalThis.ScoutingCatalogue;
 const searchState = globalThis.ScoutingSearchState;
-const local = location.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+// Any web address works (local or deployed); notes are saved in this site's browser storage.
+const local = ["http:", "https:"].includes(location.protocol);
 let store = null, investigationStore = null, current = null, expectedToken = null;
 let dirty = false, saving = false, generation = 0;
 let incomingId = new URLSearchParams(location.search).get("investigation");

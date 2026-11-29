@@ -57,7 +57,8 @@ const inspector = document.querySelector("#record-inspection");
 const pageSize = 25;
 const selected = new Map();
 const storageKey = "tottenham-player-discovery-v1";
-const local = location.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
+// Any web address works (local or deployed); notes are saved in this site's browser storage.
+const local = ["http:", "https:"].includes(location.protocol);
 const catalogueDataset = catalogue.datasets["merged-player-seasons"];
 const candidateMetrics = catalogueDataset.fields;
 const mergedMetricsByField = new Map(candidateMetrics.map((entry) => [entry.field, entry.id]));
