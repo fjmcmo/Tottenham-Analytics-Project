@@ -197,7 +197,29 @@
       }
      ],
      "combined": 47,
-     "evidenceMinutes": 2250
+     "evidenceMinutes": 2250,
+     "metricSummary": [
+      {
+       "label": "Goals prevented / 90",
+       "percentile": 31
+      },
+      {
+       "label": "Save %",
+       "percentile": 42
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 60
+      },
+      {
+       "label": "Long-ball accuracy %",
+       "percentile": 53
+      },
+      {
+       "label": "High claims / 90",
+       "percentile": 54
+      }
+     ]
     },
     {
      "name": "Brandon Austin",
@@ -252,7 +274,29 @@
       }
      ],
      "combined": 56,
-     "evidenceMinutes": 90
+     "evidenceMinutes": 90,
+     "metricSummary": [
+      {
+       "label": "Goals prevented / 90",
+       "percentile": 100
+      },
+      {
+       "label": "Save %",
+       "percentile": 0
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 48
+      },
+      {
+       "label": "Long-ball accuracy %",
+       "percentile": 32
+      },
+      {
+       "label": "High claims / 90",
+       "percentile": 100
+      }
+     ]
     },
     {
      "name": "Martin Dúbravka",
@@ -348,7 +392,29 @@
       }
      ],
      "combined": 43,
-     "evidenceMinutes": 4050
+     "evidenceMinutes": 4050,
+     "metricSummary": [
+      {
+       "label": "Goals prevented / 90",
+       "percentile": 45
+      },
+      {
+       "label": "Save %",
+       "percentile": 33
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 41
+      },
+      {
+       "label": "Long-ball accuracy %",
+       "percentile": 46
+      },
+      {
+       "label": "High claims / 90",
+       "percentile": 48
+      }
+     ]
     },
     {
      "name": "Luca Gunter",
@@ -361,11 +427,70 @@
      "share2627": 0,
      "seasons": [],
      "combined": null,
-     "evidenceMinutes": 0
+     "evidenceMinutes": 0,
+     "metricSummary": [
+      {
+       "label": "Goals prevented / 90",
+       "percentile": null
+      },
+      {
+       "label": "Save %",
+       "percentile": null
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": null
+      },
+      {
+       "label": "Long-ball accuracy %",
+       "percentile": null
+      },
+      {
+       "label": "High claims / 90",
+       "percentile": null
+      }
+     ]
     }
    ],
    "rank": 1,
-   "need": "High"
+   "need": "High",
+   "report": {
+    "verdict": "Upgrade recommended: the first choice's output is below a typical player in his position and the first choice hasn't carried a full season's workload recently.",
+    "sections": [
+     {
+      "heading": "First choice: Antonín Kinský",
+      "paragraphs": [
+       "Antonín Kinský (23) has played 1,080 of 1,080 Premier League minutes this season (100%). Across 2,250 minutes since 2024/25 he combines to the 47th percentile for the position.",
+       "Season by season: 2024/25 59 (Tottenham, 540 min); 2025/26 31 (Tottenham, 630 min); 2026/27 50 (Tottenham, 1,080 min). There isn't enough playing time across seasons to judge a trend.",
+       "No stat stands out at the 65th percentile or above.",
+       "Weakest areas: goals prevented / 90 (31st)."
+      ]
+     },
+     {
+      "heading": "Depth",
+      "paragraphs": [
+       "The best backup, Martin Dúbravka, is 4 points below the first choice."
+      ],
+      "bullets": [
+       "Brandon Austin (Keeper): only 90 minutes of evidence, too few to judge.",
+       "Martin Dúbravka (Keeper, 37): 43rd percentile over 4,050 minutes, highest stat high claims / 90 (48th).",
+       "Luca Gunter (Keeper): no top-five-league minutes in the data."
+      ]
+     },
+     {
+      "heading": "What a signing should bring",
+      "paragraphs": [
+       "Weighted across Antonín Kinský, Brandon Austin and Martin Dúbravka, the position group is weakest in save % (36th), goals prevented / 90 (41st) and pass accuracy % (48th). A signing who is strong in those areas would add the most."
+      ]
+     }
+    ],
+    "signingStats": [
+     "Save %",
+     "Goals prevented / 90",
+     "Pass accuracy %"
+    ],
+    "caveat": null
+   }
   },
   {
    "key": "LB",
@@ -584,7 +709,41 @@
       }
      ],
      "combined": 32,
-     "evidenceMinutes": 4882
+     "evidenceMinutes": 4882,
+     "metricSummary": [
+      {
+       "label": "Tackles won / 90",
+       "percentile": 10
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 17
+      },
+      {
+       "label": "Ground duels won %",
+       "percentile": 55
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 69
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 13
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 17
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 32
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 45
+      }
+     ]
     },
     {
      "name": "Andrew Robertson",
@@ -775,7 +934,41 @@
       }
      ],
      "combined": 63,
-     "evidenceMinutes": 4426
+     "evidenceMinutes": 4426,
+     "metricSummary": [
+      {
+       "label": "Tackles won / 90",
+       "percentile": 25
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 19
+      },
+      {
+       "label": "Ground duels won %",
+       "percentile": 33
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 52
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 93
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 95
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 92
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 92
+      }
+     ]
     },
     {
      "name": "Destiny Udogie",
@@ -966,7 +1159,41 @@
       }
      ],
      "combined": 61,
-     "evidenceMinutes": 3516
+     "evidenceMinutes": 3516,
+     "metricSummary": [
+      {
+       "label": "Tackles won / 90",
+       "percentile": 84
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 38
+      },
+      {
+       "label": "Ground duels won %",
+       "percentile": 50
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 31
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 61
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 77
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 83
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 100
+      }
+     ]
     },
     {
      "name": "Ben Davies",
@@ -1157,11 +1384,82 @@
       }
      ],
      "combined": 30,
-     "evidenceMinutes": 1490
+     "evidenceMinutes": 1490,
+     "metricSummary": [
+      {
+       "label": "Tackles won / 90",
+       "percentile": 33
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 26
+      },
+      {
+       "label": "Ground duels won %",
+       "percentile": 21
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 50
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 49
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 18
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 25
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 13
+      }
+     ]
     }
    ],
    "rank": 2,
-   "need": "High"
+   "need": "High",
+   "report": {
+    "verdict": "Upgrade recommended: the first choice is at the age where decline and succession become a concern and the first choice hasn't carried a full season's workload recently.",
+    "sections": [
+     {
+      "heading": "First choice: Andrew Robertson",
+      "paragraphs": [
+       "Andrew Robertson (32) has played 768 of 1,080 Premier League minutes this season (71%). Across 4,426 minutes since 2024/25 he combines to the 63rd percentile for the position.",
+       "Season by season: 2024/25 59 (Liverpool, 2,482 min); 2025/26 67 (Liverpool, 1,176 min); 2026/27 68 (Tottenham, 768 min). His level has been steady (59 in 2024/25, 68 in 2026/27).",
+       "Strongest areas: chances created / 90 (95th), accurate crosses / 90 (93rd) and final-third passes / 90 (92nd).",
+       "Weakest areas: interceptions / 90 (19th), tackles won / 90 (25th) and ground duels won % (33rd)."
+      ]
+     },
+     {
+      "heading": "Depth",
+      "paragraphs": [
+       "The best backup, Destiny Udogie, is 2 points below the first choice."
+      ],
+      "bullets": [
+       "Micky van de Ven (cover, listed as Center-Back, 25): 32nd percentile over 4,882 minutes, highest stat dribbled past / 90 (69th).",
+       "Destiny Udogie (Left-Back, 23): 61st percentile over 3,516 minutes, highest stat xA / 90 (100th).",
+       "Ben Davies (cover, listed as Center-Back, 33): 30th percentile over 1,490 minutes, highest stat dribbled past / 90 (50th)."
+      ]
+     },
+     {
+      "heading": "What a signing should bring",
+      "paragraphs": [
+       "Weighted across Andrew Robertson and Destiny Udogie, the position group is weakest in interceptions / 90 (27th), ground duels won % (41st) and dribbled past / 90 (43rd). A signing who is strong in those areas would add the most."
+      ]
+     }
+    ],
+    "signingStats": [
+     "Interceptions / 90",
+     "Ground duels won %",
+     "Dribbled past / 90"
+    ],
+    "caveat": "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low."
+   }
   },
   {
    "key": "AM",
@@ -1385,7 +1683,33 @@
       }
      ],
      "combined": 79,
-     "evidenceMinutes": 4079
+     "evidenceMinutes": 4079,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 83
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 84
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 76
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 86
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 49
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 94
+      }
+     ]
     },
     {
      "name": "Mateus Fernandes",
@@ -1540,7 +1864,33 @@
       }
      ],
      "combined": 47,
-     "evidenceMinutes": 6531
+     "evidenceMinutes": 6531,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 29
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 41
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 53
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 68
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 62
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 29
+      }
+     ]
     },
     {
      "name": "Rodrigo Bentancur",
@@ -1695,7 +2045,33 @@
       }
      ],
      "combined": 26,
-     "evidenceMinutes": 4027
+     "evidenceMinutes": 4027,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 17
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 8
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 7
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 47
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 59
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 19
+      }
+     ]
     },
     {
      "name": "Conor Gallagher",
@@ -1897,7 +2273,33 @@
       }
      ],
      "combined": 39,
-     "evidenceMinutes": 3922
+     "evidenceMinutes": 3922,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 51
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 24
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 19
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 39
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 63
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 37
+      }
+     ]
     },
     {
      "name": "James Maddison",
@@ -2052,7 +2454,33 @@
       }
      ],
      "combined": 78,
-     "evidenceMinutes": 2176
+     "evidenceMinutes": 2176,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 71
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 82
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 76
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 78
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 96
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 66
+      }
+     ]
     },
     {
      "name": "Lucas Bergvall",
@@ -2207,7 +2635,33 @@
       }
      ],
      "combined": 38,
-     "evidenceMinutes": 2347
+     "evidenceMinutes": 2347,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 29
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 14
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 23
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 82
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 57
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 24
+      }
+     ]
     },
     {
      "name": "Luca Williams-Barnett",
@@ -2268,7 +2722,33 @@
       }
      ],
      "combined": 73,
-     "evidenceMinutes": 92
+     "evidenceMinutes": 92,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 100
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 100
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 82
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 50
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 7
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 100
+      }
+     ]
     },
     {
      "name": "Xavi Simons",
@@ -2423,7 +2903,33 @@
       }
      ],
      "combined": 70,
-     "evidenceMinutes": 3995
+     "evidenceMinutes": 3995,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 57
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 85
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 68
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 87
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 54
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 66
+      }
+     ]
     },
     {
      "name": "Wilson Odobert",
@@ -2531,11 +3037,79 @@
       }
      ],
      "combined": 62,
-     "evidenceMinutes": 1835
+     "evidenceMinutes": 1835,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 62
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 53
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 54
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 83
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 67
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 53
+      }
+     ]
     }
    ],
    "rank": 3,
-   "need": "Medium"
+   "need": "Medium",
+   "report": {
+    "verdict": "Worth watching: the first choice's output is below a typical player in his position. One flag alone isn't enough to recommend a signing.",
+    "sections": [
+     {
+      "heading": "First choice: Conor Gallagher",
+      "paragraphs": [
+       "Conor Gallagher (26) has played 426 of 1,080 Premier League minutes this season (39%). Across 3,922 minutes since 2024/25 he combines to the 39th percentile for the position.",
+       "Season by season: 2024/25 44 (Atlético Madrid, 1,633 min); 2025/26 32 (Atlético Madrid / Tottenham, 1,863 min); 2026/27 47 (Tottenham, 426 min). His output has dropped: 44 in 2024/25 to 32 in 2025/26.",
+       "No stat stands out at the 65th percentile or above.",
+       "Weakest areas: chances created / 90 (19th) and xA / 90 (24th)."
+      ]
+     },
+     {
+      "heading": "Depth",
+      "paragraphs": [
+       "The best backup, Omar Marmoush, actually scores 40 points higher than the first choice, though he is listed at another position."
+      ],
+      "bullets": [
+       "Omar Marmoush (cover, listed as Striker, 27): 79th percentile over 4,079 minutes, highest stat shots / 90 (94th).",
+       "Mateus Fernandes (cover, listed as Central Midfielder, 22): 47th percentile over 6,531 minutes, highest stat successful dribbles / 90 (68th).",
+       "Rodrigo Bentancur (cover, listed as Defensive Midfielder, 29): 26th percentile over 4,027 minutes, highest stat final-third passes / 90 (59th).",
+       "James Maddison (Attacking Midfielder, 29): 78th percentile over 2,176 minutes, highest stat final-third passes / 90 (96th).",
+       "Lucas Bergvall (cover, listed as Central Midfielder, 20): 38th percentile over 2,347 minutes, highest stat successful dribbles / 90 (82nd). Illness - 75% chance of playing.",
+       "Luca Williams-Barnett (Attacking Midfielder): only 92 minutes of evidence, too few to judge.",
+       "Xavi Simons (Attacking Midfielder, 23): 70th percentile over 3,995 minutes, highest stat successful dribbles / 90 (87th). Knee injury - Unknown return date.",
+       "Wilson Odobert (cover, listed as Right Winger, 21): 62nd percentile over 1,835 minutes, highest stat successful dribbles / 90 (83rd). Knee injury - Unknown return date."
+      ]
+     },
+     {
+      "heading": "What a signing should bring",
+      "paragraphs": [
+       "Weighted across Conor Gallagher, James Maddison, Luca Williams-Barnett and Xavi Simons, the position group is weakest in chances created / 90 (51st), shots / 90 (55th) and non-penalty xG / 90 (58th). A signing who is strong in those areas would add the most."
+      ]
+     }
+    ],
+    "signingStats": [
+     "Chances created / 90",
+     "Shots / 90",
+     "Non-penalty xG / 90"
+    ],
+    "caveat": "Attacking midfielders are compared with all midfielders and forwards, because the league data has no separate No. 10 position."
+   }
   },
   {
    "key": "ST",
@@ -2784,7 +3358,37 @@
       }
      ],
      "combined": 62,
-     "evidenceMinutes": 4079
+     "evidenceMinutes": 4079,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 61
+      },
+      {
+       "label": "Non-penalty goals / 90",
+       "percentile": 77
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 86
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 88
+      },
+      {
+       "label": "Aerial duels won / 90",
+       "percentile": 8
+      },
+      {
+       "label": "Aerial duels won %",
+       "percentile": 26
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 85
+      }
+     ]
     },
     {
      "name": "Dominic Solanke",
@@ -2957,7 +3561,37 @@
       }
      ],
      "combined": 41,
-     "evidenceMinutes": 3846
+     "evidenceMinutes": 3846,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 53
+      },
+      {
+       "label": "Non-penalty goals / 90",
+       "percentile": 43
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 45
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 26
+      },
+      {
+       "label": "Aerial duels won / 90",
+       "percentile": 57
+      },
+      {
+       "label": "Aerial duels won %",
+       "percentile": 49
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 15
+      }
+     ]
     },
     {
      "name": "Mathys Tel",
@@ -3183,11 +3817,77 @@
       }
      ],
      "combined": 44,
-     "evidenceMinutes": 2998
+     "evidenceMinutes": 2998,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 9
+      },
+      {
+       "label": "Non-penalty goals / 90",
+       "percentile": 26
+      },
+      {
+       "label": "Shots / 90",
+       "percentile": 42
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 89
+      },
+      {
+       "label": "Aerial duels won / 90",
+       "percentile": 23
+      },
+      {
+       "label": "Aerial duels won %",
+       "percentile": 29
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 90
+      }
+     ]
     }
    ],
    "rank": 4,
-   "need": "Medium"
+   "need": "Medium",
+   "report": {
+    "verdict": "Worth watching: the first choice hasn't carried a full season's workload recently. One flag alone isn't enough to recommend a signing.",
+    "sections": [
+     {
+      "heading": "First choice: Omar Marmoush",
+      "paragraphs": [
+       "Omar Marmoush (27) has played 756 of 1,080 Premier League minutes this season (70%). Across 4,079 minutes since 2024/25 he combines to the 62nd percentile for the position.",
+       "Season by season: 2024/25 73 (Frankfurt / Manchester City, 2,623 min); 2025/26 66 (Manchester City, 700 min); 2026/27 19 (Tottenham, 756 min). His output has dropped: 73 in 2024/25 to 19 in 2026/27.",
+       "Strongest areas: xA / 90 (88th), shots / 90 (86th) and chances created / 90 (85th).",
+       "Weakest areas: aerial duels won / 90 (8th) and aerial duels won % (26th)."
+      ]
+     },
+     {
+      "heading": "Depth",
+      "paragraphs": [
+       "The best backup, Mathys Tel, is 18 points below the first choice."
+      ],
+      "bullets": [
+       "Dominic Solanke (Striker, 29): 41st percentile over 3,846 minutes, highest stat aerial duels won / 90 (57th).",
+       "Mathys Tel (cover, listed as Left Winger, 21): 44th percentile over 2,998 minutes, highest stat chances created / 90 (90th). Ankle injury - Expected back 6 Dec."
+      ]
+     },
+     {
+      "heading": "What a signing should bring",
+      "paragraphs": [
+       "Weighted across Omar Marmoush and Dominic Solanke, the position group is weakest in aerial duels won / 90 (32nd), aerial duels won % (37th) and chances created / 90 (51st). A signing who is strong in those areas would add the most."
+      ]
+     }
+    ],
+    "signingStats": [
+     "Aerial duels won / 90",
+     "Aerial duels won %",
+     "Chances created / 90"
+    ],
+    "caveat": null
+   }
   },
   {
    "key": "W",
@@ -3411,7 +4111,33 @@
       }
      ],
      "combined": 74,
-     "evidenceMinutes": 4079
+     "evidenceMinutes": 4079,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 83
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 84
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 76
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 86
+      },
+      {
+       "label": "Dribble success %",
+       "percentile": 59
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 62
+      }
+     ]
     },
     {
      "name": "Mohammed Kudus",
@@ -3566,7 +4292,33 @@
       }
      ],
      "combined": 67,
-     "evidenceMinutes": 4829
+     "evidenceMinutes": 4829,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 55
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 54
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 59
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 92
+      },
+      {
+       "label": "Dribble success %",
+       "percentile": 58
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 82
+      }
+     ]
     },
     {
      "name": "Mateus Fernandes",
@@ -3721,7 +4473,33 @@
       }
      ],
      "combined": 56,
-     "evidenceMinutes": 6531
+     "evidenceMinutes": 6531,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 29
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 41
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 53
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 68
+      },
+      {
+       "label": "Dribble success %",
+       "percentile": 74
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 69
+      }
+     ]
     },
     {
      "name": "Mathys Tel",
@@ -3923,7 +4701,33 @@
       }
      ],
      "combined": 70,
-     "evidenceMinutes": 2998
+     "evidenceMinutes": 2998,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 54
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 81
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 78
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 84
+      },
+      {
+       "label": "Dribble success %",
+       "percentile": 38
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 83
+      }
+     ]
     },
     {
      "name": "Pedro Porro",
@@ -4078,7 +4882,33 @@
       }
      ],
      "combined": 54,
-     "evidenceMinutes": 5830
+     "evidenceMinutes": 5830,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 16
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 66
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 84
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 32
+      },
+      {
+       "label": "Dribble success %",
+       "percentile": 29
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 98
+      }
+     ]
     },
     {
      "name": "Savinho",
@@ -4233,7 +5063,33 @@
       }
      ],
      "combined": 75,
-     "evidenceMinutes": 2955
+     "evidenceMinutes": 2955,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 68
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 80
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 94
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 50
+      },
+      {
+       "label": "Dribble success %",
+       "percentile": null
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 93
+      }
+     ]
     },
     {
      "name": "Lucas Bergvall",
@@ -4388,7 +5244,33 @@
       }
      ],
      "combined": 47,
-     "evidenceMinutes": 2347
+     "evidenceMinutes": 2347,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 29
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 14
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 23
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 82
+      },
+      {
+       "label": "Dribble success %",
+       "percentile": 78
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 58
+      }
+     ]
     },
     {
      "name": "Xavi Simons",
@@ -4543,7 +5425,33 @@
       }
      ],
      "combined": 64,
-     "evidenceMinutes": 3995
+     "evidenceMinutes": 3995,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 57
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 85
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 68
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 87
+      },
+      {
+       "label": "Dribble success %",
+       "percentile": 41
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 44
+      }
+     ]
     },
     {
      "name": "Wilson Odobert",
@@ -4651,11 +5559,79 @@
       }
      ],
      "combined": 63,
-     "evidenceMinutes": 1835
+     "evidenceMinutes": 1835,
+     "metricSummary": [
+      {
+       "label": "Non-penalty xG / 90",
+       "percentile": 62
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 53
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 54
+      },
+      {
+       "label": "Successful dribbles / 90",
+       "percentile": 83
+      },
+      {
+       "label": "Dribble success %",
+       "percentile": 61
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 64
+      }
+     ]
     }
    ],
    "rank": 5,
-   "need": "Medium"
+   "need": "Medium",
+   "report": {
+    "verdict": "Worth watching: the first choice hasn't carried a full season's workload recently. One flag alone isn't enough to recommend a signing.",
+    "sections": [
+     {
+      "heading": "First choice: Mohammed Kudus",
+      "paragraphs": [
+       "Mohammed Kudus (26) has played 704 of 1,080 Premier League minutes this season (65%). Across 4,829 minutes since 2024/25 he combines to the 67th percentile for the position.",
+       "Season by season: 2024/25 62 (West Ham, 2,590 min); 2025/26 74 (Tottenham, 1,535 min); 2026/27 67 (Tottenham, 704 min). His level has been steady (62 in 2024/25, 67 in 2026/27).",
+       "Strongest areas: successful dribbles / 90 (92nd) and accurate crosses / 90 (82nd).",
+       "No stat falls below the 35th percentile."
+      ]
+     },
+     {
+      "heading": "Depth",
+      "paragraphs": [
+       "The best backup, Savinho, actually scores 8 points higher than the first choice."
+      ],
+      "bullets": [
+       "Omar Marmoush (cover, listed as Striker, 27): 74th percentile over 4,079 minutes, highest stat successful dribbles / 90 (86th).",
+       "Mateus Fernandes (cover, listed as Central Midfielder, 22): 56th percentile over 6,531 minutes, highest stat dribble success % (74th).",
+       "Mathys Tel (Left Winger, 21): 70th percentile over 2,998 minutes, highest stat successful dribbles / 90 (84th). Ankle injury - Expected back 6 Dec.",
+       "Pedro Porro (cover, listed as Right-Back, 27): 54th percentile over 5,830 minutes, highest stat accurate crosses / 90 (98th).",
+       "Savinho (Right Winger, 22): 75th percentile over 2,955 minutes, highest stat chances created / 90 (94th). Hamstring injury - Unknown return date.",
+       "Lucas Bergvall (cover, listed as Central Midfielder, 20): 47th percentile over 2,347 minutes, highest stat successful dribbles / 90 (82nd). Illness - 75% chance of playing.",
+       "Xavi Simons (cover, listed as Attacking Midfielder, 23): 64th percentile over 3,995 minutes, highest stat successful dribbles / 90 (87th). Knee injury - Unknown return date.",
+       "Wilson Odobert (Right Winger, 21): 63rd percentile over 1,835 minutes, highest stat successful dribbles / 90 (83rd). Knee injury - Unknown return date."
+      ]
+     },
+     {
+      "heading": "What a signing should bring",
+      "paragraphs": [
+       "Weighted across Mohammed Kudus, Mathys Tel, Savinho and Wilson Odobert, the position group is weakest in dribble success % (52nd), non-penalty xG / 90 (59th) and xA / 90 (66th). A signing who is strong in those areas would add the most."
+      ]
+     }
+    ],
+    "signingStats": [
+     "Dribble success %",
+     "Non-penalty xG / 90",
+     "xA / 90"
+    ],
+    "caveat": "Wingers are compared with all midfielders and forwards, because the league data has no separate winger position."
+   }
   },
   {
    "key": "CB",
@@ -4865,7 +5841,41 @@
       }
      ],
      "combined": 64,
-     "evidenceMinutes": 7248
+     "evidenceMinutes": 7248,
+     "metricSummary": [
+      {
+       "label": "Aerial duels won %",
+       "percentile": 68
+      },
+      {
+       "label": "Aerial duels won / 90",
+       "percentile": 83
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 36
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 51
+      },
+      {
+       "label": "Clearances / 90",
+       "percentile": 65
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 72
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 95
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 41
+      }
+     ]
     },
     {
      "name": "Micky van de Ven",
@@ -5056,7 +6066,41 @@
       }
      ],
      "combined": 44,
-     "evidenceMinutes": 4882
+     "evidenceMinutes": 4882,
+     "metricSummary": [
+      {
+       "label": "Aerial duels won %",
+       "percentile": 24
+      },
+      {
+       "label": "Aerial duels won / 90",
+       "percentile": 46
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 10
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 17
+      },
+      {
+       "label": "Clearances / 90",
+       "percentile": 49
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 91
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 50
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 69
+      }
+     ]
     },
     {
      "name": "Marcos Senesi",
@@ -5247,7 +6291,41 @@
       }
      ],
      "combined": 56,
-     "evidenceMinutes": 4663
+     "evidenceMinutes": 4663,
+     "metricSummary": [
+      {
+       "label": "Aerial duels won %",
+       "percentile": 24
+      },
+      {
+       "label": "Aerial duels won / 90",
+       "percentile": 75
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 59
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 82
+      },
+      {
+       "label": "Clearances / 90",
+       "percentile": 85
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 13
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 98
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 16
+      }
+     ]
     },
     {
      "name": "Tosin Adarabioyo",
@@ -5438,7 +6516,41 @@
       }
      ],
      "combined": 71,
-     "evidenceMinutes": 2280
+     "evidenceMinutes": 2280,
+     "metricSummary": [
+      {
+       "label": "Aerial duels won %",
+       "percentile": 79
+      },
+      {
+       "label": "Aerial duels won / 90",
+       "percentile": 90
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 37
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 28
+      },
+      {
+       "label": "Clearances / 90",
+       "percentile": 83
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 89
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 72
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 89
+      }
+     ]
     },
     {
      "name": "Ben Davies",
@@ -5629,11 +6741,83 @@
       }
      ],
      "combined": 57,
-     "evidenceMinutes": 1490
+     "evidenceMinutes": 1490,
+     "metricSummary": [
+      {
+       "label": "Aerial duels won %",
+       "percentile": 40
+      },
+      {
+       "label": "Aerial duels won / 90",
+       "percentile": 95
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 33
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 26
+      },
+      {
+       "label": "Clearances / 90",
+       "percentile": 80
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 62
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 70
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 50
+      }
+     ]
     }
    ],
    "rank": 6,
-   "need": "Low"
+   "need": "Low",
+   "report": {
+    "verdict": "No upgrade indicated. The first choice performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+    "sections": [
+     {
+      "heading": "First choice: Jan Paul van Hecke",
+      "paragraphs": [
+       "Jan Paul van Hecke (26) has played 1,080 of 1,080 Premier League minutes this season (100%). Across 7,248 minutes since 2024/25 he combines to the 64th percentile for the position.",
+       "Season by season: 2024/25 60 (Brighton, 2,958 min); 2025/26 65 (Brighton, 3,210 min); 2026/27 72 (Tottenham, 1,080 min). He is improving: 60 in 2024/25 to 72 in 2026/27.",
+       "Strongest areas: accurate long balls / 90 (95th), aerial duels won / 90 (83rd) and pass accuracy % (72nd).",
+       "No stat falls below the 35th percentile."
+      ]
+     },
+     {
+      "heading": "Depth",
+      "paragraphs": [
+       "The best backup, Tosin Adarabioyo, actually scores 7 points higher than the first choice."
+      ],
+      "bullets": [
+       "Micky van de Ven (Center-Back, 25): 44th percentile over 4,882 minutes, highest stat pass accuracy % (91st).",
+       "Marcos Senesi (Center-Back, 29): 56th percentile over 4,663 minutes, highest stat accurate long balls / 90 (98th).",
+       "Tosin Adarabioyo (Center-Back, 29): 71st percentile over 2,280 minutes, highest stat aerial duels won / 90 (90th). Calf injury - 75% chance of playing.",
+       "Ben Davies (Center-Back, 33): 57th percentile over 1,490 minutes, highest stat aerial duels won / 90 (95th)."
+      ]
+     },
+     {
+      "heading": "If you did recruit here",
+      "paragraphs": [
+       "Weighted across Jan Paul van Hecke, Micky van de Ven, Marcos Senesi, Tosin Adarabioyo and Ben Davies, the position group is weakest in tackles won / 90 (35th), interceptions / 90 (46th) and aerial duels won % (47th). A signing who is strong in those areas would add the most."
+      ]
+     }
+    ],
+    "signingStats": [
+     "Tackles won / 90",
+     "Interceptions / 90",
+     "Aerial duels won %"
+    ],
+    "caveat": "Centre-backs are compared with all defenders, including fullbacks, so their aerial and clearance percentiles run high and their crossing-type numbers would run low (crossing is not scored here)."
+   }
   },
   {
    "key": "CM",
@@ -5843,7 +7027,41 @@
       }
      ],
      "combined": 67,
-     "evidenceMinutes": 6132
+     "evidenceMinutes": 6132,
+     "metricSummary": [
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 86
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 65
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 74
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 41
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 50
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 76
+      },
+      {
+       "label": "Ball recoveries / 90",
+       "percentile": 80
+      },
+      {
+       "label": "Dispossessed / 90",
+       "percentile": 69
+      }
+     ]
     },
     {
      "name": "Archie Gray",
@@ -6034,7 +7252,41 @@
       }
      ],
      "combined": 43,
-     "evidenceMinutes": 4035
+     "evidenceMinutes": 4035,
+     "metricSummary": [
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 66
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 76
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 17
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 6
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 18
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 72
+      },
+      {
+       "label": "Ball recoveries / 90",
+       "percentile": 22
+      },
+      {
+       "label": "Dispossessed / 90",
+       "percentile": 70
+      }
+     ]
     },
     {
      "name": "Mateus Fernandes",
@@ -6225,7 +7477,41 @@
       }
      ],
      "combined": 66,
-     "evidenceMinutes": 6531
+     "evidenceMinutes": 6531,
+     "metricSummary": [
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 65
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 73
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 56
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 47
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 86
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 66
+      },
+      {
+       "label": "Ball recoveries / 90",
+       "percentile": 84
+      },
+      {
+       "label": "Dispossessed / 90",
+       "percentile": 51
+      }
+     ]
     },
     {
      "name": "Rodrigo Bentancur",
@@ -6416,7 +7702,41 @@
       }
      ],
      "combined": 70,
-     "evidenceMinutes": 4027
+     "evidenceMinutes": 4027,
+     "metricSummary": [
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 86
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 79
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 52
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 7
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 76
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 95
+      },
+      {
+       "label": "Ball recoveries / 90",
+       "percentile": 93
+      },
+      {
+       "label": "Dispossessed / 90",
+       "percentile": 72
+      }
+     ]
     },
     {
      "name": "Conor Gallagher",
@@ -6666,7 +7986,41 @@
       }
      ],
      "combined": 65,
-     "evidenceMinutes": 3922
+     "evidenceMinutes": 3922,
+     "metricSummary": [
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 74
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 84
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 57
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 17
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 92
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 85
+      },
+      {
+       "label": "Ball recoveries / 90",
+       "percentile": 78
+      },
+      {
+       "label": "Dispossessed / 90",
+       "percentile": 30
+      }
+     ]
     },
     {
      "name": "Lucas Bergvall",
@@ -6857,7 +8211,41 @@
       }
      ],
      "combined": 55,
-     "evidenceMinutes": 2347
+     "evidenceMinutes": 2347,
+     "metricSummary": [
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 59
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 67
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 51
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 20
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 70
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 60
+      },
+      {
+       "label": "Ball recoveries / 90",
+       "percentile": 58
+      },
+      {
+       "label": "Dispossessed / 90",
+       "percentile": 53
+      }
+     ]
     },
     {
      "name": "Luca Williams-Barnett",
@@ -6930,11 +8318,85 @@
       }
      ],
      "combined": 33,
-     "evidenceMinutes": 92
+     "evidenceMinutes": 92,
+     "metricSummary": [
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 68
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 30
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 3
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 78
+      },
+      {
+       "label": "Tackles won / 90",
+       "percentile": 63
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 1
+      },
+      {
+       "label": "Ball recoveries / 90",
+       "percentile": 10
+      },
+      {
+       "label": "Dispossessed / 90",
+       "percentile": 8
+      }
+     ]
     }
    ],
    "rank": 7,
-   "need": "Low"
+   "need": "Low",
+   "report": {
+    "verdict": "No upgrade indicated. The first choice performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+    "sections": [
+     {
+      "heading": "First choice: Sandro Tonali",
+      "paragraphs": [
+       "Sandro Tonali (26) has played 968 of 1,080 Premier League minutes this season (90%). Across 6,132 minutes since 2024/25 he combines to the 67th percentile for the position.",
+       "Season by season: 2024/25 68 (Newcastle, 2,630 min); 2025/26 69 (Newcastle, 2,534 min); 2026/27 62 (Tottenham, 968 min). His level has been steady (68 in 2024/25, 62 in 2026/27).",
+       "Strongest areas: accurate passes / 90 (86th), ball recoveries / 90 (80th) and interceptions / 90 (76th).",
+       "No stat falls below the 35th percentile."
+      ]
+     },
+     {
+      "heading": "Depth",
+      "paragraphs": [
+       "The best backup, Rodrigo Bentancur, actually scores 3 points higher than the first choice."
+      ],
+      "bullets": [
+       "Archie Gray (Defensive Midfielder, 20): 43rd percentile over 4,035 minutes, highest stat pass accuracy % (76th).",
+       "Mateus Fernandes (Central Midfielder, 22): 66th percentile over 6,531 minutes, highest stat tackles won / 90 (86th).",
+       "Rodrigo Bentancur (Defensive Midfielder, 29): 70th percentile over 4,027 minutes, highest stat interceptions / 90 (95th).",
+       "Conor Gallagher (cover, listed as Attacking Midfielder, 26): 65th percentile over 3,922 minutes, highest stat tackles won / 90 (92nd).",
+       "Lucas Bergvall (Central Midfielder, 20): 55th percentile over 2,347 minutes, highest stat tackles won / 90 (70th). Illness - 75% chance of playing.",
+       "Luca Williams-Barnett (cover, listed as Attacking Midfielder): only 92 minutes of evidence, too few to judge."
+      ]
+     },
+     {
+      "heading": "If you did recruit here",
+      "paragraphs": [
+       "Weighted across Sandro Tonali, Archie Gray, Mateus Fernandes, Rodrigo Bentancur and Lucas Bergvall, the position group is weakest in chances created / 90 (29th), final-third passes / 90 (53rd) and tackles won / 90 (61st). A signing who is strong in those areas would add the most."
+      ]
+     }
+    ],
+    "signingStats": [
+     "Chances created / 90",
+     "Final-third passes / 90",
+     "Tackles won / 90"
+    ],
+    "caveat": "Central midfielders are compared with all midfielders, including wingers listed as midfielders."
+   }
   },
   {
    "key": "RB",
@@ -7144,7 +8606,41 @@
       }
      ],
      "combined": 40,
-     "evidenceMinutes": 4035
+     "evidenceMinutes": 4035,
+     "metricSummary": [
+      {
+       "label": "Tackles won / 90",
+       "percentile": 16
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 54
+      },
+      {
+       "label": "Ground duels won %",
+       "percentile": 14
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 61
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 44
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 39
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 38
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 49
+      }
+     ]
     },
     {
      "name": "Pedro Porro",
@@ -7335,11 +8831,80 @@
       }
      ],
      "combined": 71,
-     "evidenceMinutes": 5830
+     "evidenceMinutes": 5830,
+     "metricSummary": [
+      {
+       "label": "Tackles won / 90",
+       "percentile": 85
+      },
+      {
+       "label": "Interceptions / 90",
+       "percentile": 60
+      },
+      {
+       "label": "Ground duels won %",
+       "percentile": 27
+      },
+      {
+       "label": "Dribbled past / 90",
+       "percentile": 9
+      },
+      {
+       "label": "Accurate crosses / 90",
+       "percentile": 99
+      },
+      {
+       "label": "Chances created / 90",
+       "percentile": 98
+      },
+      {
+       "label": "Final-third passes / 90",
+       "percentile": 90
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 94
+      }
+     ]
     }
    ],
    "rank": 8,
-   "need": "Low"
+   "need": "Low",
+   "report": {
+    "verdict": "No upgrade indicated. The first choice performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+    "sections": [
+     {
+      "heading": "First choice: Pedro Porro",
+      "paragraphs": [
+       "Pedro Porro (27) has played 424 of 1,080 Premier League minutes this season (39%). Across 5,830 minutes since 2024/25 he combines to the 71st percentile for the position.",
+       "Season by season: 2024/25 73 (Tottenham, 2,610 min); 2025/26 70 (Tottenham, 2,796 min); 2026/27 60 (Tottenham, 424 min). His level has been steady (73 in 2024/25, 70 in 2025/26).",
+       "Strongest areas: accurate crosses / 90 (99th), chances created / 90 (98th) and xA / 90 (94th).",
+       "Weakest areas: dribbled past / 90 (9th) and ground duels won % (27th)."
+      ]
+     },
+     {
+      "heading": "Depth",
+      "paragraphs": [
+       "The best backup, Archie Gray, is 31 points below the first choice."
+      ],
+      "bullets": [
+       "Archie Gray (cover, listed as Defensive Midfielder, 20): 40th percentile over 4,035 minutes, highest stat dribbled past / 90 (61st)."
+      ]
+     },
+     {
+      "heading": "If you did recruit here",
+      "paragraphs": [
+       "Weighted across Pedro Porro, the position group is weakest in dribbled past / 90 (9th), ground duels won % (27th) and interceptions / 90 (60th). A signing who is strong in those areas would add the most."
+      ]
+     }
+    ],
+    "signingStats": [
+     "Dribbled past / 90",
+     "Ground duels won %",
+     "Interceptions / 90"
+    ],
+    "caveat": "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low."
+   }
   }
  ]
 }

@@ -31,6 +31,22 @@ test("need levels and flags follow the published rules", () => {
     }
 });
 
+test("every position has a written report whose verdict matches its need level", () => {
+    for (const position of review.positions) {
+        const { verdict, sections } = position.report;
+        const expected = { High: /^Upgrade recommended/, Medium: /^Worth watching/, Low: /^No upgrade indicated/ }[position.need];
+        assert.match(verdict, expected, position.label);
+        assert.ok(sections.some((s) => s.heading === `First choice: ${position.firstChoice}`), position.label);
+        assert.ok(sections.some((s) => s.heading === "Depth"), position.label);
+        // "43th" or "61th" would mean the ordinal helper broke.
+        for (const [, number] of JSON.stringify(position.report).matchAll(/\b(\d+)th\b/g)) {
+            const n = Number(number);
+            const teen = n % 100 >= 11 && n % 100 <= 13;
+            assert.ok(teen || ![1, 2, 3].includes(n % 10), `"${n}th" in ${position.label}`);
+        }
+    }
+});
+
 test("combined scores are the minutes-weighted average of season scores", () => {
     for (const position of review.positions) {
         for (const player of position.players) {

@@ -26,3 +26,13 @@
 .metric-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
 .metric-list li { display: grid; grid-template-columns: minmax(10rem, 1fr) 4rem auto; gap: 0.5rem; align-items: center; font-size: 0.85rem; }
 .player-news { margin: 0.3rem 0 0; font-size: 0.8rem; color: var(--amber); }
+
+/* Written report above each position's evidence table */
+.position-report { max-width: 78ch; margin: 1rem 0 1.5rem; }
+.position-report h3 { font-size: 1rem; margin: 1.1rem 0 0.35rem; }
+.position-report p, .position-report li { line-height: 1.55; }
+.position-report ul { padding-left: 1.2rem; margin: 0.3rem 0; }
+.report-verdict { padding: 0.75rem 1rem; font-weight: 600; border-left: 4px solid var(--line); background: var(--surface); }
+.report-high { border-left-color: #a33a2b; }
+.report-medium { border-left-color: var(--amber); }
+.report-low { border-left-color: var(--green); }

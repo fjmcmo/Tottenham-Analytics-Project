@@ -99,12 +99,12 @@ const M = {
 
 const GROUPS = [
     { key: "GK", label: "Goalkeeper", broad: ["GK"], metrics: ["goalsPrevented", "savePct", "passPct", "longBallPct", "highClaims"] },
-    { key: "CB", label: "Centre-back", broad: ["DF"], metrics: ["aerialPct", "aerialsWon", "tacklesWon", "interceptions", "clearances", "passPct", "longBalls", "dribbledPast"] },
-    { key: "RB", label: "Right-back", broad: ["DF"], metrics: ["tacklesWon", "interceptions", "groundPct", "dribbledPast", "crosses", "keyPasses", "finalThird", "xa"] },
-    { key: "LB", label: "Left-back", broad: ["DF"], metrics: ["tacklesWon", "interceptions", "groundPct", "dribbledPast", "crosses", "keyPasses", "finalThird", "xa"] },
-    { key: "CM", label: "Central midfield", broad: ["MF"], metrics: ["passes", "passPct", "finalThird", "keyPasses", "tacklesWon", "interceptions", "recoveries", "dispossessed"] },
-    { key: "AM", label: "Attacking midfield", broad: ["MF", "FW"], metrics: ["npxg", "xa", "keyPasses", "dribbles", "finalThird", "shots"] },
-    { key: "W", label: "Wingers", broad: ["MF", "FW"], metrics: ["npxg", "xa", "keyPasses", "dribbles", "dribblePct", "crosses"] },
+    { key: "CB", label: "Centre-back", caveat: "Centre-backs are compared with all defenders, including fullbacks, so their aerial and clearance percentiles run high and their crossing-type numbers would run low (crossing is not scored here).", broad: ["DF"], metrics: ["aerialPct", "aerialsWon", "tacklesWon", "interceptions", "clearances", "passPct", "longBalls", "dribbledPast"] },
+    { key: "RB", label: "Right-back", caveat: "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low.", broad: ["DF"], metrics: ["tacklesWon", "interceptions", "groundPct", "dribbledPast", "crosses", "keyPasses", "finalThird", "xa"] },
+    { key: "LB", label: "Left-back", caveat: "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low.", broad: ["DF"], metrics: ["tacklesWon", "interceptions", "groundPct", "dribbledPast", "crosses", "keyPasses", "finalThird", "xa"] },
+    { key: "CM", label: "Central midfield", caveat: "Central midfielders are compared with all midfielders, including wingers listed as midfielders.", broad: ["MF"], metrics: ["passes", "passPct", "finalThird", "keyPasses", "tacklesWon", "interceptions", "recoveries", "dispossessed"] },
+    { key: "AM", label: "Attacking midfield", caveat: "Attacking midfielders are compared with all midfielders and forwards, because the league data has no separate No. 10 position.", broad: ["MF", "FW"], metrics: ["npxg", "xa", "keyPasses", "dribbles", "finalThird", "shots"] },
+    { key: "W", label: "Wingers", caveat: "Wingers are compared with all midfielders and forwards, because the league data has no separate winger position.", broad: ["MF", "FW"], metrics: ["npxg", "xa", "keyPasses", "dribbles", "dribblePct", "crosses"] },
     { key: "ST", label: "Striker", broad: ["FW"], metrics: ["npxg", "npGoals", "shots", "xa", "aerialsWon", "aerialPct", "keyPasses"] },
 ];
 
@@ -123,6 +123,93 @@ function percentile(values, value, lowerIsBetter) {
     const below = values.filter((v) => lowerIsBetter ? v > value : v < value).length;
     const equal = values.filter((v) => v === value).length;
     return Math.round(100 * (below + equal / 2) / values.length);
+}
+
+function ordinal(n) {
+    const tens = n % 100, ones = n % 10;
+    const suffix = tens >= 11 && tens <= 13 ? "th" : ones === 1 ? "st" : ones === 2 ? "nd" : ones === 3 ? "rd" : "th";
+    return `${n}${suffix}`;
+}
+
+const STRENGTH_FROM = 65;
+const WEAKNESS_BELOW = 35;
+const TREND_POINTS = 10; // change in season score that counts as a trend
+const REASONS = {
+    quality: "the first choice's output is below a typical player in his position",
+    depth: "the drop-off to the next option is large",
+    age: "the first choice is at the age where decline and succession become a concern",
+    minutes: "the first choice hasn't carried a full season's workload recently",
+};
+const listOf = (items) => items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
+// Lower-case only the first letter so labels like "xA / 90" keep their capitals.
+const lowerFirst = (text) => text.charAt(0).toLowerCase() + text.slice(1);
+const statList = (metrics) => listOf(metrics.map((m) => `${lowerFirst(m.label)} (${ordinal(m.percentile)})`));
+
+// Every sentence below is built from the numbers, so the report can't drift from the data.
+function writeReport(position, spursMinutesAvailable) {
+    const { first, bestBackup, flags, need, players } = position;
+    const reasons = flags.map((f) => REASONS[f.code]);
+    const verdict = need === "High" ? `Upgrade recommended: ${listOf(reasons)}.`
+        : need === "Medium" ? `Worth watching: ${listOf(reasons)}. One flag alone isn't enough to recommend a signing.`
+            : "No upgrade indicated. The first choice performs at or above the position's typical level, has a usable backup, and none of the rules triggered.";
+
+    const sections = [];
+    if (first) {
+        const ranked = first.metricSummary.filter((m) => m.percentile !== null).sort((a, b) => b.percentile - a.percentile);
+        const strengths = ranked.filter((m) => m.percentile >= STRENGTH_FROM).slice(0, 3);
+        const weaknesses = ranked.filter((m) => m.percentile < WEAKNESS_BELOW).reverse().slice(0, 3);
+        const order = ["2024/25", "2025/26", "2026/27"];
+        const bySeason = order.map((season) => {
+            const rows = first.seasons.filter((s) => s.season === season && s.score !== null);
+            const minutes = rows.reduce((t, s) => t + s.minutes, 0);
+            return minutes ? { season, minutes, score: Math.round(rows.reduce((t, s) => t + s.score * s.minutes, 0) / minutes), clubs: rows.map((s) => s.club).join(" / ") } : null;
+        }).filter(Boolean);
+        const solid = bySeason.filter((s) => s.minutes >= (s.season === "2026/27" ? 450 : 900));
+        let trend = "There isn't enough playing time across seasons to judge a trend.";
+        if (solid.length >= 2) {
+            const change = solid[solid.length - 1].score - solid[0].score;
+            trend = Math.abs(change) < TREND_POINTS ? `His level has been steady (${solid[0].score} in ${solid[0].season}, ${solid[solid.length - 1].score} in ${solid[solid.length - 1].season}).`
+                : change > 0 ? `He is improving: ${solid[0].score} in ${solid[0].season} to ${solid[solid.length - 1].score} in ${solid[solid.length - 1].season}.`
+                    : `His output has dropped: ${solid[0].score} in ${solid[0].season} to ${solid[solid.length - 1].score} in ${solid[solid.length - 1].season}.`;
+        }
+        const paragraphs = [
+            `${first.name}${first.age !== null ? ` (${first.age})` : ""} has played ${first.minutes2627.toLocaleString("en-GB")} of ${spursMinutesAvailable.toLocaleString("en-GB")} Premier League minutes this season (${first.share2627}%). Across ${first.evidenceMinutes.toLocaleString("en-GB")} minutes since 2024/25 he combines to the ${ordinal(first.combined ?? 0)} percentile for the position.`,
+            `Season by season: ${bySeason.map((s) => `${s.season} ${s.score} (${s.clubs}, ${s.minutes.toLocaleString("en-GB")} min)`).join("; ")}. ${trend}`,
+            strengths.length ? `Strongest areas: ${statList(strengths)}.` : `No stat stands out at the ${ordinal(STRENGTH_FROM)} percentile or above.`,
+            weaknesses.length ? `Weakest areas: ${statList(weaknesses)}.` : `No stat falls below the ${ordinal(WEAKNESS_BELOW)} percentile.`,
+        ];
+        if (first.news) paragraphs.push(`Current status: ${first.news}.`);
+        sections.push({ heading: `First choice: ${first.name}`, paragraphs });
+    }
+
+    const others = players.filter((p) => p !== first);
+    const depth = others.map((p) => {
+        const top = p.metricSummary.filter((m) => m.percentile !== null).sort((a, b) => b.percentile - a.percentile)[0];
+        const role = p.role === "cover" ? `cover, listed as ${p.primary}` : p.primary;
+        if (!p.evidenceMinutes) return `${p.name} (${role}): no top-five-league minutes in the data.`;
+        if (p.evidenceMinutes < POSITION_RULES.backupEvidenceMinutes) return `${p.name} (${role}): only ${p.evidenceMinutes} minutes of evidence, too few to judge.`;
+        return `${p.name} (${role}${p.age !== null ? `, ${p.age}` : ""}): ${ordinal(p.combined)} percentile over ${p.evidenceMinutes.toLocaleString("en-GB")} minutes${top ? `, highest stat ${lowerFirst(top.label)} (${ordinal(top.percentile)})` : ""}.${p.news ? ` ${p.news}.` : ""}`;
+    });
+    const gap = first && bestBackup && first.combined !== null ? first.combined - bestBackup.combined : null;
+    const depthSummary = !bestBackup ? "There is no backup with enough evidence to rely on."
+        : gap >= 0 ? `The best backup, ${bestBackup.name}, is ${gap} points below the first choice.`
+            : `The best backup, ${bestBackup.name}, actually scores ${-gap} points higher than the first choice${bestBackup.role === "cover" ? ", though he is listed at another position" : ""}.`;
+    sections.push({ heading: "Depth", paragraphs: [depthSummary], bullets: depth });
+
+    // Which stats the players listed at this position are weakest in, weighted by evidence.
+    const core = players.filter((p) => p.role === "primary" && p.evidenceMinutes > 0);
+    const groupStats = position.metrics.map((label, i) => {
+        const usable = core.filter((p) => p.metricSummary[i].percentile !== null);
+        const weight = usable.reduce((t, p) => t + p.evidenceMinutes, 0);
+        return { label, percentile: weight ? Math.round(usable.reduce((t, p) => t + p.metricSummary[i].percentile * p.evidenceMinutes, 0) / weight) : null };
+    }).filter((m) => m.percentile !== null).sort((a, b) => a.percentile - b.percentile);
+    const gaps = groupStats.slice(0, 3);
+    if (gaps.length) {
+        sections.push({ heading: need === "Low" ? "If you did recruit here" : "What a signing should bring", paragraphs: [
+            `Weighted across ${listOf(core.map((p) => p.name))}, the position group is weakest in ${statList(gaps)}. A signing who is strong in those areas would add the most.`,
+        ] });
+    }
+    return { verdict, sections, signingStats: gaps.map((m) => m.label), caveat: GROUPS.find((g) => g.key === position.key).caveat || null };
 }
 
 function build() {
@@ -206,7 +293,13 @@ function build() {
         const weighted = seasons.filter((s) => s.score !== null);
         const evidence = weighted.reduce((t, s) => t + s.minutes, 0);
         const combined = evidence ? Math.round(weighted.reduce((t, s) => t + s.score * s.minutes, 0) / evidence) : null;
-        return { seasons, combined, evidenceMinutes: evidence };
+        // Each stat combined across seasons the same way, so reports can name strengths and weaknesses.
+        const metricSummary = group.metrics.map((id, i) => {
+            const usable = seasons.filter((s) => s.metrics[i].percentile !== null);
+            const minutes = usable.reduce((t, s) => t + s.minutes, 0);
+            return { label: M[id].label, percentile: minutes ? Math.round(usable.reduce((t, s) => t + s.metrics[i].percentile * s.minutes, 0) / minutes) : null };
+        });
+        return { seasons, combined, evidenceMinutes: evidence, metricSummary };
     }
 
     const positions = GROUPS.map((group) => {
@@ -226,9 +319,9 @@ function build() {
         const bestBackup = backups.sort((a, b) => b.combined - a.combined)[0] || null;
         const flags = [];
         if (!first || first.combined === null) flags.push({ code: "quality", text: "No first-choice player with enough data to assess." });
-        else if (first.combined < POSITION_RULES.qualityBelow) flags.push({ code: "quality", text: `First choice ${first.name} combines to the ${first.combined}th percentile for the position (below ${POSITION_RULES.qualityBelow}).` });
+        else if (first.combined < POSITION_RULES.qualityBelow) flags.push({ code: "quality", text: `First choice ${first.name} combines to the ${ordinal(first.combined)} percentile for the position (below ${POSITION_RULES.qualityBelow}).` });
         if (!bestBackup) flags.push({ code: "depth", text: `No backup with at least ${POSITION_RULES.backupEvidenceMinutes} minutes of evidence.` });
-        else if (bestBackup.combined < POSITION_RULES.backupBelow) flags.push({ code: "depth", text: `Best backup ${bestBackup.name} combines to the ${bestBackup.combined}th percentile (below ${POSITION_RULES.backupBelow}).` });
+        else if (bestBackup.combined < POSITION_RULES.backupBelow) flags.push({ code: "depth", text: `Best backup ${bestBackup.name} combines to the ${ordinal(bestBackup.combined)} percentile (below ${POSITION_RULES.backupBelow}).` });
         if (first && first.age !== null && first.age >= POSITION_RULES.ageFrom) flags.push({ code: "age", text: `First choice ${first.name} is ${first.age}.` });
         // Add up every club spell in 2025/26 (e.g. a January move) before judging minutes.
         const lastFull = first ? first.seasons.filter((s) => s.season === "2025/26") : [];
@@ -238,10 +331,15 @@ function build() {
                 ? `First choice ${first.name} played ${lastShare}% of league minutes in 2025/26 (injury and selection both count).`
                 : `First choice ${first.name} has no 2025/26 top-five-league minutes in the data.` });
         }
-        return { key: group.key, label: group.label, metrics: group.metrics.map((id) => M[id].label), firstChoice: first ? first.name : null, firstScore: first ? first.combined : null, backup: bestBackup ? bestBackup.name : null, backupScore: bestBackup ? bestBackup.combined : null, flags, players: evaluated };
+        return { key: group.key, label: group.label, metrics: group.metrics.map((id) => M[id].label), firstChoice: first ? first.name : null, firstScore: first ? first.combined : null, backup: bestBackup ? bestBackup.name : null, backupScore: bestBackup ? bestBackup.combined : null, flags, players: evaluated, first, bestBackup };
     });
     const ranked = [...positions].sort((a, b) => b.flags.length - a.flags.length || (a.firstScore ?? -1) - (b.firstScore ?? -1));
-    ranked.forEach((p, i) => { p.rank = i + 1; p.need = p.flags.length >= 2 ? "High" : p.flags.length === 1 ? "Medium" : "Low"; });
+    ranked.forEach((p, i) => {
+        p.rank = i + 1;
+        p.need = p.flags.length >= 2 ? "High" : p.flags.length === 1 ? "Medium" : "Low";
+        p.report = writeReport(p, spursMinutesAvailable);
+        delete p.first; delete p.bestBackup;
+    });
 
     return {
         generatedAt: new Date().toISOString().slice(0, 10),
