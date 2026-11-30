@@ -9,7 +9,7 @@ class SitePageTests(unittest.TestCase):
         self.client = web.app.test_client()
 
     def test_every_public_page_loads_with_one_shared_nav(self):
-        for path in ["/", "/squad", "/discovery", "/investigations", "/cases", "/recruitment-history", "/demo", "/about"]:
+        for path in ["/", "/squad", "/discovery", "/investigations", "/cases", "/identity", "/demo", "/about"]:
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
@@ -62,6 +62,19 @@ class SitePageTests(unittest.TestCase):
         self.assertGreater(squad.index('id="my-take"'), squad.index('id="method"'))
         for text in [take["summary"], *take["positions"].values()]:
             self.assertEqual(squad.count(text), 1)
+
+    def test_identity_page_shows_playing_style_roles_and_recruitment(self):
+        page = self.client.get("/identity").get_data(as_text=True)
+        self.assertIn("How De Zerbi likes to play", page)
+        self.assertIn("Build from the goalkeeper", page)
+        for role in ["Goalkeeper", "Centre-back", "Full-back / wing-back", "Striker"]:
+            self.assertIn(f"<h3>{role}</h3>", page)
+        self.assertIn(href=/discovery?need=ST, page)
+        self.assertIn("Who Spurs sign", page)
+        self.assertIn(id=identity-records, page)  # the recruitment sample still renders here
+        old = self.client.get("/recruitment-history")
+        self.assertEqual(old.status_code, 301)
+        self.assertEqual(old.headers["Location"], "/identity")
 
     def test_squad_review_lists_every_position(self):
         page = self.client.get("/squad").get_data(as_text=True)

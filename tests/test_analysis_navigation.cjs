@@ -10,7 +10,7 @@ const publicDir = path.join(__dirname, "..", "public");
 const templateDir = path.join(__dirname, "..", "app", "templates");
 
 test("tool pages share the base layout instead of copying their own header", () => {
-    for (const file of ["discovery.html", "investigations.html", "cases.html", "recruitment_history.html", "demo.html"]) {
+    for (const file of ["discovery.html", "investigations.html", "cases.html", "identity.html", "demo.html"]) {
         const html = fs.readFileSync(path.join(templateDir, file), "utf8");
         assert.match(html, /^\{% extends "base\.html" %\}/, file);
         assert.doesNotMatch(html, /site-header|analysis-nav/, file);
@@ -21,7 +21,7 @@ test("tool pages share the base layout instead of copying their own header", () 
 });
 
 test("sample labels stay visible on pages with partial or fictional data", () => {
-    const identity = fs.readFileSync(path.join(templateDir, "recruitment_history.html"), "utf8");
+    const identity = fs.readFileSync(path.join(templateDir, "identity.html"), "utf8");
     assert.match(identity, /Five selected signings.*not a full transfer history/);
     const demo = fs.readFileSync(path.join(templateDir, "demo.html"), "utf8");
     assert.match(demo, /all players, clubs and numbers are fictional/);

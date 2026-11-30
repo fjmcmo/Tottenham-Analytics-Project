@@ -1,0 +1,74 @@
+{
+ "source": {
+  "label": "Coaches' Voice: Roberto De Zerbi tactics",
+  "url": "https://learning.coachesvoice.com/cv/roberto-de-zerbi-brighton-shakhtar-sassuolo-tactics/"
+ },
+ "principles": [
+  {"title": "Build from the goalkeeper", "text": "Short, goalkeeper-led build-up that deliberately invites the opponent to press, so space opens further up the pitch."},
+  {"title": "A deep double pivot", "text": "Two midfielders sit deep beside the centre-backs to give safe passing options and pull the press forward."},
+  {"title": "Always a way around the press", "text": "If the opponent commits too many players, the team goes past them with a longer pass instead of forcing it short."},
+  {"title": "High and wide attackers", "text": "Wingers hold the width and stay high to pin the opposing full-backs and stretch the defence."},
+  {"title": "Rotations between the 9 and the 10", "text": "The striker drops to link play while the 10 runs beyond, so centre-backs can't simply follow one man."},
+  {"title": "Full-backs that overlap and underlap", "text": "Full-backs run outside or inside the winger depending on the space, rather than always doing the same thing."},
+  {"title": "Win it back centrally, fast", "text": "Aggressive counter-pressing in central areas straight after losing the ball."}
+ ],
+ "caveat": "These principles are drawn from De Zerbi's previous teams and vary by opponent. They are not fixed positions or a verified description of every Spurs match.",
+ "roles": [
+  {
+   "key": "GK", "squad": "GK", "label": "Goalkeeper",
+   "jobs": ["Act as an extra player in build-up and a safe return pass.", "Invite pressure when a short option is on, and go long when the press commits.", "Sweep behind a high defensive line."],
+   "qualities": "Calm first touch, accurate short passing to both sides, a purposeful long ball, reliable shot-stopping and decisive sweeping.",
+   "measurable": "Pass and long-ball accuracy, saves and goals prevented, sweeper actions, high claims.",
+   "needsVideo": "Decision-making under pressure, starting position, communication."
+  },
+  {
+   "key": "CB", "squad": "CB", "label": "Centre-back",
+   "jobs": ["Receive and progress the ball while the opponent presses high.", "Hold a high line and defend the space behind.", "Cover when a full-back pushes on."],
+   "qualities": "Scanning and body shape before receiving, short passing under pressure, a pass that breaks the first press, recovery pace and 1v1 defending.",
+   "measurable": "Pass accuracy, long balls, final-third passes, tackles, interceptions, clearances, aerial duels.",
+   "needsVideo": "Press resistance, line management, recovery speed."
+  },
+  {
+   "key": "FB", "squad": "LB", "alsoSquad": "RB", "label": "Full-back / wing-back",
+   "jobs": ["Give width or move inside depending on the attack's spacing.", "Overlap or underlap the winger, then recover quickly if the ball is lost.", "Press the opposing wide player without leaving space behind."],
+   "qualities": "Combination passing, progressive passing or carrying, crossing and cut-backs, 1v1 defending and repeat high-intensity running.",
+   "measurable": "Crosses, chances created, xA, final-third passes, tackles won, ground duels, times dribbled past.",
+   "needsVideo": "Overlap and underlap timing, progressive carries, recovery runs."
+  },
+  {
+   "key": "DM", "squad": "CM", "label": "Defensive midfielder / No. 6",
+   "jobs": ["Offer a deep option beside the other pivot in build-up.", "Draw or escape the press and connect to the next line.", "Protect the centre and counter-press after a turnover."],
+   "qualities": "Press-resistant receiving, scanning, short combinations, progressive passing, interception timing and positional discipline.",
+   "measurable": "Passes and pass accuracy, final-third passes, interceptions, recoveries, tackles, ground duels, dispossessions.",
+   "needsVideo": "Receiving under pressure, line-breaking passes, rest-defence positioning."
+  },
+  {
+   "key": "CM", "squad": "CM", "label": "Central midfielder / No. 8",
+   "jobs": ["Support the pivot in build-up, then push on to link with the 10, striker and wingers.", "Arrive in the box when another attacker drops off.", "Counter-press and cover the pivot or full-back."],
+   "qualities": "Receiving on the half-turn, combination passing, progressive passes or carries, and the engine to contribute at both ends.",
+   "measurable": "Final-third passes, chances created, xA, dribbles, tackles, interceptions, recoveries.",
+   "needsVideo": "Progressive carries, late box arrivals, repeat running."
+  },
+  {
+   "key": "AM", "squad": "AM", "label": "Attacking midfielder / No. 10",
+   "jobs": ["Find pockets between the opposition midfield and defence.", "Rotate with the striker and create or finish in the box.", "Screen the opposing pivot when pressing."],
+   "qualities": "Scanning, close control, quick combinations and a final pass or carry that creates an advantage.",
+   "measurable": "Chances created, xA, non-penalty xG, shots, dribbles, final-third passes.",
+   "needsVideo": "Receiving between the lines, pressing angles."
+  },
+  {
+   "key": "W", "squad": "W", "label": "Winger / inside forward",
+   "jobs": ["Hold the width to pin the full-back, then attack the inside channel.", "Beat a man outside or come inside to combine and shoot.", "Press inward and counter-press after losing the ball."],
+   "qualities": "1v1 ability, ball carrying, tight combinations, end product, acceleration and repeat sprints.",
+   "measurable": "Dribbles and success rate, non-penalty xG, xA, chances created, crosses.",
+   "needsVideo": "Choosing between the outside and inside route, pressing work, off-ball runs."
+  },
+  {
+   "key": "ST", "squad": "ST", "label": "Striker",
+   "jobs": ["Pin the centre-backs to make room for the 10 and the wingers.", "Drop to link play, then spin in behind.", "Lead the press and react first to turnovers."],
+   "qualities": "Hold-up play with his back to goal, secure lay-offs, varied movement, strength, and stamina for pressing.",
+   "measurable": "Non-penalty xG and goals, shots, xA, chances created, aerial duels, dispossessions.",
+   "needsVideo": "Link-up quality, runs in behind, pressing triggers."
+  }
+ ]
+}

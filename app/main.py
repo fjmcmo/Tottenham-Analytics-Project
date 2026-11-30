@@ -40,7 +40,7 @@ def navigation():
         ("discovery", "Player discovery"),
         ("investigations", "Shortlist"),
         ("cases", "Research cases"),
-        ("recruitment_history", "Recruitment history"),
+        ("identity", "Tottenham identity"),
         ("about", "About"),
     ]
     return {"nav_links": links, "local_data": is_local_scouting_enabled()}
@@ -71,9 +71,14 @@ def cases():
     return render_template("cases.html")
 
 
-@app.route("/recruitment-history")
-def recruitment_history():
-    return render_template("recruitment_history.html")
+# How De Zerbi likes to play, written by hand from the project's research notes.
+PLAYING_STYLE_PATH = Path(__file__).resolve().parent / "data" / "playing_style.json"
+
+
+@app.route("/identity")
+def identity():
+    style = json.loads(PLAYING_STYLE_PATH.read_text(encoding="utf-8"))
+    return render_template("identity.html", style=style)
 
 
 @app.route("/demo")
@@ -91,14 +96,16 @@ OLD_PAGE_ADDRESSES = {
     "/scouting-data.html": "discovery",
     "/player-investigation.html": "investigations",
     "/recruitment-intelligence.html": "cases",
-    "/recruitment-identity.html": "recruitment_history",
+    "/recruitment-identity.html": "identity",
+    "/recruitment-history": "identity",
     "/recruitment.html": "demo",
     "/tottenham-analysis.html": "home",
 }
 for old_path, endpoint in OLD_PAGE_ADDRESSES.items():
     app.add_url_rule(
         old_path,
-        endpoint=f"old_{endpoint}",
+        # Named after the old path, since two old addresses can lead to the same page.
+        endpoint=f"old:{old_path}",
         # Default argument pins this loop's endpoint; the query string carries handoff IDs.
         view_func=lambda endpoint=endpoint: redirect(
             url_for(endpoint) + (f"?{request.query_string.decode()}" if request.query_string else ""),

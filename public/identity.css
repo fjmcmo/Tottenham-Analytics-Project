@@ -1,0 +1,24 @@
+/* Tottenham identity page: playing style and position roles */
+.identity-jump { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1rem; font-weight: 600; }
+.identity-jump a { color: var(--text); }
+
+.principle-grid {
+    list-style: none; margin: 1rem 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem;
+}
+.principle-card { padding: 1rem 1.1rem; border: 1px solid var(--line); background: var(--surface-raised); }
+.principle-card h3 { margin: 0.5rem 0 0.3rem; font-size: 1.05rem; }
+.principle-card p { margin: 0; color: var(--muted); line-height: 1.5; }
+.principle-number {
+    display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem;
+    background: var(--text); color: #fff; font-weight: 800; font-size: 0.85rem;
+}
+
+.role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.role-card { padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-top: 4px solid var(--text); }
+.role-card h3 { margin: 0 0 0.5rem; }
+.role-card ul { margin: 0 0 0.7rem; padding-left: 1.1rem; }
+.role-card li, .role-card p { line-height: 1.5; }
+.role-card p { margin: 0.4rem 0; }
+.role-measure { font-size: 0.9rem; color: var(--muted); }
+.role-links { margin-top: 0.8rem !important; font-size: 0.9rem; font-weight: 600; }

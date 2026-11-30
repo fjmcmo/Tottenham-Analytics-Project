@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}Recruitment Identity | Tottenham Analytics{% endblock %}
+{% block title %}Tottenham identity | Tottenham Analytics{% endblock %}
 {% block csp %}default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'{% endblock %}
 {% block styles %}
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/design-system.css">
     <link rel="stylesheet" href="/recruitment-identity.css">
+    <link rel="stylesheet" href="/identity.css">
 {% endblock %}
 {% block head %}
     <script src="/recruitment-identity-core.js" defer></script>
@@ -15,9 +16,48 @@
 {% block content %}
     <main class="page-shell identity-page">
         <section class="page-heading">
-            <p class="eyebrow">Tottenham Analysis / historical research</p>
-            <h1>Tottenham Recruitment Identity</h1>
-            <p class="hero-copy">An evidence-led starting point for investigating the club’s signings.</p>
+            <p class="eyebrow">Tottenham identity</p>
+            <h1>How Spurs want to play, and who they sign</h1>
+            <p class="hero-copy">Roberto De Zerbi's game model, what it asks of every position, and what the club's recent signings look like.</p>
+            <nav class="identity-jump" aria-label="On this page"><a href="#style">How De Zerbi plays</a><a href="#roles">What each position does</a><a href="#recruitment">Who Spurs sign</a></nav>
+        </section>
+
+        <section class="identity-section" id="style" aria-labelledby="style-heading">
+            <p class="eyebrow">01 / Playing style</p>
+            <h2 id="style-heading">How De Zerbi likes to play</h2>
+            <ol class="principle-grid">
+                {% for principle in style.principles %}
+                <li class="principle-card"><span class="principle-number">{{ loop.index }}</span><h3>{{ principle.title }}</h3><p>{{ principle.text }}</p></li>
+                {% endfor %}
+            </ol>
+            <p class="identity-caption">{{ style.caveat }} Source: <a href="{{ style.source.url }}">{{ style.source.label }}</a>.</p>
+        </section>
+
+        <section class="identity-section" id="roles" aria-labelledby="roles-heading">
+            <p class="eyebrow">02 / The positions</p>
+            <h2 id="roles-heading">What each position has to do</h2>
+            <p>The same player can do different jobs in different phases, so these describe demands to look for, not fixed positions. For each one: what statistics can show, and what you need video for.</p>
+            <div class="role-grid">
+                {% for role in style.roles %}
+                <article class="role-card" id="role-{{ role.key }}">
+                    <h3>{{ role.label }}</h3>
+                    <ul>{% for job in role.jobs %}<li>{{ job }}</li>{% endfor %}</ul>
+                    <p><strong>Key qualities:</strong> {{ role.qualities }}</p>
+                    <p class="role-measure"><strong>Stats can show:</strong> {{ role.measurable }}</p>
+                    <p class="role-measure"><strong>Needs video:</strong> {{ role.needsVideo }}</p>
+                    <p class="role-links">
+                        {% if role.alsoSquad %}Spurs in the squad review: <a href="{{ url_for('squad') }}#pos-{{ role.squad }}">left</a>, <a href="{{ url_for('squad') }}#pos-{{ role.alsoSquad }}">right</a>{% else %}<a href="{{ url_for('squad') }}#pos-{{ role.squad }}">Spurs in the squad review</a>{% endif %}
+                        · <a href="{{ url_for('discovery', need=role.squad) }}">Find players</a>
+                    </p>
+                </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="identity-section" id="recruitment" aria-labelledby="recruitment-heading">
+            <p class="eyebrow">03 / Recruitment history</p>
+            <h2 id="recruitment-heading">Who Spurs sign</h2>
+            <p>A small, source-checked sample of recent signings: their age, previous league and experience when they joined.</p>
         </section>
         <section class="context-note" aria-label="Sample context">
             <p>Five selected signings from 2023–2024; not a full transfer history.</p>
@@ -26,7 +66,7 @@
         <p id="identity-error" class="identity-error" role="alert" hidden></p>
         <div id="identity-content" hidden>
             <section aria-labelledby="sample-heading">
-                <div class="identity-heading"><div><p class="eyebrow">01 / The selected sample</p><h2 id="sample-heading">Demographics and experience</h2></div><p id="identity-summary"></p></div>
+                <div class="identity-heading"><div><p class="eyebrow">Recruitment · the sample</p><h2 id="sample-heading">Demographics and experience</h2></div><p id="identity-summary"></p></div>
                 <p>Age is calculated from date of birth and the club’s recorded join date. Previous league means the previous club’s league in its last completed season before signing; this is not the same as prior Premier League experience.</p>
                 <div class="identity-charts">
                     <section><h3>Age at signing</h3><div id="age-chart"></div></section>
@@ -37,12 +77,12 @@
                 </div>
             </section>
             <section class="identity-section" aria-labelledby="records-heading">
-                <p class="eyebrow">02 / Check the evidence</p><h2 id="records-heading">Selected signings</h2>
+                <p class="eyebrow">Recruitment · the evidence</p><h2 id="records-heading">Selected signings</h2>
                 <p>Club profile links support dates of birth, join dates and nationality. Signing announcements support the previous club and context. Eligibility was checked individually; this is not a census.</p>
                 <div class="identity-table-wrap"><table><thead><tr><th>Player</th><th>Joined</th><th>Age</th><th>Previous club</th><th>Previous league / season</th><th>Sources</th></tr></thead><tbody id="identity-records"></tbody></table></div>
             </section>
             <section class="identity-section" aria-labelledby="limits-heading">
-                <p class="eyebrow">03 / Evidence gaps</p><h2 id="limits-heading">What this sample cannot tell us</h2>
+                <p class="eyebrow">Recruitment · evidence gaps</p><h2 id="limits-heading">What this sample cannot tell us</h2>
                 <ul>
                     <li><strong>Fees and spending:</strong> no fees have been verified for this sample. Average, median, highest fees, spending by season or position, fee distribution, sales and net spending are unavailable—not zero. Reported fees, confirmed fees and add-ons must remain distinct.</li>
                     <li><strong>Transaction types:</strong> these five records are selected permanent signings. The sample does not cover loans, loan-to-buy agreements, free transfers or sales, so their frequencies cannot be measured.</li>
@@ -51,7 +91,7 @@
                 </ul>
             </section>
             <section class="identity-section" aria-labelledby="discovery-heading">
-                <p class="eyebrow">04 / Research, not a rule</p><h2 id="discovery-heading">Use this in Player Discovery</h2>
+                <p class="eyebrow">Recruitment · research, not a rule</p><h2 id="discovery-heading">Use this in Player Discovery</h2>
                 <p>Investigate age, prior league experience and underlying performance as separate questions. This sample does not justify a default age or domestic-experience requirement. Discovery’s available age field is season-relative and is not a verified age at signing; inspect and verify records before making decisions.</p>
                 <a class="button button-secondary" href="{{ url_for('discovery') }}">Open Player Discovery</a>
                 <p class="identity-caption">This link does not change your saved search, filters or roles.</p>

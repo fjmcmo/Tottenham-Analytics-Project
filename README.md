@@ -8,7 +8,7 @@ An independent recruitment-research workspace for Tottenham Hotspur. Describe th
 - **Player discovery**: pick a position and role, then adjust percentile sliders or exact cutoffs for the stats that matter for that role.
 - **Investigations**: open a player's full source record and write your own observations.
 - **Research cases**: turn a squad need into a case with a question, a saved search and a shortlist.
-- **Recruitment history**: a small, source-linked sample of past Spurs signings.
+- **Tottenham identity**: how De Zerbi likes to play, what each position has to do in his system, and a source-linked sample of recent Spurs signings.
 
 ## Update the 2026/27 data
 
