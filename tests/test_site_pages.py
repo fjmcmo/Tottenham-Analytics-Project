@@ -9,13 +9,12 @@ class SitePageTests(unittest.TestCase):
         self.client = web.app.test_client()
 
     def test_every_public_page_loads_with_one_shared_nav(self):
-        for path in ["/", "/squad", "/discovery", "/investigations", "/cases", "/identity", "/demo", "/about"]:
+        for path in ["/", "/squad", "/discovery", "/investigations", "/cases", "/identity", "/about"]:
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
                 self.assertEqual(response.data.count(b'class="site-nav"'), 1)
-                if path != "/demo":  # the demo is linked from the home page, not the nav
-                    self.assertIn(b'aria-current="page"', response.data)
+                self.assertIn(b'aria-current="page"', response.data)
 
     def test_old_static_addresses_redirect_and_keep_handoff_ids(self):
         response = self.client.get("/recruitment-intelligence.html?investigation=abc")
@@ -23,6 +22,7 @@ class SitePageTests(unittest.TestCase):
         self.assertEqual(response.headers["Location"], "/cases?investigation=abc")
         self.assertEqual(self.client.get("/scouting-data.html").headers["Location"], "/discovery")
         self.assertEqual(self.client.get("/tottenham-analysis.html").headers["Location"], "/")
+        self.assertEqual(self.client.get("/demo").headers["Location"], "/discovery")  # demo removed
 
     def test_bundled_player_data_is_served(self):
         response = self.client.get("/data/player_seasons.csv")

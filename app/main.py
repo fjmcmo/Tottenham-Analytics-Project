@@ -98,11 +98,6 @@ def identity():
     return render_template("identity.html", style=style)
 
 
-@app.route("/demo")
-def demo():
-    return render_template("demo.html")
-
-
 @app.route("/about")
 def about():
     return render_template("about.html")
@@ -115,7 +110,8 @@ OLD_PAGE_ADDRESSES = {
     "/recruitment-intelligence.html": "cases",
     "/recruitment-identity.html": "identity",
     "/recruitment-history": "identity",
-    "/recruitment.html": "demo",
+    "/recruitment.html": "discovery",  # the old fictional demo
+    "/demo": "discovery",
     "/tottenham-analysis.html": "home",
 }
 for old_path, endpoint in OLD_PAGE_ADDRESSES.items():
