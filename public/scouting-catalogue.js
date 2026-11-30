@@ -236,6 +236,22 @@
         return fieldGroup.get(entry.field) || catalogueGroups[entry.category] || "Other / unclassified";
     }
 
+    // Built-in roles compare per-90 rates, not season totals: a total rewards players who
+    // simply played more minutes. Percentages (already rates) keep their original field.
+    const PER_90 = {
+        fb_gls: "goals", fb_ast: "assists", fb_sh: "shots", fb_sot: "merged-shots-on-target",
+        us_xg: "xg", us_np_xg: "merged-npxg", us_xa: "xa", ss_assists: "assists",
+        ss_accurateCrosses: "merged-crosses", ss_accurateFinalThirdPasses: "merged-final-third",
+        ss_accurateLongBalls: "merged-long-balls", ss_accuratePasses: "merged-passes", ss_aerialDuelsWon: "merged-aerials-won",
+        ss_ballRecovery: "merged-recoveries", ss_bigChancesCreated: "merged-big-chances-created", ss_cleanSheet: "merged-clean-sheets",
+        ss_clearances: "merged-clearances", ss_goalsPrevented: "merged-goals-prevented", ss_groundDuelsWon: "merged-ground-duels-won",
+        ss_highClaims: "merged-high-claims", ss_interceptions: "merged-interceptions", ss_keyPasses: "merged-key-passes",
+        ss_possessionWonAttThird: "merged-possession-won-final-third", ss_runsOut: "merged-sweeper-actions", ss_saves: "merged-saves",
+        ss_successfulDribbles: "merged-dribbles", ss_successfulRunsOut: "merged-successful-sweeps", ss_tackles: "merged-tackles",
+        ss_totalDuelsWon: "merged-duels-won", ss_totalPasses: "merged-total-passes",
+    };
+    const roleMetricId = (field) => PER_90[field] ? `advanced:${PER_90[field]}` : `${datasetId}:${field}`;
+
     const roles = [
         { id: "goalkeeper", label: "Goalkeeper", position: "GK", fields: ["ss_saves", "ss_goalsPrevented", "ss_highClaims", "ss_runsOut", "ss_accuratePasses", "ss_accurateLongBalls"] },
         { id: "centre-back", label: "Centre-back", position: "DF", fields: ["ss_accuratePasses", "ss_accurateFinalThirdPasses", "ss_accurateLongBalls", "ss_interceptions", "ss_aerialDuelsWon"] },
@@ -247,7 +263,7 @@
         { id: "striker", label: "Striker", position: "FW", fields: ["fb_gls", "fb_sh", "us_np_xg", "ss_aerialDuelsWon", "ss_accuratePasses"] },
     ].map(({ fields: roleFields, ...role }) => ({
         ...role,
-        metrics: roleFields.map((field) => `${datasetId}:${field}`),
+        metrics: roleFields.map(roleMetricId),
     }));
 
     const discoveryRoles = roles.concat([
@@ -284,7 +300,7 @@
         ["advanced-forward", "Advanced Forward", "FW", ["fb_gls", "fb_sh", "us_np_xg"]],
         ["complete-forward", "Complete Forward", "FW", ["fb_gls", "fb_ast", "ss_aerialDuelsWon", "ss_keyPasses"]],
     ].map(([id, label, position, roleFields]) => ({
-        id, label, position, metrics: roleFields.map((field) => `${datasetId}:${field}`),
+        id, label, position, metrics: roleFields.map(roleMetricId),
     })));
     discoveryRoles.push({
         id: "tottenham-complete-striker",

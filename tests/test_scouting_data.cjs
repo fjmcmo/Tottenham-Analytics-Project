@@ -379,7 +379,14 @@ test("role templates reference only existing candidate metrics and retain broad 
     for (const role of catalogue.roles) {
         assert.ok(role.metrics.length > 0);
         assert.equal(new Set(role.metrics).size, role.metrics.length);
-        for (const id of role.metrics) assert.equal(byId.get(id)?.classification, "performance-candidate");
+        for (const id of role.metrics) {
+            // Either a per-90 rate, or a raw field that is already a rate (a percentage).
+            if (id.startsWith("advanced:")) assert.ok(catalogue.metric(id), id);
+            else {
+                assert.equal(byId.get(id)?.classification, "performance-candidate", id);
+                assert.match(id, /Percentage$/, `${id} is a season total; roles should use per-90 rates`);
+            }
+        }
     }
 });
 

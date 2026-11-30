@@ -316,6 +316,27 @@
         "merged-recoveries": mergedRate("Ball recoveries / 90", "ss_ballRecovery", "ss_minutesPlayed"),
         "merged-dribbles": mergedRate("Successful dribbles / 90", "ss_successfulDribbles", "ss_minutesPlayed"),
         "merged-high-claims": mergedRate("High claims / 90", "ss_highClaims", "ss_minutesPlayed"),
+        "merged-tackles": mergedRate("Tackles / 90", "ss_tackles", "ss_minutesPlayed"),
+        "merged-saves": mergedRate("Saves / 90", "ss_saves", "ss_minutesPlayed"),
+        "merged-sweeper-actions": mergedRate("Sweeper actions / 90", "ss_runsOut", "ss_minutesPlayed"),
+        "merged-successful-sweeps": mergedRate("Successful sweeper actions / 90", "ss_successfulRunsOut", "ss_minutesPlayed"),
+        "merged-clean-sheets": mergedRate("Clean sheets / 90", "ss_cleanSheet", "ss_minutesPlayed"),
+        "merged-total-passes": mergedRate("Passes attempted / 90", "ss_totalPasses", "ss_minutesPlayed"),
+        "merged-ground-duels-won": mergedRate("Ground duels won / 90", "ss_groundDuelsWon", "ss_minutesPlayed"),
+        "merged-duels-won": mergedRate("Duels won / 90", "ss_totalDuelsWon", "ss_minutesPlayed"),
+        "merged-big-chances-created": mergedRate("Big chances created / 90", "ss_bigChancesCreated", "ss_minutesPlayed"),
+        "merged-possession-won-final-third": mergedRate("Possession won in final third / 90", "ss_possessionWonAttThird", "ss_minutesPlayed"),
+        "merged-shots-on-target": mergedRate("Shots on target / 90", "fb_sot", "playing_time_min"),
+        // Saves as a share of shots on target faced (saves + goals conceded).
+        "merged-save-pct": {
+            label: "Save %",
+            definition: "Saves divided by saves plus goals conceded; single-club merged records only.",
+            get: (row) => {
+                const saves = rawNumber(row.raw.ss_saves), conceded = rawNumber(row.raw.ss_goalsConceded);
+                return saves === null || conceded === null || saves + conceded === 0 ? null : 100 * saves / (saves + conceded);
+            },
+            minimumMinutes: (row) => rawNumber(row.raw.ss_minutesPlayed),
+        },
         // Goals prevented can be negative (a keeper conceding more than expected), so it isn't rejected like counts are.
         "merged-goals-prevented": {
             ...mergedRate("Goals prevented / 90", "ss_goalsPrevented", "ss_minutesPlayed"),

@@ -1142,10 +1142,10 @@ test("position filters role choices, loads distinct templates and persists custo
     assert.ok(!page.element("data-role").options.some((entry) => entry.value === "stopper"));
     page.element("data-role").value = "poacher";
     await page.element("data-role").trigger("change");
-    assert.ok(page.run('metricSelections.some(x => x.id.endsWith(":fb_gls"))'));
+    assert.ok(page.run('metricSelections.some(x => x.id === "advanced:goals")'), "poacher uses goals per 90, not total goals");
     page.element("data-role").value = "false-nine";
     await page.element("data-role").trigger("change");
-    assert.ok(page.run('metricSelections.some(x => x.id.endsWith(":fb_ast"))'));
+    assert.ok(page.run('metricSelections.some(x => x.id === "advanced:assists")'), "false nine uses assists per 90");
     page.run('metricSelections[0].threshold = "7"; renderResults()');
     page.element("data-role-name").value = "My forward";
     await page.element("data-role-create").trigger("click");
