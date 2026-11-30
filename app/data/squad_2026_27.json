@@ -45,6 +45,8 @@
     "Save %",
     "Pass accuracy %",
     "Long-ball accuracy %",
+    "Accurate passes / 90",
+    "Accurate long balls / 90",
     "High claims / 90"
    ],
    "metricKeys": [
@@ -52,18 +54,20 @@
     "savePct",
     "passPct",
     "longBallPct",
+    "passes",
+    "longBalls",
     "highClaims"
    ],
    "firstChoice": "Antonín Kinský",
-   "firstScore": 47,
+   "firstScore": 45,
    "backup": "Martin Dúbravka",
-   "backupScore": 43,
-   "bestRated": "Antonín Kinský",
-   "bestRatedScore": 47,
+   "backupScore": 46,
+   "bestRated": "Martin Dúbravka",
+   "bestRatedScore": 46,
    "flags": [
     {
      "code": "quality",
-     "text": "Most-used player Antonín Kinský combines to the 47th percentile for the position (below 50)."
+     "text": "Most-used player Antonín Kinský combines to the 45th percentile for the position (below 50)."
     },
     {
      "code": "minutes",
@@ -87,7 +91,7 @@
        "league": "Premier League",
        "minutes": 1080,
        "share": 100,
-       "score": 50,
+       "score": 46,
        "poolSize": 21,
        "metrics": [
         {
@@ -115,6 +119,18 @@
          "lowerIsBetter": false
         },
         {
+         "label": "Accurate passes / 90",
+         "value": 22.92,
+         "percentile": 64,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 4.17,
+         "percentile": 17,
+         "lowerIsBetter": false
+        },
+        {
          "label": "High claims / 90",
          "value": 0.75,
          "percentile": 60,
@@ -128,7 +144,7 @@
        "league": "Premier League",
        "minutes": 540,
        "share": 16,
-       "score": 59,
+       "score": 54,
        "poolSize": 26,
        "metrics": [
         {
@@ -156,6 +172,18 @@
          "lowerIsBetter": false
         },
         {
+         "label": "Accurate passes / 90",
+         "value": 21.67,
+         "percentile": 52,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 4.33,
+         "percentile": 28,
+         "lowerIsBetter": false
+        },
+        {
          "label": "High claims / 90",
          "value": 1.67,
          "percentile": 96,
@@ -169,7 +197,7 @@
        "league": "Premier League",
        "minutes": 630,
        "share": 18,
-       "score": 31,
+       "score": 37,
        "poolSize": 24,
        "metrics": [
         {
@@ -197,6 +225,18 @@
          "lowerIsBetter": false
         },
         {
+         "label": "Accurate passes / 90",
+         "value": 19.57,
+         "percentile": 42,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 5.86,
+         "percentile": 63,
+         "lowerIsBetter": false
+        },
+        {
          "label": "High claims / 90",
          "value": 0.43,
          "percentile": 8,
@@ -205,7 +245,7 @@
        ]
       }
      ],
-     "combined": 47,
+     "combined": 45,
      "evidenceMinutes": 2250,
      "metricSummary": [
       {
@@ -225,85 +265,16 @@
        "percentile": 53
       },
       {
+       "label": "Accurate passes / 90",
+       "percentile": 55
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 33
+      },
+      {
        "label": "High claims / 90",
        "percentile": 54
-      }
-     ]
-    },
-    {
-     "name": "Brandon Austin",
-     "primary": "Keeper",
-     "role": "primary",
-     "age": 27,
-     "status": "a",
-     "news": "",
-     "minutes2627": 0,
-     "share2627": 0,
-     "seasons": [
-      {
-       "season": "2024/25",
-       "club": "Tottenham",
-       "league": "Premier League",
-       "minutes": 90,
-       "share": 3,
-       "score": 56,
-       "poolSize": 26,
-       "metrics": [
-        {
-         "label": "Goals prevented / 90",
-         "value": 0.2,
-         "percentile": 100,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Save %",
-         "value": 50,
-         "percentile": 0,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Pass accuracy %",
-         "value": 66.67,
-         "percentile": 48,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Long-ball accuracy %",
-         "value": 30.77,
-         "percentile": 32,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "High claims / 90",
-         "value": 4,
-         "percentile": 100,
-         "lowerIsBetter": false
-        }
-       ]
-      }
-     ],
-     "combined": 56,
-     "evidenceMinutes": 90,
-     "metricSummary": [
-      {
-       "label": "Goals prevented / 90",
-       "percentile": 100
-      },
-      {
-       "label": "Save %",
-       "percentile": 0
-      },
-      {
-       "label": "Pass accuracy %",
-       "percentile": 48
-      },
-      {
-       "label": "Long-ball accuracy %",
-       "percentile": 32
-      },
-      {
-       "label": "High claims / 90",
-       "percentile": 100
       }
      ]
     },
@@ -323,7 +294,7 @@
        "league": "Premier League",
        "minutes": 900,
        "share": 26,
-       "score": 59,
+       "score": 49,
        "poolSize": 26,
        "metrics": [
         {
@@ -351,6 +322,18 @@
          "lowerIsBetter": false
         },
         {
+         "label": "Accurate passes / 90",
+         "value": 21.1,
+         "percentile": 38,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 2.9,
+         "percentile": 10,
+         "lowerIsBetter": false
+        },
+        {
          "label": "High claims / 90",
          "value": 0.7,
          "percentile": 46,
@@ -364,7 +347,7 @@
        "league": "Premier League",
        "minutes": 3150,
        "share": 92,
-       "score": 38,
+       "score": 45,
        "poolSize": 24,
        "metrics": [
         {
@@ -392,6 +375,18 @@
          "lowerIsBetter": false
         },
         {
+         "label": "Accurate passes / 90",
+         "value": 20.03,
+         "percentile": 44,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 7.2,
+         "percentile": 85,
+         "lowerIsBetter": false
+        },
+        {
          "label": "High claims / 90",
          "value": 0.69,
          "percentile": 48,
@@ -400,7 +395,7 @@
        ]
       }
      ],
-     "combined": 43,
+     "combined": 46,
      "evidenceMinutes": 4050,
      "metricSummary": [
       {
@@ -420,8 +415,113 @@
        "percentile": 46
       },
       {
+       "label": "Accurate passes / 90",
+       "percentile": 43
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 68
+      },
+      {
        "label": "High claims / 90",
        "percentile": 48
+      }
+     ]
+    },
+    {
+     "name": "Brandon Austin",
+     "primary": "Keeper",
+     "role": "primary",
+     "age": 27,
+     "status": "a",
+     "news": "",
+     "minutes2627": 0,
+     "share2627": 0,
+     "seasons": [
+      {
+       "season": "2024/25",
+       "club": "Tottenham",
+       "league": "Premier League",
+       "minutes": 90,
+       "share": 3,
+       "score": 45,
+       "poolSize": 26,
+       "metrics": [
+        {
+         "label": "Goals prevented / 90",
+         "value": 0.2,
+         "percentile": 100,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Save %",
+         "value": 50,
+         "percentile": 0,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Pass accuracy %",
+         "value": 66.67,
+         "percentile": 48,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Long-ball accuracy %",
+         "value": 30.77,
+         "percentile": 32,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate passes / 90",
+         "value": 18,
+         "percentile": 16,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 4,
+         "percentile": 20,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "High claims / 90",
+         "value": 4,
+         "percentile": 100,
+         "lowerIsBetter": false
+        }
+       ]
+      }
+     ],
+     "combined": 45,
+     "evidenceMinutes": 90,
+     "metricSummary": [
+      {
+       "label": "Goals prevented / 90",
+       "percentile": 100
+      },
+      {
+       "label": "Save %",
+       "percentile": 0
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 48
+      },
+      {
+       "label": "Long-ball accuracy %",
+       "percentile": 32
+      },
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 16
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 20
+      },
+      {
+       "label": "High claims / 90",
+       "percentile": 100
       }
      ]
     },
@@ -455,6 +555,14 @@
        "percentile": null
       },
       {
+       "label": "Accurate passes / 90",
+       "percentile": null
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": null
+      },
+      {
        "label": "High claims / 90",
        "percentile": null
       }
@@ -469,27 +577,37 @@
      {
       "heading": "Most-used this season: Antonín Kinský",
       "paragraphs": [
-       "Antonín Kinský (23) has played 1,080 of 1,080 Premier League minutes this season (100%). Across 2,250 minutes since 2024/25 he combines to the 47th percentile for the position.",
-       "Season by season: 2024/25 59 (Tottenham, 540 min); 2025/26 31 (Tottenham, 630 min); 2026/27 50 (Tottenham, 1,080 min). There isn't enough playing time across seasons to judge a trend.",
+       "Antonín Kinský (23) has played 1,080 of 1,080 Premier League minutes this season (100%). Across 2,250 minutes since 2024/25 he combines to the 45th percentile for the position.",
+       "Season by season: 2024/25 54 (Tottenham, 540 min); 2025/26 37 (Tottenham, 630 min); 2026/27 46 (Tottenham, 1,080 min). There isn't enough playing time across seasons to judge a trend.",
        "No stat stands out at the 65th percentile or above.",
-       "Weakest areas: goals prevented / 90 (31st)."
+       "Weakest areas: goals prevented / 90 (31st) and accurate long balls / 90 (33rd)."
+      ]
+     },
+     {
+      "heading": "Best-rated option: Martin Dúbravka",
+      "paragraphs": [
+       "Martin Dúbravka played 92% of league minutes in 2025/26 and 0% this season.",
+       "Martin Dúbravka (37) has played 0 of 1,080 Premier League minutes this season (0%). Across 4,050 minutes since 2024/25 he combines to the 46th percentile for the position.",
+       "Season by season: 2024/25 49 (Newcastle, 900 min); 2025/26 45 (Burnley, 3,150 min). His level has been steady (49 in 2024/25, 45 in 2025/26).",
+       "Strongest areas: accurate long balls / 90 (68th).",
+       "Weakest areas: save % (33rd)."
       ]
      },
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Martin Dúbravka, is 4 points below the most-used player."
+       "The best backup, Martin Dúbravka, actually scores 1 points higher than the most-used player."
       ],
       "bullets": [
+       "Martin Dúbravka (Keeper, 37): 46th percentile over 4,050 minutes, highest stat accurate long balls / 90 (68th).",
        "Brandon Austin (Keeper): only 90 minutes of evidence, too few to judge.",
-       "Martin Dúbravka (Keeper, 37): 43rd percentile over 4,050 minutes, highest stat high claims / 90 (48th).",
        "Luca Gunter (Keeper): no top-five-league minutes in the data."
       ]
      },
      {
       "heading": "What a signing should bring",
       "paragraphs": [
-       "Weighted across Antonín Kinský, Brandon Austin and Martin Dúbravka, the position group is weakest in save % (36th), goals prevented / 90 (41st) and pass accuracy % (48th). A signing who is strong in those areas would add the most."
+       "Weighted across Antonín Kinský, Martin Dúbravka and Brandon Austin, the position group is weakest in save % (36th), goals prevented / 90 (41st) and accurate passes / 90 (47th). A signing who is strong in those areas would add the most."
       ]
      }
     ],
@@ -505,12 +623,12 @@
       "percentile": 41
      },
      {
-      "key": "passPct",
-      "label": "Pass accuracy %",
-      "percentile": 48
+      "key": "passes",
+      "label": "Accurate passes / 90",
+      "percentile": 47
      }
     ],
-    "caveat": null
+    "caveat": "For 2026/27, FotMob only reports keepers' completed passes, not attempts, so this season's passing is measured by volume (accurate passes and long balls per 90), not accuracy. Volume also reflects how much a team builds from the back."
    }
   },
   {

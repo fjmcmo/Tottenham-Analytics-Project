@@ -64,6 +64,21 @@ test("aerial duel attempts are recovered from total duels when FotMob only repor
     assert.equal(Number(row.ss_aerialDuelsWonPercentage), 33.3333);
 });
 
+test("goalkeepers' passing comes from FotMob's separate gk_ fields, without inventing an accuracy %", () => {
+    const keeperPlayers = [{ player_id: "30", first_name: "Test", second_name: "Keeper", team_code: "6", position: "Goalkeeper" }];
+    const keeperGame = (overrides) => game({ accurate_passes: "", accurate_passes_percent: "", accurate_long_balls: "", accurate_long_balls_percent: "", ...overrides });
+    const stats = [
+        keeperGame({ player_id: "30", match_id: "m1", gk_accurate_passes: "31.0", gk_accurate_long_balls: "4.0" }),
+        keeperGame({ player_id: "30", match_id: "m2", gk_accurate_passes: "13.0", gk_accurate_long_balls: "" }),
+    ];
+    const [row] = parseCsv(buildPlayerSeasons({ players: keeperPlayers, teams, matches, stats, shots: [], header }));
+    assert.equal(row.pos, "GK");
+    assert.equal(row.ss_accuratePasses, "44");
+    assert.equal(row.ss_accurateLongBalls, "4");
+    assert.equal(row.ss_accuratePassesPercentage, "", "attempts are unknown, so no accuracy % is made up");
+    assert.equal(row.ss_totalPasses, "");
+});
+
 test("a player whose matches include a club other than his current one is flagged as multi-club", () => {
     const [row] = build([game({ player_id: "20", match_id: "m1" }), game({ player_id: "20", match_id: "m3" })]);
     assert.equal(row.multi_club, "True");

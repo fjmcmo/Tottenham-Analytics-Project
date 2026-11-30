@@ -20,9 +20,9 @@
      "direction": "higher"
     },
     {
-     "label": "Pass accuracy %",
-     "squadPercentile": 48,
-     "id": "merged-player-seasons:ss_accuratePassesPercentage",
+     "label": "Accurate passes / 90",
+     "squadPercentile": 47,
+     "id": "advanced:merged-passes",
      "direction": "higher"
     }
    ]

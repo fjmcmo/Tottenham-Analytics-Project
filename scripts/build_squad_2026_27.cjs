@@ -100,7 +100,7 @@ const M = {
 };
 
 const GROUPS = [
-    { key: "GK", label: "Goalkeeper", broad: ["GK"], metrics: ["goalsPrevented", "savePct", "passPct", "longBallPct", "highClaims"] },
+    { key: "GK", label: "Goalkeeper", caveat: "For 2026/27, FotMob only reports keepers' completed passes, not attempts, so this season's passing is measured by volume (accurate passes and long balls per 90), not accuracy. Volume also reflects how much a team builds from the back.", broad: ["GK"], metrics: ["goalsPrevented", "savePct", "passPct", "longBallPct", "passes", "longBalls", "highClaims"] },
     { key: "CB", label: "Centre-back", caveat: "Centre-backs are compared with all defenders, including fullbacks, so their aerial and clearance percentiles run high and their crossing-type numbers would run low (crossing is not scored here).", broad: ["DF"], metrics: ["aerialPct", "aerialsWon", "tacklesWon", "interceptions", "clearances", "passPct", "longBalls", "dribbledPast"] },
     { key: "RB", label: "Right-back", caveat: "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low.", broad: ["DF"], metrics: ["tacklesWon", "interceptions", "groundPct", "dribbledPast", "crosses", "keyPasses", "finalThird", "xa"] },
     { key: "LB", label: "Left-back", caveat: "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low.", broad: ["DF"], metrics: ["tacklesWon", "interceptions", "groundPct", "dribbledPast", "crosses", "keyPasses", "finalThird", "xa"] },

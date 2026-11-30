@@ -85,7 +85,12 @@ function buildPlayerSeasons({ players, teams, matches, stats, shots, header }) {
         if (seen.has(key)) continue;
         seen.add(key);
         if (!byPlayer.has(pid)) byPlayer.set(pid, []);
-        byPlayer.get(pid).push({ ...row, penalty_xg: penaltyXg.get(key) || 0 });
+        // FotMob records goalkeepers' passing in separate gk_ fields (completed passes only,
+        // no attempts), so copy them across or keepers would show no passing at all.
+        const keeperPassing = {};
+        if (row.accurate_passes === "" && row.gk_accurate_passes) keeperPassing.accurate_passes = row.gk_accurate_passes;
+        if (row.accurate_long_balls === "" && row.gk_accurate_long_balls) keeperPassing.accurate_long_balls = row.gk_accurate_long_balls;
+        byPlayer.get(pid).push({ ...row, ...keeperPassing, penalty_xg: penaltyXg.get(key) || 0 });
     }
 
     const out = [];
