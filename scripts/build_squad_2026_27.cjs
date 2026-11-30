@@ -1,0 +1,264 @@
+"use strict";
+
+// Builds the Tottenham squad analysis (app/data/squad_2026_27.json) from:
+//   - 2026/27 Premier League match data (run scripts/refresh_2026_27.cjs first)
+//   - 2024/25 and 2025/26 player seasons (public/data/player_seasons.csv)
+//   - positions and ages listed in the FotMob player reports (data/derived/fotmob_pdf)
+//
+//   node scripts/build_squad_2026_27.cjs
+//
+// The rules that flag a position are fixed in POSITION_RULES below and shown on the
+// page, so the result comes from the data, not from anyone's opinion.
+
+const fs = require("node:fs");
+const path = require("node:path");
+const { parseCsv } = require("./refresh_2026_27.cjs");
+
+const ROOT = path.join(__dirname, "..");
+const RAW = path.join(ROOT, "data", "raw", "fpl_core_insights", "2026-27");
+// Lives next to the Flask app because Vercel does not bundle public/ into the server.
+const OUTPUT = path.join(ROOT, "app", "data", "squad_2026_27.json");
+const read = (file) => parseCsv(fs.readFileSync(file, "utf8"));
+const num = (value) => value === undefined || value === "" ? null : Number(value);
+
+// Who is who across sources. Each prior-season row was checked by club history and
+// birth year against the age in the FotMob report; look-alike names were rejected
+// (e.g. Pedro of Lazio, Alphonso Davies, Carlos Romero, Christian Günter).
+const SQUAD = [
+    { fpl: 496, name: "Antonín Kinský", report: "Antonin Kinsky", prior: [["2024/25", "Antonín Kinský", "Tottenham"], ["2025/26", "Antonín Kinský", "Tottenham"]] },
+    { fpl: 497, name: "Martin Dúbravka", report: "Martin Dubravka", prior: [["2024/25", "Martin Dúbravka", "Newcastle"], ["2025/26", "Martin Dúbravka", "Burnley"]] },
+    { fpl: 495, name: "Brandon Austin", report: "Brandon Austin", prior: [["2024/25", "Brandon Austin", "Tottenham"]] },
+    { fpl: 671, name: "Luca Gunter", report: null, position: "Keeper", prior: [] },
+    { fpl: 112, name: "Jan Paul van Hecke", report: "Jan Paul van Hecke", prior: [["2024/25", "Jan Paul van Hecke", "Brighton"], ["2025/26", "Jan Paul van Hecke", "Brighton"]] },
+    { fpl: 503, name: "Micky van de Ven", report: "Micky van de Ven", prior: [["2024/25", "Micky van de Ven", "Tottenham"], ["2025/26", "Micky van de Ven", "Tottenham"]] },
+    { fpl: 498, name: "Marcos Senesi", report: "Marcos Senesi", prior: [["2024/25", "Marcos Senesi", "Bournemouth"], ["2025/26", "Marcos Senesi", "Bournemouth"]] },
+    { fpl: 147, name: "Tosin Adarabioyo", report: "Tosin Adarabioyo", prior: [["2024/25", "Tosin Adarabioyo", "Chelsea"], ["2025/26", "Tosin Adarabioyo", "Chelsea"]] },
+    { fpl: 508, name: "Ben Davies", report: "Ben Davies", prior: [["2024/25", "Ben Davies", "Tottenham"], ["2025/26", "Ben Davies", "Tottenham"]] },
+    { fpl: 509, name: "Jun'ai Byfield", report: null, position: "Defender", prior: [["2025/26", "Jun'ai Byfield", "Tottenham"]] },
+    { fpl: 510, name: "James Rowswell", report: null, position: "Defender", prior: [["2025/26", "James Rowswell", "Tottenham"]] },
+    { fpl: 499, name: "Pedro Porro", report: "Pedro Porro", prior: [["2024/25", "Pedro Porro", "Tottenham"], ["2025/26", "Pedro Porro", "Tottenham"]] },
+    { fpl: 502, name: "Andrew Robertson", report: "Andrew Robertson", prior: [["2024/25", "Andy Robertson", "Liverpool"], ["2025/26", "Andy Robertson", "Liverpool"]] },
+    { fpl: 506, name: "Destiny Udogie", report: "Destiny Udogie", prior: [["2024/25", "Destiny Udogie", "Tottenham"], ["2025/26", "Destiny Udogie", "Tottenham"]] },
+    { fpl: 455, name: "Sandro Tonali", report: "Sandro Tonali", prior: [["2024/25", "Sandro Tonali", "Newcastle"], ["2025/26", "Sandro Tonali", "Newcastle"]] },
+    { fpl: 516, name: "Rodrigo Bentancur", report: "Rodrigo Bentancur", prior: [["2024/25", "Rodrigo Bentancur", "Tottenham"], ["2025/26", "Rodrigo Bentancur", "Tottenham"]] },
+    { fpl: 522, name: "Archie Gray", report: "Archie Gray", prior: [["2024/25", "Archie Gray", "Tottenham"], ["2025/26", "Archie Gray", "Tottenham"]] },
+    { fpl: 525, name: "Mateus Fernandes", report: "Mateus Fernandes", prior: [["2024/25", "Mateus Fernandes", "Southampton"], ["2025/26", "Mateus Fernandes", "West Ham"]] },
+    { fpl: 520, name: "Lucas Bergvall", report: "Lucas Bergvall", prior: [["2024/25", "Lucas Bergvall", "Tottenham"], ["2025/26", "Lucas Bergvall", "Tottenham"]] },
+    { fpl: 519, name: "Conor Gallagher", report: "Conor Gallagher", prior: [["2024/25", "Conor Gallagher", "Atlético Madrid"], ["2025/26", "Conor Gallagher", "Atlético Madrid"], ["2025/26", "Conor Gallagher", "Tottenham"]] },
+    { fpl: 524, name: "Callum Olusesi", report: null, position: "Midfielder", prior: [["2025/26", "Callum Olusesi", "Tottenham"]] },
+    { fpl: 515, name: "James Maddison", report: "James Maddison", prior: [["2024/25", "James Maddison", "Tottenham"], ["2025/26", "James Maddison", "Tottenham"]] },
+    { fpl: 601, name: "Luca Williams-Barnett", report: "Luca Williams-Barnett", prior: [] },
+    { fpl: 513, name: "Xavi Simons", report: "Xavi Simons", prior: [["2024/25", "Xavi Simons", "RB Leipzig"], ["2025/26", "Xavi Simons", "RB Leipzig"], ["2025/26", "Xavi Simons", "Tottenham"]] },
+    { fpl: 512, name: "Mohammed Kudus", report: "Mohammed Kudus", prior: [["2024/25", "Mohammed Kudus", "West Ham"], ["2025/26", "Mohammed Kudus", "Tottenham"]] },
+    { fpl: 403, name: "Savinho", report: "Savio", prior: [["2024/25", "Sávio", "Manchester City"], ["2025/26", "Sávio", "Manchester City"]] },
+    { fpl: 514, name: "Mathys Tel", report: "Mathys Tel", prior: [["2024/25", "Mathys Tel", "Bayern Munich"], ["2024/25", "Mathys Tel", "Tottenham"], ["2025/26", "Mathys Tel", "Tottenham"]] },
+    { fpl: 517, name: "Wilson Odobert", report: "Wilson Odobert", prior: [["2024/25", "Wilson Odobert", "Tottenham"], ["2025/26", "Wilson Odobert", "Tottenham"]] },
+    { fpl: 521, name: "Dejan Kulusevski", report: "Dejan Kulusevski", prior: [["2024/25", "Dejan Kulusevski", "Tottenham"]] },
+    { fpl: 578, name: "Mykhailo Mudryk", report: "Mykhaylo Mudryk", prior: [["2024/25", "Mykhailo Mudryk", "Chelsea"]] },
+    { fpl: 401, name: "Omar Marmoush", report: "Omar Marmoush", prior: [["2024/25", "Omar Marmoush", "Frankfurt"], ["2024/25", "Omar Marmoush", "Manchester City"], ["2025/26", "Omar Marmoush", "Manchester City"]] },
+    { fpl: 526, name: "Dominic Solanke", report: "Dominic Solanke", prior: [["2024/25", "Dominic Solanke", "Tottenham"], ["2025/26", "Dominic Solanke", "Tottenham"]] },
+];
+
+// FotMob report position -> analysis group.
+const GROUP_OF = {
+    "Keeper": "GK", "Center-Back": "CB", "CB": "CB", "Right-Back": "RB", "Right Wing Back": "RB",
+    "Left-Back": "LB", "Left Wing Back": "LB", "Defensive Midfielder": "CM", "Central Midfielder": "CM",
+    "Attacking Midfielder": "AM", "Right Winger": "W", "Left Winger": "W", "Right Midfielder": "W", "Left Midfielder": "W",
+    "Striker": "ST",
+};
+
+const per90 = (field, minutes) => (r) => { const v = num(r[field]), m = num(r[minutes]); return v === null || !m ? null : v * 90 / m; };
+const raw = (field) => (r) => num(r[field]);
+const M = {
+    goalsPrevented: { label: "Goals prevented / 90", get: per90("ss_goalsPrevented", "ss_minutesPlayed") },
+    savePct: { label: "Save %", get: (r) => { const s = num(r.ss_saves), c = num(r.ss_goalsConceded); return s === null || c === null || s + c === 0 ? null : 100 * s / (s + c); } },
+    passPct: { label: "Pass accuracy %", get: raw("ss_accuratePassesPercentage") },
+    longBallPct: { label: "Long-ball accuracy %", get: raw("ss_accurateLongBallsPercentage") },
+    highClaims: { label: "High claims / 90", get: per90("ss_highClaims", "ss_minutesPlayed") },
+    aerialPct: { label: "Aerial duels won %", get: raw("ss_aerialDuelsWonPercentage") },
+    aerialsWon: { label: "Aerial duels won / 90", get: per90("ss_aerialDuelsWon", "ss_minutesPlayed") },
+    tacklesWon: { label: "Tackles won / 90", get: per90("ss_tacklesWon", "ss_minutesPlayed") },
+    interceptions: { label: "Interceptions / 90", get: per90("ss_interceptions", "ss_minutesPlayed") },
+    clearances: { label: "Clearances / 90", get: per90("ss_clearances", "ss_minutesPlayed") },
+    longBalls: { label: "Accurate long balls / 90", get: per90("ss_accurateLongBalls", "ss_minutesPlayed") },
+    dribbledPast: { label: "Dribbled past / 90", get: per90("ss_dribbledPast", "ss_minutesPlayed"), lowerIsBetter: true },
+    groundPct: { label: "Ground duels won %", get: raw("ss_groundDuelsWonPercentage") },
+    crosses: { label: "Accurate crosses / 90", get: per90("ss_accurateCrosses", "ss_minutesPlayed") },
+    keyPasses: { label: "Chances created / 90", get: per90("ss_keyPasses", "ss_minutesPlayed") },
+    finalThird: { label: "Final-third passes / 90", get: per90("ss_accurateFinalThirdPasses", "ss_minutesPlayed") },
+    passes: { label: "Accurate passes / 90", get: per90("ss_accuratePasses", "ss_minutesPlayed") },
+    recoveries: { label: "Ball recoveries / 90", get: per90("ss_ballRecovery", "ss_minutesPlayed") },
+    dispossessed: { label: "Dispossessed / 90", get: per90("ss_dispossessed", "ss_minutesPlayed"), lowerIsBetter: true },
+    xa: { label: "xA / 90", get: per90("us_xa", "us_minutes") },
+    npxg: { label: "Non-penalty xG / 90", get: per90("us_np_xg", "us_minutes") },
+    npGoals: { label: "Non-penalty goals / 90", get: per90("us_np_goals", "us_minutes") },
+    shots: { label: "Shots / 90", get: per90("fb_sh", "playing_time_min") },
+    dribbles: { label: "Successful dribbles / 90", get: per90("ss_successfulDribbles", "ss_minutesPlayed") },
+    dribblePct: { label: "Dribble success %", get: raw("ss_successfulDribblesPercentage") },
+};
+
+const GROUPS = [
+    { key: "GK", label: "Goalkeeper", broad: ["GK"], metrics: ["goalsPrevented", "savePct", "passPct", "longBallPct", "highClaims"] },
+    { key: "CB", label: "Centre-back", broad: ["DF"], metrics: ["aerialPct", "aerialsWon", "tacklesWon", "interceptions", "clearances", "passPct", "longBalls", "dribbledPast"] },
+    { key: "RB", label: "Right-back", broad: ["DF"], metrics: ["tacklesWon", "interceptions", "groundPct", "dribbledPast", "crosses", "keyPasses", "finalThird", "xa"] },
+    { key: "LB", label: "Left-back", broad: ["DF"], metrics: ["tacklesWon", "interceptions", "groundPct", "dribbledPast", "crosses", "keyPasses", "finalThird", "xa"] },
+    { key: "CM", label: "Central midfield", broad: ["MF"], metrics: ["passes", "passPct", "finalThird", "keyPasses", "tacklesWon", "interceptions", "recoveries", "dispossessed"] },
+    { key: "AM", label: "Attacking midfield", broad: ["MF", "FW"], metrics: ["npxg", "xa", "keyPasses", "dribbles", "finalThird", "shots"] },
+    { key: "W", label: "Wingers", broad: ["MF", "FW"], metrics: ["npxg", "xa", "keyPasses", "dribbles", "dribblePct", "crosses"] },
+    { key: "ST", label: "Striker", broad: ["FW"], metrics: ["npxg", "npGoals", "shots", "xa", "aerialsWon", "aerialPct", "keyPasses"] },
+];
+
+const POSITION_RULES = {
+    qualityBelow: 50, // first choice's combined percentile
+    backupBelow: 40, // best backup's combined percentile
+    backupEvidenceMinutes: 900, // minutes of evidence a backup needs to count
+    ageFrom: 31, // first choice's age
+    availabilityBelow: 0.5, // share of league minutes played in 2025/26 (all clubs)
+};
+const MIN_POPULATION_MINUTES = { "2026/27": 450, "2025/26": 900, "2024/25": 900 };
+const LEAGUE_MATCHES = { "GER-Bundesliga": 34 };
+
+function percentile(values, value, lowerIsBetter) {
+    if (value === null || !values.length) return null;
+    const below = values.filter((v) => lowerIsBetter ? v > value : v < value).length;
+    const equal = values.filter((v) => v === value).length;
+    return Math.round(100 * (below + equal / 2) / values.length);
+}
+
+function build() {
+    const current = read(path.join(ROOT, "public", "data", "player_seasons_2026_27.csv"));
+    const past = read(path.join(ROOT, "public", "data", "player_seasons.csv"));
+    const reports = read(path.join(ROOT, "data", "derived", "fotmob_pdf", "player_season_stats.csv"));
+    const fplPlayers = read(path.join(RAW, "players.csv"));
+    const fplStats = read(path.join(RAW, "playerstats.csv"));
+    const matchFolders = fs.readdirSync(path.join(RAW, "By Tournament", "Premier League"));
+    const spursMatches = new Set();
+    let lastKickoff = "";
+    for (const folder of matchFolders) {
+        const file = path.join(RAW, "By Tournament", "Premier League", folder, "matches.csv");
+        if (!fs.existsSync(file)) continue;
+        // Only matches whose player stats have been published count as "data through".
+        const statsFile = path.join(RAW, "By Tournament", "Premier League", folder, "playermatchstats.csv");
+        const withStats = new Set(fs.existsSync(statsFile) ? read(statsFile).map((r) => r.match_id) : []);
+        for (const m of read(file)) {
+            if (m.finished !== "True" || !withStats.has(m.match_id)) continue;
+            if (m.kickoff_time > lastKickoff) lastKickoff = m.kickoff_time;
+            if ([m.home_team, m.away_team].some((code) => String(Math.trunc(Number(code))) === "6")) spursMatches.add(m.match_id);
+        }
+    }
+    const spursMinutesAvailable = spursMatches.size * 90;
+
+    const latestNews = new Map();
+    for (const r of fplStats) if (!latestNews.has(r.id) || Number(r.gw) >= Number(latestNews.get(r.id).gw)) latestNews.set(r.id, r);
+    const fplById = new Map(fplPlayers.map((p) => [String(p.player_id), p]));
+    const reportByName = new Map();
+    for (const r of reports) if (!reportByName.has(r.player_name) || r.season === "2026/2027") reportByName.set(r.player_name, r);
+
+    const seasonRows = (label) => label === "2026/27" ? current : past.filter((r) => r.season_label === label);
+    const broadOf = (row) => (row.pos || "").split(",")[0];
+    const populationCache = new Map();
+    function population(season, league, broad) {
+        const key = `${season}|${league}|${broad.join()}`;
+        if (!populationCache.has(key)) {
+            populationCache.set(key, seasonRows(season).filter((r) => r.league === league && broad.includes(broadOf(r)) &&
+                Number(r.playing_time_min) >= MIN_POPULATION_MINUTES[season] && r.multi_club === "False"));
+        }
+        return populationCache.get(key);
+    }
+
+    function scoreSeason(row, group, season) {
+        const pool = population(season, row.league, group.broad);
+        const metrics = group.metrics.map((id) => {
+            const metric = M[id], value = metric.get(row);
+            const values = pool.map((r) => metric.get(r)).filter((v) => v !== null);
+            return { label: metric.label, value: value === null ? null : Math.round(value * 100) / 100, percentile: percentile(values, value, metric.lowerIsBetter), lowerIsBetter: !!metric.lowerIsBetter };
+        });
+        const scored = metrics.filter((m) => m.percentile !== null);
+        return { metrics, score: scored.length ? Math.round(scored.reduce((t, m) => t + m.percentile, 0) / scored.length) : null, poolSize: pool.length };
+    }
+
+    const players = SQUAD.map((entry) => {
+        const fpl = fplById.get(String(entry.fpl));
+        const news = latestNews.get(String(entry.fpl)) || {};
+        const report = entry.report ? reportByName.get(entry.report) : null;
+        const primary = report ? report.primary_position : entry.position;
+        const secondary = report ? report.secondary_positions.split(/[,;]/).map((s) => s.trim()).filter((s) => GROUP_OF[s]) : [];
+        const rows = [];
+        const live = current.find((r) => r.team === "Tottenham" && fpl && r.player === `${fpl.first_name} ${fpl.second_name}`.trim());
+        if (live) rows.push(["2026/27", live]);
+        for (const [season, name, team] of entry.prior) {
+            const row = past.find((r) => r.season_label === season && r.player === name && r.team === team);
+            if (!row) throw new Error(`Prior season not found: ${season} ${name} (${team})`);
+            rows.push([season, row]);
+        }
+        const born = rows.map(([, r]) => num(r.born)).find((b) => b);
+        const age = report && report.age_years ? Number(report.age_years) : born ? 2026 - born : null;
+        return { entry, fpl, news, primary, secondary, rows, age };
+    });
+
+    function evaluate(player, group) {
+        const seasons = player.rows.map(([season, row]) => {
+            const { metrics, score, poolSize } = scoreSeason(row, group, season);
+            const minutes = Number(row.playing_time_min);
+            const available = season === "2026/27" ? spursMinutesAvailable : (LEAGUE_MATCHES[row.league] || 38) * 90;
+            return { season, club: row.team, league: row.league.replace(/^[A-Z]{3}-/, ""), minutes, share: Math.round(100 * minutes / available), score, poolSize, metrics };
+        });
+        const weighted = seasons.filter((s) => s.score !== null);
+        const evidence = weighted.reduce((t, s) => t + s.minutes, 0);
+        const combined = evidence ? Math.round(weighted.reduce((t, s) => t + s.score * s.minutes, 0) / evidence) : null;
+        return { seasons, combined, evidenceMinutes: evidence };
+    }
+
+    const positions = GROUPS.map((group) => {
+        const members = players.filter((p) => GROUP_OF[p.primary] === group.key || p.secondary.some((s) => GROUP_OF[s] === group.key));
+        const evaluated = members.map((p) => {
+            const result = evaluate(p, group);
+            const live = result.seasons.find((s) => s.season === "2026/27");
+            return {
+                name: p.entry.name, primary: p.primary, role: GROUP_OF[p.primary] === group.key ? "primary" : "cover",
+                age: p.age, status: p.news.status || "", news: p.news.news || "",
+                minutes2627: live ? live.minutes : 0, share2627: live ? live.share : 0, ...result,
+            };
+        }).sort((a, b) => b.minutes2627 - a.minutes2627 || (b.combined ?? -1) - (a.combined ?? -1));
+        const primaries = evaluated.filter((p) => p.role === "primary");
+        const first = primaries[0] || evaluated[0] || null;
+        const backups = evaluated.filter((p) => p !== first && p.evidenceMinutes >= POSITION_RULES.backupEvidenceMinutes && p.combined !== null);
+        const bestBackup = backups.sort((a, b) => b.combined - a.combined)[0] || null;
+        const flags = [];
+        if (!first || first.combined === null) flags.push({ code: "quality", text: "No first-choice player with enough data to assess." });
+        else if (first.combined < POSITION_RULES.qualityBelow) flags.push({ code: "quality", text: `First choice ${first.name} combines to the ${first.combined}th percentile for the position (below ${POSITION_RULES.qualityBelow}).` });
+        if (!bestBackup) flags.push({ code: "depth", text: `No backup with at least ${POSITION_RULES.backupEvidenceMinutes} minutes of evidence.` });
+        else if (bestBackup.combined < POSITION_RULES.backupBelow) flags.push({ code: "depth", text: `Best backup ${bestBackup.name} combines to the ${bestBackup.combined}th percentile (below ${POSITION_RULES.backupBelow}).` });
+        if (first && first.age !== null && first.age >= POSITION_RULES.ageFrom) flags.push({ code: "age", text: `First choice ${first.name} is ${first.age}.` });
+        // Add up every club spell in 2025/26 (e.g. a January move) before judging minutes.
+        const lastFull = first ? first.seasons.filter((s) => s.season === "2025/26") : [];
+        const lastShare = lastFull.reduce((t, s) => t + s.share, 0);
+        if (first && (!lastFull.length || lastShare < 100 * POSITION_RULES.availabilityBelow)) {
+            flags.push({ code: "minutes", text: lastFull.length
+                ? `First choice ${first.name} played ${lastShare}% of league minutes in 2025/26 (injury and selection both count).`
+                : `First choice ${first.name} has no 2025/26 top-five-league minutes in the data.` });
+        }
+        return { key: group.key, label: group.label, metrics: group.metrics.map((id) => M[id].label), firstChoice: first ? first.name : null, firstScore: first ? first.combined : null, backup: bestBackup ? bestBackup.name : null, backupScore: bestBackup ? bestBackup.combined : null, flags, players: evaluated };
+    });
+    const ranked = [...positions].sort((a, b) => b.flags.length - a.flags.length || (a.firstScore ?? -1) - (b.firstScore ?? -1));
+    ranked.forEach((p, i) => { p.rank = i + 1; p.need = p.flags.length >= 2 ? "High" : p.flags.length === 1 ? "Medium" : "Low"; });
+
+    return {
+        generatedAt: new Date().toISOString().slice(0, 10),
+        dataThrough: lastKickoff.slice(0, 10),
+        spursMatches: spursMatches.size,
+        rules: POSITION_RULES,
+        minPopulationMinutes: MIN_POPULATION_MINUTES,
+        unassigned: players.filter((p) => !GROUP_OF[p.primary]).map((p) => ({ name: p.entry.name, listed: p.primary || "Not listed" })),
+        positions: ranked,
+    };
+}
+
+if (require.main === module) {
+    const result = build();
+    fs.writeFileSync(OUTPUT, JSON.stringify(result, null, 1) + "\n");
+    console.log(`Squad analysis through ${result.dataThrough} (${result.spursMatches} Spurs matches) -> ${path.relative(ROOT, OUTPUT)}`);
+    for (const p of result.positions) console.log(`${p.rank}. ${p.label.padEnd(18)} ${p.need.padEnd(6)} first: ${p.firstChoice} (${p.firstScore})  backup: ${p.backup} (${p.backupScore})  ${p.flags.map((f) => f.code).join(", ")}`);
+}
+
+module.exports = { build, percentile, GROUPS, POSITION_RULES };

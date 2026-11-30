@@ -1,3 +1,6 @@
+import json
+from pathlib import Path
+
 from flask import Flask, abort, redirect, render_template, request, url_for
 
 from app.scouting import (
@@ -12,15 +15,20 @@ from app.squad_analysis import build_squad_analysis
 
 app = Flask(__name__, static_folder="../public", static_url_path="")
 
+# Built by scripts/build_squad_2026_27.cjs from the 2026/27 match data and past seasons.
+SQUAD_REVIEW_PATH = Path(__file__).resolve().parent / "data" / "squad_2026_27.json"
+
+
+def load_squad_review():
+    return json.loads(SQUAD_REVIEW_PATH.read_text(encoding="utf-8"))
+
 
 @app.context_processor
 def navigation():
     """One list of nav links for every page, so the menu can't drift between pages."""
-    links = [("home", "Home")]
-    # The squad pages use FotMob reports that are only cleared for local use.
-    if is_local_scouting_enabled():
-        links.append(("squad_analysis", "Squad"))
-    links += [
+    links = [
+        ("home", "Home"),
+        ("squad", "Squad"),
         ("discovery", "Player discovery"),
         ("investigations", "Investigations"),
         ("cases", "Research cases"),
@@ -32,7 +40,12 @@ def navigation():
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("index.html", squad=load_squad_review())
+
+
+@app.route("/squad")
+def squad():
+    return render_template("squad.html", squad=load_squad_review())
 
 
 @app.route("/discovery")

@@ -8,8 +8,8 @@
         {% if local_only %}
         <p class="eyebrow">Local only</p>
         <h1>This page only runs on the project owner's computer.</h1>
-        <p>The squad pages use player reports that can't be republished online. The rest of the site works here, including player discovery across about 5,700 player-seasons.</p>
-        <a class="button button-primary" href="{{ url_for('discovery') }}">Go to player discovery</a>
+        <p>The November snapshot review uses PDF player reports that can't be republished online. The live 2026/27 squad review covers every position and updates with the season.</p>
+        <a class="button button-primary" href="{{ url_for('squad') }}">Go to the squad review</a>
         {% else %}
         <p class="eyebrow">404</p>
         <h1>That page doesn't exist.</h1>

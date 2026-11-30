@@ -1,14 +1,23 @@
 # Tottenham Analytics
 
-An independent recruitment-research workspace for Tottenham Hotspur. Describe the player you want by role, filter about 5,700 player-seasons from Europe's top five leagues (2024/25 and 2025/26), keep notes on the players you like and group them into recruitment cases.
+An independent recruitment-research workspace for Tottenham Hotspur. Describe the player you want by role, filter the live 2026/27 Premier League season plus about 5,700 player-seasons from Europe's top five leagues (2024/25 and 2025/26), keep notes on the players you like and group them into recruitment cases.
 
 ## What's in it
 
+- **Squad review**: every position in the current squad, ranked by fixed rules using this season and the two before it.
 - **Player discovery**: pick a position and role, then adjust percentile sliders or exact cutoffs for the stats that matter for that role.
 - **Investigations**: open a player's full source record and write your own observations.
 - **Research cases**: turn a squad need into a case with a question, a saved search and a shortlist.
 - **Recruitment history**: a small, source-linked sample of past Spurs signings.
-- **Squad overview** (local only): a role-by-role review of the current squad, built from FotMob player reports that can't be republished.
+
+## Update the 2026/27 data
+
+```bash
+node scripts/refresh_2026_27.cjs       # download the latest gameweeks, rebuild season totals
+node scripts/build_squad_2026_27.cjs   # rebuild the squad review
+```
+
+Then commit the changed files in `public/data/` and `app/data/` and deploy. 2026/27 data is FotMob match data from [FPL-Core-Insights](https://github.com/olbauday/FPL-Core-Insights).
 
 Notes and saved searches are stored in your browser's local storage. Nothing is uploaded.
 

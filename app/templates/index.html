@@ -8,7 +8,7 @@
     <section class="home-hero">
         <p class="eyebrow">Independent Spurs research</p>
         <h1>Find the players Tottenham should be looking at.</h1>
-        <p class="hero-copy">Describe the player you want by role, then filter about 5,700 player-seasons from Europe's top five leagues (2024/25 and 2025/26) by the statistics that matter for that role. Save notes on the players you like and group them into recruitment cases.</p>
+        <p class="hero-copy">Describe the player you want by role, then filter this season's Premier League (updated every gameweek) and about 5,700 player-seasons from Europe's top five leagues in 2024/25 and 2025/26 by the statistics that matter for that role. Save notes on the players you like and group them into recruitment cases.</p>
         <div class="home-actions">
             <a class="button button-primary" href="{{ url_for('discovery') }}">Start finding players <span aria-hidden="true">→</span></a>
             <a class="button button-secondary" href="{{ url_for('demo') }}">Try the 2-minute demo</a>
@@ -17,19 +17,18 @@
 
     <section class="home-findings" aria-labelledby="findings-heading">
         <div class="home-section-heading">
-            <p class="eyebrow">Squad review · November 2026</p>
+            <p class="eyebrow">Squad review · data through {{ squad.dataThrough }}</p>
             <h2 id="findings-heading">Where Spurs should look first</h2>
         </div>
+        {# Generated from the squad review's fixed rules, so it updates with the data. #}
         <ol class="finding-list">
-            <li><strong>Striker.</strong> A forward who can link play and win aerial balls. Neither current striker wins many of his aerial duels.</li>
-            <li><strong>Right-back.</strong> A fullback who can progress the ball and defend one-on-one.</li>
-            <li><strong>Goalkeeper, if needed.</strong> Check the full goalkeeper group before deciding. The sample alone doesn't prove there's a problem.</li>
+            {% for position in (squad.positions|selectattr("flags")|list)[:3] %}
+            <li><strong>{{ position.label }} ({{ position.need }} need).</strong> {{ position.flags|map(attribute="text")|join(" ") }}</li>
+            {% else %}
+            <li>No position currently triggers any of the review's rules.</li>
+            {% endfor %}
         </ol>
-        {% if local_data %}
-        <a class="text-link" href="{{ url_for('squad_analysis') }}">See the full squad evidence →</a>
-        {% else %}
-        <p class="chart-caption">Based on nine matches and a manual review of player reports that can't be republished here. Treat these as starting questions, not conclusions.</p>
-        {% endif %}
+        <a class="text-link" href="{{ url_for('squad') }}">See every position and the evidence →</a>
     </section>
 
     <section aria-labelledby="tools-heading">

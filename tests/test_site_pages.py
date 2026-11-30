@@ -9,7 +9,7 @@ class SitePageTests(unittest.TestCase):
         self.client = web.app.test_client()
 
     def test_every_public_page_loads_with_one_shared_nav(self):
-        for path in ["/", "/discovery", "/investigations", "/cases", "/recruitment-history", "/demo", "/about"]:
+        for path in ["/", "/squad", "/discovery", "/investigations", "/cases", "/recruitment-history", "/demo", "/about"]:
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
@@ -33,11 +33,29 @@ class SitePageTests(unittest.TestCase):
     def test_discovery_may_fetch_its_own_data(self):
         self.assertIn(b"connect-src 'self'", self.client.get("/discovery").data)
 
-    def test_public_deployment_hides_local_only_squad_link(self):
+    def test_public_site_shows_the_2026_27_squad_review_but_not_the_local_snapshot(self):
         with patch.dict("os.environ", {"VERCEL": "1"}):
             home = self.client.get("/")
+            squad = self.client.get("/squad")
+            snapshot = self.client.get("/squad-analysis")
+        self.assertIn(b'<a href="/squad">Squad</a>', home.data)
         self.assertNotIn(b'href="/squad-analysis"', home.data)
-        self.assertIn(b"can't be republished here", home.data)
+        self.assertEqual(squad.status_code, 200)
+        self.assertIn(b"Positions ranked by need", squad.data)
+        self.assertNotIn(b"November snapshot review", squad.data)
+        self.assertEqual(snapshot.status_code, 404)
+
+    def test_home_page_findings_come_from_the_squad_review(self):
+        review = web.load_squad_review()
+        flagged = [position for position in review["positions"] if position["flags"]][:3]
+        home = self.client.get("/").get_data(as_text=True)
+        for position in flagged:
+            self.assertIn(f"{position['label']} ({position['need']} need)", home)
+
+    def test_squad_review_lists_every_position(self):
+        page = self.client.get("/squad").get_data(as_text=True)
+        for label in ["Goalkeeper", "Centre-back", "Right-back", "Left-back", "Central midfield", "Attacking midfield", "Wingers", "Striker"]:
+            self.assertIn(f">{label}</a>", page)
 
     def test_unknown_page_gets_friendly_404(self):
         response = self.client.get("/no-such-page")

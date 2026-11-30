@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Squad review 2026/27 | Tottenham Analytics{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/design-system.css">
+    <link rel="stylesheet" href="/squad.css">
+{% endblock %}
+
+{% macro score(value) -%}
+{%- if value is none -%}<span class="score score-none">n/a</span>
+{%- else -%}<span class="score {% if value >= 60 %}score-high{% elif value < 40 %}score-low{% else %}score-mid{% endif %}" title="Percentile vs. same position, league and season">{{ value }}</span>
+{%- endif -%}
+{%- endmacro %}
+
+{% block content %}
+<main class="page-shell squad-page">
+    <section class="page-heading">
+        <p class="eyebrow">Tottenham · 2026/27 squad review</p>
+        <h1>Where does the squad need help?</h1>
+        <p class="hero-copy">Every position, ranked by the same fixed rules. Each player's stats are compared with players in the same position, league and season, then combined across 2024/25, 2025/26 and this season, weighted by minutes.</p>
+        <p class="chart-caption">Premier League data through {{ squad.dataThrough }} ({{ squad.spursMatches }} Spurs matches). Updated with each data refresh. <a href="#method">How it works</a></p>
+    </section>
+
+    <section class="panel" aria-labelledby="ranking-heading">
+        <h2 id="ranking-heading">Positions ranked by need</h2>
+        <div class="table-scroll">
+        <table class="squad-table">
+            <thead><tr><th>#</th><th>Position</th><th>Need</th><th>First choice</th><th>Best backup</th><th>What the rules found</th></tr></thead>
+            <tbody>
+            {% for position in squad.positions %}
+            <tr>
+                <td>{{ position.rank }}</td>
+                <td><a href="#pos-{{ position.key }}">{{ position.label }}</a></td>
+                <td><span class="need need-{{ position.need|lower }}">{{ position.need }}</span></td>
+                <td>{{ position.firstChoice or "None" }} {{ score(position.firstScore) }}</td>
+                <td>{{ position.backup or "None" }} {{ score(position.backupScore) }}</td>
+                <td>{% if position.flags %}<ul class="flag-list">{% for flag in position.flags %}<li>{{ flag.text }}</li>{% endfor %}</ul>{% else %}<span class="chart-caption">No rule triggered.</span>{% endif %}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        <p class="chart-caption">Scores are percentiles: 50 means a typical player at that position in that league and season. 60+ is green, under 40 is red.</p>
+    </section>
+
+    {% for position in squad.positions %}
+    <section class="panel squad-position" id="pos-{{ position.key }}" aria-labelledby="heading-{{ position.key }}">
+        <div class="squad-position-heading">
+            <h2 id="heading-{{ position.key }}">{{ position.label }}</h2>
+            <span class="need need-{{ position.need|lower }}">{{ position.need }} need</span>
+        </div>
+        <p class="chart-caption">Measured on: {{ position.metrics|join(", ") }}.</p>
+        <div class="table-scroll">
+        <table class="squad-table">
+            <thead><tr><th>Player</th><th>Listed as</th><th>Age</th><th>2026/27 minutes</th><th>2024/25</th><th>2025/26</th><th>2026/27</th><th>Combined</th></tr></thead>
+            <tbody>
+            {% for player in position.players %}
+            <tr>
+                <td>
+                    <details class="player-detail">
+                        <summary><strong>{{ player.name }}</strong>{% if player.role == "cover" %} <span class="chart-caption">(cover)</span>{% endif %}</summary>
+                        {% for season in player.seasons %}
+                        <div class="season-block">
+                            <p><strong>{{ season.season }}</strong> · {{ season.club }} ({{ season.league }}) · {{ season.minutes }} min ({{ season.share }}% of league minutes) · compared with {{ season.poolSize }} players</p>
+                            <ul class="metric-list">
+                            {% for metric in season.metrics %}
+                                <li><span>{{ metric.label }}{% if metric.lowerIsBetter %} (lower is better){% endif %}</span><span>{{ metric.value if metric.value is not none else "n/a" }}</span>{{ score(metric.percentile) }}</li>
+                            {% endfor %}
+                            </ul>
+                        </div>
+                        {% else %}
+                        <p class="chart-caption">No league minutes in the data for these seasons.</p>
+                        {% endfor %}
+                    </details>
+                    {% if player.news %}<p class="player-news">{{ player.news }}</p>{% endif %}
+                </td>
+                <td>{{ player.primary }}</td>
+                <td>{{ player.age if player.age is not none else "n/a" }}</td>
+                <td>{{ player.minutes2627 }} <span class="chart-caption">({{ player.share2627 }}%)</span></td>
+                {% for label in ["2024/25", "2025/26", "2026/27"] %}
+                {% set rows = player.seasons|selectattr("season", "equalto", label)|list %}
+                <td>{% for row in rows %}{{ score(row.score) }}<span class="chart-caption"> {{ row.minutes }}m</span>{% if not loop.last %}<br>{% endif %}{% else %}<span class="chart-caption">n/a</span>{% endfor %}</td>
+                {% endfor %}
+                <td>{{ score(player.combined) }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </section>
+    {% endfor %}
+
+    {% if squad.unassigned %}
+    <section class="panel">
+        <h2>Not placed in a position</h2>
+        <p>These players' reports list only a broad position, so they aren't counted for any position above: {% for player in squad.unassigned %}{{ player.name }} ({{ player.listed }}){% if not loop.last %}, {% endif %}{% endfor %}.</p>
+    </section>
+    {% endif %}
+
+    <section class="panel prose-panel" id="method">
+        <h2>How it works</h2>
+        <ol class="plain-list">
+            <li><strong>Positions</strong> come from the FotMob player reports. A player's listed secondary positions count him as cover there.</li>
+            <li><strong>Each season is scored separately.</strong> For each stat that matters at the position, the player is ranked against everyone at the same broad position (GK, DF, MF or FW) in the same league and season with at least {{ squad.minPopulationMinutes["2025/26"] }} minutes ({{ squad.minPopulationMinutes["2026/27"] }} this season). The season score is the average of those percentiles.</li>
+            <li><strong>Seasons are combined by minutes played</strong>, so a full season counts for more than a few appearances.</li>
+            <li><strong>A position is flagged when:</strong> the first choice (most minutes this season) combines below {{ squad.rules.qualityBelow }}; no backup with {{ squad.rules.backupEvidenceMinutes }}+ minutes of evidence combines to {{ squad.rules.backupBelow }} or more; the first choice is {{ squad.rules.ageFrom }} or older; or the first choice played under {{ (squad.rules.availabilityBelow * 100)|int }}% of league minutes in 2025/26. Two or more flags is a High need, one is Medium.</li>
+        </ol>
+        <p class="chart-caption">These rules were set before looking at the results. Ranking within each season avoids comparing different data providers' definitions directly: 2026/27 uses FotMob match data via <a href="https://github.com/olbauday/FPL-Core-Insights">FPL-Core-Insights</a>, and earlier seasons use the merged player-season file. Statistics can't see tactics, role instructions or injuries, so treat this as a list of questions to look into, not a verdict.{% if local_data %} The <a href="{{ url_for('squad_analysis') }}">November snapshot review</a> is still available locally.{% endif %}</p>
+    </section>
+</main>
+{% endblock %}

@@ -206,6 +206,7 @@ async function download(relative) {
 async function main() {
     const players = parseCsv(await download("players.csv"));
     const teams = parseCsv(await download("teams.csv"));
+    await download("playerstats.csv"); // injury/availability news, used by the squad analysis
     const matches = [], stats = [], shots = [];
     let played = 0;
     for (let gw = 1; gw <= 38; gw++) {

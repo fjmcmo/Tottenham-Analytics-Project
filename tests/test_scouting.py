@@ -157,7 +157,7 @@ class ScoutingRouteTests(unittest.TestCase):
 
         self.assertEqual(overview.status_code, 200)
         self.assertIn(b'<a href="/discovery">Player discovery</a>', overview.data)
-        self.assertIn(b'<a href="/squad-analysis">Squad</a>', overview.data)
+        self.assertIn(b'<a href="/squad">Squad</a>', overview.data)
         self.assertEqual(dashboard.status_code, 200)
         self.assertIn(b"<h1>Squad stats</h1>", dashboard.data)
         self.assertIn(b"24 supplied player identities", dashboard.data)
