@@ -305,6 +305,22 @@
         "merged-key-passes": mergedRate("Key passes / 90", "ss_keyPasses", "ss_minutesPlayed"),
         "merged-aerials-won": mergedRate("Aerial duels won / 90", "ss_aerialDuelsWon", "ss_minutesPlayed"),
         "merged-dispossessed": mergedRate("Dispossessions / 90", "ss_dispossessed", "ss_minutesPlayed"),
+        // Per-90 versions of the squad review's stats, so a player who has played more isn't favoured.
+        "merged-tackles-won": mergedRate("Tackles won / 90", "ss_tacklesWon", "ss_minutesPlayed"),
+        "merged-interceptions": mergedRate("Interceptions / 90", "ss_interceptions", "ss_minutesPlayed"),
+        "merged-clearances": mergedRate("Clearances / 90", "ss_clearances", "ss_minutesPlayed"),
+        "merged-long-balls": mergedRate("Accurate long balls / 90", "ss_accurateLongBalls", "ss_minutesPlayed"),
+        "merged-dribbled-past": mergedRate("Dribbled past / 90", "ss_dribbledPast", "ss_minutesPlayed"),
+        "merged-crosses": mergedRate("Accurate crosses / 90", "ss_accurateCrosses", "ss_minutesPlayed"),
+        "merged-final-third": mergedRate("Final-third passes / 90", "ss_accurateFinalThirdPasses", "ss_minutesPlayed"),
+        "merged-recoveries": mergedRate("Ball recoveries / 90", "ss_ballRecovery", "ss_minutesPlayed"),
+        "merged-dribbles": mergedRate("Successful dribbles / 90", "ss_successfulDribbles", "ss_minutesPlayed"),
+        "merged-high-claims": mergedRate("High claims / 90", "ss_highClaims", "ss_minutesPlayed"),
+        // Goals prevented can be negative (a keeper conceding more than expected), so it isn't rejected like counts are.
+        "merged-goals-prevented": {
+            ...mergedRate("Goals prevented / 90", "ss_goalsPrevented", "ss_minutesPlayed"),
+            get: (row) => per90(rawNumber(row.raw.ss_goalsPrevented), rawNumber(row.raw.ss_minutesPlayed)),
+        },
         "openplay-goals": openPlayMetric("OpenPlay goals / 90", "OpenPlay goals divided by expanded minutes, multiplied by 90.", (r) => openPlayRate(r, "goals")),
         "openplay-xg": openPlayMetric("OpenPlay xG / 90", "OpenPlay xG divided by expanded minutes, multiplied by 90.", (r) => openPlayRate(r, "xg")),
         "openplay-np-goals": openPlayMetric("OpenPlay non-penalty goals / 90", "OpenPlay non-penalty goals divided by expanded minutes, multiplied by 90.", (r) => openPlayRate(r, "non_penalty_goals")),

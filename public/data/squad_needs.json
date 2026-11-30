@@ -1,0 +1,213 @@
+{
+ "dataThrough": "2026-11-29",
+ "positions": {
+  "GK": {
+   "label": "Goalkeeper",
+   "need": "High",
+   "position": "GK",
+   "verdict": "Upgrade recommended: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently.",
+   "stats": [
+    {
+     "label": "Save %",
+     "squadPercentile": 36,
+     "id": null,
+     "direction": "higher"
+    },
+    {
+     "label": "Goals prevented / 90",
+     "squadPercentile": 41,
+     "id": "advanced:merged-goals-prevented",
+     "direction": "higher"
+    },
+    {
+     "label": "Pass accuracy %",
+     "squadPercentile": 48,
+     "id": "merged-player-seasons:ss_accuratePassesPercentage",
+     "direction": "higher"
+    }
+   ]
+  },
+  "LB": {
+   "label": "Left-back",
+   "need": "High",
+   "position": "DF",
+   "verdict": "Upgrade recommended: the most-used player is at the age where decline and succession become a concern and the most-used player hasn't carried a full season's workload recently.",
+   "stats": [
+    {
+     "label": "Interceptions / 90",
+     "squadPercentile": 27,
+     "id": "advanced:merged-interceptions",
+     "direction": "higher"
+    },
+    {
+     "label": "Ground duels won %",
+     "squadPercentile": 41,
+     "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
+     "direction": "higher"
+    },
+    {
+     "label": "Dribbled past / 90",
+     "squadPercentile": 43,
+     "id": "advanced:merged-dribbled-past",
+     "direction": "lower"
+    }
+   ]
+  },
+  "AM": {
+   "label": "Attacking midfield",
+   "need": "Medium",
+   "position": "MF",
+   "verdict": "Worth watching: the most-used player's output is below a typical player in his position. One flag alone isn't enough to recommend a signing. Better-rated options are in the squad (James Maddison, 78 and Xavi Simons, 70), but James Maddison played 1% of league minutes in 2025/26 and 31% this season and Xavi Simons played 54% of league minutes in 2025/26 and 0% this season and is currently out (Knee injury - Unknown return date). The gap here is about availability more than quality.",
+   "stats": [
+    {
+     "label": "Chances created / 90",
+     "squadPercentile": 51,
+     "id": "advanced:merged-key-passes",
+     "direction": "higher"
+    },
+    {
+     "label": "Shots / 90",
+     "squadPercentile": 55,
+     "id": "advanced:shots",
+     "direction": "higher"
+    },
+    {
+     "label": "Non-penalty xG / 90",
+     "squadPercentile": 58,
+     "id": "advanced:merged-npxg",
+     "direction": "higher"
+    }
+   ]
+  },
+  "ST": {
+   "label": "Striker",
+   "need": "Medium",
+   "position": "FW",
+   "verdict": "Worth watching: the most-used player hasn't carried a full season's workload recently. One flag alone isn't enough to recommend a signing.",
+   "stats": [
+    {
+     "label": "Aerial duels won / 90",
+     "squadPercentile": 32,
+     "id": "advanced:merged-aerials-won",
+     "direction": "higher"
+    },
+    {
+     "label": "Aerial duels won %",
+     "squadPercentile": 37,
+     "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
+     "direction": "higher"
+    },
+    {
+     "label": "Chances created / 90",
+     "squadPercentile": 51,
+     "id": "advanced:merged-key-passes",
+     "direction": "higher"
+    }
+   ]
+  },
+  "W": {
+   "label": "Wingers",
+   "need": "Medium",
+   "position": "FW",
+   "verdict": "Worth watching: the most-used player hasn't carried a full season's workload recently. One flag alone isn't enough to recommend a signing.",
+   "stats": [
+    {
+     "label": "Dribble success %",
+     "squadPercentile": 52,
+     "id": "merged-player-seasons:ss_successfulDribblesPercentage",
+     "direction": "higher"
+    },
+    {
+     "label": "Non-penalty xG / 90",
+     "squadPercentile": 59,
+     "id": "advanced:merged-npxg",
+     "direction": "higher"
+    },
+    {
+     "label": "xA / 90",
+     "squadPercentile": 66,
+     "id": "advanced:xa",
+     "direction": "higher"
+    }
+   ]
+  },
+  "CB": {
+   "label": "Centre-back",
+   "need": "Low",
+   "position": "DF",
+   "verdict": "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+   "stats": [
+    {
+     "label": "Tackles won / 90",
+     "squadPercentile": 35,
+     "id": "advanced:merged-tackles-won",
+     "direction": "higher"
+    },
+    {
+     "label": "Interceptions / 90",
+     "squadPercentile": 46,
+     "id": "advanced:merged-interceptions",
+     "direction": "higher"
+    },
+    {
+     "label": "Aerial duels won %",
+     "squadPercentile": 47,
+     "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
+     "direction": "higher"
+    }
+   ]
+  },
+  "CM": {
+   "label": "Central midfield",
+   "need": "Low",
+   "position": "MF",
+   "verdict": "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+   "stats": [
+    {
+     "label": "Chances created / 90",
+     "squadPercentile": 29,
+     "id": "advanced:merged-key-passes",
+     "direction": "higher"
+    },
+    {
+     "label": "Final-third passes / 90",
+     "squadPercentile": 53,
+     "id": "advanced:merged-final-third",
+     "direction": "higher"
+    },
+    {
+     "label": "Tackles won / 90",
+     "squadPercentile": 61,
+     "id": "advanced:merged-tackles-won",
+     "direction": "higher"
+    }
+   ]
+  },
+  "RB": {
+   "label": "Right-back",
+   "need": "Low",
+   "position": "DF",
+   "verdict": "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+   "stats": [
+    {
+     "label": "Dribbled past / 90",
+     "squadPercentile": 9,
+     "id": "advanced:merged-dribbled-past",
+     "direction": "lower"
+    },
+    {
+     "label": "Ground duels won %",
+     "squadPercentile": 27,
+     "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
+     "direction": "higher"
+    },
+    {
+     "label": "Interceptions / 90",
+     "squadPercentile": 60,
+     "id": "advanced:merged-interceptions",
+     "direction": "higher"
+    }
+   ]
+  }
+ }
+}

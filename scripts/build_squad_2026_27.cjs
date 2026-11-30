@@ -18,6 +18,8 @@ const ROOT = path.join(__dirname, "..");
 const RAW = path.join(ROOT, "data", "raw", "fpl_core_insights", "2026-27");
 // Lives next to the Flask app because Vercel does not bundle public/ into the server.
 const OUTPUT = path.join(ROOT, "app", "data", "squad_2026_27.json");
+// The same weak stats, in Player discovery's IDs, so the squad review can hand them over.
+const NEEDS_OUTPUT = path.join(ROOT, "public", "data", "squad_needs.json");
 const read = (file) => parseCsv(fs.readFileSync(file, "utf8"));
 const num = (value) => value === undefined || value === "" ? null : Number(value);
 
@@ -109,10 +111,10 @@ const GROUPS = [
 ];
 
 const POSITION_RULES = {
-    qualityBelow: 50, // first choice's combined percentile
+    qualityBelow: 50, // most-used player's combined percentile
     backupBelow: 40, // best backup's combined percentile
     backupEvidenceMinutes: 900, // minutes of evidence a backup needs to count
-    ageFrom: 31, // first choice's age
+    ageFrom: 31, // most-used player's age
     availabilityBelow: 0.5, // share of league minutes played in 2025/26 (all clubs)
 };
 const MIN_POPULATION_MINUTES = { "2026/27": 450, "2025/26": 900, "2024/25": 900 };
@@ -134,27 +136,23 @@ function ordinal(n) {
 const STRENGTH_FROM = 65;
 const WEAKNESS_BELOW = 35;
 const TREND_POINTS = 10; // change in season score that counts as a trend
+// "Most-used" is the player with the most league minutes this season. The data can't see
+// injuries or the manager's choices, so reports also show the best-rated option.
 const REASONS = {
-    quality: "the first choice's output is below a typical player in his position",
+    quality: "the most-used player's output is below a typical player in his position",
     depth: "the drop-off to the next option is large",
-    age: "the first choice is at the age where decline and succession become a concern",
-    minutes: "the first choice hasn't carried a full season's workload recently",
+    age: "the most-used player is at the age where decline and succession become a concern",
+    minutes: "the most-used player hasn't carried a full season's workload recently",
 };
+const shareIn2526 = (player) => player.seasons.filter((s) => s.season === "2025/26").reduce((t, s) => t + s.share, 0);
+const availabilityOf = (p) => `${p.name} played ${shareIn2526(p)}% of league minutes in 2025/26 and ${p.share2627}% this season${p.news ? ` and is currently out (${p.news})` : ""}`;
 const listOf = (items) => items.length <= 1 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`;
 // Lower-case only the first letter so labels like "xA / 90" keep their capitals.
 const lowerFirst = (text) => text.charAt(0).toLowerCase() + text.slice(1);
 const statList = (metrics) => listOf(metrics.map((m) => `${lowerFirst(m.label)} (${ordinal(m.percentile)})`));
 
 // Every sentence below is built from the numbers, so the report can't drift from the data.
-function writeReport(position, spursMinutesAvailable) {
-    const { first, bestBackup, flags, need, players } = position;
-    const reasons = flags.map((f) => REASONS[f.code]);
-    const verdict = need === "High" ? `Upgrade recommended: ${listOf(reasons)}.`
-        : need === "Medium" ? `Worth watching: ${listOf(reasons)}. One flag alone isn't enough to recommend a signing.`
-            : "No upgrade indicated. The first choice performs at or above the position's typical level, has a usable backup, and none of the rules triggered.";
-
-    const sections = [];
-    if (first) {
+function describePlayer(first, spursMinutesAvailable) {
         const ranked = first.metricSummary.filter((m) => m.percentile !== null).sort((a, b) => b.percentile - a.percentile);
         const strengths = ranked.filter((m) => m.percentile >= STRENGTH_FROM).slice(0, 3);
         const weaknesses = ranked.filter((m) => m.percentile < WEAKNESS_BELOW).reverse().slice(0, 3);
@@ -179,7 +177,27 @@ function writeReport(position, spursMinutesAvailable) {
             weaknesses.length ? `Weakest areas: ${statList(weaknesses)}.` : `No stat falls below the ${ordinal(WEAKNESS_BELOW)} percentile.`,
         ];
         if (first.news) paragraphs.push(`Current status: ${first.news}.`);
-        sections.push({ heading: `First choice: ${first.name}`, paragraphs });
+        return paragraphs;
+}
+
+function writeReport(position, spursMinutesAvailable) {
+    const { first, bestRated, bestBackup, flags, need, players } = position;
+    const reasons = flags.map((f) => REASONS[f.code]);
+    let verdict = need === "High" ? `Upgrade recommended: ${listOf(reasons)}.`
+        : need === "Medium" ? `Worth watching: ${listOf(reasons)}. One flag alone isn't enough to recommend a signing.`
+            : "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.";
+    // If the players who have been playing are below par but better-rated ones exist,
+    // say so: that points to availability, not a lack of quality in the squad.
+    const betterOptions = players.filter((p) => p.role === "primary" && p !== first && p.evidenceMinutes >= POSITION_RULES.backupEvidenceMinutes &&
+        p.combined !== null && p.combined >= POSITION_RULES.qualityBelow).sort((a, b) => b.combined - a.combined);
+    if (flags.some((f) => f.code === "quality") && betterOptions.length) {
+        verdict += ` Better-rated options are in the squad (${listOf(betterOptions.map((p) => `${p.name}, ${p.combined}`))}), but ${listOf(betterOptions.map(availabilityOf))}. The gap here is about availability more than quality.`;
+    }
+
+    const sections = [];
+    if (first) sections.push({ heading: `Most-used this season: ${first.name}`, paragraphs: describePlayer(first, spursMinutesAvailable) });
+    if (bestRated && bestRated !== first) {
+        sections.push({ heading: `Best-rated option: ${bestRated.name}`, paragraphs: [`${availabilityOf(bestRated)}.`, ...describePlayer(bestRated, spursMinutesAvailable)] });
     }
 
     const others = players.filter((p) => p !== first);
@@ -192,8 +210,8 @@ function writeReport(position, spursMinutesAvailable) {
     });
     const gap = first && bestBackup && first.combined !== null ? first.combined - bestBackup.combined : null;
     const depthSummary = !bestBackup ? "There is no backup with enough evidence to rely on."
-        : gap >= 0 ? `The best backup, ${bestBackup.name}, is ${gap} points below the first choice.`
-            : `The best backup, ${bestBackup.name}, actually scores ${-gap} points higher than the first choice${bestBackup.role === "cover" ? ", though he is listed at another position" : ""}.`;
+        : gap >= 0 ? `The best backup, ${bestBackup.name}, is ${gap} points below the most-used player.`
+            : `The best backup, ${bestBackup.name}, actually scores ${-gap} points higher than the most-used player${bestBackup.role === "cover" ? ", though he is listed at another position" : ""}.`;
     sections.push({ heading: "Depth", paragraphs: [depthSummary], bullets: depth });
 
     // Which stats the players listed at this position are weakest in, weighted by evidence.
@@ -201,7 +219,7 @@ function writeReport(position, spursMinutesAvailable) {
     const groupStats = position.metrics.map((label, i) => {
         const usable = core.filter((p) => p.metricSummary[i].percentile !== null);
         const weight = usable.reduce((t, p) => t + p.evidenceMinutes, 0);
-        return { label, percentile: weight ? Math.round(usable.reduce((t, p) => t + p.metricSummary[i].percentile * p.evidenceMinutes, 0) / weight) : null };
+        return { key: position.metricKeys[i], label, percentile: weight ? Math.round(usable.reduce((t, p) => t + p.metricSummary[i].percentile * p.evidenceMinutes, 0) / weight) : null };
     }).filter((m) => m.percentile !== null).sort((a, b) => a.percentile - b.percentile);
     const gaps = groupStats.slice(0, 3);
     if (gaps.length) {
@@ -209,7 +227,36 @@ function writeReport(position, spursMinutesAvailable) {
             `Weighted across ${listOf(core.map((p) => p.name))}, the position group is weakest in ${statList(gaps)}. A signing who is strong in those areas would add the most.`,
         ] });
     }
-    return { verdict, sections, signingStats: gaps.map((m) => m.label), caveat: GROUPS.find((g) => g.key === position.key).caveat || null };
+    return { verdict, sections, signingStats: gaps.map(({ key, label, percentile }) => ({ key, label, percentile })), caveat: GROUPS.find((g) => g.key === position.key).caveat || null };
+}
+
+// Squad-review stat -> Player discovery stat ID. Save % has no Discovery equivalent.
+const DISCOVERY_IDS = {
+    goalsPrevented: "advanced:merged-goals-prevented", savePct: null,
+    passPct: "merged-player-seasons:ss_accuratePassesPercentage", longBallPct: "merged-player-seasons:ss_accurateLongBallsPercentage",
+    highClaims: "advanced:merged-high-claims", aerialPct: "merged-player-seasons:ss_aerialDuelsWonPercentage",
+    aerialsWon: "advanced:merged-aerials-won", tacklesWon: "advanced:merged-tackles-won", interceptions: "advanced:merged-interceptions",
+    clearances: "advanced:merged-clearances", longBalls: "advanced:merged-long-balls", dribbledPast: "advanced:merged-dribbled-past",
+    groundPct: "merged-player-seasons:ss_groundDuelsWonPercentage", crosses: "advanced:merged-crosses", keyPasses: "advanced:merged-key-passes",
+    finalThird: "advanced:merged-final-third", passes: "advanced:merged-passes", recoveries: "advanced:merged-recoveries",
+    dispossessed: "advanced:merged-dispossessed", xa: "advanced:xa", npxg: "advanced:merged-npxg", npGoals: "advanced:merged-np-goals",
+    shots: "advanced:shots", dribbles: "advanced:merged-dribbles", dribblePct: "merged-player-seasons:ss_successfulDribblesPercentage",
+};
+// Discovery filters by one broad position; attacking midfield uses MF and wingers FW.
+const DISCOVERY_POSITION = { GK: "GK", CB: "DF", RB: "DF", LB: "DF", CM: "MF", AM: "MF", W: "FW", ST: "FW" };
+
+function discoveryNeeds(result) {
+    const positions = {};
+    for (const p of result.positions) {
+        positions[p.key] = {
+            label: p.label, need: p.need, position: DISCOVERY_POSITION[p.key], verdict: p.report.verdict,
+            stats: p.report.signingStats.map((s) => ({
+                label: s.label, squadPercentile: s.percentile, id: DISCOVERY_IDS[s.key],
+                direction: M[s.key].lowerIsBetter ? "lower" : "higher",
+            })),
+        };
+    }
+    return { dataThrough: result.dataThrough, positions };
 }
 
 function build() {
@@ -315,30 +362,34 @@ function build() {
         }).sort((a, b) => b.minutes2627 - a.minutes2627 || (b.combined ?? -1) - (a.combined ?? -1));
         const primaries = evaluated.filter((p) => p.role === "primary");
         const first = primaries[0] || evaluated[0] || null;
+        // Highest-rated player listed at this position, whoever has been playing.
+        const bestRated = primaries.filter((p) => p.evidenceMinutes >= POSITION_RULES.backupEvidenceMinutes && p.combined !== null)
+            .sort((a, b) => b.combined - a.combined)[0] || null;
         const backups = evaluated.filter((p) => p !== first && p.evidenceMinutes >= POSITION_RULES.backupEvidenceMinutes && p.combined !== null);
         const bestBackup = backups.sort((a, b) => b.combined - a.combined)[0] || null;
         const flags = [];
-        if (!first || first.combined === null) flags.push({ code: "quality", text: "No first-choice player with enough data to assess." });
-        else if (first.combined < POSITION_RULES.qualityBelow) flags.push({ code: "quality", text: `First choice ${first.name} combines to the ${ordinal(first.combined)} percentile for the position (below ${POSITION_RULES.qualityBelow}).` });
+        if (!first || first.combined === null) flags.push({ code: "quality", text: "No regularly used player with enough data to assess." });
+        else if (first.combined < POSITION_RULES.qualityBelow) flags.push({ code: "quality", text: `Most-used player ${first.name} combines to the ${ordinal(first.combined)} percentile for the position (below ${POSITION_RULES.qualityBelow}).` });
         if (!bestBackup) flags.push({ code: "depth", text: `No backup with at least ${POSITION_RULES.backupEvidenceMinutes} minutes of evidence.` });
         else if (bestBackup.combined < POSITION_RULES.backupBelow) flags.push({ code: "depth", text: `Best backup ${bestBackup.name} combines to the ${ordinal(bestBackup.combined)} percentile (below ${POSITION_RULES.backupBelow}).` });
-        if (first && first.age !== null && first.age >= POSITION_RULES.ageFrom) flags.push({ code: "age", text: `First choice ${first.name} is ${first.age}.` });
+        if (first && first.age !== null && first.age >= POSITION_RULES.ageFrom) flags.push({ code: "age", text: `Most-used player ${first.name} is ${first.age}.` });
         // Add up every club spell in 2025/26 (e.g. a January move) before judging minutes.
         const lastFull = first ? first.seasons.filter((s) => s.season === "2025/26") : [];
         const lastShare = lastFull.reduce((t, s) => t + s.share, 0);
         if (first && (!lastFull.length || lastShare < 100 * POSITION_RULES.availabilityBelow)) {
             flags.push({ code: "minutes", text: lastFull.length
-                ? `First choice ${first.name} played ${lastShare}% of league minutes in 2025/26 (injury and selection both count).`
-                : `First choice ${first.name} has no 2025/26 top-five-league minutes in the data.` });
+                ? `Most-used player ${first.name} played ${lastShare}% of league minutes in 2025/26 (injury and selection both count).`
+                : `Most-used player ${first.name} has no 2025/26 top-five-league minutes in the data.` });
         }
-        return { key: group.key, label: group.label, metrics: group.metrics.map((id) => M[id].label), firstChoice: first ? first.name : null, firstScore: first ? first.combined : null, backup: bestBackup ? bestBackup.name : null, backupScore: bestBackup ? bestBackup.combined : null, flags, players: evaluated, first, bestBackup };
+        return { key: group.key, label: group.label, metrics: group.metrics.map((id) => M[id].label), metricKeys: group.metrics, firstChoice: first ? first.name : null, firstScore: first ? first.combined : null, backup: bestBackup ? bestBackup.name : null, backupScore: bestBackup ? bestBackup.combined : null,
+            bestRated: bestRated ? bestRated.name : null, bestRatedScore: bestRated ? bestRated.combined : null, flags, players: evaluated, first, bestBackup, bestRatedPlayer: bestRated };
     });
     const ranked = [...positions].sort((a, b) => b.flags.length - a.flags.length || (a.firstScore ?? -1) - (b.firstScore ?? -1));
     ranked.forEach((p, i) => {
         p.rank = i + 1;
         p.need = p.flags.length >= 2 ? "High" : p.flags.length === 1 ? "Medium" : "Low";
-        p.report = writeReport(p, spursMinutesAvailable);
-        delete p.first; delete p.bestBackup;
+        p.report = writeReport({ ...p, bestRated: p.bestRatedPlayer }, spursMinutesAvailable);
+        delete p.first; delete p.bestBackup; delete p.bestRatedPlayer;
     });
 
     return {
@@ -355,8 +406,9 @@ function build() {
 if (require.main === module) {
     const result = build();
     fs.writeFileSync(OUTPUT, JSON.stringify(result, null, 1) + "\n");
+    fs.writeFileSync(NEEDS_OUTPUT, JSON.stringify(discoveryNeeds(result), null, 1) + "\n");
     console.log(`Squad analysis through ${result.dataThrough} (${result.spursMatches} Spurs matches) -> ${path.relative(ROOT, OUTPUT)}`);
     for (const p of result.positions) console.log(`${p.rank}. ${p.label.padEnd(18)} ${p.need.padEnd(6)} first: ${p.firstChoice} (${p.firstScore})  backup: ${p.backup} (${p.backupScore})  ${p.flags.map((f) => f.code).join(", ")}`);
 }
 
-module.exports = { build, percentile, GROUPS, POSITION_RULES };
+module.exports = { build, percentile, discoveryNeeds, GROUPS, POSITION_RULES, DISCOVERY_IDS };

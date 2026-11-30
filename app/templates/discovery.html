@@ -16,6 +16,7 @@
     <script src="/scouting-roles.js" defer></script>
     <script src="/scouting-results-core.js" defer></script>
     <script src="/scouting-charts.js" defer></script>
+    <script src="/investigation-core.js" defer></script>
     <script src="/scouting-data.js" defer></script>
 {% endblock %}
 
@@ -27,6 +28,19 @@
             <p class="hero-copy">Pick a position and role to load a starting profile, then adjust the requirements and find the players who match.</p>
         </section>
         <p class="context-note">This season’s Premier League (updated after every gameweek) plus about 5,700 player-seasons from the top five European leagues in 2024/25 and 2025/26. Results are statistical filters, not ratings. <a href="{{ url_for('about') }}">How to read the data</a></p>
+        <section class="panel recruitment-section squad-need-panel" id="squad-need-panel" hidden aria-labelledby="squad-need-heading">
+            <p class="eyebrow">From the squad review</p>
+            <h2 id="squad-need-heading"></h2>
+            <p id="squad-need-verdict"></p>
+            <p>Where Spurs' players at this position are weakest (combined percentile):</p>
+            <ul id="squad-need-stats"></ul>
+            <p id="squad-need-note" class="chart-caption"></p>
+            <div class="data-metric-actions">
+                <button class="button button-primary" id="squad-need-apply" type="button">Find players strong in these</button>
+                <button class="button button-secondary" id="squad-need-dismiss" type="button">Dismiss</button>
+            </div>
+            <p id="squad-need-status" class="chart-caption" role="status"></p>
+        </section>
         <section class="panel recruitment-section" id="case-search-panel" hidden aria-labelledby="case-search-heading">
             <div class="section-heading"><div><p class="eyebrow">Recruitment / search handoff</p><h2 id="case-search-heading">Case search preview</h2></div></div>
             <p id="case-search-context" class="chart-caption"></p>
@@ -215,7 +229,7 @@
         </section>
         <div id="matching-results" hidden>
         <section class="panel recruitment-search" aria-labelledby="results-heading">
-            <div class="section-heading"><div><p class="eyebrow">03 / Results</p><h2 id="results-heading" tabindex="-1">Matching player records</h2></div><a class="button button-secondary" href="{{ url_for('investigations') }}">Saved investigations</a><span class="quiet-label" id="data-count" aria-live="polite">0 records</span></div>
+            <div class="section-heading"><div><p class="eyebrow">03 / Results</p><h2 id="results-heading" tabindex="-1">Matching player records</h2></div><a class="button button-secondary" href="{{ url_for('investigations') }}">Your shortlist</a><span class="quiet-label" id="data-count" aria-live="polite">0 records</span></div>
             <div class="recruitment-filters data-filters result-filters">
                 <label>Player or club<input id="data-search" type="search" placeholder="Search name or club"></label>
                 <label>Club<select id="data-club"><option value="">All clubs</option></select></label>

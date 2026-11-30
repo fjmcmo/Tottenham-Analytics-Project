@@ -26,7 +26,7 @@
         <h2 id="ranking-heading">Positions ranked by need</h2>
         <div class="table-scroll">
         <table class="squad-table">
-            <thead><tr><th>#</th><th>Position</th><th>Need</th><th>First choice</th><th>Best backup</th><th>What the rules found</th></tr></thead>
+            <thead><tr><th>#</th><th>Position</th><th>Need</th><th>Most-used this season</th><th>Best-rated option</th><th>Best backup</th><th>What the rules found</th></tr></thead>
             <tbody>
             {% for position in squad.positions %}
             <tr>
@@ -34,6 +34,7 @@
                 <td><a href="#pos-{{ position.key }}">{{ position.label }}</a></td>
                 <td><span class="need need-{{ position.need|lower }}">{{ position.need }}</span></td>
                 <td>{{ position.firstChoice or "None" }} {{ score(position.firstScore) }}</td>
+                <td>{% if position.bestRated and position.bestRated != position.firstChoice %}{{ position.bestRated }} {{ score(position.bestRatedScore) }}{% else %}<span class="chart-caption">Same player</span>{% endif %}</td>
                 <td>{{ position.backup or "None" }} {{ score(position.backupScore) }}</td>
                 <td>{% if position.flags %}<ul class="flag-list">{% for flag in position.flags %}<li>{{ flag.text }}</li>{% endfor %}</ul>{% else %}<span class="chart-caption">No rule triggered.</span>{% endif %}</td>
             </tr>
@@ -58,7 +59,7 @@
             {% if section.bullets %}<ul>{% for bullet in section.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}
             {% endfor %}
             {% if position.report.signingStats and position.need != "Low" %}
-            <p><a class="text-link" href="{{ url_for('discovery') }}">Search for these in Player discovery →</a></p>
+            <p><a class="text-link" href="{{ url_for('discovery', need=position.key) }}">Find players strong in these in Player discovery →</a></p>
             {% endif %}
             {% if position.report.caveat %}<p class="chart-caption">Note: {{ position.report.caveat }}</p>{% endif %}
         </div>
@@ -118,7 +119,8 @@
             <li><strong>Positions</strong> come from the FotMob player reports. A player's listed secondary positions count him as cover there.</li>
             <li><strong>Each season is scored separately.</strong> For each stat that matters at the position, the player is ranked against everyone at the same broad position (GK, DF, MF or FW) in the same league and season with at least {{ squad.minPopulationMinutes["2025/26"] }} minutes ({{ squad.minPopulationMinutes["2026/27"] }} this season). The season score is the average of those percentiles.</li>
             <li><strong>Seasons are combined by minutes played</strong>, so a full season counts for more than a few appearances.</li>
-            <li><strong>A position is flagged when:</strong> the first choice (most minutes this season) combines below {{ squad.rules.qualityBelow }}; no backup with {{ squad.rules.backupEvidenceMinutes }}+ minutes of evidence combines to {{ squad.rules.backupBelow }} or more; the first choice is {{ squad.rules.ageFrom }} or older; or the first choice played under {{ (squad.rules.availabilityBelow * 100)|int }}% of league minutes in 2025/26. Two or more flags is a High need, one is Medium.</li>
+            <li><strong>A position is flagged when:</strong> the most-used player (most league minutes this season) combines below {{ squad.rules.qualityBelow }}; no backup with {{ squad.rules.backupEvidenceMinutes }}+ minutes of evidence combines to {{ squad.rules.backupBelow }} or more; the most-used player is {{ squad.rules.ageFrom }} or older; or the most-used player played under {{ (squad.rules.availabilityBelow * 100)|int }}% of league minutes in 2025/26. Two or more flags is a High need, one is Medium.</li>
+            <li><strong>Most-used isn&#39;t the same as first choice.</strong> The data can&#39;t see injuries or the manager&#39;s choices, so each report also shows the best-rated player listed at the position (900+ minutes of evidence). When the most-used player is below par but better-rated options exist, the verdict says the problem is availability rather than quality.</li>
         </ol>
         <h3>What the ratings can't do</h3>
         <ul class="plain-list">

@@ -81,3 +81,8 @@
 #library-editor {
     margin-top: 1rem;
 }
+
+/* Squad-need handoff from the squad review */
+.squad-need-panel { border-left: 4px solid #a33a2b; }
+.squad-need-panel ul { margin: 0.3rem 0 0.6rem; padding-left: 1.2rem; }
+.squad-need-column { background: #fff6e5; }

@@ -30,7 +30,7 @@ def navigation():
         ("home", "Home"),
         ("squad", "Squad"),
         ("discovery", "Player discovery"),
-        ("investigations", "Investigations"),
+        ("investigations", "Shortlist"),
         ("cases", "Research cases"),
         ("recruitment_history", "Recruitment history"),
         ("about", "About"),

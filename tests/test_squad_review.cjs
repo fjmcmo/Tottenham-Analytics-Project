@@ -36,7 +36,7 @@ test("every position has a written report whose verdict matches its need level",
         const { verdict, sections } = position.report;
         const expected = { High: /^Upgrade recommended/, Medium: /^Worth watching/, Low: /^No upgrade indicated/ }[position.need];
         assert.match(verdict, expected, position.label);
-        assert.ok(sections.some((s) => s.heading === `First choice: ${position.firstChoice}`), position.label);
+        assert.ok(sections.some((s) => s.heading === `Most-used this season: ${position.firstChoice}`), position.label);
         assert.ok(sections.some((s) => s.heading === "Depth"), position.label);
         // "43th" or "61th" would mean the ordinal helper broke.
         for (const [, number] of JSON.stringify(position.report).matchAll(/\b(\d+)th\b/g)) {
@@ -55,5 +55,17 @@ test("combined scores are the minutes-weighted average of season scores", () => 
             const expected = minutes ? Math.round(scored.reduce((t, s) => t + s.score * s.minutes, 0) / minutes) : null;
             assert.equal(player.combined, expected, `${position.label}: ${player.name}`);
         }
+    }
+});
+
+test("every weak stat handed to Player discovery exists there, and the needs file matches the review", () => {
+    const catalogue = require("../public/scouting-catalogue.js");
+    const { DISCOVERY_IDS } = require("../scripts/build_squad_2026_27.cjs");
+    for (const [key, id] of Object.entries(DISCOVERY_IDS)) {
+        if (id !== null) assert.ok(catalogue.metric(id), `${key} -> ${id} is not a Discovery stat`);
+    }
+    const needs = require("../public/data/squad_needs.json");
+    for (const position of review.positions) {
+        assert.deepEqual(needs.positions[position.key].stats.map((s) => s.label), position.report.signingStats.map((s) => s.label));
     }
 });

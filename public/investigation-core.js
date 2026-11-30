@@ -112,6 +112,15 @@
                 storage.setItem(storageKey, JSON.stringify(data));
                 return saved;
             }),
+            // Takes a player off the shortlist. The revision check stops a stale tab deleting newer notes.
+            remove: (id, expectedRevision) => locked(() => {
+                const data = read();
+                const current = data.investigations.find((entry) => entry.id === id);
+                if (!current) throw new Error("This player is no longer on the shortlist.");
+                if (current.revision !== expectedRevision) throw new Error("Conflict: this investigation changed in another tab. Nothing was removed.");
+                data.investigations = data.investigations.filter((entry) => entry.id !== id);
+                storage.setItem(storageKey, JSON.stringify(data));
+            }),
             export: () => JSON.stringify({ format: "tottenham-investigations", ...read() }, null, 2),
             import: (raw) => locked(() => {
                 const imported = JSON.parse(raw);

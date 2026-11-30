@@ -59,6 +59,8 @@ const selected = new Map();
 const storageKey = "tottenham-player-discovery-v1";
 // Any web address works (local or deployed); notes are saved in this site's browser storage.
 const local = ["http:", "https:"].includes(location.protocol);
+// The shortlist is the saved investigations list, so Investigate adds the player to it.
+const shortlistStore = globalThis.InvestigationCore && local ? globalThis.InvestigationCore.createStore(localStorage, navigator.locks) : null;
 const catalogueDataset = catalogue.datasets["merged-player-seasons"];
 const candidateMetrics = catalogueDataset.fields;
 const mergedMetricsByField = new Map(candidateMetrics.map((entry) => [entry.field, entry.id]));
@@ -114,6 +116,13 @@ function refill(select, values, placeholder, selectedValue = select.value) {
 const liveSeason = "2026/27";
 const defaultMinutes = (season) => season === liveSeason ? "450" : "900";
 const bundledFiles = ["/data/player_seasons.csv", "/data/player_seasons_2026_27.csv"];
+
+// Squad-need stats (from the squad review) are starred and tinted in the results table.
+let squadNeedColumns = new Set();
+function columnClass(id, active) {
+    const classes = [active.includes(id) && "result-active", squadNeedColumns.has(id) && "squad-need-column"].filter(Boolean);
+    return classes.length ? ` class="${classes.join(" ")}"` : "";
+}
 
 function populationOptions(league = core.topFive, season = liveSeason) {
     const leagues = [[core.topFive, "Five major leagues"], ...["Premier League", "La Liga", "Bundesliga", "Serie A", "Ligue 1"].map((name) => [name, name])];
@@ -360,7 +369,7 @@ function renderInspection() {
         <div id="inspection-chart"></div>
         <p class="chart-caption">Open a category below to see all its original fields. Start an investigation to save your own notes.</p>
         <details><summary>Technical source details</summary><p class="chart-caption">Dataset SHA-256 fingerprint: <code>${escapeHtml(JSON.parse(row.reference)[0])}</code>. Exact source-record reference: <code>${escapeHtml(row.reference)}</code>. This reference identifies a source row, not a verified person.</p></details>
-        <button class="button button-secondary" type="button" data-inspect-investigate="${row.id}">Start investigation for this record</button>
+        <button class="button button-secondary" type="button" data-inspect-investigate="${row.id}">Investigate + shortlist</button>
         ${groups.map((group) => `<details><summary>${escapeHtml(group.label)} (${group.fields.length} fields)</summary><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Field</th><th>Source value</th><th>Interpretation limits</th></tr></thead><tbody>${group.fields.map((field) => `<tr><th scope="row">${escapeHtml(field.label)} <small>(${escapeHtml(field.field)})</small></th><td>${field.raw.trim() ? escapeHtml(field.raw) : "Not reported"}</td><td>${escapeHtml(field.note)}</td></tr>`).join("")}</tbody></table></div></details>`).join("")}`;
     renderCharts();
 }
@@ -976,7 +985,8 @@ function renderResults() {
     resultsHead.innerHTML = `<th>Player / club / source</th><th>Season / league</th><th>Position</th>${columns.map((id) => {
         const info = resultsCore.describe(id), applied = active.includes(id);
         const direction = resultPreferences.sort?.id === id ? resultPreferences.sort.direction : null;
-        return `<th${direction ? ` aria-sort="${direction === "asc" ? "ascending" : "descending"}"` : ""}${applied ? ' class="result-active"' : ""}><button type="button" class="result-sort-button" data-result-sort="${escapeHtml(id)}" title="${escapeHtml(info.note)}">${escapeHtml(info.label)}${applied ? " · filter" : ""}${direction ? direction === "asc" ? " ↑" : " ↓" : ""}</button></th>`;
+        const need = squadNeedColumns.has(id);
+        return `<th${direction ? ` aria-sort="${direction === "asc" ? "ascending" : "descending"}"` : ""}${columnClass(id, active)}><button type="button" class="result-sort-button" data-result-sort="${escapeHtml(id)}" title="${escapeHtml(need ? `Spurs squad weakness. ${info.note}` : info.note)}">${need ? "★ " : ""}${escapeHtml(info.label)}${applied ? " · filter" : ""}${direction ? direction === "asc" ? " ↑" : " ↓" : ""}</button></th>`;
     }).join("")}<th>Actions</th>`;
     document.querySelector("#result-sort-status").textContent = resultPreferences.sort
         ? `Sorted by ${resultsCore.describe(resultPreferences.sort.id).label}, ${resultPreferences.sort.direction === "asc" ? "ascending" : "descending"}${columns.includes(resultPreferences.sort.id) ? "" : " (column hidden)"}.`
@@ -1006,8 +1016,8 @@ function renderResults() {
     tbody.innerHTML = visible.map((row) => `<tr>
         <td><strong>${escapeHtml(row.name)}</strong><small>${escapeHtml(row.team)}${row.multiClub ? " · multi-club flag" : ""}</small><small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}</td>
         <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>
-        ${columns.map((id) => `<td${active.includes(id) ? ' class="result-active"' : ""}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}
-        <td>${row.aggregate ? `<details><summary>Compare / Inspect / Investigate records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: <button class="button button-secondary data-compare-button" type="button" data-row="${member.id}" aria-pressed="${selected.has(member.reference)}">${selected.has(member.reference) ? "Remove" : "Compare"}</button> <button class="button button-secondary data-compare-button" type="button" data-inspect="${member.id}">Inspect</button> <button class="button button-secondary data-compare-button" type="button" data-investigate="${member.id}">Investigate</button></p>`).join("")}</details>` : `<button class="button button-secondary data-compare-button" type="button" data-row="${row.id}" aria-pressed="${selected.has(row.reference)}">${selected.has(row.reference) ? "Remove" : "Compare"}</button> <button class="button button-secondary data-compare-button" type="button" data-inspect="${row.id}">Inspect</button> <button class="button button-secondary data-compare-button" type="button" data-investigate="${row.id}">Investigate</button>`}</td></tr>`).join("");
+        ${columns.map((id) => `<td${columnClass(id, active)}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}
+        <td>${row.aggregate ? `<details><summary>Compare / Inspect / Investigate records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: <button class="button button-secondary data-compare-button" type="button" data-row="${member.id}" aria-pressed="${selected.has(member.reference)}">${selected.has(member.reference) ? "Remove" : "Compare"}</button> <button class="button button-secondary data-compare-button" type="button" data-inspect="${member.id}">Inspect</button> <button class="button button-secondary data-compare-button" type="button" data-investigate="${member.id}">${investigateLabel(member)}</button></p>`).join("")}</details>` : `<button class="button button-secondary data-compare-button" type="button" data-row="${row.id}" aria-pressed="${selected.has(row.reference)}">${selected.has(row.reference) ? "Remove" : "Compare"}</button> <button class="button button-secondary data-compare-button" type="button" data-inspect="${row.id}">Inspect</button> <button class="button button-secondary data-compare-button" type="button" data-investigate="${row.id}">${investigateLabel(row)}</button>`}</td></tr>`).join("");
     saveState();
     renderCharts();
 }
@@ -1373,6 +1383,64 @@ if (!local) {
     loadAutomatic();
 }
 
+// Squad-review handoff: /discovery?need=LB shows where Spurs are weakest at that position
+// and can turn those stats into "at least 65th percentile" conditions.
+let squadNeed = null;
+const ordinal = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
+function columnIdFor(metricId) {
+    const metric = catalogue.metric(metricId);
+    return metric.derived ? `advanced:${metric.derived}` : resultsCore.rawId(metric.source, metric.field);
+}
+async function loadSquadNeed() {
+    try {
+        const key = new URLSearchParams(location.search || "").get("need");
+        if (!key || !/^[A-Z]{1,3}$/.test(key)) return;
+        const response = await fetch("/data/squad_needs.json");
+        if (!response.ok) return;
+        const need = (await response.json()).positions[key];
+        if (!need) return;
+        const usable = need.stats.filter((stat) => stat.id && catalogue.metric(stat.id));
+        const missing = need.stats.filter((stat) => !usable.includes(stat));
+        squadNeed = { ...need, usable };
+        squadNeedColumns = new Set(usable.map((stat) => columnIdFor(stat.id)));
+        document.querySelector("#squad-need-heading").textContent = `Squad need: ${need.label} (${need.need})`;
+        document.querySelector("#squad-need-verdict").textContent = need.verdict;
+        document.querySelector("#squad-need-stats").innerHTML = need.stats.map((stat) =>
+            `<li><strong>${escapeHtml(stat.label)}</strong>: ${ordinal(stat.squadPercentile)} percentile${stat.direction === "lower" ? " (lower is better)" : ""}</li>`).join("");
+        document.querySelector("#squad-need-note").textContent = [
+            missing.length ? `${missing.map((stat) => stat.label).join(", ")} isn't available in Player discovery, so it can't be searched.` : "",
+            "These stats are starred (★) in the results table.",
+        ].filter(Boolean).join(" ");
+        document.querySelector("#squad-need-panel").hidden = false;
+        renderResults();
+    } catch {
+        // The page works without the handoff; nothing to show.
+    }
+}
+document.querySelector("#squad-need-apply").addEventListener("click", () => {
+    if (!squadNeed) return;
+    positionInput.value = squadNeed.position;
+    if (libraryGroups().find((group) => group.id === librarySelectedPosition)?.position !== positionInput.value) librarySelectedPosition = "";
+    refreshRoles(); renderLibrary();
+    metricSelections = squadNeed.usable.map((stat) => ({
+        id: stat.id, mode: "percentile", level: 3, direction: stat.direction,
+        operator: stat.direction === "higher" ? ">=" : "<=", threshold: "",
+    }));
+    renderMetricSelections();
+    currentPage = 0;
+    renderResults();
+    saveState();
+    document.querySelector("#squad-need-status").textContent =
+        `Search set to ${squadNeed.position} players at the 65th percentile or better in ${squadNeed.usable.map((stat) => stat.label).join(", ")}. Change the season or sliders below to widen it.`;
+});
+document.querySelector("#squad-need-dismiss").addEventListener("click", () => {
+    squadNeed = null;
+    squadNeedColumns = new Set();
+    document.querySelector("#squad-need-panel").hidden = true;
+    renderResults();
+});
+loadSquadNeed();
+
 for (const control of [searchInput, sourceInput, positionInput, leagueInput, seasonInput, clubInput, minutesInput, sortInput]) {
     control.addEventListener(control === searchInput || control === minutesInput ? "input" : "change", () => {
         if (control === seasonInput) {
@@ -1474,21 +1542,32 @@ document.querySelector("#result-columns-reset").addEventListener("click", () => 
         renderResults();
     } catch (error) { showResultError(error); }
 });
-function openInvestigation(row) {
+function shortlistEntry(row) {
+    try { return shortlistStore ? shortlistStore.list().find((doc) => doc.source.reference === row.reference) || null : null; }
+    catch { return null; }
+}
+function investigateLabel(row) {
+    return shortlistEntry(row) ? "On shortlist ✓" : "Investigate + shortlist";
+}
+async function openInvestigation(row) {
     try {
-        const id = crypto.randomUUID();
+        const existing = shortlistEntry(row);
+        const id = existing ? existing.id : crypto.randomUUID();
         sessionStorage.setItem(`tottenham-investigation-handoff:${id}`, JSON.stringify({ ...row, possibleDuplicateCount: possibleDuplicates(row) }));
+        if (!existing && shortlistStore) {
+            const now = new Date().toISOString();
+            await shortlistStore.save(globalThis.InvestigationCore.create(row, id, now), null, now);
+        }
         location.href = `/investigations#${id}`;
     } catch (error) {
-        showStorageError(`Could not open the investigation: ${error.message}`);
+        showStorageError(`Could not add the player to your shortlist: ${error.message}`);
     }
 }
 tbody.addEventListener("click", (event) => {
     const investigate = event.target.closest("button[data-investigate]");
     if (investigate) {
         const row = records[Number(investigate.dataset.investigate)];
-        if (row) openInvestigation(row);
-        return;
+        return row ? openInvestigation(row) : undefined;
     }
     const inspect = event.target.closest("button[data-inspect]");
     if (inspect) {
@@ -1522,7 +1601,7 @@ document.querySelector("#record-inspection-content").addEventListener("click", (
     const button = event.target.closest("button[data-inspect-investigate]");
     if (!button) return;
     const row = records.find((item) => item.reference === inspectedReference);
-    if (row && row.id === Number(button.dataset.inspectInvestigate)) openInvestigation(row);
+    if (row && row.id === Number(button.dataset.inspectInvestigate)) return openInvestigation(row);
 });
 document.querySelector("#data-clear").addEventListener("click", () => { selected.clear(); renderResults(); renderComparison(); });
 unavailable.addEventListener("click", (event) => {

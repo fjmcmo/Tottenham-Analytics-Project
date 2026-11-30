@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Player Investigation | Tottenham Analytics{% endblock %}
+{% block title %}Your shortlist | Tottenham Analytics{% endblock %}
 {% block body_class %}recruitment-page{% endblock %}
 {% block csp %}default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'{% endblock %}
 {% block styles %}
@@ -20,9 +20,9 @@
 {% block content %}
     <main class="page-shell recruitment investigation">
         <section class="page-heading">
-            <p class="eyebrow">Local research / scouting workspace</p>
-            <h1>Player investigations</h1>
-            <p class="hero-copy">Review a player's source statistics, add your own notes, and save your assessment.</p>
+            <p class="eyebrow">Players you're interested in</p>
+            <h1>Your shortlist</h1>
+            <p class="hero-copy">Every player you click “Investigate + shortlist” on in Player Discovery is saved here. Open one to review his stats and write your own notes.</p>
             <a class="button button-secondary" href="{{ url_for('discovery') }}">← Back to Player Discovery</a>
         </section>
         <section class="context-note" aria-label="Investigation context">
@@ -30,8 +30,8 @@
             <details><summary>Sources and data notes</summary><p>Source records are not verified identities. Statistics do not establish tactical fit. Personal observations and verdicts are your own, not generated from the data; no automatic tactical suitability score is calculated.</p></details>
         </section>
         <details class="panel recruitment-search investigation-library" id="investigation-library" open>
-            <summary id="investigation-list-heading">Saved investigations</summary>
-            <p class="chart-caption">Open a saved assessment, or start a new one from Player Discovery.</p>
+            <summary id="investigation-list-heading">Shortlisted players</summary>
+            <p class="chart-caption">Open a player's notes, or remove him from the shortlist.</p>
             <div class="investigation-filters">
                 <label>Search player, club, source or competition<input type="search" id="investigation-search"></label>
                 <label>Status<select id="investigation-filter"><option value="">All statuses</option></select></label>

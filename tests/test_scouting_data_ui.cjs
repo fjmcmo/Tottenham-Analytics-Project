@@ -12,6 +12,7 @@ const searchState = require("../public/scouting-search-state.js");
 const roleCore = require("../public/scouting-roles.js");
 const resultsCore = require("../public/scouting-results-core.js");
 const charts = require("../public/scouting-charts.js");
+const investigationCore = require("../public/investigation-core.js");
 
 const script = fs.readFileSync(path.join(__dirname, "..", "public", "scouting-data.js"), "utf8");
 const header = "player,team,league,season_label,pos,age,multi_club,playing_time_min,playing_time_mp,playing_time_starts,fb_gls,fb_ast,fb_sh,fb_sot";
@@ -52,7 +53,7 @@ class Element {
     async trigger(type, event = {}) { return this.handlers[type](event); }
 }
 
-function createPage(store, session = storage(), fetchData = () => new Promise(() => {}), freshDefaults = false) {
+function createPage(store, session = storage(), fetchData = () => new Promise(() => {}), freshDefaults = false, search = "") {
     let hasSaved = false;
     try { hasSaved = store.getItem(searchState.storageKey) !== null; } catch {}
     const selects = new Set(["data-source", "data-position", "data-league", "data-season", "data-club", "data-sort", "data-column", "data-column-operator", "data-role", "data-metric-add", "data-metric-logic", "result-column-choice", "library-position", "library-position-code", "library-role-position", "library-logic", "library-metric", "pair-first", "pair-second"]);
@@ -75,8 +76,8 @@ function createPage(store, session = storage(), fetchData = () => new Promise(()
     element("data-minutes").value = "900";
     element("matching-results").hidden = true;
     const context = vm.createContext({
-        ScoutingDataCore: core, ScoutingCatalogue: catalogue, ScoutingSearchState: searchState, ScoutingRoles: roleCore, ScoutingResultsCore: resultsCore, ScoutingCharts: charts,
-        location: { protocol: "http:", hostname: "127.0.0.1" },
+        ScoutingDataCore: core, ScoutingCatalogue: catalogue, ScoutingSearchState: searchState, ScoutingRoles: roleCore, ScoutingResultsCore: resultsCore, ScoutingCharts: charts, InvestigationCore: investigationCore, URLSearchParams,
+        location: { protocol: "http:", hostname: "127.0.0.1", search },
         localStorage: store,
         sessionStorage: session,
         navigator: { locks: { request: async (_name, operation) => operation() } },
@@ -183,7 +184,19 @@ test("fresh population defaults and confirmed profiles persist, refresh filters 
     assert.equal(page.run("selected.size"), 1);
     await page.element("data-results").trigger("click", clickData({ investigate: "0" }));
     assert.match(page.run("location.href"), /^\/investigations#/);
-    assert.ok(session.getItem(`tottenham-investigation-handoff:${page.run('location.href.split("#")[1]')}`));
+    const firstId = page.run('location.href.split("#")[1]');
+    assert.ok(session.getItem(`tottenham-investigation-handoff:${firstId}`));
+    // Investigate saves the player to the shortlist straight away...
+    const shortlist = () => JSON.parse(store.getItem(investigationCore.storageKey)).investigations;
+    assert.equal(shortlist().length, 1);
+    assert.equal(shortlist()[0].id, firstId);
+    assert.equal(shortlist()[0].source.reference, page.run("records[0].reference"));
+    // ...and clicking it again reopens the same entry instead of adding a duplicate.
+    await page.element("data-results").trigger("click", clickData({ investigate: "0" }));
+    assert.equal(page.run('location.href.split("#")[1]'), firstId);
+    assert.equal(shortlist().length, 1);
+    page.run("renderResults()");
+    assert.match(page.element("data-results").innerHTML, /On shortlist ✓/);
     page.element("data-season").value = "2024/25";
     await page.element("data-season").trigger("change");
     assert.equal(page.element("data-count").textContent, "1 records");
@@ -1203,4 +1216,47 @@ test("case handoff preserves range and OR criteria with a deleted custom role", 
     assert.equal(page.element("data-metric-logic").value, "or");
     assert.equal(page.run("metricSelections[0].thresholdMax"), "6");
     assert.equal(page.run("filtered.length"), 1);
+});
+
+test("a squad-need link shows Spurs' weak stats, stars them and turns them into percentile conditions on request", async () => {
+    const needs = { dataThrough: "2026-11-29", positions: { LB: {
+        label: "Left-back", need: "High", position: "DF", verdict: "Upgrade recommended: example.",
+        stats: [
+            { label: "Interceptions / 90", squadPercentile: 27, id: "advanced:merged-interceptions", direction: "higher" },
+            { label: "Dribbled past / 90", squadPercentile: 43, id: "advanced:merged-dribbled-past", direction: "lower" },
+            { label: "Save %", squadPercentile: 36, id: null, direction: "higher" },
+        ],
+    } } };
+    const fetchData = async (url) => url === "/data/squad_needs.json"
+        ? { ok: true, json: async () => needs }
+        : new Promise(() => {});
+    const page = createPage(storage(), storage(), fetchData, false, "?need=LB");
+    for (let attempt = 0; attempt < 50 && !page.element("squad-need-heading").textContent; attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    assert.equal(page.element("squad-need-panel").hidden, false);
+    assert.equal(page.element("squad-need-heading").textContent, "Squad need: Left-back (High)");
+    assert.match(page.element("squad-need-stats").innerHTML, /Interceptions \/ 90<\/strong>: 27th percentile/);
+    assert.match(page.element("squad-need-note").textContent, /Save % isn't available/);
+    assert.equal(page.run("squadNeedColumns.has('advanced:merged-interceptions')"), true);
+
+    await page.element("squad-need-apply").trigger("click");
+    assert.equal(page.element("data-position").value, "DF");
+    const selections = page.run("JSON.stringify(metricSelections)");
+    assert.deepEqual(JSON.parse(selections).map(({ id, direction, level, mode }) => ({ id, direction, level, mode })), [
+        { id: "advanced:merged-interceptions", direction: "higher", level: 3, mode: "percentile" },
+        { id: "advanced:merged-dribbled-past", direction: "lower", level: 3, mode: "percentile" },
+    ]);
+
+    await page.element("squad-need-dismiss").trigger("click");
+    assert.equal(page.element("squad-need-panel").hidden, true);
+    assert.equal(page.run("squadNeedColumns.size"), 0);
+});
+
+test("without a need link the squad-need panel stays hidden", async () => {
+    const page = createPage(storage(), storage());
+    await new Promise((resolve) => setTimeout(resolve, 10));
+    // The test page's elements start visible, so check that nothing was filled in or starred.
+    assert.equal(page.element("squad-need-heading").textContent || "", "");
+    assert.equal(page.run("squadNeedColumns.size"), 0);
 });

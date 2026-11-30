@@ -47,18 +47,27 @@
     "Long-ball accuracy %",
     "High claims / 90"
    ],
+   "metricKeys": [
+    "goalsPrevented",
+    "savePct",
+    "passPct",
+    "longBallPct",
+    "highClaims"
+   ],
    "firstChoice": "Antonín Kinský",
    "firstScore": 47,
    "backup": "Martin Dúbravka",
    "backupScore": 43,
+   "bestRated": "Antonín Kinský",
+   "bestRatedScore": 47,
    "flags": [
     {
      "code": "quality",
-     "text": "First choice Antonín Kinský combines to the 47th percentile for the position (below 50)."
+     "text": "Most-used player Antonín Kinský combines to the 47th percentile for the position (below 50)."
     },
     {
      "code": "minutes",
-     "text": "First choice Antonín Kinský played 18% of league minutes in 2025/26 (injury and selection both count)."
+     "text": "Most-used player Antonín Kinský played 18% of league minutes in 2025/26 (injury and selection both count)."
     }
    ],
    "players": [
@@ -455,10 +464,10 @@
    "rank": 1,
    "need": "High",
    "report": {
-    "verdict": "Upgrade recommended: the first choice's output is below a typical player in his position and the first choice hasn't carried a full season's workload recently.",
+    "verdict": "Upgrade recommended: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently.",
     "sections": [
      {
-      "heading": "First choice: Antonín Kinský",
+      "heading": "Most-used this season: Antonín Kinský",
       "paragraphs": [
        "Antonín Kinský (23) has played 1,080 of 1,080 Premier League minutes this season (100%). Across 2,250 minutes since 2024/25 he combines to the 47th percentile for the position.",
        "Season by season: 2024/25 59 (Tottenham, 540 min); 2025/26 31 (Tottenham, 630 min); 2026/27 50 (Tottenham, 1,080 min). There isn't enough playing time across seasons to judge a trend.",
@@ -469,7 +478,7 @@
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Martin Dúbravka, is 4 points below the first choice."
+       "The best backup, Martin Dúbravka, is 4 points below the most-used player."
       ],
       "bullets": [
        "Brandon Austin (Keeper): only 90 minutes of evidence, too few to judge.",
@@ -485,9 +494,21 @@
      }
     ],
     "signingStats": [
-     "Save %",
-     "Goals prevented / 90",
-     "Pass accuracy %"
+     {
+      "key": "savePct",
+      "label": "Save %",
+      "percentile": 36
+     },
+     {
+      "key": "goalsPrevented",
+      "label": "Goals prevented / 90",
+      "percentile": 41
+     },
+     {
+      "key": "passPct",
+      "label": "Pass accuracy %",
+      "percentile": 48
+     }
     ],
     "caveat": null
    }
@@ -505,18 +526,30 @@
     "Final-third passes / 90",
     "xA / 90"
    ],
+   "metricKeys": [
+    "tacklesWon",
+    "interceptions",
+    "groundPct",
+    "dribbledPast",
+    "crosses",
+    "keyPasses",
+    "finalThird",
+    "xa"
+   ],
    "firstChoice": "Andrew Robertson",
    "firstScore": 63,
    "backup": "Destiny Udogie",
    "backupScore": 61,
+   "bestRated": "Andrew Robertson",
+   "bestRatedScore": 63,
    "flags": [
     {
      "code": "age",
-     "text": "First choice Andrew Robertson is 32."
+     "text": "Most-used player Andrew Robertson is 32."
     },
     {
      "code": "minutes",
-     "text": "First choice Andrew Robertson played 34% of league minutes in 2025/26 (injury and selection both count)."
+     "text": "Most-used player Andrew Robertson played 34% of league minutes in 2025/26 (injury and selection both count)."
     }
    ],
    "players": [
@@ -1424,10 +1457,10 @@
    "rank": 2,
    "need": "High",
    "report": {
-    "verdict": "Upgrade recommended: the first choice is at the age where decline and succession become a concern and the first choice hasn't carried a full season's workload recently.",
+    "verdict": "Upgrade recommended: the most-used player is at the age where decline and succession become a concern and the most-used player hasn't carried a full season's workload recently.",
     "sections": [
      {
-      "heading": "First choice: Andrew Robertson",
+      "heading": "Most-used this season: Andrew Robertson",
       "paragraphs": [
        "Andrew Robertson (32) has played 768 of 1,080 Premier League minutes this season (71%). Across 4,426 minutes since 2024/25 he combines to the 63rd percentile for the position.",
        "Season by season: 2024/25 59 (Liverpool, 2,482 min); 2025/26 67 (Liverpool, 1,176 min); 2026/27 68 (Tottenham, 768 min). His level has been steady (59 in 2024/25, 68 in 2026/27).",
@@ -1438,7 +1471,7 @@
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Destiny Udogie, is 2 points below the first choice."
+       "The best backup, Destiny Udogie, is 2 points below the most-used player."
       ],
       "bullets": [
        "Micky van de Ven (cover, listed as Center-Back, 25): 32nd percentile over 4,882 minutes, highest stat dribbled past / 90 (69th).",
@@ -1454,9 +1487,21 @@
      }
     ],
     "signingStats": [
-     "Interceptions / 90",
-     "Ground duels won %",
-     "Dribbled past / 90"
+     {
+      "key": "interceptions",
+      "label": "Interceptions / 90",
+      "percentile": 27
+     },
+     {
+      "key": "groundPct",
+      "label": "Ground duels won %",
+      "percentile": 41
+     },
+     {
+      "key": "dribbledPast",
+      "label": "Dribbled past / 90",
+      "percentile": 43
+     }
     ],
     "caveat": "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low."
    }
@@ -1472,14 +1517,24 @@
     "Final-third passes / 90",
     "Shots / 90"
    ],
+   "metricKeys": [
+    "npxg",
+    "xa",
+    "keyPasses",
+    "dribbles",
+    "finalThird",
+    "shots"
+   ],
    "firstChoice": "Conor Gallagher",
    "firstScore": 39,
    "backup": "Omar Marmoush",
    "backupScore": 79,
+   "bestRated": "James Maddison",
+   "bestRatedScore": 78,
    "flags": [
     {
      "code": "quality",
-     "text": "First choice Conor Gallagher combines to the 39th percentile for the position (below 50)."
+     "text": "Most-used player Conor Gallagher combines to the 39th percentile for the position (below 50)."
     }
    ],
    "players": [
@@ -3069,10 +3124,10 @@
    "rank": 3,
    "need": "Medium",
    "report": {
-    "verdict": "Worth watching: the first choice's output is below a typical player in his position. One flag alone isn't enough to recommend a signing.",
+    "verdict": "Worth watching: the most-used player's output is below a typical player in his position. One flag alone isn't enough to recommend a signing. Better-rated options are in the squad (James Maddison, 78 and Xavi Simons, 70), but James Maddison played 1% of league minutes in 2025/26 and 31% this season and Xavi Simons played 54% of league minutes in 2025/26 and 0% this season and is currently out (Knee injury - Unknown return date). The gap here is about availability more than quality.",
     "sections": [
      {
-      "heading": "First choice: Conor Gallagher",
+      "heading": "Most-used this season: Conor Gallagher",
       "paragraphs": [
        "Conor Gallagher (26) has played 426 of 1,080 Premier League minutes this season (39%). Across 3,922 minutes since 2024/25 he combines to the 39th percentile for the position.",
        "Season by season: 2024/25 44 (Atlético Madrid, 1,633 min); 2025/26 32 (Atlético Madrid / Tottenham, 1,863 min); 2026/27 47 (Tottenham, 426 min). His output has dropped: 44 in 2024/25 to 32 in 2025/26.",
@@ -3081,9 +3136,19 @@
       ]
      },
      {
+      "heading": "Best-rated option: James Maddison",
+      "paragraphs": [
+       "James Maddison played 1% of league minutes in 2025/26 and 31% this season.",
+       "James Maddison (29) has played 330 of 1,080 Premier League minutes this season (31%). Across 2,176 minutes since 2024/25 he combines to the 78th percentile for the position.",
+       "Season by season: 2024/25 82 (Tottenham, 1,809 min); 2025/26 50 (Tottenham, 37 min); 2026/27 60 (Tottenham, 330 min). There isn't enough playing time across seasons to judge a trend.",
+       "Strongest areas: final-third passes / 90 (96th), xA / 90 (82nd) and successful dribbles / 90 (78th).",
+       "No stat falls below the 35th percentile."
+      ]
+     },
+     {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Omar Marmoush, actually scores 40 points higher than the first choice, though he is listed at another position."
+       "The best backup, Omar Marmoush, actually scores 40 points higher than the most-used player, though he is listed at another position."
       ],
       "bullets": [
        "Omar Marmoush (cover, listed as Striker, 27): 79th percentile over 4,079 minutes, highest stat shots / 90 (94th).",
@@ -3104,9 +3169,21 @@
      }
     ],
     "signingStats": [
-     "Chances created / 90",
-     "Shots / 90",
-     "Non-penalty xG / 90"
+     {
+      "key": "keyPasses",
+      "label": "Chances created / 90",
+      "percentile": 51
+     },
+     {
+      "key": "shots",
+      "label": "Shots / 90",
+      "percentile": 55
+     },
+     {
+      "key": "npxg",
+      "label": "Non-penalty xG / 90",
+      "percentile": 58
+     }
     ],
     "caveat": "Attacking midfielders are compared with all midfielders and forwards, because the league data has no separate No. 10 position."
    }
@@ -3123,14 +3200,25 @@
     "Aerial duels won %",
     "Chances created / 90"
    ],
+   "metricKeys": [
+    "npxg",
+    "npGoals",
+    "shots",
+    "xa",
+    "aerialsWon",
+    "aerialPct",
+    "keyPasses"
+   ],
    "firstChoice": "Omar Marmoush",
    "firstScore": 62,
    "backup": "Mathys Tel",
    "backupScore": 44,
+   "bestRated": "Omar Marmoush",
+   "bestRatedScore": 62,
    "flags": [
     {
      "code": "minutes",
-     "text": "First choice Omar Marmoush played 20% of league minutes in 2025/26 (injury and selection both count)."
+     "text": "Most-used player Omar Marmoush played 20% of league minutes in 2025/26 (injury and selection both count)."
     }
    ],
    "players": [
@@ -3853,10 +3941,10 @@
    "rank": 4,
    "need": "Medium",
    "report": {
-    "verdict": "Worth watching: the first choice hasn't carried a full season's workload recently. One flag alone isn't enough to recommend a signing.",
+    "verdict": "Worth watching: the most-used player hasn't carried a full season's workload recently. One flag alone isn't enough to recommend a signing.",
     "sections": [
      {
-      "heading": "First choice: Omar Marmoush",
+      "heading": "Most-used this season: Omar Marmoush",
       "paragraphs": [
        "Omar Marmoush (27) has played 756 of 1,080 Premier League minutes this season (70%). Across 4,079 minutes since 2024/25 he combines to the 62nd percentile for the position.",
        "Season by season: 2024/25 73 (Frankfurt / Manchester City, 2,623 min); 2025/26 66 (Manchester City, 700 min); 2026/27 19 (Tottenham, 756 min). His output has dropped: 73 in 2024/25 to 19 in 2026/27.",
@@ -3867,7 +3955,7 @@
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Mathys Tel, is 18 points below the first choice."
+       "The best backup, Mathys Tel, is 18 points below the most-used player."
       ],
       "bullets": [
        "Dominic Solanke (Striker, 29): 41st percentile over 3,846 minutes, highest stat aerial duels won / 90 (57th).",
@@ -3882,9 +3970,21 @@
      }
     ],
     "signingStats": [
-     "Aerial duels won / 90",
-     "Aerial duels won %",
-     "Chances created / 90"
+     {
+      "key": "aerialsWon",
+      "label": "Aerial duels won / 90",
+      "percentile": 32
+     },
+     {
+      "key": "aerialPct",
+      "label": "Aerial duels won %",
+      "percentile": 37
+     },
+     {
+      "key": "keyPasses",
+      "label": "Chances created / 90",
+      "percentile": 51
+     }
     ],
     "caveat": null
    }
@@ -3900,14 +4000,24 @@
     "Dribble success %",
     "Accurate crosses / 90"
    ],
+   "metricKeys": [
+    "npxg",
+    "xa",
+    "keyPasses",
+    "dribbles",
+    "dribblePct",
+    "crosses"
+   ],
    "firstChoice": "Mohammed Kudus",
    "firstScore": 67,
    "backup": "Savinho",
    "backupScore": 75,
+   "bestRated": "Savinho",
+   "bestRatedScore": 75,
    "flags": [
     {
      "code": "minutes",
-     "text": "First choice Mohammed Kudus played 45% of league minutes in 2025/26 (injury and selection both count)."
+     "text": "Most-used player Mohammed Kudus played 45% of league minutes in 2025/26 (injury and selection both count)."
     }
    ],
    "players": [
@@ -5591,10 +5701,10 @@
    "rank": 5,
    "need": "Medium",
    "report": {
-    "verdict": "Worth watching: the first choice hasn't carried a full season's workload recently. One flag alone isn't enough to recommend a signing.",
+    "verdict": "Worth watching: the most-used player hasn't carried a full season's workload recently. One flag alone isn't enough to recommend a signing.",
     "sections": [
      {
-      "heading": "First choice: Mohammed Kudus",
+      "heading": "Most-used this season: Mohammed Kudus",
       "paragraphs": [
        "Mohammed Kudus (26) has played 704 of 1,080 Premier League minutes this season (65%). Across 4,829 minutes since 2024/25 he combines to the 67th percentile for the position.",
        "Season by season: 2024/25 62 (West Ham, 2,590 min); 2025/26 74 (Tottenham, 1,535 min); 2026/27 67 (Tottenham, 704 min). His level has been steady (62 in 2024/25, 67 in 2026/27).",
@@ -5603,9 +5713,20 @@
       ]
      },
      {
+      "heading": "Best-rated option: Savinho",
+      "paragraphs": [
+       "Savinho played 24% of league minutes in 2025/26 and 33% this season and is currently out (Hamstring injury - Unknown return date).",
+       "Savinho (22) has played 356 of 1,080 Premier League minutes this season (33%). Across 2,955 minutes since 2024/25 he combines to the 75th percentile for the position.",
+       "Season by season: 2024/25 81 (Manchester City, 1,766 min); 2025/26 62 (Manchester City, 833 min); 2026/27 75 (Tottenham, 356 min). There isn't enough playing time across seasons to judge a trend.",
+       "Strongest areas: chances created / 90 (94th), accurate crosses / 90 (93rd) and xA / 90 (80th).",
+       "No stat falls below the 35th percentile.",
+       "Current status: Hamstring injury - Unknown return date."
+      ]
+     },
+     {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Savinho, actually scores 8 points higher than the first choice."
+       "The best backup, Savinho, actually scores 8 points higher than the most-used player."
       ],
       "bullets": [
        "Omar Marmoush (cover, listed as Striker, 27): 74th percentile over 4,079 minutes, highest stat successful dribbles / 90 (86th).",
@@ -5626,9 +5747,21 @@
      }
     ],
     "signingStats": [
-     "Dribble success %",
-     "Non-penalty xG / 90",
-     "xA / 90"
+     {
+      "key": "dribblePct",
+      "label": "Dribble success %",
+      "percentile": 52
+     },
+     {
+      "key": "npxg",
+      "label": "Non-penalty xG / 90",
+      "percentile": 59
+     },
+     {
+      "key": "xa",
+      "label": "xA / 90",
+      "percentile": 66
+     }
     ],
     "caveat": "Wingers are compared with all midfielders and forwards, because the league data has no separate winger position."
    }
@@ -5646,10 +5779,22 @@
     "Accurate long balls / 90",
     "Dribbled past / 90"
    ],
+   "metricKeys": [
+    "aerialPct",
+    "aerialsWon",
+    "tacklesWon",
+    "interceptions",
+    "clearances",
+    "passPct",
+    "longBalls",
+    "dribbledPast"
+   ],
    "firstChoice": "Jan Paul van Hecke",
    "firstScore": 64,
    "backup": "Tosin Adarabioyo",
    "backupScore": 71,
+   "bestRated": "Tosin Adarabioyo",
+   "bestRatedScore": 71,
    "flags": [],
    "players": [
     {
@@ -6781,10 +6926,10 @@
    "rank": 6,
    "need": "Low",
    "report": {
-    "verdict": "No upgrade indicated. The first choice performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+    "verdict": "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
     "sections": [
      {
-      "heading": "First choice: Jan Paul van Hecke",
+      "heading": "Most-used this season: Jan Paul van Hecke",
       "paragraphs": [
        "Jan Paul van Hecke (26) has played 1,080 of 1,080 Premier League minutes this season (100%). Across 7,248 minutes since 2024/25 he combines to the 64th percentile for the position.",
        "Season by season: 2024/25 60 (Brighton, 2,958 min); 2025/26 65 (Brighton, 3,210 min); 2026/27 72 (Tottenham, 1,080 min). He is improving: 60 in 2024/25 to 72 in 2026/27.",
@@ -6793,9 +6938,20 @@
       ]
      },
      {
+      "heading": "Best-rated option: Tosin Adarabioyo",
+      "paragraphs": [
+       "Tosin Adarabioyo played 23% of league minutes in 2025/26 and 7% this season and is currently out (Calf injury - 75% chance of playing).",
+       "Tosin Adarabioyo (29) has played 76 of 1,080 Premier League minutes this season (7%). Across 2,280 minutes since 2024/25 he combines to the 71st percentile for the position.",
+       "Season by season: 2024/25 66 (Chelsea, 1,409 min); 2025/26 79 (Chelsea, 795 min); 2026/27 76 (Tottenham, 76 min). There isn't enough playing time across seasons to judge a trend.",
+       "Strongest areas: aerial duels won / 90 (90th), pass accuracy % (89th) and dribbled past / 90 (89th).",
+       "Weakest areas: interceptions / 90 (28th).",
+       "Current status: Calf injury - 75% chance of playing."
+      ]
+     },
+     {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Tosin Adarabioyo, actually scores 7 points higher than the first choice."
+       "The best backup, Tosin Adarabioyo, actually scores 7 points higher than the most-used player."
       ],
       "bullets": [
        "Micky van de Ven (Center-Back, 25): 44th percentile over 4,882 minutes, highest stat pass accuracy % (91st).",
@@ -6812,9 +6968,21 @@
      }
     ],
     "signingStats": [
-     "Tackles won / 90",
-     "Interceptions / 90",
-     "Aerial duels won %"
+     {
+      "key": "tacklesWon",
+      "label": "Tackles won / 90",
+      "percentile": 35
+     },
+     {
+      "key": "interceptions",
+      "label": "Interceptions / 90",
+      "percentile": 46
+     },
+     {
+      "key": "aerialPct",
+      "label": "Aerial duels won %",
+      "percentile": 47
+     }
     ],
     "caveat": "Centre-backs are compared with all defenders, including fullbacks, so their aerial and clearance percentiles run high and their crossing-type numbers would run low (crossing is not scored here)."
    }
@@ -6832,10 +7000,22 @@
     "Ball recoveries / 90",
     "Dispossessed / 90"
    ],
+   "metricKeys": [
+    "passes",
+    "passPct",
+    "finalThird",
+    "keyPasses",
+    "tacklesWon",
+    "interceptions",
+    "recoveries",
+    "dispossessed"
+   ],
    "firstChoice": "Sandro Tonali",
    "firstScore": 67,
    "backup": "Rodrigo Bentancur",
    "backupScore": 70,
+   "bestRated": "Rodrigo Bentancur",
+   "bestRatedScore": 70,
    "flags": [],
    "players": [
     {
@@ -8358,10 +8538,10 @@
    "rank": 7,
    "need": "Low",
    "report": {
-    "verdict": "No upgrade indicated. The first choice performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+    "verdict": "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
     "sections": [
      {
-      "heading": "First choice: Sandro Tonali",
+      "heading": "Most-used this season: Sandro Tonali",
       "paragraphs": [
        "Sandro Tonali (26) has played 968 of 1,080 Premier League minutes this season (90%). Across 6,132 minutes since 2024/25 he combines to the 67th percentile for the position.",
        "Season by season: 2024/25 68 (Newcastle, 2,630 min); 2025/26 69 (Newcastle, 2,534 min); 2026/27 62 (Tottenham, 968 min). His level has been steady (68 in 2024/25, 62 in 2026/27).",
@@ -8370,9 +8550,19 @@
       ]
      },
      {
+      "heading": "Best-rated option: Rodrigo Bentancur",
+      "paragraphs": [
+       "Rodrigo Bentancur played 55% of league minutes in 2025/26 and 46% this season.",
+       "Rodrigo Bentancur (29) has played 499 of 1,080 Premier League minutes this season (46%). Across 4,027 minutes since 2024/25 he combines to the 70th percentile for the position.",
+       "Season by season: 2024/25 70 (Tottenham, 1,645 min); 2025/26 70 (Tottenham, 1,883 min); 2026/27 69 (Tottenham, 499 min). His level has been steady (70 in 2024/25, 69 in 2026/27).",
+       "Strongest areas: interceptions / 90 (95th), ball recoveries / 90 (93rd) and accurate passes / 90 (86th).",
+       "Weakest areas: chances created / 90 (7th)."
+      ]
+     },
+     {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Rodrigo Bentancur, actually scores 3 points higher than the first choice."
+       "The best backup, Rodrigo Bentancur, actually scores 3 points higher than the most-used player."
       ],
       "bullets": [
        "Archie Gray (Defensive Midfielder, 20): 43rd percentile over 4,035 minutes, highest stat pass accuracy % (76th).",
@@ -8391,9 +8581,21 @@
      }
     ],
     "signingStats": [
-     "Chances created / 90",
-     "Final-third passes / 90",
-     "Tackles won / 90"
+     {
+      "key": "keyPasses",
+      "label": "Chances created / 90",
+      "percentile": 29
+     },
+     {
+      "key": "finalThird",
+      "label": "Final-third passes / 90",
+      "percentile": 53
+     },
+     {
+      "key": "tacklesWon",
+      "label": "Tackles won / 90",
+      "percentile": 61
+     }
     ],
     "caveat": "Central midfielders are compared with all midfielders, including wingers listed as midfielders."
    }
@@ -8411,10 +8613,22 @@
     "Final-third passes / 90",
     "xA / 90"
    ],
+   "metricKeys": [
+    "tacklesWon",
+    "interceptions",
+    "groundPct",
+    "dribbledPast",
+    "crosses",
+    "keyPasses",
+    "finalThird",
+    "xa"
+   ],
    "firstChoice": "Pedro Porro",
    "firstScore": 71,
    "backup": "Archie Gray",
    "backupScore": 40,
+   "bestRated": "Pedro Porro",
+   "bestRatedScore": 71,
    "flags": [],
    "players": [
     {
@@ -8871,10 +9085,10 @@
    "rank": 8,
    "need": "Low",
    "report": {
-    "verdict": "No upgrade indicated. The first choice performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+    "verdict": "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
     "sections": [
      {
-      "heading": "First choice: Pedro Porro",
+      "heading": "Most-used this season: Pedro Porro",
       "paragraphs": [
        "Pedro Porro (27) has played 424 of 1,080 Premier League minutes this season (39%). Across 5,830 minutes since 2024/25 he combines to the 71st percentile for the position.",
        "Season by season: 2024/25 73 (Tottenham, 2,610 min); 2025/26 70 (Tottenham, 2,796 min); 2026/27 60 (Tottenham, 424 min). His level has been steady (73 in 2024/25, 70 in 2025/26).",
@@ -8885,7 +9099,7 @@
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Archie Gray, is 31 points below the first choice."
+       "The best backup, Archie Gray, is 31 points below the most-used player."
       ],
       "bullets": [
        "Archie Gray (cover, listed as Defensive Midfielder, 20): 40th percentile over 4,035 minutes, highest stat dribbled past / 90 (61st)."
@@ -8899,9 +9113,21 @@
      }
     ],
     "signingStats": [
-     "Dribbled past / 90",
-     "Ground duels won %",
-     "Interceptions / 90"
+     {
+      "key": "dribbledPast",
+      "label": "Dribbled past / 90",
+      "percentile": 9
+     },
+     {
+      "key": "groundPct",
+      "label": "Ground duels won %",
+      "percentile": 27
+     },
+     {
+      "key": "interceptions",
+      "label": "Interceptions / 90",
+      "percentile": 60
+     }
     ],
     "caveat": "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low."
    }

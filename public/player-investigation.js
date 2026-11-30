@@ -48,9 +48,22 @@ function renderList() {
         `<article class="investigation-record"><div><strong>${escapeHtml(doc.source.name)}</strong>
         <p>${escapeHtml(doc.source.team)} · ${escapeHtml(doc.source.league)} · ${escapeHtml(doc.source.season)}</p>
         <p>${escapeHtml(doc.source.source)} · ${escapeHtml(doc.status)} · Updated ${escapeHtml(doc.updatedAt)}</p></div>
-        <a class="button button-secondary" href="#${escapeHtml(doc.id)}">Open investigation</a></article>`
-    ).join("") : "<p class=\"empty-note\">No saved investigations match. Start one from Player Discovery.</p>";
-    $("#library-status").textContent = `${docs.length} ${docs.length === 1 ? "investigation" : "investigations"} shown.`;
+        <div class="investigation-actions"><a class="button button-secondary" href="#${escapeHtml(doc.id)}">Open notes</a>
+        <button class="button button-secondary" type="button" data-remove="${escapeHtml(doc.id)}">Remove</button></div></article>`
+    ).join("") : "<p class=\"empty-note\">Your shortlist is empty. Click “Investigate + shortlist” on a player in Player Discovery to add him.</p>";
+    $("#library-status").textContent = `${docs.length} ${docs.length === 1 ? "player" : "players"} on your shortlist${search || status ? " match" : ""}.`;
+}
+
+async function removeFromShortlist(id) {
+    const doc = store.list().find((entry) => entry.id === id);
+    if (!doc || !confirm(`Remove ${doc.source.name} from your shortlist? Your notes on him will be deleted.`)) return;
+    try {
+        await store.remove(id, doc.revision);
+        if (current && current.id === id) { current = null; dirty = false; editor.hidden = true; history.replaceState(null, "", location.pathname); currentHash = ""; }
+        renderList();
+    } catch (error) {
+        message(libraryError, error);
+    }
 }
 
 function renderSource() {
@@ -292,6 +305,10 @@ for (const selector of ["#investigation-search", "#investigation-filter"]) {
         try { renderList(); libraryError.hidden = true; } catch (error) { message(libraryError, error); }
     });
 }
+$("#investigation-list").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-remove]");
+    return button ? removeFromShortlist(button.dataset.remove) : undefined;
+});
 for (const [selector, key] of [
     ["#editor-status", "status"], ["#editor-role", "role"], ["#editor-verified", "verifiedInformation"],
     ["#editor-notes", "personalNotes"], ["#editor-questions", "tacticalQuestions"],
