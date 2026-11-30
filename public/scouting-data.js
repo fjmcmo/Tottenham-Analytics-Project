@@ -110,9 +110,14 @@ function refill(select, values, placeholder, selectedValue = select.value) {
     select.value = selectedValue;
 }
 
-function populationOptions(league = core.topFive, season = core.mergedSeasons) {
+// 2026/27 is in progress, so a full-season 900-minute cutoff would hide almost everyone.
+const liveSeason = "2026/27";
+const defaultMinutes = (season) => season === liveSeason ? "450" : "900";
+const bundledFiles = ["/data/player_seasons.csv", "/data/player_seasons_2026_27.csv"];
+
+function populationOptions(league = core.topFive, season = liveSeason) {
     const leagues = [[core.topFive, "Five major leagues"], ...["Premier League", "La Liga", "Bundesliga", "Serie A", "Ligue 1"].map((name) => [name, name])];
-    const seasons = [["2024/25", "2024/25"], ["2025/26", "2025/26"], [core.mergedSeasons, "Merged Average (2024/25 + 2025/26)"]];
+    const seasons = [[liveSeason, "2026/27 (Premier League, in progress)"], ["2024/25", "2024/25"], ["2025/26", "2025/26"], [core.mergedSeasons, "Merged Average (2024/25 + 2025/26)"]];
     season = core.canonicalSeason(season) || season;
     for (const [select, choices, value, kind] of [[leagueInput, leagues, league, "league"], [seasonInput, seasons, season, "season"]]) {
         select.innerHTML = "";
@@ -122,6 +127,7 @@ function populationOptions(league = core.topFive, season = core.mergedSeasons) {
     }
 }
 populationOptions();
+let previousSeason = seasonInput.value;
 
 function refillSources(selectedValue = sourceInput.value) {
     sourceInput.innerHTML = "";
@@ -488,6 +494,7 @@ function restoreState(override) {
         populationOptions(controls.league, controls.season);
         refill(clubInput, [], "All clubs", controls.club || "");
         minutesInput.value = controls.minutes;
+        previousSeason = seasonInput.value;
         sortInput.value = controls.sort;
         selectedRoleName = controls.roleName || "";
         refreshRoles(controls.role);
@@ -1339,12 +1346,15 @@ if (!local) {
         fileInput.disabled = true;
         fileStatus.textContent = "Loading player data...";
         try {
-            const response = await fetch("/data/player_seasons.csv");
-            if (!response.ok) throw new Error(`Player data returned HTTP ${response.status}.`);
-            const bundled = await core.prepareDataset(await response.text());
+            const bundled = await Promise.all(bundledFiles.map(async (file) => {
+                const response = await fetch(file);
+                if (!response.ok) throw new Error(`Player data returned HTTP ${response.status}.`);
+                return core.prepareDataset(await response.text());
+            }));
             const extras = await loadLocalExtras();
             if (version !== loadVersion) return;
-            const datasets = [bundled, ...extras.filter((dataset) => dataset.fingerprint !== bundled.fingerprint)];
+            const fingerprints = new Set(bundled.map((dataset) => dataset.fingerprint));
+            const datasets = [...bundled, ...extras.filter((dataset) => !fingerprints.has(dataset.fingerprint))];
             automaticDatasets = datasets;
             setRecords(datasets.flatMap((dataset) => dataset.rows));
             fileStatus.textContent = `${records.length.toLocaleString()} player-season records loaded.`;
@@ -1365,6 +1375,11 @@ if (!local) {
 
 for (const control of [searchInput, sourceInput, positionInput, leagueInput, seasonInput, clubInput, minutesInput, sortInput]) {
     control.addEventListener(control === searchInput || control === minutesInput ? "input" : "change", () => {
+        if (control === seasonInput) {
+            // Follow the season default unless the minimum was changed by hand.
+            if (minutesInput.value === defaultMinutes(previousSeason)) minutesInput.value = defaultMinutes(seasonInput.value);
+            previousSeason = seasonInput.value;
+        }
         if (control === positionInput) {
             if (libraryGroups().find((group) => group.id === librarySelectedPosition)?.position !== positionInput.value) librarySelectedPosition = "";
             refreshRoles(); renderLibrary();
@@ -1532,7 +1547,8 @@ document.querySelector("#data-reset").addEventListener("click", () => {
     librarySelectedPosition = "";
     populationOptions();
     clubInput.value = "";
-    minutesInput.value = "900";
+    minutesInput.value = defaultMinutes(seasonInput.value);
+    previousSeason = seasonInput.value;
     sortInput.value = "name";
     roleInput.value = "";
     previousRole = "";

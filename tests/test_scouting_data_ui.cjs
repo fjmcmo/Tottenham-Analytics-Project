@@ -150,10 +150,13 @@ Gamma,C,eng-Premier League,2024/25,FW,24,False,900,10,10,2,1,10,5,900,,900,
 test("fresh population defaults and confirmed profiles persist, refresh filters and retain original-record actions", async () => {
     const store = storage(), session = storage(), page = createPage(store, session, undefined, true);
     assert.equal(page.element("data-league").value, core.topFive);
-    assert.equal(page.element("data-season").value, core.mergedSeasons);
+    assert.equal(page.element("data-season").value, "2026/27");
     const csv = `${header}\nExample,A,eng-Premier League,2024/25,FW,22,False,900,10,10,9,1,30,10\nExample,B,ESP-La Liga,2025/2026,FW,23,False,1800,20,20,6,3,60,20\n`;
     page.element("dataset-file").files = [file("merged.csv", csv)];
     await page.element("dataset-file").trigger("change");
+    page.element("data-season").value = core.mergedSeasons;
+    await page.element("data-season").trigger("change");
+    assert.equal(page.element("data-minutes").value, "900", "leaving the live season restores the full-season minimum");
     assert.match(page.element("data-empty").textContent, /No confirmed two-season profiles/);
     for (const suffix of ["first", "second"]) {
         page.element(`pair-search-${suffix}`).value = "Example";
@@ -652,10 +655,13 @@ test("multiple added metrics and individual modes can be saved as a reusable rol
     assert.equal(reload.run(`metricSelections[${initial}].mode`), "percentile");
 });
 
-test("bundled player data loads automatically, plus local-service extras, again after reload", async () => {
+const live = merged.replace("Example,Club,League,2024/25", "Live,Club,League,2026/27");
+
+test("bundled player data (past seasons + live 2026/27) loads automatically, plus local-service extras, again after reload", async () => {
     const store = storage();
     const fetchData = async (url) => {
         if (url === "/data/player_seasons.csv") return { ok: true, text: async () => merged };
+        if (url === "/data/player_seasons_2026_27.csv") return { ok: true, text: async () => live };
         if (url.endsWith("/datasets")) return { ok: true, json: async () => ({ datasets: [
             { id: "merged", label: "Merged player seasons", available: true, modified: "2026-01-01" },
             { id: "openplay", label: "OpenPlay player seasons", available: true, modified: "2026-01-02" },
@@ -669,9 +675,9 @@ test("bundled player data loads automatically, plus local-service extras, again 
         for (let attempt = 0; attempt < 50 && !page.element("file-status").textContent.includes("records loaded"); attempt++) {
             await new Promise((resolve) => setTimeout(resolve, 10));
         }
-        assert.match(page.element("file-status").textContent, /2 player-season records loaded/);
+        assert.match(page.element("file-status").textContent, /3 player-season records loaded/);
         assert.match(page.element("population-status").textContent, /1 extra local dataset/);
-        assert.match(page.element("data-sources-status").textContent, /Merged player seasons: 1 records/);
+        assert.match(page.element("data-sources-status").textContent, /Merged player seasons: 2 records/);
         assert.match(page.element("data-sources-status").textContent, /OpenPlay player seasons: 1 records/);
     }
 });
@@ -679,13 +685,14 @@ test("bundled player data loads automatically, plus local-service extras, again 
 test("bundled player data still loads when the optional local service is offline", async () => {
     const fetchData = async (url) => {
         if (url === "/data/player_seasons.csv") return { ok: true, text: async () => merged };
+        if (url === "/data/player_seasons_2026_27.csv") return { ok: true, text: async () => live };
         throw new TypeError("Failed to fetch");
     };
     const page = createPage(storage(), storage(), fetchData);
     for (let attempt = 0; attempt < 50 && !page.element("file-status").textContent.includes("records loaded"); attempt++) {
         await new Promise((resolve) => setTimeout(resolve, 10));
     }
-    assert.match(page.element("file-status").textContent, /1 player-season records loaded/);
+    assert.match(page.element("file-status").textContent, /2 player-season records loaded/);
     assert.equal(page.element("file-error").hidden, true);
 });
 
@@ -967,7 +974,7 @@ test("reset clears persisted criteria and comparisons without unloading datasets
     `);
     await page.element("data-reset").trigger("click");
     assert.equal(page.run("records.length"), 1);
-    assert.equal(page.element("data-minutes").value, "900");
+    assert.equal(page.element("data-minutes").value, "450");
     const reloaded = createPage(store);
     assert.equal(reloaded.element("data-search").value, "");
     assert.equal(reloaded.run("selected.size"), 0);

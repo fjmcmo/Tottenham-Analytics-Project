@@ -158,7 +158,9 @@ async function findSource(text, version) {
     const dataset = await dataCore.prepareDataset(text);
     if (version !== loadVersion || !current) return;
     const found = dataset.rows.find((row) => row.reference === current.source.reference);
-    if (!found) throw new Error("This dataset does not contain the exact saved source record. No replacement was matched.");
+    if (!found) throw new Error(current.source.season === "2026/27"
+        ? "This 2026/27 record has been updated since you saved it (the season data refreshes after every gameweek). Your notes are kept; open the player again from Player discovery to see current numbers."
+        : "This dataset does not contain the exact saved source record. No replacement was matched.");
     if (!investigationCore.matchesSource(current.source, found)) throw new Error("The saved source context does not match the exact record. No statistics were displayed; review the backup or saved investigation.");
     sourceRow = found;
     $("#source-status").textContent = "Exact original dataset and source record loaded. Source identity, scope and definitions remain unverified.";
@@ -169,7 +171,9 @@ async function findSource(text, version) {
 async function loadAutomatic(version) {
     if (current.source.source !== "Merged player seasons") return;
     try {
-        const response = await fetch("/data/player_seasons.csv");
+        // 2026/27 players live in their own file, which is rebuilt after every gameweek.
+        const file = current.source.season === "2026/27" ? "/data/player_seasons_2026_27.csv" : "/data/player_seasons.csv";
+        const response = await fetch(file);
         if (!response.ok) throw new Error(`Player data returned HTTP ${response.status}.`);
         await findSource(await response.text(), version);
     } catch (error) {

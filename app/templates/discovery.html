@@ -26,7 +26,7 @@
             <h1>Player Discovery</h1>
             <p class="hero-copy">Pick a position and role to load a starting profile, then adjust the requirements and find the players who match.</p>
         </section>
-        <p class="context-note">About 5,700 player-seasons from the top five European leagues. Results are statistical filters, not ratings. <a href="{{ url_for('about') }}">How to read the data</a></p>
+        <p class="context-note">This season’s Premier League (updated after every gameweek) plus about 5,700 player-seasons from the top five European leagues in 2024/25 and 2025/26. Results are statistical filters, not ratings. <a href="{{ url_for('about') }}">How to read the data</a></p>
         <section class="panel recruitment-section" id="case-search-panel" hidden aria-labelledby="case-search-heading">
             <div class="section-heading"><div><p class="eyebrow">Recruitment / search handoff</p><h2 id="case-search-heading">Case search preview</h2></div></div>
             <p id="case-search-context" class="chart-caption"></p>
@@ -106,7 +106,7 @@
                 <label>Broad position<select id="data-position"><option value="">All positions</option><option value="GK">Goalkeeper (GK)</option><option value="DF">Defender (DF)</option><option value="MF">Midfielder (MF)</option><option value="FW">Forward (FW)</option></select></label>
                 <label>League<select id="data-league"><option value="__top_five__">Five major leagues</option><option value="Premier League">Premier League</option><option value="La Liga">La Liga</option><option value="Bundesliga">Bundesliga</option><option value="Serie A">Serie A</option><option value="Ligue 1">Ligue 1</option></select></label>
                 <label>Season<select id="data-season"><option value="2024/25">2024/25</option><option value="2025/26">2025/26</option><option value="__merged_average__" selected>Merged Average (2024/25 + 2025/26)</option></select></label>
-                <label>Minimum minutes<input id="data-minutes" type="number" min="0" step="1" value="900"></label>
+                <label>Minimum minutes<input id="data-minutes" type="number" min="0" step="1" value="450"></label>
             </div>
             <p id="file-status" class="chart-caption" role="status">Loading player data...</p>
             <p id="data-sources-status" class="chart-caption" role="status">No sources loaded.</p>
@@ -222,7 +222,7 @@
                 <label>Sort by<select id="data-sort"><option value="name">Name A–Z</option><option value="minutes">Minutes</option><option value="goals90">Goals / 90</option><option value="assists90">Assists / 90</option><option value="shots90">Shots / 90</option></select></label>
             </div>
             <p class="chart-caption" id="sort-note">Per-90 estimates are shown only for merged-file rows. Their source and matching scope are not independently verified.</p>
-            <p class="chart-caption">Only players with at least 900 minutes are shown by default. Lower the minimum minutes to include smaller samples.</p>
+            <p class="chart-caption">The default minimum is 450 minutes for 2026/27 (the season is still young) and 900 for full past seasons. Lower it to include smaller samples.</p>
             <details class="data-columns">
                 <summary>Customize result columns</summary>
                 <p class="chart-caption">Player, club, source, season, league and position always remain visible. Active search metrics are added automatically unless you remove them. Source-specific raw columns are not harmonized.</p>
