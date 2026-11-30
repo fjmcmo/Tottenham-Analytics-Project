@@ -57,46 +57,53 @@
         <section class="identity-section" id="recruitment" aria-labelledby="recruitment-heading">
             <p class="eyebrow">03 / Recruitment history</p>
             <h2 id="recruitment-heading">Who Spurs sign</h2>
-            <p>A small, source-checked sample of recent signings: their age, previous league and experience when they joined.</p>
+            <p>Every first-team signing from summer 2022 to November 2026: age, previous league, Premier League experience and reported fee when they joined.</p>
         </section>
-        <section class="context-note" aria-label="Sample context">
-            <p>Five selected signings from 2023–2024; not a full transfer history.</p>
-            <details><summary>About this sample</summary><p>This is not a complete window, season or representative sample. Counts and percentages describe only these records and cannot establish club preferences or changes over time.</p></details>
+        <section class="context-note" aria-label="What counts as a signing">
+            <p>Counted: permanent signings for a fee (including undisclosed) of players aged 18 or older, and free transfers of players aged 21 or older. Loans count only once made permanent.</p>
+            <details><summary>How this was put together</summary><p>Moves, dates and fees come from the Wikipedia season page for each season; dates of birth, nationality and earlier Premier League appearances come from each player's Wikipedia article. Fees are as listed there and don't include add-ons; some sources give different figures (Tosin Adarabioyo, for example, is £7m on the season page and £12m on his own page). Youth signings and loans that weren't made permanent are listed at the bottom of this section, not counted.</p></details>
         </section>
         <p id="identity-error" class="identity-error" role="alert" hidden></p>
         <div id="identity-content" hidden>
             <section aria-labelledby="sample-heading">
-                <div class="identity-heading"><div><p class="eyebrow">Recruitment · the sample</p><h2 id="sample-heading">Demographics and experience</h2></div><p id="identity-summary"></p></div>
-                <p>Age is calculated from date of birth and the club’s recorded join date. Previous league means the previous club’s league in its last completed season before signing; this is not the same as prior Premier League experience.</p>
+                <div class="identity-heading"><div><p class="eyebrow">Recruitment · the profile</p><h2 id="sample-heading">Age, background and experience</h2></div><p id="identity-summary"></p></div>
+                <p>Age is calculated from date of birth and the join date. Previous league means the selling club's league in its last completed season before the move; that's not the same as the player having Premier League experience.</p>
                 <div class="identity-charts">
                     <section><h3>Age at signing</h3><div id="age-chart"></div></section>
                     <section><h3>Previous league</h3><div id="league-chart"></div></section>
                     <section><h3>Position</h3><div id="position-chart"></div></section>
                     <section><h3>Nationality</h3><div id="nationality-chart"></div></section>
-                    <section><h3>Prior Premier League experience</h3><p class="identity-caption">An unknown is not a no. A matchday squad without an appearance does not count.</p><div id="experience-chart"></div></section>
+                    <section><h3>Premier League experience before signing</h3><p class="identity-caption">Unknown is not a no. Being in a matchday squad without playing doesn't count.</p><div id="experience-chart"></div></section>
                 </div>
             </section>
+            <section class="identity-section" aria-labelledby="seasons-heading">
+                <p class="eyebrow">Recruitment · by season</p><h2 id="seasons-heading">Signings and reported spending</h2>
+                <p>Reported spending adds up only the fees that were made public, so it's a minimum, not the full outlay. Seasons with several undisclosed fees spent more than the figure shows.</p>
+                <div class="identity-table-wrap"><table><thead><tr><th>Season</th><th>Signings</th><th>Reported fees</th><th>Free transfers</th><th>Fee undisclosed or not listed</th></tr></thead><tbody id="identity-seasons"></tbody></table></div>
+            </section>
             <section class="identity-section" aria-labelledby="records-heading">
-                <p class="eyebrow">Recruitment · the evidence</p><h2 id="records-heading">Selected signings</h2>
-                <p>Club profile links support dates of birth, join dates and nationality. Signing announcements support the previous club and context. Eligibility was checked individually; this is not a census.</p>
-                <div class="identity-table-wrap"><table><thead><tr><th>Player</th><th>Joined</th><th>Age</th><th>Previous club</th><th>Previous league / season</th><th>Sources</th></tr></thead><tbody id="identity-records"></tbody></table></div>
+                <p class="eyebrow">Recruitment · every signing</p><h2 id="records-heading">All first-team signings, newest first</h2>
+                <div class="identity-table-wrap"><table><thead><tr><th>Season</th><th>Player</th><th>Position</th><th>Age</th><th>From</th><th>Previous league</th><th>Fee</th><th>Sources</th></tr></thead><tbody id="identity-records"></tbody></table></div>
+                <details class="identity-other"><summary>Not counted: youth signings and loans</summary>
+                    <p><strong>Youth signings</strong> (under 18 for a fee, under 21 on a free, or no verifiable date of birth): <span id="identity-youth"></span></p>
+                    <p><strong>Loans not made permanent:</strong> <span id="identity-loans"></span></p>
+                </details>
             </section>
             <section class="identity-section" aria-labelledby="limits-heading">
-                <p class="eyebrow">Recruitment · evidence gaps</p><h2 id="limits-heading">What this sample cannot tell us</h2>
+                <p class="eyebrow">Recruitment · evidence gaps</p><h2 id="limits-heading">What this history can't tell us</h2>
                 <ul>
-                    <li><strong>Fees and spending:</strong> no fees have been verified for this sample. Average, median, highest fees, spending by season or position, fee distribution, sales and net spending are unavailable—not zero. Reported fees, confirmed fees and add-ons must remain distinct.</li>
-                    <li><strong>Transaction types:</strong> these five records are selected permanent signings. The sample does not cover loans, loan-to-buy agreements, free transfers or sales, so their frequencies cannot be measured.</li>
-                    <li><strong>Recruitment eras and outcomes:</strong> sporting-director or ownership-era comparisons and recruitment success cannot be assessed from these selected records. No pattern is attributed to a manager.</li>
-                    <li><strong>Risk and background:</strong> age alone is not recruitment risk. Club level, reputation, resale potential, international status at signing, European competition and positional versatility need consistent, dated evidence before comparison.</li>
+                    <li><strong>Net spend:</strong> sales aren't included, so this shows what Spurs bought, not what they spent overall.</li>
+                    <li><strong>Add-ons and wages:</strong> fees are headline figures as reported; add-ons, wages and agent fees aren't included.</li>
+                    <li><strong>Who made the decisions:</strong> five years covers several managers and sporting directors. No pattern here is credited to one person.</li>
+                    <li><strong>Whether the signings worked:</strong> this describes who was signed, not how well they did. The squad review covers current performance.</li>
                 </ul>
             </section>
             <section class="identity-section" aria-labelledby="discovery-heading">
                 <p class="eyebrow">Recruitment · research, not a rule</p><h2 id="discovery-heading">Use this in Player Discovery</h2>
-                <p>Investigate age, prior league experience and underlying performance as separate questions. This sample does not justify a default age or domestic-experience requirement. Discovery’s available age field is season-relative and is not a verified age at signing; inspect and verify records before making decisions.</p>
+                <p>Age, previous league and Premier League experience are worth checking for any target, but this history doesn't mean a target must match it. Discovery's age field is the player's age that season, not a verified age at signing.</p>
                 <a class="button button-secondary" href="{{ url_for('discovery') }}">Open Player Discovery</a>
-                <p class="identity-caption">This link does not change your saved search, filters or roles.</p>
             </section>
         </div>
-        <noscript><p class="identity-error">JavaScript is required to calculate and display the selected sample.</p></noscript>
+        <noscript><p class="identity-error">JavaScript is required to calculate and show the recruitment history.</p></noscript>
     </main>
 {% endblock %}

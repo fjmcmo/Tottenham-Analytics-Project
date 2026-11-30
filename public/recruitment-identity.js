@@ -3,15 +3,25 @@
 (() => {
     const content = document.getElementById("identity-content");
     const error = document.getElementById("identity-error");
+    const cell = (row, value) => {
+        const td = document.createElement("td");
+        td.textContent = value;
+        row.append(td);
+        return td;
+    };
+    // £m with one decimal only when needed, e.g. "£92.5m", "£25m".
+    const money = (millions) => `£${Number.isInteger(millions) ? millions : millions.toFixed(1)}m`;
+    const feeText = (fee) => fee === 0 ? "Free" : fee === null ? "Undisclosed" : fee === undefined ? "Not listed" : money(fee);
     try {
         const summary = RecruitmentIdentity.summarize(RecruitmentIdentity.records);
         const total = summary.entries.length;
-        if (!total) throw new Error("No verified sample records are available.");
-        document.getElementById("identity-summary").textContent = `${total} selected signings · mean age ${summary.averageAge.toFixed(1)}`;
+        if (!total) throw new Error("No verified signing records are available.");
+        document.getElementById("identity-summary").textContent = `${total} first-team signings · mean age at signing ${summary.averageAge.toFixed(1)}`;
 
-        function chart(id, items) {
+        // Charts are sorted largest first, except where the order means something (age, yes/no).
+        function chart(id, items, keepOrder = false) {
             const container = document.getElementById(id);
-            for (const item of items) {
+            for (const item of keepOrder ? items : [...items].sort((a, b) => b.count - a.count)) {
                 const row = document.createElement("div");
                 row.className = "identity-bar";
                 const label = document.createElement("span");
@@ -30,22 +40,29 @@
                 container.append(row);
             }
         }
-
-        chart("age-chart", summary.ageGroups);
+        chart("age-chart", summary.ageGroups, true);
         chart("league-chart", summary.leagues);
         chart("position-chart", summary.positions);
         chart("nationality-chart", summary.nationalities);
-        chart("experience-chart", summary.experience);
-        const body = document.getElementById("identity-records");
-        for (const record of summary.entries) {
+        chart("experience-chart", summary.experience, true);
+
+        const seasons = document.getElementById("identity-seasons");
+        for (const season of summary.seasons) {
             const row = document.createElement("tr");
-            for (const value of [record.name, record.joined, record.age, record.club, `${record.previousLeague} / ${record.previousSeason}`]) {
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.append(cell);
-            }
-            const sources = document.createElement("td");
-            for (const [label, url] of [["Profile", record.profile], ["Signing", record.announcement]]) {
+            cell(row, season.season);
+            cell(row, season.count);
+            cell(row, money(season.reportedSpend));
+            cell(row, season.free);
+            cell(row, season.undisclosed);
+            seasons.append(row);
+        }
+
+        const body = document.getElementById("identity-records");
+        for (const record of [...summary.entries].reverse()) {
+            const row = document.createElement("tr");
+            for (const value of [record.season, record.name, record.position, record.age, record.club, `${record.previousLeague} (${record.previousSeason})`, feeText(record.feeMillions)]) cell(row, value);
+            const sources = cell(row, "");
+            for (const [label, url] of record.sources || []) {
                 const link = document.createElement("a");
                 link.href = url;
                 link.textContent = label;
@@ -54,12 +71,17 @@
                 if (sources.hasChildNodes()) sources.append(document.createTextNode(" · "));
                 sources.append(link);
             }
-            row.append(sources);
             body.append(row);
         }
+
+        const list = (id, items) => {
+            document.getElementById(id).textContent = items.join(", ") + ".";
+        };
+        list("identity-youth", RecruitmentIdentity.otherMoves.youth.map(([name, season, reason]) => `${name} (${season}, ${reason})`));
+        list("identity-loans", RecruitmentIdentity.otherMoves.loans.map(([name, season]) => `${name} (${season})`));
         content.hidden = false;
     } catch (problem) {
-        error.textContent = `Recruitment Identity could not be calculated: ${problem.message}`;
+        error.textContent = `Recruitment history could not be calculated: ${problem.message}`;
         error.hidden = false;
     }
 })();

@@ -22,7 +22,8 @@ test("tool pages share the base layout instead of copying their own header", () 
 
 test("sample labels stay visible on pages with partial or fictional data", () => {
     const identity = fs.readFileSync(path.join(templateDir, "identity.html"), "utf8");
-    assert.match(identity, /Five selected signings.*not a full transfer history/);
+    assert.match(identity, /Counted: permanent signings for a fee/);
+    assert.match(identity, /Not counted: youth signings and loans/);
     const demo = fs.readFileSync(path.join(templateDir, "demo.html"), "utf8");
     assert.match(demo, /all players, clubs and numbers are fictional/);
     const discovery = fs.readFileSync(path.join(templateDir, "discovery.html"), "utf8");
