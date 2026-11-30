@@ -17,16 +17,17 @@
 <main class="page-shell squad-page">
     <section class="page-heading">
         <p class="eyebrow">Tottenham · 2026/27 squad review</p>
-        <h1>Where does the squad need help?</h1>
-        <p class="hero-copy">Every position, ranked by the same fixed rules. Each player's stats are compared with players in the same position, league and season, then combined across 2024/25, 2025/26 and this season, weighted by minutes.</p>
+        <h1>What does the data say about the squad?</h1>
+        <p class="hero-copy">Every position, checked against the same fixed rules. This is what the statistics flag, not a verdict: they can't see everything a scout or coach can. Each player's stats are compared with players in the same position, league and season, then combined across 2024/25, 2025/26 and this season, weighted by minutes.</p>
         <p class="chart-caption">Premier League data through {{ squad.dataThrough }} ({{ squad.spursMatches }} Spurs matches). Updated with each data refresh. <a href="#method">How it works</a></p>
     </section>
 
     <section class="panel" aria-labelledby="ranking-heading">
-        <h2 id="ranking-heading">Positions ranked by need</h2>
+        <h2 id="ranking-heading">Positions ranked by how strongly the data flags them</h2>
+        {% if my_take.summary %}<aside class="my-take"><p class="my-take-label">My take · opinion, not data</p><p>{{ my_take.summary }}</p></aside>{% endif %}
         <div class="table-scroll">
         <table class="squad-table">
-            <thead><tr><th>#</th><th>Position</th><th>Need</th><th>Most-used this season</th><th>Best-rated option</th><th>Best backup</th><th>What the rules found</th></tr></thead>
+            <thead><tr><th>#</th><th>Position</th><th>Data signal</th><th>Most-used this season</th><th>Best-rated option</th><th>Best backup</th><th>What the rules found</th></tr></thead>
             <tbody>
             {% for position in squad.positions %}
             <tr>
@@ -49,10 +50,11 @@
     <section class="panel squad-position" id="pos-{{ position.key }}" aria-labelledby="heading-{{ position.key }}">
         <div class="squad-position-heading">
             <h2 id="heading-{{ position.key }}">{{ position.label }}</h2>
-            <span class="need need-{{ position.need|lower }}">{{ position.need }} need</span>
+            <span class="need need-{{ position.need|lower }}">Data signal: {{ position.need|lower }}</span>
         </div>
         <div class="position-report">
             <p class="report-verdict report-{{ position.need|lower }}">{{ position.report.verdict }}</p>
+            {% if my_take.positions[position.key] %}<aside class="my-take"><p class="my-take-label">My take · opinion, not data</p><p>{{ my_take.positions[position.key] }}</p></aside>{% endif %}
             {% for section in position.report.sections %}
             <h3>{{ section.heading }}</h3>
             {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
@@ -127,6 +129,7 @@
             <li><strong>Every stat counts equally</strong>, even if some matter more in the way Spurs play.</li>
             <li><strong>Comparison groups are broad.</strong> The league data only has GK, DF, MF and FW, so a fullback is compared with centre-backs too. Each position's report notes how this skews its numbers.</li>
             <li><strong>Cover players are scored on another position's stats</strong>, so a centre-back covering at left-back will usually look weak there.</li>
+            <li><strong>The minutes rule can't tell a backup stepping up from an injury-prone player.</strong> A young player who was a backup last season gets the same flag as one who keeps getting hurt.</li>
             <li><strong>Small samples are noisy.</strong> Minutes weighting limits this, but a few hundred minutes still moves a season score a lot.</li>
             <li><strong>Reports name the strongest and weakest stats</strong> using the same combined percentiles: 65th and above is a strength, below 35th a weakness. "What a signing should bring" lists the stats the players listed at the position are weakest in, weighted by their minutes.</li>
         </ul>

@@ -23,6 +23,14 @@ def load_squad_review():
     return json.loads(SQUAD_REVIEW_PATH.read_text(encoding="utf-8"))
 
 
+# The site author's own opinion, written by hand and always shown apart from the data.
+MY_TAKE_PATH = Path(__file__).resolve().parent / "data" / "my_take.json"
+
+
+def load_my_take():
+    return json.loads(MY_TAKE_PATH.read_text(encoding="utf-8"))
+
+
 @app.context_processor
 def navigation():
     """One list of nav links for every page, so the menu can't drift between pages."""
@@ -40,12 +48,12 @@ def navigation():
 
 @app.route("/")
 def home():
-    return render_template("index.html", squad=load_squad_review())
+    return render_template("index.html", squad=load_squad_review(), my_take=load_my_take())
 
 
 @app.route("/squad")
 def squad():
-    return render_template("squad.html", squad=load_squad_review())
+    return render_template("squad.html", squad=load_squad_review(), my_take=load_my_take())
 
 
 @app.route("/discovery")

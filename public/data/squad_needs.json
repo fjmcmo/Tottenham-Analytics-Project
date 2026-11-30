@@ -5,7 +5,7 @@
    "label": "Goalkeeper",
    "need": "High",
    "position": "GK",
-   "verdict": "Upgrade recommended: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently.",
+   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently.",
    "stats": [
     {
      "label": "Save %",
@@ -31,7 +31,7 @@
    "label": "Left-back",
    "need": "High",
    "position": "DF",
-   "verdict": "Upgrade recommended: the most-used player is at the age where decline and succession become a concern and the most-used player hasn't carried a full season's workload recently.",
+   "verdict": "The data flags this position on 2 rules: the most-used player is at the age where decline and succession become a concern and the most-used player hasn't carried a full season's workload recently.",
    "stats": [
     {
      "label": "Interceptions / 90",
@@ -57,7 +57,7 @@
    "label": "Attacking midfield",
    "need": "Medium",
    "position": "MF",
-   "verdict": "Worth watching: the most-used player's output is below a typical player in his position. One flag alone isn't enough to recommend a signing. Better-rated options are in the squad (James Maddison, 78 and Xavi Simons, 70), but James Maddison played 1% of league minutes in 2025/26 and 31% this season and Xavi Simons played 54% of league minutes in 2025/26 and 0% this season and is currently out (Knee injury - Unknown return date). The gap here is about availability more than quality.",
+   "verdict": "The data raises one question: the most-used player's output is below a typical player in his position. On its own that's something to look into, not a case for a signing. Better-rated options are in the squad (James Maddison, 78 and Xavi Simons, 70), but James Maddison played 1% of league minutes in 2025/26 and 31% this season and Xavi Simons played 54% of league minutes in 2025/26 and 0% this season and is currently out (Knee injury - Unknown return date). To the data, the gap looks like availability more than quality.",
    "stats": [
     {
      "label": "Chances created / 90",
@@ -83,7 +83,7 @@
    "label": "Striker",
    "need": "Medium",
    "position": "FW",
-   "verdict": "Worth watching: the most-used player hasn't carried a full season's workload recently. One flag alone isn't enough to recommend a signing.",
+   "verdict": "The data raises one question: the most-used player hasn't carried a full season's workload recently. On its own that's something to look into, not a case for a signing.",
    "stats": [
     {
      "label": "Aerial duels won / 90",
@@ -109,7 +109,7 @@
    "label": "Wingers",
    "need": "Medium",
    "position": "FW",
-   "verdict": "Worth watching: the most-used player hasn't carried a full season's workload recently. One flag alone isn't enough to recommend a signing.",
+   "verdict": "The data raises one question: the most-used player hasn't carried a full season's workload recently. On its own that's something to look into, not a case for a signing.",
    "stats": [
     {
      "label": "Dribble success %",
@@ -135,7 +135,7 @@
    "label": "Centre-back",
    "need": "Low",
    "position": "DF",
-   "verdict": "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+   "verdict": "The data doesn't flag this position. The most-used player performs at or above a typical level for the position, there's a usable backup, and none of the rules triggered.",
    "stats": [
     {
      "label": "Tackles won / 90",
@@ -161,7 +161,7 @@
    "label": "Central midfield",
    "need": "Low",
    "position": "MF",
-   "verdict": "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+   "verdict": "The data doesn't flag this position. The most-used player performs at or above a typical level for the position, there's a usable backup, and none of the rules triggered.",
    "stats": [
     {
      "label": "Chances created / 90",
@@ -187,7 +187,7 @@
    "label": "Right-back",
    "need": "Low",
    "position": "DF",
-   "verdict": "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.",
+   "verdict": "The data doesn't flag this position. The most-used player performs at or above a typical level for the position, there's a usable backup, and none of the rules triggered.",
    "stats": [
     {
      "label": "Dribbled past / 90",

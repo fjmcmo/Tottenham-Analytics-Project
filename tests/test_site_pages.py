@@ -41,7 +41,7 @@ class SitePageTests(unittest.TestCase):
         self.assertIn(b'<a href="/squad">Squad</a>', home.data)
         self.assertNotIn(b'href="/squad-analysis"', home.data)
         self.assertEqual(squad.status_code, 200)
-        self.assertIn(b"Positions ranked by need", squad.data)
+        self.assertIn(b"Positions ranked by how strongly the data flags them", squad.data)
         self.assertNotIn(b"November snapshot review", squad.data)
         self.assertEqual(snapshot.status_code, 404)
 
@@ -50,7 +50,16 @@ class SitePageTests(unittest.TestCase):
         flagged = [position for position in review["positions"] if position["flags"]][:3]
         home = self.client.get("/").get_data(as_text=True)
         for position in flagged:
-            self.assertIn(f"{position['label']} ({position['need']} need)", home)
+            self.assertIn(f"{position['label']} (data signal: {position['need'].lower()})", home)
+
+    def test_my_take_is_shown_apart_from_the_data_and_labelled_as_opinion(self):
+        take = web.load_my_take()
+        home = self.client.get("/").get_data(as_text=True)
+        squad = self.client.get("/squad").get_data(as_text=True)
+        self.assertIn("My take · opinion, not data", home)
+        self.assertIn(take["summary"], home)
+        for text in take["positions"].values():
+            self.assertIn(text, squad)
 
     def test_squad_review_lists_every_position(self):
         page = self.client.get("/squad").get_data(as_text=True)

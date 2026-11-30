@@ -1235,7 +1235,7 @@ test("a squad-need link shows Spurs' weak stats, stars them and turns them into 
         await new Promise((resolve) => setTimeout(resolve, 5));
     }
     assert.equal(page.element("squad-need-panel").hidden, false);
-    assert.equal(page.element("squad-need-heading").textContent, "Squad need: Left-back (High)");
+    assert.equal(page.element("squad-need-heading").textContent, "What the data flags at left-back (signal: high)");
     assert.match(page.element("squad-need-stats").innerHTML, /Interceptions \/ 90<\/strong>: 27th percentile/);
     assert.match(page.element("squad-need-note").textContent, /Save % isn't available/);
     assert.equal(page.run("squadNeedColumns.has('advanced:merged-interceptions')"), true);

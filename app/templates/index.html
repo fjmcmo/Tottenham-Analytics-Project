@@ -18,17 +18,18 @@
     <section class="home-findings" aria-labelledby="findings-heading">
         <div class="home-section-heading">
             <p class="eyebrow">Squad review · data through {{ squad.dataThrough }}</p>
-            <h2 id="findings-heading">Where Spurs should look first</h2>
+            <h2 id="findings-heading">What the data flags in the squad</h2>
         </div>
         {# Generated from the squad review's fixed rules, so it updates with the data. #}
         <ol class="finding-list">
             {% for position in (squad.positions|selectattr("flags")|list)[:3] %}
-            <li><strong>{{ position.label }} ({{ position.need }} need).</strong> {{ position.flags|map(attribute="text")|join(" ") }}</li>
+            <li><strong>{{ position.label }} (data signal: {{ position.need|lower }}).</strong> {{ position.flags|map(attribute="text")|join(" ") }}</li>
             {% else %}
             <li>No position currently triggers any of the review's rules.</li>
             {% endfor %}
         </ol>
-        <a class="text-link" href="{{ url_for('squad') }}">See every position and the evidence →</a>
+        {% if my_take.summary %}<aside class="my-take"><p class="my-take-label">My take · opinion, not data</p><p>{{ my_take.summary }}</p></aside>{% endif %}
+        <a class="text-link" href="{{ url_for('squad') }}">See every position, the evidence and my view →</a>
     </section>
 
     <section aria-labelledby="tools-heading">

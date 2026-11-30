@@ -183,15 +183,16 @@ function describePlayer(first, spursMinutesAvailable) {
 function writeReport(position, spursMinutesAvailable) {
     const { first, bestRated, bestBackup, flags, need, players } = position;
     const reasons = flags.map((f) => REASONS[f.code]);
-    let verdict = need === "High" ? `Upgrade recommended: ${listOf(reasons)}.`
-        : need === "Medium" ? `Worth watching: ${listOf(reasons)}. One flag alone isn't enough to recommend a signing.`
-            : "No upgrade indicated. The most-used player performs at or above the position's typical level, has a usable backup, and none of the rules triggered.";
+    // Worded as what the data shows, not as a recommendation: stats can't see everything.
+    let verdict = need === "High" ? `The data flags this position on ${flags.length} rules: ${listOf(reasons)}.`
+        : need === "Medium" ? `The data raises one question: ${listOf(reasons)}. On its own that's something to look into, not a case for a signing.`
+            : "The data doesn't flag this position. The most-used player performs at or above a typical level for the position, there's a usable backup, and none of the rules triggered.";
     // If the players who have been playing are below par but better-rated ones exist,
     // say so: that points to availability, not a lack of quality in the squad.
     const betterOptions = players.filter((p) => p.role === "primary" && p !== first && p.evidenceMinutes >= POSITION_RULES.backupEvidenceMinutes &&
         p.combined !== null && p.combined >= POSITION_RULES.qualityBelow).sort((a, b) => b.combined - a.combined);
     if (flags.some((f) => f.code === "quality") && betterOptions.length) {
-        verdict += ` Better-rated options are in the squad (${listOf(betterOptions.map((p) => `${p.name}, ${p.combined}`))}), but ${listOf(betterOptions.map(availabilityOf))}. The gap here is about availability more than quality.`;
+        verdict += ` Better-rated options are in the squad (${listOf(betterOptions.map((p) => `${p.name}, ${p.combined}`))}), but ${listOf(betterOptions.map(availabilityOf))}. To the data, the gap looks like availability more than quality.`;
     }
 
     const sections = [];
@@ -223,8 +224,8 @@ function writeReport(position, spursMinutesAvailable) {
     }).filter((m) => m.percentile !== null).sort((a, b) => a.percentile - b.percentile);
     const gaps = groupStats.slice(0, 3);
     if (gaps.length) {
-        sections.push({ heading: need === "Low" ? "If you did recruit here" : "What a signing should bring", paragraphs: [
-            `Weighted across ${listOf(core.map((p) => p.name))}, the position group is weakest in ${statList(gaps)}. A signing who is strong in those areas would add the most.`,
+        sections.push({ heading: need === "Low" ? "If Spurs did recruit here" : "Where the data says this group is weakest", paragraphs: [
+            `Weighted across ${listOf(core.map((p) => p.name))}, the position group is weakest in ${statList(gaps)}. By the data, a player strong in those areas would add the most here.`,
         ] });
     }
     return { verdict, sections, signingStats: gaps.map(({ key, label, percentile }) => ({ key, label, percentile })), caveat: GROUPS.find((g) => g.key === position.key).caveat || null };

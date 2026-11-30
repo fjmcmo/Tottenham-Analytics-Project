@@ -1403,7 +1403,7 @@ async function loadSquadNeed() {
         const missing = need.stats.filter((stat) => !usable.includes(stat));
         squadNeed = { ...need, usable };
         squadNeedColumns = new Set(usable.map((stat) => columnIdFor(stat.id)));
-        document.querySelector("#squad-need-heading").textContent = `Squad need: ${need.label} (${need.need})`;
+        document.querySelector("#squad-need-heading").textContent = `What the data flags at ${need.label.toLowerCase()} (signal: ${need.need.toLowerCase()})`;
         document.querySelector("#squad-need-verdict").textContent = need.verdict;
         document.querySelector("#squad-need-stats").innerHTML = need.stats.map((stat) =>
             `<li><strong>${escapeHtml(stat.label)}</strong>: ${ordinal(stat.squadPercentile)} percentile${stat.direction === "lower" ? " (lower is better)" : ""}</li>`).join("");

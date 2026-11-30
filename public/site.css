@@ -78,3 +78,8 @@ main { min-width: 0; }
 .prose-page .plain-list li { margin-bottom: 0.6rem; line-height: 1.5; }
 
 .unavailable-panel h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.15; }
+
+/* The site author's opinion, always visibly separate from what the data says */
+.my-take { margin: 1rem 0; padding: 0.8rem 1rem; background: #fff; border: 1px dashed var(--text); max-width: 78ch; }
+.my-take p { margin: 0.2rem 0; line-height: 1.5; }
+.my-take-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }

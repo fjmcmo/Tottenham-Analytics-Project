@@ -34,7 +34,7 @@ test("need levels and flags follow the published rules", () => {
 test("every position has a written report whose verdict matches its need level", () => {
     for (const position of review.positions) {
         const { verdict, sections } = position.report;
-        const expected = { High: /^Upgrade recommended/, Medium: /^Worth watching/, Low: /^No upgrade indicated/ }[position.need];
+        const expected = { High: /^The data flags this position/, Medium: /^The data raises one question/, Low: /^The data doesn.t flag this position/ }[position.need];
         assert.match(verdict, expected, position.label);
         assert.ok(sections.some((s) => s.heading === `Most-used this season: ${position.firstChoice}`), position.label);
         assert.ok(sections.some((s) => s.heading === "Depth"), position.label);
