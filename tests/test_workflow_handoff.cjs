@@ -45,7 +45,7 @@ class Element {
     async trigger(type, event = {}) { return this.handlers[type](event); }
 }
 
-function page(scriptName, sharedStorage, location, session = storage()) {
+function page(scriptName, sharedStorage, location, session = storage(), fetch = () => new Promise(() => {})) {
     const elements = new Map();
     const element = (id) => {
         if (!elements.has(id)) elements.set(id, new Element(id));
@@ -59,7 +59,7 @@ function page(scriptName, sharedStorage, location, session = storage()) {
         window: { addEventListener() {} }, history: { replaceState() {} },
         Option: function Option(label, value) { this.label = label; this.value = value; },
         URL, URLSearchParams, crypto: { randomUUID }, confirm: () => true,
-        fetch: () => new Promise(() => {}), console,
+        fetch, console,
     });
     vm.runInContext(fs.readFileSync(path.join(__dirname, "..", "public", scriptName), "utf8"), context);
     return { element, run: (code) => vm.runInContext(code, context) };
@@ -162,4 +162,25 @@ test("previously saved assessment evidence survives case editing without a broke
     assert.deepEqual(store.list()[0].assessment, original.assessment);
     await ui.element("assessment-saved").trigger("click", { target: { closest: () => true } });
     assert.equal(ui.element("legacy-assessment").hidden, true);
+});
+
+test("a squad-review link opens a new, unsaved research case filled in from what the data flags", async () => {
+    const shared = storage();
+    const needs = { positions: { LB: {
+        label: "Left-back", need: "High", verdict: "The data flags this position on 2 rules.",
+        stats: [{ label: "Interceptions / 90", squadPercentile: 27 }, { label: "Ground duels won %", squadPercentile: 41 }],
+    } } };
+    const fetch = async (url) => url === "/data/squad_needs.json" ? { ok: true, json: async () => needs } : new Promise(() => {});
+    const location = { protocol: "http:", hostname: "127.0.0.1", search: "?need=LB", href: "http://127.0.0.1/cases?need=LB" };
+    const ui = page("recruitment-intelligence.js", shared, location, storage(), fetch);
+    for (let attempt = 0; attempt < 50 && ui.element("case-title").value !== "Left-back: recruitment brief"; attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    assert.equal(ui.element("case-title").value, "Left-back: recruitment brief");
+    assert.equal(ui.element("case-position").value, "Left-back");
+    assert.equal(ui.element("case-priority").value, "High");
+    assert.match(ui.element("case-description").value, /From the squad review: The data flags this position/);
+    assert.match(ui.element("case-conditions").value, /interceptions \/ 90 \(27th percentile\), ground duels won % \(41st/);
+    assert.match(ui.element("save-status").textContent, /Nothing is saved yet/);
+    assert.equal(shared.getItem(casesCore.storageKey), null, "nothing is saved until the user clicks Save");
 });

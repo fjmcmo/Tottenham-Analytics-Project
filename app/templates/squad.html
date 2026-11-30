@@ -58,8 +58,11 @@
             {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
             {% if section.bullets %}<ul>{% for bullet in section.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}
             {% endfor %}
-            {% if position.report.signingStats and position.need != "Low" %}
-            <p><a class="text-link" href="{{ url_for('discovery', need=position.key) }}">Find players strong in these in Player discovery →</a></p>
+            {% if position.report.signingStats %}
+            <p class="position-next">
+                <a class="button button-secondary" href="{{ url_for('cases', need=position.key) }}">Start a research case for this position</a>
+                <a class="text-link" href="{{ url_for('discovery', need=position.key) }}">or go straight to Player discovery →</a>
+            </p>
             {% endif %}
             {% if position.report.caveat %}<p class="chart-caption">Note: {{ position.report.caveat }}</p>{% endif %}
         </div>

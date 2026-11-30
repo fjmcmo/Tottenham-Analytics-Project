@@ -36,3 +36,5 @@
 .report-high { border-left-color: #a33a2b; }
 .report-medium { border-left-color: var(--amber); }
 .report-low { border-left-color: var(--green); }
+
+.position-next { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1rem; }

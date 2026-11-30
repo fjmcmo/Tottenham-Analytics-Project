@@ -399,3 +399,33 @@ window.addEventListener("storage", (event) => {
     if (event.key === investigationCore.storageKey && current) renderCandidates();
     if (event.key === investigationCore.storageKey) renderIncoming();
 });
+
+// Squad-review handoff: /cases?need=LB opens a new, unsaved case filled in from what the
+// data flags at that position. Nothing is saved until you click Save.
+async function startCaseFromSquadNeed() {
+    try {
+        const key = new URLSearchParams(location.search).get("need");
+        if (!key || !/^[A-Z]{1,3}$/.test(key) || !store) return;
+        const response = await fetch("/data/squad_needs.json");
+        if (!response.ok) return;
+        const need = (await response.json()).positions[key];
+        if (!need) return;
+        const ordinal = (n) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th"}`;
+        const weak = need.stats.map((stat) => `${stat.label.charAt(0).toLowerCase()}${stat.label.slice(1)} (${ordinal(stat.squadPercentile)} percentile)`);
+        const doc = casesCore.create(crypto.randomUUID(), new Date().toISOString());
+        doc.title = `${need.label}: recruitment brief`;
+        doc.position = need.label;
+        doc.priority = ["High", "Medium", "Low"].includes(need.need) ? need.need : "";
+        doc.description = `From the squad review: ${need.verdict}`;
+        doc.conditions = weak.length
+            ? `The data says Spurs' players here are weakest in ${weak.join(", ")}. Look for players at the 65th percentile or better in these; Player discovery's squad-need panel for this position applies them for you.`
+            : "";
+        doc.questions = `How do the candidates look on video? Do they fit what De Zerbi asks of this position (see Tottenham identity)?`;
+        openCase(doc);
+        $("#save-status").textContent = "New case started from the squad review. Nothing is saved yet: edit anything, then click Save case.";
+        $("#case-title").focus();
+    } catch {
+        // The page works without the handoff.
+    }
+}
+startCaseFromSquadNeed();

@@ -10,9 +10,10 @@
         <h1>Find the players Tottenham should be looking at.</h1>
         <p class="hero-copy">Describe the player you want by role, then filter this season's Premier League (updated every gameweek) and about 5,700 player-seasons from Europe's top five leagues in 2024/25 and 2025/26 by the statistics that matter for that role. Save notes on the players you like and group them into recruitment cases.</p>
         <div class="home-actions">
-            <a class="button button-primary" href="{{ url_for('discovery') }}">Start finding players <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="{{ url_for('demo') }}">Try the 2-minute demo</a>
+            <a class="button button-primary" href="{{ url_for('identity') }}">Start with how Spurs play <span aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="{{ url_for('discovery') }}">Go straight to Player discovery</a>
         </div>
+        <p class="chart-caption">New here? <a href="{{ url_for('demo') }}">Try the 2-minute demo</a> with fictional players first.</p>
     </section>
 
     <section class="home-findings" aria-labelledby="findings-heading">
@@ -33,32 +34,38 @@
 
     <section aria-labelledby="tools-heading">
         <div class="home-section-heading">
-            <p class="eyebrow">The workflow</p>
-            <h2 id="tools-heading">Four tools, one research process</h2>
+            <p class="eyebrow">The process</p>
+            <h2 id="tools-heading">Five steps, one recruitment process</h2>
+            <p class="chart-caption">The same order a club's recruitment team works in: know how you want to play, find the gaps, write the brief, search, shortlist.</p>
         </div>
-        <div class="tool-grid">
-            <a class="tool-card" href="{{ url_for('discovery') }}">
+        <ol class="tool-grid tool-steps">
+            <li><a class="tool-card" href="{{ url_for('identity') }}">
                 <span class="tool-step">1</span>
-                <h3>Player discovery</h3>
-                <p>Pick a position and role, adjust the stat requirements and see who fits.</p>
-            </a>
-            <a class="tool-card" href="{{ url_for('investigations') }}">
+                <h3>Tottenham identity</h3>
+                <p>How De Zerbi likes to play, what each position has to do, and who Spurs have signed.</p>
+            </a></li>
+            <li><a class="tool-card" href="{{ url_for('squad') }}">
                 <span class="tool-step">2</span>
-                <h3>Shortlist</h3>
-                <p>Every player you investigate is saved here. Open his full record and write down what the numbers miss.</p>
-            </a>
-            <a class="tool-card" href="{{ url_for('cases') }}">
+                <h3>Squad</h3>
+                <p>Where the current players fall short, position by position, from three seasons of data.</p>
+            </a></li>
+            <li><a class="tool-card" href="{{ url_for('cases') }}">
                 <span class="tool-step">3</span>
                 <h3>Research cases</h3>
-                <p>Turn a squad need into a case: the question, the search and the shortlist.</p>
-            </a>
-            <a class="tool-card" href="{{ url_for('identity') }}">
-                <span class="tool-step">★</span>
-                <h3>Tottenham identity</h3>
-                <p>How De Zerbi likes to play, what each position has to do, and who Spurs sign.</p>
-            </a>
-        </div>
-        <p class="chart-caption">Your notes and saved searches stay in this browser. Nothing is uploaded. Use the export buttons to back them up.</p>
+                <p>Turn a gap into a brief: the question, the stats that matter and what to check on video.</p>
+            </a></li>
+            <li><a class="tool-card" href="{{ url_for('discovery') }}">
+                <span class="tool-step">4</span>
+                <h3>Player discovery</h3>
+                <p>Search the top five leagues for players who fit, and compare them with anyone.</p>
+            </a></li>
+            <li><a class="tool-card" href="{{ url_for('investigations') }}">
+                <span class="tool-step">5</span>
+                <h3>Shortlist</h3>
+                <p>Every player you save, with your own notes on what the numbers miss.</p>
+            </a></li>
+        </ol>
+        <p class="chart-caption">Your notes, cases and saved searches stay in this browser. Nothing is uploaded. Use the export buttons to back them up.</p>
     </section>
 </main>
 {% endblock %}

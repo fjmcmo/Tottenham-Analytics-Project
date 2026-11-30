@@ -30,6 +30,11 @@
     </header>
     <div id="main">
     {% block content %}{% endblock %}
+    {% if next_step %}
+    <nav class="next-step page-shell" aria-label="Next step">
+        <a href="{{ url_for(next_step[0]) }}"><span>Next step</span>{{ next_step[1] }} →</a>
+    </nav>
+    {% endif %}
     </div>
     <footer class="site-footer">
         <p>Independent fan project, not affiliated with Tottenham Hotspur. Statistics come from third-party sources and may contain errors. <a href="{{ url_for('about') }}">About the data and methods</a>.</p>

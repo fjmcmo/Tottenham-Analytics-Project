@@ -83,3 +83,20 @@ main { min-width: 0; }
 .my-take { margin: 1rem 0; padding: 0.8rem 1rem; background: #fff; border: 1px dashed var(--text); max-width: 78ch; }
 .my-take p { margin: 0.2rem 0; line-height: 1.5; }
 .my-take-label { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+
+/* "Next step" link at the bottom of each page, so the site reads as one process */
+.next-step { margin-top: 2.5rem; }
+.next-step a {
+    display: inline-flex; flex-direction: column; gap: 0.2rem;
+    padding: 1rem 1.25rem; border: 1px solid var(--text); color: var(--text);
+    text-decoration: none; font-weight: 700; font-size: 1.05rem;
+}
+.next-step a span { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.next-step a:hover, .next-step a:focus-visible { background: var(--text); color: #fff; }
+.next-step a:hover span, .next-step a:focus-visible span { color: #fff; }
+.tool-steps { list-style: none; padding: 0; margin: 0 0 1rem; }
+.tool-steps li { display: flex; }
+.tool-steps .tool-card { flex: 1; }
+/* Five steps fit on one row on wide screens, then wrap evenly. */
+.tool-steps { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.next-step { display: flex; justify-content: flex-end; }

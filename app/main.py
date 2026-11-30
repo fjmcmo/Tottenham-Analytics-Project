@@ -34,16 +34,33 @@ def load_my_take():
 @app.context_processor
 def navigation():
     """One list of nav links for every page, so the menu can't drift between pages."""
+    # In the order a recruitment department works: playing model, squad audit,
+    # brief, search, shortlist.
     links = [
         ("home", "Home"),
+        ("identity", "Tottenham identity"),
         ("squad", "Squad"),
+        ("cases", "Research cases"),
         ("discovery", "Player discovery"),
         ("investigations", "Shortlist"),
-        ("cases", "Research cases"),
-        ("identity", "Tottenham identity"),
         ("about", "About"),
     ]
-    return {"nav_links": links, "local_data": is_local_scouting_enabled()}
+    return {
+        "nav_links": links,
+        "next_step": NEXT_STEPS.get(request.endpoint),
+        "local_data": is_local_scouting_enabled(),
+    }
+
+
+# The link at the bottom of each page that leads to the next step of the process.
+NEXT_STEPS = {
+    "home": ("identity", "Start with how Spurs want to play"),
+    "identity": ("squad", "See how the current squad measures up"),
+    "squad": ("cases", "Turn a gap into a research case"),
+    "cases": ("discovery", "Search for players who fit the brief"),
+    "discovery": ("investigations", "Review your shortlist"),
+    "investigations": ("cases", "Add shortlisted players to a research case"),
+}
 
 
 @app.route("/")

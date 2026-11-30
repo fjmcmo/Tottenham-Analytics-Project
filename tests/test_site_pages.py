@@ -76,6 +76,24 @@ class SitePageTests(unittest.TestCase):
         self.assertEqual(old.status_code, 301)
         self.assertEqual(old.headers["Location"], "/identity")
 
+    def test_nav_follows_the_recruitment_process_and_each_page_points_to_the_next(self):
+        home = self.client.get("/").get_data(as_text=True)
+        order = ["/identity\">Tottenham identity", "/squad\">Squad", "/cases\">Research cases",
+                 "/discovery\">Player discovery", "/investigations\">Shortlist", "/about\">About"]
+        positions = [home.index(label) for label in order]
+        self.assertEqual(positions, sorted(positions))
+        for page, target in [("/", "/identity"), ("/identity", "/squad"), ("/squad", "/cases"),
+                             ("/cases", "/discovery"), ("/discovery", "/investigations"), ("/investigations", "/cases")]:
+            with self.subTest(page=page):
+                html = self.client.get(page).get_data(as_text=True)
+                nav = html[html.index('class="next-step'):]
+                self.assertIn(f'href="{target}"', nav[:300])
+
+    def test_squad_review_offers_a_research_case_for_each_position(self):
+        page = self.client.get("/squad").get_data(as_text=True)
+        self.assertIn('href="/cases?need=LB"', page)
+        self.assertIn('href="/discovery?need=LB"', page)
+
     def test_squad_review_lists_every_position(self):
         page = self.client.get("/squad").get_data(as_text=True)
         for label in ["Goalkeeper", "Centre-back", "Right-back", "Left-back", "Central midfield", "Attacking midfield", "Wingers", "Striker"]:
