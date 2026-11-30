@@ -1,1 +1,8 @@
 .investigation input[type="checkbox"] { width: auto; }
+/* Research cases: the "how a case works" steps */
+.case-howto { border-left: 4px solid var(--text); }
+.case-steps { margin: 0.5rem 0 1rem; padding-left: 1.4rem; display: grid; gap: 0.45rem; max-width: 78ch; }
+.case-steps li { line-height: 1.5; }
+.case-steps-small { font-size: 0.92rem; }
+.case-tools { margin-top: 1rem; }
+.cases-page label small { display: block; font-weight: 400; color: var(--muted); margin-top: 0.25rem; }

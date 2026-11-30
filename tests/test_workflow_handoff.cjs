@@ -184,3 +184,15 @@ test("a squad-review link opens a new, unsaved research case filled in from what
     assert.match(ui.element("save-status").textContent, /Nothing is saved yet/);
     assert.equal(shared.getItem(casesCore.storageKey), null, "nothing is saved until the user clicks Save");
 });
+
+test("a first visit to Research cases explains itself: no tools for an empty list, plain-English statuses", async () => {
+    const shared = storage();
+    const location = { protocol: "http:", hostname: "127.0.0.1", search: "", href: "http://127.0.0.1/cases" };
+    const ui = page("recruitment-intelligence.js", shared, location);
+    assert.equal(ui.element("case-tools").hidden, true, "search, filter and backup are hidden until there are cases");
+    assert.match(ui.element("case-list").innerHTML, /You don't have any cases yet/);
+    await ui.element("case-new").trigger("click");
+    const statuses = ui.element("case-status").options.map((option) => [option.label, option.value]);
+    assert.deepEqual(statuses[0], ["Still researching", "Research"], "labels are friendly; stored values unchanged");
+    assert.ok(statuses.some(([label, value]) => label === "Decision made" && value === "Closed"));
+});

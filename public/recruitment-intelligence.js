@@ -11,6 +11,18 @@ let store = null, investigationStore = null, current = null, expectedToken = nul
 let dirty = false, saving = false, generation = 0;
 let incomingId = new URLSearchParams(location.search).get("investigation");
 
+// Plain-English labels for the stored status values. The values themselves stay the same
+// so existing cases and backups keep working.
+const CASE_STATUS_LABELS = {
+    "Research": "Still researching", "Open": "Actively searching", "On hold": "On hold",
+    "Closed": "Decision made", "Archived": "Archived",
+};
+const PLAYER_STATUS_LABELS = {
+    "Identified": "Just added", "Under investigation": "Looking into him", "Video review pending": "Needs watching on video",
+    "Further assessment needed": "Needs more research", "Recommended": "Recommended", "Ruled out": "Ruled out",
+};
+const playerLabel = (source) => `${source.name} · ${source.team} · ${source.season}`;
+
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (character) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -38,7 +50,7 @@ function investigations() {
         $("#candidate-error").hidden = true;
         return result;
     } catch (error) {
-        message($("#candidate-error"), `Investigation library could not be read: ${error.message}`);
+        message($("#candidate-error"), `Your shortlist could not be read: ${error.message}`);
         return null;
     }
 }
@@ -55,13 +67,16 @@ function renderList() {
     entries.sort((a, b) => $("#case-sort").value === "title" ? a.title.localeCompare(b.title) :
         $("#case-sort").value === "priority" ? priorityOrder[b.priority] - priorityOrder[a.priority] || a.title.localeCompare(b.title) :
             b.updatedAt.localeCompare(a.updatedAt));
+    const totalCases = store.list().length;
+    // The search, filter and backup tools only make sense once there are cases.
+    $("#case-tools").hidden = totalCases === 0;
     $("#case-list").innerHTML = entries.length ? entries.map((doc) => `<article class="investigation-record">
-        <div><strong>${escapeHtml(doc.title)}</strong><p>${escapeHtml(doc.position || "Position not specified")} · ${escapeHtml(doc.status)} · Priority: ${escapeHtml(doc.priority || "Not set")}</p>
-        <p>${doc.candidates.length} linked ${doc.candidates.length === 1 ? "investigation" : "investigations"} · Updated ${escapeHtml(doc.updatedAt)}</p>
-        <p>Research questions: ${escapeHtml(doc.questions || "None recorded")}</p></div>
+        <div><strong>${escapeHtml(doc.title)}</strong><p>${escapeHtml(doc.position || "Position not set")} · ${escapeHtml(CASE_STATUS_LABELS[doc.status] || doc.status)} · Urgency: ${escapeHtml(doc.priority || "not set")}</p>
+        <p>${doc.candidates.length} ${doc.candidates.length === 1 ? "player" : "players"} · ${doc.searchCriteria ? "search attached" : "no search yet"} · Last edited ${escapeHtml(doc.updatedAt.slice(0, 10))}</p></div>
         <button class="button button-secondary" type="button" data-open-case="${escapeHtml(doc.id)}">Open case</button></article>`).join("") :
-        "<p class=\"empty-note\">No cases match. Create a case to begin your own recruitment research.</p>";
-    $("#library-status").textContent = `${entries.length} ${entries.length === 1 ? "case" : "cases"} shown.`;
+        totalCases ? "<p class=\"empty-note\">No cases match these filters.</p>"
+            : "<p class=\"empty-note\">You don't have any cases yet. Click “Start a new case” above, or start one from a gap in the squad review.</p>";
+    $("#library-status").textContent = totalCases ? `${entries.length} of ${totalCases} ${totalCases === 1 ? "case" : "cases"} shown.` : "";
 }
 
 function renderAssessment() {
@@ -80,37 +95,35 @@ function renderCaseSearch() {
     $("#case-unsupported").value = current.unsupportedCriteria || "";
     $("#case-search-open").disabled = !criteria;
     $("#case-search-preview").innerHTML = criteria
-        ? `<p class="chart-caption">Captured Discovery settings (preview before applying):</p><ul>${searchState.describe(criteria).map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul><p class="chart-caption">Captured datasets: ${criteria.datasets?.length || "unknown"}. Exact dataset availability will be checked in Discovery.</p>`
-        : "<p class=\"empty-note\">No Discovery search captured for this case.</p>";
+        ? `<p class="chart-caption">Search attached to this case:</p><ul>${searchState.describe(criteria).map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul><p class="chart-caption">“Re-open this case's search” loads these settings back into Player discovery.</p>`
+        : "<p class=\"empty-note\">No search attached yet. Follow the three steps above.</p>";
 }
 
 function renderCandidates() {
     const docs = investigations();
     const select = $("#candidate-choice");
     select.innerHTML = "";
-    select.add(new Option(docs === null ? "Investigation library unavailable" : "Choose a saved investigation", ""));
-    if (docs) {
-        const linked = new Set(current.candidates.map((entry) => entry.investigationId));
-        for (const doc of docs.filter((item) => !linked.has(item.id)).sort((a, b) => a.source.name.localeCompare(b.source.name))) {
-            select.add(new Option(`${doc.source.name} · ${doc.source.team} · ${doc.source.source} · ${doc.source.season} · ${doc.id}`, doc.id));
-        }
-    }
+    const linked = new Set(current.candidates.map((entry) => entry.investigationId));
+    const available = docs ? docs.filter((item) => !linked.has(item.id)).sort((a, b) => a.source.name.localeCompare(b.source.name)) : [];
+    select.add(new Option(docs === null ? "Shortlist unavailable" : !docs.length ? "Your shortlist is empty" :
+        !available.length ? "Every shortlisted player is already in this case" : "Choose a shortlisted player", ""));
+    for (const doc of available) select.add(new Option(playerLabel(doc.source), doc.id));
     $("#candidate-add").disabled = !docs || select.options.length === 1;
     const rows = casesCore.shortlist(current.candidates, docs || []);
     $("#candidate-list").innerHTML = rows.length ? rows.map(({ candidate, investigation, duplicateSource }, index) => {
         const source = investigation?.source;
-        const summary = source ? `${source.name} · ${source.team} · ${source.league} · ${source.season} · ${source.source}` :
-            docs === null ? "Investigation library unavailable; reference preserved." : "Investigation unavailable; reference preserved. Restore its investigation backup.";
+        const summary = source ? `${playerLabel(source)} · ${source.league}` :
+            docs === null ? "Shortlist unavailable; this player is still linked." : "This player is no longer on your shortlist. Restore your shortlist backup to see him again.";
         return `<article class="investigation-entry" data-candidate="${escapeHtml(candidate.investigationId)}">
-            <strong>${escapeHtml(summary)}</strong><p class="chart-caption">Investigation ID: ${escapeHtml(candidate.investigationId)}</p>
-            ${duplicateSource ? '<p class="notice notice-warm">Another linked investigation references the exact same source record. This does not establish a player identity.</p>' : ""}
-            <div class="investigation-grid"><label>Case-specific status<select data-field="status">${casesCore.candidateStatuses.map((status) => `<option${status === candidate.status ? " selected" : ""}>${escapeHtml(status)}</option>`).join("")}</select></label>
-            <label>Case-specific notes<textarea data-field="notes" rows="2">${escapeHtml(candidate.notes)}</textarea></label></div>
+            <strong>${escapeHtml(summary)}</strong>
+            ${duplicateSource ? '<p class="notice notice-warm">This exact player-season is in the case twice.</p>' : ""}
+            <div class="investigation-grid"><label>Status in this case<select data-field="status">${casesCore.candidateStatuses.map((status) => `<option value="${escapeHtml(status)}"${status === candidate.status ? " selected" : ""}>${escapeHtml(PLAYER_STATUS_LABELS[status] || status)}</option>`).join("")}</select></label>
+            <label>Notes for this case<textarea data-field="notes" rows="2" placeholder="Why he fits, what worries you">${escapeHtml(candidate.notes)}</textarea></label></div>
             <div class="investigation-actions"><button class="button button-secondary" type="button" data-move="up"${index === 0 ? " disabled" : ""}>Move up</button>
             <button class="button button-secondary" type="button" data-move="down"${index === rows.length - 1 ? " disabled" : ""}>Move down</button>
             <button class="button button-secondary" type="button" data-remove-candidate>Remove from case</button>
-            ${investigation ? `<a class="button button-secondary" href="/investigations#${escapeHtml(candidate.investigationId)}" target="_blank" rel="noopener noreferrer">Open investigation ↗</a>` : ""}</div></article>`;
-    }).join("") : "<p class=\"empty-note\">No investigations linked yet.</p>";
+            ${investigation ? `<a class="button button-secondary" href="/investigations#${escapeHtml(candidate.investigationId)}" target="_blank" rel="noopener noreferrer">Open his notes ↗</a>` : ""}</div></article>`;
+    }).join("") : "<p class=\"empty-note\">No players added yet. Choose one from your shortlist above.</p>";
 }
 
 function renderIncoming() {
@@ -123,12 +136,12 @@ function renderIncoming() {
     $("#incoming-context").textContent = "";
     $("#incoming-status").textContent = "";
     try {
-        if (!investigationStore) throw new Error("The investigation library is unavailable on this origin.");
+        if (!investigationStore) throw new Error("Your shortlist is unavailable in this browser.");
         const doc = investigationStore.list().find((item) => item.id === incomingId);
-        if (!doc) throw new Error("Saved investigation not found on this origin. Return to the investigation or restore its backup.");
+        if (!doc) throw new Error("This player was not found on your shortlist in this browser. Shortlist him again in Player discovery, or restore your shortlist backup.");
         $("#incoming-context").textContent = `${doc.source.name} · ${doc.source.team} · ${doc.source.league} · ${doc.source.season} · ${doc.source.source}`;
         const linked = current && current.candidates.some((entry) => entry.investigationId === doc.id);
-        $("#incoming-status").textContent = !current ? "Create or open a case to continue." : linked ? "This investigation is already in the open case." : "Ready to add to the open case.";
+        $("#incoming-status").textContent = !current ? "Start a new case or open one below to add him." : linked ? "He is already in the open case." : "Ready: click “Add to open case”.";
         add.disabled = !current || linked || saving;
     } catch (error) { message($("#incoming-error"), error); }
 }
@@ -197,8 +210,8 @@ if (local) {
         store = casesCore.createStore(localStorage, navigator.locks, () => crypto.randomUUID());
         investigationStore = investigationCore.createStore(localStorage, navigator.locks);
         for (const status of casesCore.caseStatuses) {
-            $("#case-status").add(new Option(status, status));
-            $("#case-filter").add(new Option(status, status));
+            $("#case-status").add(new Option(CASE_STATUS_LABELS[status] || status, status));
+            $("#case-filter").add(new Option(CASE_STATUS_LABELS[status] || status, status));
         }
         for (const role of catalogue.roles) $("#case-role").add(new Option(role.label, role.id));
         renderList();
@@ -222,7 +235,7 @@ $("#incoming-add").addEventListener("click", () => {
     if (!current || saving || incomingId === null) return;
     const docs = investigations();
     if (!docs || !docs.some((doc) => doc.id === incomingId)) {
-        message($("#incoming-error"), "The saved investigation is no longer available. Restore it before adding it.");
+        message($("#incoming-error"), "This player is no longer on your shortlist. Shortlist him again before adding him.");
         return;
     }
     if (current.candidates.some((entry) => entry.investigationId === incomingId)) {
@@ -328,7 +341,7 @@ $("#assessment-saved").addEventListener("click", (event) => {
 $("#candidate-add").addEventListener("click", () => {
     const id = $("#candidate-choice").value;
     const docs = investigations();
-    if (!docs || !docs.some((doc) => doc.id === id)) { message($("#candidate-error"), "Choose an available saved investigation."); return; }
+    if (!docs || !docs.some((doc) => doc.id === id)) { message($("#candidate-error"), "Choose a player from your shortlist first."); return; }
     if (current.candidates.some((entry) => entry.investigationId === id)) { message($("#candidate-error"), "This investigation is already linked."); return; }
     current.candidates.push({ investigationId: id, status: "Identified", notes: "" });
     markDirty();
@@ -367,7 +380,7 @@ $("#case-export").addEventListener("click", () => {
         link.download = "tottenham-recruitment-cases-backup.json";
         link.click();
         URL.revokeObjectURL(url);
-        $("#library-status").textContent = "Case backup download requested. Unsaved edits and investigations are not included.";
+        $("#library-status").textContent = "Backup downloaded. It doesn't include unsaved edits or your shortlist (back that up from the Shortlist page).";
         $("#library-error").hidden = true;
     } catch (error) { message($("#library-error"), error); }
 });
@@ -379,7 +392,7 @@ $("#case-import").addEventListener("change", async (event) => {
         if (file.size > 5 * 1024 * 1024) throw new Error("The backup exceeds the 5 MB import limit.");
         const count = await store.import(await file.text());
         renderList();
-        $("#library-status").textContent = `Imported ${count} cases. Restore investigations separately if needed.`;
+        $("#library-status").textContent = `Restored ${count} cases. If players show as missing, restore your shortlist backup too.`;
         $("#library-error").hidden = true;
     } catch (error) { message($("#library-error"), error); }
 });
