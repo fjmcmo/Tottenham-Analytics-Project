@@ -32,7 +32,7 @@
             (state.sources !== undefined && (!Array.isArray(state.sources) || state.sources.some((source) => !data.sources.includes(source)) || new Set(state.sources).size !== state.sources.length)) ||
             (state.providers !== undefined && (!Array.isArray(state.providers) || state.providers.some((provider) => typeof provider !== "string" || !provider.trim()) || new Set(state.providers).size !== state.providers.length)) ||
             (c.source === "__multiple__" && !Array.isArray(state.sources)) ||
-            !["name", "minutes", "goals90", "assists90", "shots90"].includes(c.sort) ||
+            !["fit", "name", "minutes", "goals90", "assists90", "shots90"].includes(c.sort) ||
             !operators.includes(c.columnOperator) ||
             (c.roleName !== undefined && typeof c.roleName !== "string") ||
             (c.positionGroup !== undefined && typeof c.positionGroup !== "string") ||

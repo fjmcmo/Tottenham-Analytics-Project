@@ -68,7 +68,7 @@ function createPage(store, session = storage(), fetchData = () => new Promise(()
     };
     for (const id of ["data-source", "data-league", "data-season", "data-club", "data-column", "data-role", "data-metric-add"]) addOptions(id, [""]);
     addOptions("data-position", ["", "GK", "DF", "MF", "FW"]);
-    addOptions("data-sort", ["name", "minutes", "goals90", "assists90", "shots90"]);
+    addOptions("data-sort", ["fit", "name", "minutes", "goals90", "assists90", "shots90"]);
     addOptions("data-column-operator", [">=", ">", "<=", "<", "="]);
     addOptions("data-metric-logic", ["and", "or"]);
     addOptions("library-position-code", ["GK", "DF", "MF", "FW"]);
@@ -1265,4 +1265,24 @@ test("without a need link the squad-need panel stays hidden", async () => {
     // The test page's elements start visible, so check that nothing was filled in or starred.
     assert.equal(page.element("squad-need-heading").textContent || "", "");
     assert.equal(page.run("squadNeedColumns.size"), 0);
+});
+
+test("a De Zerbi profile ranks players by fit score instead of filtering them out", async () => {
+    const page = createPage(storage());
+    const csv = `${header},us_minutes,us_np_xg,ss_minutesPlayed,ss_dispossessed
+Clinical,A,ENG-Premier League,2024/25,FW,22,False,900,10,10,9,1,30,15,900,9,900,5
+Average,B,ENG-Premier League,2024/25,FW,23,False,900,10,10,5,1,20,10,900,5,900,10
+Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,30
+`;
+    page.element("dataset-file").files = [file("merged.csv", csv)];
+    await page.element("dataset-file").trigger("change");
+    page.run('seasonInput.value = "2024/25"; minutesInput.value = "0"; positionInput.value = "FW"; refreshRoles();');
+    page.element("data-role").value = "dz-striker";
+    await page.element("data-role").trigger("change");
+    assert.equal(page.element("data-sort").value, "fit", "loading a role ranks by fit");
+    assert.equal(page.element("data-count").textContent, "3 records", "blank sliders don't filter anyone out");
+    assert.equal(page.run("JSON.stringify(filtered.map((row) => row.name))"), JSON.stringify(["Clinical", "Average", "Wasteful"]));
+    const html = page.element("data-results").innerHTML;
+    assert.match(html, /<span class="fit-score">83<\/span>/, "best in all three stats, with dispossessions flipped");
+    assert.match(page.element("fit-note").textContent, /average percentile across the 8 selected stats/);
 });

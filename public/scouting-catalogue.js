@@ -302,6 +302,23 @@
     ].map(([id, label, position, roleFields]) => ({
         id, label, position, metrics: roleFields.map(roleMetricId),
     })));
+    // One full De Zerbi profile per position: every stat the squad review uses there, so the
+    // Discovery fit score and the squad review measure players the same way. Players are
+    // ranked, not filtered.
+    const a = (id) => `advanced:${id}`, raw = (field) => `${datasetId}:${field}`;
+    const deZerbiProfiles = [
+        ["dz-goalkeeper", "De Zerbi goalkeeper (full profile)", "GK", [a("merged-goals-prevented"), a("merged-save-pct"), a("merged-high-claims"), a("merged-sweeper-actions"), a("merged-passes"), raw("ss_accuratePassesPercentage"), a("merged-long-balls"), raw("ss_accurateLongBallsPercentage")]],
+        ["dz-centre-back", "De Zerbi centre-back (full profile)", "DF", [raw("ss_aerialDuelsWonPercentage"), a("merged-aerials-won"), a("merged-tackles-won"), a("merged-interceptions"), a("merged-clearances"), raw("ss_accuratePassesPercentage"), a("merged-long-balls"), a("merged-dribbled-past")]],
+        ["dz-fullback", "De Zerbi full-back (full profile)", "DF", [a("merged-tackles-won"), a("merged-interceptions"), raw("ss_groundDuelsWonPercentage"), a("merged-dribbled-past"), a("merged-crosses"), a("merged-key-passes"), a("merged-final-third"), a("xa")]],
+        ["dz-6", "De Zerbi No. 6 (full profile)", "MF", [a("merged-passes"), raw("ss_accuratePassesPercentage"), a("merged-final-third"), a("merged-interceptions"), a("merged-recoveries"), a("merged-tackles-won"), raw("ss_groundDuelsWonPercentage"), a("merged-dispossessed")]],
+        ["dz-8", "De Zerbi No. 8 (full profile)", "MF", [a("merged-final-third"), a("merged-key-passes"), a("xa"), a("merged-dribbles"), a("merged-passes"), a("merged-tackles-won"), a("merged-interceptions"), a("merged-recoveries")]],
+        ["dz-10", "De Zerbi No. 10 (full profile)", "MF", [a("merged-npxg"), a("xa"), a("merged-key-passes"), a("merged-dribbles"), a("merged-final-third"), a("shots")]],
+        ["dz-winger", "De Zerbi winger (full profile)", "FW", [a("merged-npxg"), a("xa"), a("merged-key-passes"), a("merged-dribbles"), raw("ss_successfulDribblesPercentage"), a("merged-crosses")]],
+        ["dz-striker", "De Zerbi striker (full profile)", "FW", [a("merged-npxg"), a("merged-np-goals"), a("shots"), a("xa"), a("merged-aerials-won"), raw("ss_aerialDuelsWonPercentage"), a("merged-key-passes"), a("merged-dispossessed")]],
+    ];
+    for (const [id, label, position, metrics] of deZerbiProfiles) discoveryRoles.push({ id, label, position, metrics });
+    // Stats where a lower number is better; the fit score flips their percentile.
+    const lowerIsBetter = new Set([a("merged-dribbled-past"), a("merged-dispossessed")]);
     discoveryRoles.push({
         id: "tottenham-complete-striker",
         label: "Tottenham Complete Striker",
@@ -314,26 +331,27 @@
         ],
     });
     const discoveryGroups = [
-        { label: "Goalkeeper", ids: ["goalkeeper", "traditional-keeper", "sweeper-keeper", "ball-playing-keeper"] },
-        { label: "Centre back", ids: ["centre-back", "stopper", "covering-centre-back", "ball-playing-centre-back", "progressive-centre-back"] },
-        { label: "Fullback / wingback", ids: ["fullback", "defensive-fullback", "attacking-fullback", "inverted-fullback", "wingback"] },
-        { label: "Defensive / central midfield", ids: ["defensive-midfielder", "central-midfielder", "holding-midfielder", "anchor", "deep-lying-playmaker", "ball-winning-midfielder", "box-to-box", "mezzala", "central-controller"] },
-        { label: "Attacking midfield", ids: ["attacking-midfielder", "advanced-playmaker", "shadow-striker", "number-10", "half-space-creator"] },
-        { label: "Winger", ids: ["winger", "touchline-winger", "inverted-winger", "inside-forward", "wide-playmaker"] },
-        { label: "Striker", ids: ["striker", "poacher", "false-nine", "pressing-forward", "target-man", "advanced-forward", "complete-forward", "tottenham-complete-striker"] },
+        { label: "Goalkeeper", ids: ["dz-goalkeeper", "goalkeeper", "traditional-keeper", "sweeper-keeper", "ball-playing-keeper"] },
+        { label: "Centre back", ids: ["dz-centre-back", "centre-back", "stopper", "covering-centre-back", "ball-playing-centre-back", "progressive-centre-back"] },
+        { label: "Fullback / wingback", ids: ["dz-fullback", "fullback", "defensive-fullback", "attacking-fullback", "inverted-fullback", "wingback"] },
+        { label: "Defensive / central midfield", ids: ["dz-6", "dz-8", "defensive-midfielder", "central-midfielder", "holding-midfielder", "anchor", "deep-lying-playmaker", "ball-winning-midfielder", "box-to-box", "mezzala", "central-controller"] },
+        { label: "Attacking midfield", ids: ["dz-10", "attacking-midfielder", "advanced-playmaker", "shadow-striker", "number-10", "half-space-creator"] },
+        { label: "Winger", ids: ["dz-winger", "winger", "touchline-winger", "inverted-winger", "inside-forward", "wide-playmaker"] },
+        { label: "Striker", ids: ["dz-striker", "striker", "poacher", "false-nine", "pressing-forward", "target-man", "advanced-forward", "complete-forward", "tottenham-complete-striker"] },
     ];
 
     const positionGroups = [
         { id: "goalkeeper", label: "Goalkeeper", position: "GK", ids: discoveryGroups[0].ids },
         { id: "centre-back", label: "Centre Back", position: "DF", ids: discoveryGroups[1].ids },
         { id: "fullback", label: "Fullback / Wingback", position: "DF", ids: discoveryGroups[2].ids },
-        { id: "defensive-midfielder", label: "Defensive Midfielder", position: "MF", ids: ["defensive-midfielder", "holding-midfielder", "anchor", "deep-lying-playmaker", "ball-winning-midfielder"] },
-        { id: "central-midfielder", label: "Central Midfielder", position: "MF", ids: ["central-midfielder", "deep-lying-playmaker", "box-to-box", "mezzala", "central-controller"] },
+        { id: "defensive-midfielder", label: "Defensive Midfielder", position: "MF", ids: ["dz-6", "defensive-midfielder", "holding-midfielder", "anchor", "deep-lying-playmaker", "ball-winning-midfielder"] },
+        { id: "central-midfielder", label: "Central Midfielder", position: "MF", ids: ["dz-8", "central-midfielder", "deep-lying-playmaker", "box-to-box", "mezzala", "central-controller"] },
         { id: "attacking-midfielder", label: "Attacking Midfielder", position: "MF", ids: discoveryGroups[4].ids },
         { id: "winger", label: "Winger", position: "FW", ids: discoveryGroups[5].ids },
         { id: "striker", label: "Striker", position: "FW", ids: discoveryGroups[6].ids },
     ];
     const roleDescriptions = {
+        ...Object.fromEntries(deZerbiProfiles.map(([id]) => [id, "Every stat the squad review uses for this position. Players are ranked by fit score (their average percentile across these stats) instead of being filtered out."])),
         "poacher": "Prioritizes penalty-area movement and finishing chances.",
         "false-nine": "Drops away from the defensive line to connect attacks.",
         "pressing-forward": "Leads pressure and disrupts opposition buildup.",
@@ -384,7 +402,7 @@
         "tottenham-complete-striker": "A combination of scoring threat, link involvement and aerial competition can support a striker who both connects attacks and threatens the goal. The selected metrics do not measure pressing, runs or link-play quality.",
     };
     for (const role of discoveryRoles) role.description = roleDescriptions[role.id] || `A flexible ${role.label.toLowerCase()} research lens; tactical responsibilities depend on context.`;
-    const api = { datasets, roles, discoveryRoles, discoveryGroups, positionGroups, deZerbiRecommendations, metric, metricGroup, metricGroupOrder };
+    const api = { datasets, roles, discoveryRoles, discoveryGroups, positionGroups, deZerbiRecommendations, lowerIsBetter, metric, metricGroup, metricGroupOrder };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     else root.ScoutingCatalogue = api;
 })(globalThis);

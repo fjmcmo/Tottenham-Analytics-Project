@@ -743,6 +743,7 @@ roleInput.addEventListener("change", () => {
     if (role) {
         metricSelections = JSON.parse(JSON.stringify(role.metrics));
         if (role.logic) metricLogic.value = role.logic;
+        sortInput.value = "fit"; // a role ranks players by how well they fit it
         renderMetricSelections();
         currentPage = 0;
         renderResults();
@@ -754,6 +755,7 @@ roleAdd.addEventListener("click", () => {
     if (role && (!metricSelections.length || confirm("Replace the current metric criteria with this role's template?"))) {
         metricSelections = JSON.parse(JSON.stringify(role.metrics));
         if (role.logic) metricLogic.value = role.logic;
+        sortInput.value = "fit"; // a role ranks players by how well they fit it
         renderMetricSelections();
         currentPage = 0;
         renderResults();
@@ -936,6 +938,48 @@ document.querySelector("#data-role-delete").addEventListener("click", () => {
     }
 });
 
+// Fit score: a player's average percentile across the selected stats, compared with the
+// current comparison group (position, league, season, minimum minutes). 100 = best in the group.
+// It ranks players instead of throwing out anyone who misses one cut-off.
+function fitScores(rows) {
+    const scores = new Map();
+    if (!metricSelections.length || seasonInput.value === core.mergedSeasons || !positionInput.value) return scores;
+    const stats = metricSelections.map((selection) => {
+        const metric = catalogue.metric(selection.id);
+        const population = metric ? metricPopulation(selection) : { error: true };
+        if (!metric || population.error) return null;
+        const lower = selection.direction ? selection.direction === "lower" : catalogue.lowerIsBetter.has(selection.id);
+        return { metric, values: population.values, lower };
+    }).filter(Boolean);
+    if (!stats.length) return scores;
+    // values are sorted, so binary search finds how many are below / equal to a value.
+    const countBelow = (values, value, orEqual) => {
+        let low = 0, high = values.length;
+        while (low < high) {
+            const mid = (low + high) >> 1;
+            if (orEqual ? values[mid] <= value : values[mid] < value) low = mid + 1; else high = mid;
+        }
+        return low;
+    };
+    for (const row of rows) {
+        const percentiles = [];
+        for (const { metric, values, lower } of stats) {
+            if (row.source !== metric.source) continue;
+            const value = metric.derived ? core.thresholdValue(row, { metric: metric.derived })
+                : row.raw.multi_club === "False" ? core.rawNumber(row.raw[metric.field]) : null;
+            if (value === null || value === undefined) continue;
+            const below = countBelow(values, value, false), equalOrBelow = countBelow(values, value, true);
+            const percentile = 100 * (below + (equalOrBelow - below) / 2) / values.length;
+            percentiles.push(lower ? 100 - percentile : percentile);
+        }
+        // Needs at least half the stats, so nobody is ranked on one or two numbers.
+        if (percentiles.length && percentiles.length >= stats.length / 2) {
+            scores.set(row.reference, Math.round(percentiles.reduce((total, p) => total + p, 0) / percentiles.length));
+        }
+    }
+    return scores;
+}
+
 function renderResults() {
     updateDynamicMetrics();
     const { queries, invalidFields } = metricQueries();
@@ -976,7 +1020,11 @@ function renderResults() {
     const active = resultsCore.activeColumns(queries, columnQuery, thresholdQuery);
     const columns = resultsCore.displayed(resultPreferences, active);
     renderResultControls(active, columns);
-    resultsHead.innerHTML = `<th>Player / club / source</th><th>Season / league</th><th>Position</th>${columns.map((id) => {
+    const fit = fitScores(filtered);
+    document.querySelector("#fit-note").textContent = fit.size
+        ? `Fit score: each player's average percentile across the ${metricSelections.length} selected stats, compared with ${positionInput.value} players in this comparison group (100 = best). Sliders with a level set still filter players out.`
+        : metricSelections.length && !positionInput.value ? "Choose a broad position to see fit scores." : "";
+    resultsHead.innerHTML = `<th>Player / club / source</th><th>Season / league</th><th>Position</th>${fit.size ? "<th class=\"fit-column\">Fit score</th>" : ""}${columns.map((id) => {
         const info = resultsCore.describe(id), applied = active.includes(id);
         const direction = resultPreferences.sort?.id === id ? resultPreferences.sort.direction : null;
         const need = squadNeedColumns.has(id);
@@ -988,6 +1036,12 @@ function renderResults() {
     const rateFields = { goals90: "goals", assists90: "assists", shots90: "shots" };
     filtered.sort((a, b) => {
         if (resultPreferences.sort) return resultsCore.compare(a, b, resultPreferences.sort);
+        if (sortInput.value === "fit") {
+            const af = fit.get(a.reference), bf = fit.get(b.reference);
+            if (af === undefined && bf !== undefined) return 1;
+            if (bf === undefined && af !== undefined) return -1;
+            return (bf ?? 0) - (af ?? 0) || a.name.localeCompare(b.name) || a.id - b.id;
+        }
         if (sortInput.value === "name") return a.name.localeCompare(b.name) || a.id - b.id;
         const field = rateFields[sortInput.value];
         const av = field ? (a.aggregate ? core.thresholdValue(a, { metric: field }) : core.per90(a[field], a.minutes)) : a.minutes;
@@ -1010,6 +1064,7 @@ function renderResults() {
     tbody.innerHTML = visible.map((row) => `<tr>
         <td><strong>${escapeHtml(row.name)}</strong><small>${escapeHtml(row.team)}${row.multiClub ? " · multi-club flag" : ""}</small><small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}</td>
         <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>
+        ${fit.size ? `<td class="fit-column">${fit.has(row.reference) ? `<span class="fit-score">${fit.get(row.reference)}</span>` : "<span class=\"chart-caption\">n/a</span>"}</td>` : ""}
         ${columns.map((id) => `<td${columnClass(id, active)}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}
         <td>${row.aggregate ? `<details><summary>Compare / Investigate / Shortlist records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: ${rowActions(member)}</p>`).join("")}</details>` : rowActions(row)}</td></tr>`).join("");
     saveState();
@@ -1416,6 +1471,7 @@ document.querySelector("#squad-need-apply").addEventListener("click", () => {
     positionInput.value = squadNeed.position;
     if (libraryGroups().find((group) => group.id === librarySelectedPosition)?.position !== positionInput.value) librarySelectedPosition = "";
     refreshRoles(); renderLibrary();
+    sortInput.value = "fit";
     metricSelections = squadNeed.usable.map((stat) => ({
         id: stat.id, mode: "percentile", level: 3, direction: stat.direction,
         operator: stat.direction === "higher" ? ">=" : "<=", threshold: "",

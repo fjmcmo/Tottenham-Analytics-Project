@@ -96,3 +96,8 @@
 .profile-pct { display: inline-block; min-width: 2rem; text-align: center; font-weight: 700; font-size: 0.8rem; padding: 0 0.3rem; background: var(--accent-soft); }
 .profile-pct.high { background: #e3f2ec; color: var(--green); }
 .profile-pct.low { background: #fbe9e7; color: #a33a2b; }
+
+/* Fit score: average percentile across the selected stats */
+.fit-column { text-align: center; }
+.fit-score { display: inline-block; min-width: 2.4rem; padding: 0.15rem 0.4rem; background: var(--text); color: #fff; font-weight: 800; }
+.fit-note { font-weight: 600; }

@@ -233,8 +233,9 @@
             <div class="recruitment-filters data-filters result-filters">
                 <label>Player or club<input id="data-search" type="search" placeholder="Search name or club"></label>
                 <label>Club<select id="data-club"><option value="">All clubs</option></select></label>
-                <label>Sort by<select id="data-sort"><option value="name">Name A–Z</option><option value="minutes">Minutes</option><option value="goals90">Goals / 90</option><option value="assists90">Assists / 90</option><option value="shots90">Shots / 90</option></select></label>
+                <label>Sort by<select id="data-sort"><option value="fit">Fit score (best first)</option><option value="name">Name A–Z</option><option value="minutes">Minutes</option><option value="goals90">Goals / 90</option><option value="assists90">Assists / 90</option><option value="shots90">Shots / 90</option></select></label>
             </div>
+            <p class="fit-note" id="fit-note" role="status"></p>
             <p class="chart-caption" id="sort-note">Per-90 estimates are shown only for merged-file rows. Their source and matching scope are not independently verified.</p>
             <p class="chart-caption">The default minimum is 450 minutes for 2026/27 (the season is still young) and 900 for full past seasons. Lower it to include smaller samples.</p>
             <details class="data-columns">
