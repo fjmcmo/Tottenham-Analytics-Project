@@ -86,3 +86,13 @@
 .squad-need-panel { border-left: 4px solid #a33a2b; }
 .squad-need-panel ul { margin: 0.3rem 0 0.6rem; padding-left: 1.2rem; }
 .squad-need-column { background: #fff6e5; }
+
+/* Compare with anyone + position profile chart */
+.compare-search { margin: 0.75rem 0 1rem; }
+.compare-search input { width: min(100%, 28rem); }
+.compare-results { list-style: none; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.3rem; }
+.compare-results li { font-size: 0.9rem; }
+.profile-table .profile-section th { background: var(--surface); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+.profile-pct { display: inline-block; min-width: 2rem; text-align: center; font-weight: 700; font-size: 0.8rem; padding: 0 0.3rem; background: var(--accent-soft); }
+.profile-pct.high { background: #e3f2ec; color: var(--green); }
+.profile-pct.low { background: #fbe9e7; color: #a33a2b; }

@@ -52,14 +52,16 @@ class SitePageTests(unittest.TestCase):
         for position in flagged:
             self.assertIn(f"{position['label']} (data signal: {position['need'].lower()})", home)
 
-    def test_my_take_is_shown_apart_from_the_data_and_labelled_as_opinion(self):
+    def test_my_take_only_appears_at_the_end_of_the_squad_page(self):
         take = web.load_my_take()
         home = self.client.get("/").get_data(as_text=True)
         squad = self.client.get("/squad").get_data(as_text=True)
-        self.assertIn("My take · opinion, not data", home)
-        self.assertIn(take["summary"], home)
-        for text in take["positions"].values():
-            self.assertIn(text, squad)
+        self.assertNotIn(take["summary"], home)
+        self.assertIn('id="my-take"', squad)
+        # After every data section, including "How players are rated".
+        self.assertGreater(squad.index('id="my-take"'), squad.index('id="method"'))
+        for text in [take["summary"], *take["positions"].values()]:
+            self.assertEqual(squad.count(text), 1)
 
     def test_squad_review_lists_every_position(self):
         page = self.client.get("/squad").get_data(as_text=True)

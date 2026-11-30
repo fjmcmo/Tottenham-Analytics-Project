@@ -24,7 +24,6 @@
 
     <section class="panel" aria-labelledby="ranking-heading">
         <h2 id="ranking-heading">Positions ranked by how strongly the data flags them</h2>
-        {% if my_take.summary %}<aside class="my-take"><p class="my-take-label">My take · opinion, not data</p><p>{{ my_take.summary }}</p></aside>{% endif %}
         <div class="table-scroll">
         <table class="squad-table">
             <thead><tr><th>#</th><th>Position</th><th>Data signal</th><th>Most-used this season</th><th>Best-rated option</th><th>Best backup</th><th>What the rules found</th></tr></thead>
@@ -54,7 +53,6 @@
         </div>
         <div class="position-report">
             <p class="report-verdict report-{{ position.need|lower }}">{{ position.report.verdict }}</p>
-            {% if my_take.positions[position.key] %}<aside class="my-take"><p class="my-take-label">My take · opinion, not data</p><p>{{ my_take.positions[position.key] }}</p></aside>{% endif %}
             {% for section in position.report.sections %}
             <h3>{{ section.heading }}</h3>
             {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
@@ -135,5 +133,19 @@
         </ul>
         <p class="chart-caption">These rules were set before looking at the results. Ranking within each season avoids comparing different data providers' definitions directly: 2026/27 uses FotMob match data via <a href="https://github.com/olbauday/FPL-Core-Insights">FPL-Core-Insights</a>, and earlier seasons use the merged player-season file. Statistics can't see tactics, role instructions or injuries, so treat this as a list of questions to look into, not a verdict.{% if local_data %} The <a href="{{ url_for('squad_analysis') }}">November snapshot review</a> is still available locally.{% endif %}</p>
     </section>
+
+    {# The site author's opinion: kept at the end, after all the data, and never feeds into it. #}
+    {% if my_take.summary or my_take.positions %}
+    <section class="panel my-take" id="my-take" aria-labelledby="my-take-heading">
+        <p class="my-take-label">Opinion, not data</p>
+        <h2 id="my-take-heading">My take</h2>
+        {% if my_take.summary %}<p>{{ my_take.summary }}</p>{% endif %}
+        {% for position in squad.positions if my_take.positions[position.key] %}
+        <h3>{{ position.label }}</h3>
+        <p>{{ my_take.positions[position.key] }}</p>
+        {% endfor %}
+        <p class="chart-caption">Last updated {{ my_take.updated }}. This is my own reading of the players, from watching them. It doesn't change the data's ranking above.</p>
+    </section>
+    {% endif %}
 </main>
 {% endblock %}

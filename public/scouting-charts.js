@@ -1,75 +1,131 @@
 "use strict";
 
+// Position profiles for the comparison chart: every aspect of a position, grouped,
+// with each player ranked against his own league and season. That lets a 2026/27
+// Premier League player be compared with a 2025/26 La Liga player fairly.
 (function (root) {
     const data = typeof module !== "undefined" && module.exports ? require("./scouting-data-core.js") : root.ScoutingDataCore;
-    const catalogue = typeof module !== "undefined" && module.exports ? require("./scouting-catalogue.js") : root.ScoutingCatalogue;
     const source = "Merged player seasons";
-    const countFields = new Set([
-        "ss_saves", "ss_highClaims", "ss_runsOut", "ss_successfulRunsOut", "ss_cleanSheet", "ss_assists",
-        "ss_accuratePasses", "ss_totalPasses", "ss_accurateFinalThirdPasses", "ss_accurateLongBalls",
-        "ss_accurateCrosses", "ss_interceptions", "ss_aerialDuelsWon", "ss_tackles", "ss_ballRecovery",
-        "ss_totalDuelsWon", "ss_groundDuelsWon", "ss_successfulDribbles", "ss_keyPasses",
-        "ss_bigChancesCreated", "ss_clearances", "ss_possessionWonAttThird", "ss_dispossessed",
-    ]);
-    const percentages = new Set(["ss_accuratePassesPercentage", "ss_aerialDuelsWonPercentage"]);
-    const defaultRoles = { GK: "goalkeeper", DF: "centre-back", MF: "central-midfielder", FW: "striker" };
-    const derivedFields = { fb_gls: "goals", fb_ast: "assists", fb_sh: "shots", us_xg: "xg", us_np_xg: "merged-npxg", us_np_goals: "merged-np-goals", us_xa: "xa" };
-    const fieldAliases = {
-        "merged-npxg": "us_np_xg", "merged-np-goals": "us_np_goals", "merged-passes": "ss_accuratePasses",
-        "merged-key-passes": "ss_keyPasses", "merged-aerials-won": "ss_aerialDuelsWon",
-        "merged-dispossessed": "ss_dispossessed", goals: "fb_gls", assists: "fb_ast", shots: "fb_sh",
-        xg: "us_xg", xa: "us_xa",
+    // The season in progress has fewer minutes available, so its comparison group uses a lower cutoff.
+    const MIN_MINUTES = { "2026/27": 450 };
+    const DEFAULT_MIN_MINUTES = 900;
+
+    const n = (row, field) => data.rawNumber(row.raw[field]);
+    // Per-90 rate; negatives allowed only where they make sense (goals prevented).
+    const rate = (field, minutesField = "ss_minutesPlayed", allowNegative = false) => (row) => {
+        const value = n(row, field), minutes = n(row, minutesField);
+        if (value === null || !(minutes > 0) || (value < 0 && !allowNegative)) return null;
+        return value * 90 / minutes;
+    };
+    const percent = (field) => (row) => {
+        const value = n(row, field);
+        return value === null || value < 0 || value > 100 ? null : value;
+    };
+    const savePercent = (row) => {
+        const saves = n(row, "ss_saves"), conceded = n(row, "ss_goalsConceded");
+        return saves === null || conceded === null || saves + conceded === 0 ? null : 100 * saves / (saves + conceded);
+    };
+    const stat = (label, get, direction = "higher") => ({ label, get, direction });
+
+    const passing = [
+        stat("Accurate passes / 90", rate("ss_accuratePasses")),
+        stat("Pass accuracy %", percent("ss_accuratePassesPercentage")),
+    ];
+    const PROFILES = {
+        GK: [
+            ["Shot-stopping", [
+                stat("Goals prevented / 90", rate("ss_goalsPrevented", "ss_minutesPlayed", true)),
+                stat("Save %", savePercent),
+                stat("Saves / 90", rate("ss_saves")),
+            ]],
+            ["Claiming and sweeping", [
+                stat("High claims / 90", rate("ss_highClaims")),
+                stat("Sweeper actions / 90", rate("ss_runsOut")),
+            ]],
+            ["Distribution", [
+                ...passing,
+                stat("Accurate long balls / 90", rate("ss_accurateLongBalls")),
+                stat("Long-ball accuracy %", percent("ss_accurateLongBallsPercentage")),
+            ]],
+        ],
+        DF: [
+            ["Defending", [
+                stat("Tackles won / 90", rate("ss_tacklesWon")),
+                stat("Interceptions / 90", rate("ss_interceptions")),
+                stat("Clearances / 90", rate("ss_clearances")),
+                stat("Blocks / 90", rate("ss_outfielderBlocks")),
+                stat("Dribbled past / 90", rate("ss_dribbledPast"), "lower"),
+            ]],
+            ["Duels", [
+                stat("Aerial duels won / 90", rate("ss_aerialDuelsWon")),
+                stat("Aerial duels won %", percent("ss_aerialDuelsWonPercentage")),
+                stat("Ground duels won %", percent("ss_groundDuelsWonPercentage")),
+            ]],
+            ["Build-up", [
+                ...passing,
+                stat("Accurate long balls / 90", rate("ss_accurateLongBalls")),
+                stat("Final-third passes / 90", rate("ss_accurateFinalThirdPasses")),
+            ]],
+            ["Attacking", [
+                stat("Accurate crosses / 90", rate("ss_accurateCrosses")),
+                stat("Chances created / 90", rate("ss_keyPasses")),
+                stat("xA / 90", rate("us_xa", "us_minutes")),
+            ]],
+        ],
+        MF: [
+            ["Passing", [
+                ...passing,
+                stat("Final-third passes / 90", rate("ss_accurateFinalThirdPasses")),
+                stat("Accurate long balls / 90", rate("ss_accurateLongBalls")),
+            ]],
+            ["Creating", [
+                stat("Chances created / 90", rate("ss_keyPasses")),
+                stat("xA / 90", rate("us_xa", "us_minutes")),
+            ]],
+            ["Carrying", [
+                stat("Successful dribbles / 90", rate("ss_successfulDribbles")),
+                stat("Dribble success %", percent("ss_successfulDribblesPercentage")),
+                stat("Dispossessed / 90", rate("ss_dispossessed"), "lower"),
+            ]],
+            ["Defending", [
+                stat("Tackles won / 90", rate("ss_tacklesWon")),
+                stat("Interceptions / 90", rate("ss_interceptions")),
+                stat("Ball recoveries / 90", rate("ss_ballRecovery")),
+                stat("Ground duels won %", percent("ss_groundDuelsWonPercentage")),
+            ]],
+            ["Goal threat", [
+                stat("Non-penalty xG / 90", rate("us_np_xg", "us_minutes")),
+                stat("Shots / 90", rate("fb_sh", "playing_time_min")),
+            ]],
+        ],
+        FW: [
+            ["Goal threat", [
+                stat("Non-penalty xG / 90", rate("us_np_xg", "us_minutes")),
+                stat("Non-penalty goals / 90", rate("us_np_goals", "us_minutes")),
+                stat("Shots / 90", rate("fb_sh", "playing_time_min")),
+                stat("Shots on target %", percent("fb_sot_pct")),
+            ]],
+            ["Creating", [
+                stat("xA / 90", rate("us_xa", "us_minutes")),
+                stat("Chances created / 90", rate("ss_keyPasses")),
+            ]],
+            ["Carrying", [
+                stat("Successful dribbles / 90", rate("ss_successfulDribbles")),
+                stat("Dribble success %", percent("ss_successfulDribblesPercentage")),
+                stat("Dispossessed / 90", rate("ss_dispossessed"), "lower"),
+            ]],
+            ["Aerial duels", [
+                stat("Aerial duels won / 90", rate("ss_aerialDuelsWon")),
+                stat("Aerial duels won %", percent("ss_aerialDuelsWonPercentage")),
+            ]],
+            ["Pressing", [
+                stat("Ball recoveries / 90", rate("ss_ballRecovery")),
+                stat("Possession won in final third / 90", rate("ss_possessionWonAttThird")),
+            ]],
+        ],
     };
 
-    function definition(id) {
-        const info = catalogue.metric(id);
-        if (!info || info.source !== source) return null;
-        const metric = info.derived || derivedFields[info.field];
-        if (metric && data.metrics[metric] && !data.metrics[metric].source) {
-            const field = fieldAliases[metric] || metric;
-            return {
-                key: field, label: data.metrics[metric].label, direction: field === "ss_dispossessed" ? "lower" : "higher",
-                value: (row) => data.thresholdValue(row, { metric }),
-                eligible: (row, min) => data.metricEligible(row, metric, min),
-            };
-        }
-        const field = info.field;
-        if (field === "fb_sot") return {
-            key: field, label: "Shots on target / 90", direction: "higher",
-            value: (row) => data.per90(row.shotsOnTarget, row.minutes),
-            eligible: (row, min) => row.minutes > 0 && row.minutes >= min,
-        };
-        if (countFields.has(field)) return {
-            key: field, label: `${info.label} / 90`, direction: field === "ss_dispossessed" ? "lower" : "higher",
-            value: (row) => {
-                const value = data.rawNumber(row.raw[field]), minutes = data.rawNumber(row.raw.ss_minutesPlayed);
-                return value === null || value < 0 ? null : data.per90(value, minutes);
-            },
-            eligible: (row, min) => {
-                const minutes = data.rawNumber(row.raw.ss_minutesPlayed);
-                return minutes !== null && minutes > 0 && minutes >= min;
-            },
-        };
-        const attempts = (row) => {
-            if (field === "ss_accuratePassesPercentage") return data.rawNumber(row.raw.ss_totalPasses);
-            const won = data.rawNumber(row.raw.ss_aerialDuelsWon), lost = data.rawNumber(row.raw.ss_aerialLost);
-            return won === null || lost === null || won < 0 || lost < 0 ? null : won + lost;
-        };
-        if (percentages.has(field)) return {
-            key: field, label: info.label, direction: "higher",
-            value: (row) => {
-                const value = data.rawNumber(row.raw[field]);
-                if (!(attempts(row) > 0)) return null;
-                return value !== null && value >= 0 && value <= 100 ? value : null;
-            },
-            eligible: (row, min) => {
-                const minutes = data.rawNumber(row.raw.ss_minutesPlayed);
-                return minutes !== null && minutes > 0 && minutes >= min;
-            },
-            attempts,
-        };
-        return null;
-    }
+    const broadPositions = (row) => String(row.position || "").split(",").map((part) => part.trim());
 
     function percentile(values, value, direction) {
         const less = values.filter((item) => item < value).length;
@@ -78,52 +134,42 @@
         return direction === "lower" ? 100 - rank : rank;
     }
 
-    function build(rows, subjects, selections, position, minMinutes) {
-        if (!subjects.length) return { error: "Select player records to see a chart." };
-        if (!Number.isFinite(minMinutes) || minMinutes < 0) return { error: "Enter a valid minimum minutes value for the reference group." };
-        if (!["GK", "DF", "MF", "FW"].includes(position)) return { error: "Choose a broad position in the reference population to see percentiles." };
-        const first = subjects[0];
-        const season = data.canonicalSeason(first.season);
-        const fingerprint = JSON.parse(first.reference)[0];
-        const provider = data.reportedProvider(first);
-        const eligible = (row) => row.source === source && row.raw.multi_club === "False" &&
-            data.canonicalSeason(row.season) === season && data.canonicalLeague(row.league) &&
-            row.position.split(",").map((part) => part.trim()).includes(position) &&
-            row.minutes !== null && row.minutes >= minMinutes &&
-            JSON.parse(row.reference)[0] === fingerprint && data.reportedProvider(row) === provider;
-        if (!season || subjects.some((row) => !eligible(row))) return {
-            error: "Charts require single-club merged records from the same dataset and season, in the five major leagues, matching the selected broad position and minimum minutes. Other records remain available in the table.",
-        };
-        const usingDefault = !selections.length;
-        const ids = usingDefault
-            ? catalogue.discoveryRoles.find((role) => role.id === defaultRoles[position]).metrics
-            : selections.map((item) => item.id);
-        const metrics = [], omitted = [], seen = new Set();
-        for (const id of ids) {
-            const info = catalogue.metric(id);
-            const metric = definition(id);
-            if (!metric) { omitted.push(`${info ? info.label : id}: no supported comparable measure`); continue; }
-            if (seen.has(metric.key)) continue;
-            seen.add(metric.key);
-            const population = data.percentilePopulation(rows.filter((row) => JSON.parse(row.reference)[0] === fingerprint), {
-                source, field: metric.key, position, season, league: data.topFive, club: "", minMinutes,
-                sources: [source], providers: provider ? [provider] : [],
-                valueForRow: metric.value, eligibleForRow: (row, min) => row.minutes !== null && metric.eligible(row, min),
-            });
-            if (population.error || population.fingerprint !== fingerprint) {
-                omitted.push(`${metric.label}: ${population.error || "reference dataset differs"}`);
-                continue;
-            }
-            const values = subjects.map((row) => {
-                const value = metric.eligible(row, minMinutes) ? metric.value(row) : null;
-                return value === null ? null : { value, percentile: percentile(population.values, value, metric.direction), attempts: metric.attempts ? metric.attempts(row) : null };
-            });
-            metrics.push({ label: metric.label, direction: metric.direction, observed: population.observed, values });
-        }
-        return { metrics, omitted, season, position, minMinutes, usingDefault };
+    // The players each subject is ranked against: same broad position, league and season.
+    function comparisonGroup(rows, subject, position) {
+        const season = data.canonicalSeason(subject.season);
+        const league = data.canonicalLeague(subject.league);
+        const minMinutes = MIN_MINUTES[season] || DEFAULT_MIN_MINUTES;
+        const members = rows.filter((row) => row.source === source && row.raw.multi_club === "False" &&
+            data.canonicalSeason(row.season) === season && data.canonicalLeague(row.league) === league &&
+            broadPositions(row).includes(position) && row.minutes !== null && row.minutes >= minMinutes);
+        return { season, league, minMinutes, members };
     }
 
-    const api = { build, percentile };
+    function profile(rows, subjects, position) {
+        if (!subjects.length) return { error: "Choose a player to see his profile." };
+        if (!PROFILES[position]) return { error: "This player has no broad position (GK, DF, MF or FW), so there's no profile to show." };
+        const unsupported = subjects.filter((row) => row.source !== source);
+        if (unsupported.length) return { error: `${unsupported.map((row) => row.name).join(", ")} comes from a file without the full stat set, so he can't be charted.` };
+        const groups = subjects.map((subject) => comparisonGroup(rows, subject, position));
+        return {
+            position,
+            comparisonGroups: groups.map(({ season, league, minMinutes, members }) => ({ season, league, minMinutes, size: members.length })),
+            sections: PROFILES[position].map(([label, stats]) => ({
+                label,
+                stats: stats.map(({ label: statLabel, get, direction }) => ({
+                    label: statLabel, direction,
+                    values: subjects.map((subject, i) => {
+                        const value = get(subject);
+                        const pool = groups[i].members.map(get).filter((v) => v !== null);
+                        if (value === null || !pool.length) return null;
+                        return { value, percentile: percentile(pool, value, direction), observed: pool.length };
+                    }),
+                })),
+            })),
+        };
+    }
+
+    const api = { profile, percentile, PROFILES, MIN_MINUTES, DEFAULT_MIN_MINUTES };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     else root.ScoutingCharts = api;
 })(globalThis);

@@ -48,7 +48,7 @@ def navigation():
 
 @app.route("/")
 def home():
-    return render_template("index.html", squad=load_squad_review(), my_take=load_my_take())
+    return render_template("index.html", squad=load_squad_review())
 
 
 @app.route("/squad")

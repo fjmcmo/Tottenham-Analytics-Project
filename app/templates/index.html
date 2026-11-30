@@ -28,8 +28,7 @@
             <li>No position currently triggers any of the review's rules.</li>
             {% endfor %}
         </ol>
-        {% if my_take.summary %}<aside class="my-take"><p class="my-take-label">My take · opinion, not data</p><p>{{ my_take.summary }}</p></aside>{% endif %}
-        <a class="text-link" href="{{ url_for('squad') }}">See every position, the evidence and my view →</a>
+        <a class="text-link" href="{{ url_for('squad') }}">See every position and the evidence →</a>
     </section>
 
     <section aria-labelledby="tools-heading">

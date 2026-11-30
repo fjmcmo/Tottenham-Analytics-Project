@@ -5,48 +5,55 @@ const assert = require("node:assert/strict");
 const core = require("../public/scouting-data-core.js");
 const charts = require("../public/scouting-charts.js");
 
-const header = "player,team,league,season_label,pos,multi_club,playing_time_min,playing_time_mp,playing_time_starts,fb_gls,fb_ast,fb_sh,fb_sot,us_minutes,us_np_xg,ss_minutesPlayed,ss_accuratePasses,ss_dispossessed,ss_aerialDuelsWon,ss_aerialLost,ss_aerialDuelsWonPercentage";
+const header = "player,team,league,season_label,pos,multi_club,playing_time_min,playing_time_mp,playing_time_starts,fb_gls,fb_ast,fb_sh,fb_sot,us_minutes,us_np_xg,ss_minutesPlayed,ss_accuratePasses,ss_dispossessed,ss_aerialDuelsWon,ss_aerialDuelsWonPercentage,ss_saves,ss_goalsConceded,ss_goalsPrevented";
+// Premier League 2024/25 forwards A, B, C; La Liga 2025/26 forwards L1, L2; a 2026/27 forward with 500 minutes.
 const csv = `${header}
-A,A,eng-Premier League,2024/25,FW,False,1800,20,20,10,1,20,10,900,5,900,100,10,10,10,50
-B,B,ESP-La Liga,2024/25,FW,False,900,10,10,5,1,10,5,1800,20,1800,400,40,5,5,50
-C,C,ger-Bundesliga,2024/25,FW,False,900,10,10,10,1,20,10,900,5,900,100,5,0,0,0
-D,D,eng-Premier League,2025/26,FW,False,900,10,10,99,1,20,10,900,5,900,100,5,2,2,50
-E,E,eng-Premier League,2024/25,MF,False,900,10,10,99,1,20,10,900,5,900,100,5,2,2,50
-F,F,eng-Premier League,2024/25,FW,True,900,10,10,99,1,20,10,900,5,900,100,5,2,2,50
-G,G,Other,2024/25,FW,False,900,10,10,99,1,20,10,900,5,900,100,5,2,2,50
-H,H,eng-Premier League,2024/25,FW,False,900,10,10,1,1,20,10,450,5,450,100,5,2,2,50
+A,A,ENG-Premier League,2024/25,FW,False,900,10,10,1,0,20,10,900,9,900,100,10,10,50,,,
+B,B,ENG-Premier League,2024/25,FW,False,900,10,10,1,0,20,10,900,3,900,200,20,20,60,,,
+C,C,ENG-Premier League,2024/25,"FW,MF",False,900,10,10,1,0,20,10,900,6,900,300,30,30,70,,,
+Short,S,ENG-Premier League,2024/25,FW,False,300,5,3,1,0,5,2,300,1,300,10,1,1,50,,,
+Moved,M,ENG-Premier League,2024/25,FW,True,900,10,10,1,0,20,10,900,1,900,10,1,1,50,,,
+L1,L,ESP-La Liga,2025/26,FW,False,900,10,10,1,0,20,10,900,1,900,10,1,1,50,,,
+L2,L,ESP-La Liga,2025/26,FW,False,900,10,10,1,0,20,10,900,2,900,20,2,2,40,,,
+Live,T,ENG-Premier League,2026/27,FW,False,500,6,6,1,0,10,5,500,2,500,50,5,5,,,,
+K1,K,ENG-Premier League,2024/25,GK,False,900,10,10,0,0,0,0,900,0,900,300,0,1,50,30,10,-1
+K2,K,ENG-Premier League,2024/25,GK,False,900,10,10,0,0,0,0,900,0,900,300,0,1,50,10,10,2
 `;
 const rows = core.normalize(csv);
-for (const row of rows) row.reference = core.recordReference("one", row);
-const selections = [
-    "advanced:goals", "advanced:merged-npxg", "advanced:merged-passes",
-    "advanced:merged-dispossessed", "merged-player-seasons:ss_aerialDuelsWonPercentage",
-].map((id) => ({ id }));
+const byName = (name) => rows.find((row) => row.name === name);
+const stat = (model, label) => model.sections.flatMap((s) => s.stats).find((s) => s.label === label);
 
-test("percentiles use tie midpoints and source-specific minutes in one five-league cohort", () => {
-    const model = charts.build(rows, [rows[0], rows[1], rows[2]], selections, "FW", 900);
+test("each player is ranked against his own league and season, so different seasons can be compared", () => {
+    const model = charts.profile(rows, [byName("A"), byName("L2")], "FW");
     assert.equal(model.error, undefined);
-    assert.equal(model.metrics[0].observed, 4);
-    assert.equal(model.metrics[0].values[0].percentile, 50);
-    assert.equal(model.metrics[0].values[1].percentile, 50);
-    assert.equal(model.metrics[1].observed, 3);
-    assert.equal(model.metrics[1].values[0].value, 0.5);
-    assert.equal(model.metrics[1].values[1].value, 1);
-    assert.equal(model.metrics[2].values[0].value, 10);
-    assert.equal(model.metrics[2].values[1].value, 20);
-    assert.ok(model.metrics[3].values[2].percentile > model.metrics[3].values[0].percentile);
-    assert.equal(model.metrics[4].values[0].attempts, 20);
-    assert.equal(model.metrics[4].values[2], null);
+    assert.deepEqual(model.comparisonGroups.map((g) => [g.league, g.season, g.size]), [
+        ["Premier League", "2024/25", 3], // A, B, C; the 300-minute and multi-club players are left out
+        ["La Liga", "2025/26", 2],
+    ]);
+    const npxg = stat(model, "Non-penalty xG / 90");
+    assert.equal(npxg.values[0].value, 0.9); // 9 npxG in 900 minutes = 0.9 per 90
+    assert.equal(Math.round(npxg.values[0].percentile), 83); // highest of three
+    assert.equal(npxg.values[1].percentile, 75); // higher of two
 });
 
-test("charts refuse incompatible records and omit unsupported or absent fields", () => {
-    assert.match(charts.build(rows, [rows[0], rows[3]], selections, "FW", 900).error, /same dataset and season/);
-    assert.match(charts.build(rows, [rows[0], rows[4]], selections, "FW", 900).error, /broad position/);
-    assert.match(charts.build(rows, [rows[0], rows[5]], selections, "FW", 900).error, /single-club/);
-    const other = { ...rows[1], reference: core.recordReference("other", rows[1]) };
-    assert.match(charts.build([...rows, other], [rows[0], other], selections, "FW", 900).error, /same dataset/);
-    const model = charts.build(rows, [rows[0]], [{ id: "merged-player-seasons:fifa_overall_rating" }, { id: "advanced:xa" }], "FW", 900);
-    assert.equal(model.metrics.length, 0);
-    assert.equal(model.omitted.length, 2);
-    assert.equal(charts.build([...rows, other], [rows[0]], selections, "FW", 900).metrics[0].observed, 4);
+test("lower-is-better stats are reversed and missing stats show as gaps, not zeros", () => {
+    const model = charts.profile(rows, [byName("A"), byName("Live")], "FW");
+    const dispossessed = stat(model, "Dispossessed / 90");
+    assert.equal(dispossessed.direction, "lower");
+    assert.equal(Math.round(dispossessed.values[0].percentile), 83); // fewest dispossessions of A, B, C
+    assert.equal(model.comparisonGroups[1].minMinutes, 450, "the live season uses a lower minimum");
+    assert.equal(stat(model, "Aerial duels won %").values[1], null);
+});
+
+test("goalkeepers get every aspect of the position, not just distribution", () => {
+    const model = charts.profile(rows, [byName("K1")], "GK");
+    assert.deepEqual(model.sections.map((s) => s.label), ["Shot-stopping", "Claiming and sweeping", "Distribution"]);
+    assert.equal(stat(model, "Save %").values[0].value, 75);
+    assert.equal(stat(model, "Goals prevented / 90").values[0].value, -0.1, "negative goals prevented is kept (-1 over 900 minutes)");
+});
+
+test("every position has a grouped profile and bad requests explain themselves", () => {
+    for (const position of ["GK", "DF", "MF", "FW"]) assert.ok(charts.PROFILES[position].length >= 3, position);
+    assert.match(charts.profile(rows, [], "FW").error, /Choose a player/);
+    assert.match(charts.profile(rows, [byName("A")], "").error, /no broad position/);
 });

@@ -252,18 +252,20 @@
             <p class="chart-caption" id="result-sort-status" role="status"></p>
             <button class="button button-secondary" type="button" id="result-sort-clear">Use existing Sort by control</button>
             <p class="chart-caption">Select a numeric column heading to sort ascending or descending. Missing values always come last. Different sources, clubs and seasons are not necessarily comparable; sorting is not a suitability ranking.</p>
-            <p class="chart-caption"><strong>Compare</strong> selects up to three records for an overlapping percentile radar and side-by-side view. <strong>Inspect</strong> shows percentile bars and source fields for one record. <strong>Investigate</strong> opens a place to save your own notes. <a href="#data-comparison">View comparison</a></p>
+            <p class="chart-caption"><strong>Compare</strong> adds a player to the comparison below, where you can search for anyone else to compare him with. <strong>Investigate + shortlist</strong> saves him and opens your notes. <strong>Shortlist</strong> saves him and keeps you here. <a href="#data-comparison">View comparison</a></p>
+            <p id="shortlist-status" class="chart-caption" role="status"></p>
             <div id="search-results" class="table-wrap"><table class="evidence-table data-table"><thead><tr id="data-head"></tr></thead><tbody id="data-results"></tbody></table></div>
             <p id="data-empty" class="empty-note">Load the player-season CSV to begin.</p>
             <div class="data-pagination"><button id="data-previous" class="button button-secondary" type="button" disabled>Previous</button><span id="data-page" aria-live="polite">Page 0 of 0</span><button id="data-next" class="button button-secondary" type="button" disabled>Next</button></div>
         </section>
-        <section class="panel recruitment-section" id="record-inspection" hidden aria-labelledby="record-inspection-heading">
-            <div class="section-heading"><div><p class="eyebrow">Source record</p><h2 id="record-inspection-heading" tabindex="-1">Player record details</h2></div><button class="button button-secondary" id="record-inspection-close" type="button">Close</button></div>
-            <div id="record-inspection-content"></div>
-        </section>
         <section class="panel recruitment-section" id="data-comparison">
-            <div class="section-heading"><div><p class="eyebrow">03 / Compare</p><h2>Selected club-season records</h2></div><button id="data-clear" class="button button-secondary" type="button">Clear selection</button></div>
-            <p id="data-comparison-status" class="chart-caption" aria-live="polite">Select up to three records. Different competitions and seasons are not directly equivalent.</p>
+            <div class="section-heading"><div><p class="eyebrow">04 / Compare</p><h2>Compare players</h2></div><button id="data-clear" class="button button-secondary" type="button">Clear comparison</button></div>
+            <p id="data-comparison-status" class="chart-caption" aria-live="polite">Click Compare on a player, then search for anyone else to compare him with.</p>
+            <div class="compare-search">
+                <label>Compare with anyone<input id="compare-search" type="search" placeholder="Type a player or club name" autocomplete="off"></label>
+                <p id="compare-search-scope" class="chart-caption"></p>
+                <ul id="compare-search-results" class="compare-results"></ul>
+            </div>
             <div id="data-unavailable"></div>
             <div id="comparison-chart"></div>
             <div id="data-comparison-table" class="table-wrap"></div>

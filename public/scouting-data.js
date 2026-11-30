@@ -53,7 +53,6 @@ const resultsHead = document.querySelector("#data-head");
 const resultsChoice = document.querySelector("#result-column-choice");
 const resultsList = document.querySelector("#result-column-list");
 const resultError = document.querySelector("#result-column-error");
-const inspector = document.querySelector("#record-inspection");
 const pageSize = 25;
 const selected = new Map();
 const storageKey = "tottenham-player-discovery-v1";
@@ -77,7 +76,7 @@ let roleStore = null, roleRaw = null, availableRoles = roleCore.list({ version: 
 let librarySelectedPosition = "";
 let selectedRoleName = "";
 let resultPreferences = resultsCore.initial(), resultRaw = null, resultStorageReady = false;
-let resultAvailable = [], metricAvailable = [], inspectedReference = null;
+let resultAvailable = [], metricAvailable = [];
 let populationCache = new Map(), dynamicIssues = [];
 let confirmedPairs = [], confirmedProfiles = [], pairRaw = null, pairStorageReady = false;
 const pairStorageKey = "tottenham-discovery-confirmed-pairs-v1";
@@ -352,98 +351,93 @@ function renderResultControls(active, columns) {
     document.querySelector("#result-column-status").textContent = `${columns.length} statistical columns displayed. Active search columns are marked in the table.`;
 }
 
-function renderInspection() {
-    if (!inspectedReference) { inspector.hidden = true; return; }
-    inspector.hidden = false;
-    const row = records.find((item) => item.reference === inspectedReference);
-    const content = document.querySelector("#record-inspection-content");
-    if (!row) {
-        content.innerHTML = `<p class="notice notice-warm">The exact source record is unavailable because its original dataset is not loaded. Reference: <code>${escapeHtml(inspectedReference)}</code></p>`;
-        return;
-    }
-    const groups = resultsCore.groups(row);
-    content.innerHTML = `<p><strong>${escapeHtml(row.name)}</strong> · ${escapeHtml(row.team)} · ${escapeHtml(row.league)} · ${escapeHtml(row.season)} · ${escapeHtml(row.position)} · ${escapeHtml(row.source)}${reportedProvider(row) ? ` · Source-reported provider: ${escapeHtml(reportedProvider(row))}` : ""}</p>
-        ${possibleDuplicates(row) ? `<p class="notice notice-warm">Possible duplicate-looking name: ${possibleDuplicates(row)} other loaded records. This does not establish identity; records remain separate.</p>` : ""}
-        <p>Minutes: <strong>${escapeHtml(show(row.minutes))}</strong> · Goals: <strong>${escapeHtml(show(row.goals))}</strong> · Assists: <strong>${escapeHtml(show(row.assists))}</strong> · Shots: <strong>${escapeHtml(show(row.shots))}</strong></p>
-        <p class="chart-caption">Blank values are not zero; definitions, units and provenance require verification.</p>
-        <div id="inspection-chart"></div>
-        <p class="chart-caption">Open a category below to see all its original fields. Start an investigation to save your own notes.</p>
-        <details><summary>Technical source details</summary><p class="chart-caption">Dataset SHA-256 fingerprint: <code>${escapeHtml(JSON.parse(row.reference)[0])}</code>. Exact source-record reference: <code>${escapeHtml(row.reference)}</code>. This reference identifies a source row, not a verified person.</p></details>
-        <button class="button button-secondary" type="button" data-inspect-investigate="${row.id}">Investigate + shortlist</button>
-        ${groups.map((group) => `<details><summary>${escapeHtml(group.label)} (${group.fields.length} fields)</summary><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Field</th><th>Source value</th><th>Interpretation limits</th></tr></thead><tbody>${group.fields.map((field) => `<tr><th scope="row">${escapeHtml(field.label)} <small>(${escapeHtml(field.field)})</small></th><td>${field.raw.trim() ? escapeHtml(field.raw) : "Not reported"}</td><td>${escapeHtml(field.note)}</td></tr>`).join("")}</tbody></table></div></details>`).join("")}`;
-    renderCharts();
-}
-
+// Everyone in a comparison is measured on the first player's broad position.
 function chartPosition(subjects) {
-    if (positionInput.value) return positionInput.value;
-    const common = ["GK", "DF", "MF", "FW"].filter((position) =>
-        subjects.every((row) => row.position.split(",").map((part) => part.trim()).includes(position)));
-    return common.length === 1 ? common[0] : "";
+    return subjects.length ? subjects[0].position.split(",")[0].trim() : "";
 }
 
-function chartContext(model) {
-    return `<p class="chart-caption">Compared with ${escapeHtml(model.position)} records in the five major leagues, ${escapeHtml(model.season)}, from the same merged dataset; minimum ${show(model.minMinutes)} minutes. Club and league search filters do not restrict this reference group. ${model.usingDefault ? "Default position profile; select a role or metrics to change the measures." : "Measures follow your selected metrics."} Broad positions include different roles (FW includes wingers); providers, league strength and playing styles may differ. Percentiles describe reported numbers, not overall ability or tactical fit. Samples below 30 are provisional.</p>
-        <p class="chart-caption">Percentiles use the midpoint of ties. Higher is more of the recorded action; dispossessions are reversed (fewer is outward), but fewer is not always better. Each metric has its own observed sample.</p>`;
-}
+// "the Premier League" but "La Liga", "Serie A", "Ligue 1", "the Bundesliga".
+const withArticle = (league) => ["Premier League", "Bundesliga"].includes(league) ? `the ${league}` : league;
 
-function chartOmissions(model) {
-    return model.omitted.length ? `<p class="chart-caption">Not charted: ${model.omitted.map(escapeHtml).join("; ")}.</p>` : "";
-}
-
-function chartValue(value) {
-    return value ? `Percentile ${show(value.percentile, 1)}; value ${show(value.value, 2)}${value.attempts === null ? "" : `; ${show(value.attempts)} attempts`}` : "Not reported or insufficient source minutes";
-}
-
-function inspectionChart(row) {
-    const model = charts.build(records, [row], metricSelections, chartPosition([row]),
-        minutesInput.value === "" ? NaN : Number(minutesInput.value));
-    if (model.error) return `<h4>Metric percentiles</h4><p class="chart-caption">${escapeHtml(model.error)}</p>`;
-    const bars = model.metrics.map((metric) => {
-        const value = metric.values[0];
-        return `<div class="percentile-row"><div><strong>${escapeHtml(metric.label)}</strong>${metric.direction === "lower" ? " (fewer)" : ""} · ${escapeHtml(chartValue(value))} · n=${metric.observed}${metric.observed < 30 ? " (provisional)" : ""}</div>${value ? `<meter class="percentile-track" min="0" max="100" value="${value.percentile.toFixed(1)}" aria-label="${escapeHtml(metric.label)} percentile">${value.percentile.toFixed(1)}</meter>` : ""}</div>`;
-    }).join("");
-    return `<h4>Metric percentiles</h4>${chartContext(model)}${bars || "<p>No supported metrics have observations for this reference group.</p>"}${chartOmissions(model)}`;
-}
-
-function comparisonChart(subjects, missing) {
-    if (missing.length) return "<h3>Comparison radar</h3><p class=\"chart-caption\">Load the original datasets for all selected records to see the radar.</p>";
-    if (subjects.length < 2) return "<h3>Comparison radar</h3><p class=\"chart-caption\">Select at least two records to compare their metric percentiles.</p>";
-    const model = charts.build(records, subjects, metricSelections, chartPosition(subjects),
-        minutesInput.value === "" ? NaN : Number(minutesInput.value));
-    if (model.error) return `<h3>Comparison radar</h3><p class="chart-caption">${escapeHtml(model.error)}</p>`;
-    const complete = model.metrics.filter((metric) => metric.values.every(Boolean));
-    const incomplete = model.metrics.filter((metric) => !metric.values.every(Boolean));
-    const visible = complete.slice(0, 12);
-    const omitted = [...model.omitted, ...incomplete.map((metric) => `${metric.label}: missing for a selected record`)];
-    if (complete.length > visible.length) omitted.push(`${complete.length - visible.length} additional complete metrics (radar limited to 12)`);
+function comparisonChart(subjects, missingCount) {
+    if (missingCount) return "<h3>Player profile</h3><p class=\"chart-caption\">Some compared players come from a file that isn't loaded. Remove them or reload the file.</p>";
+    if (!subjects.length) return "<h3>Player profile</h3><p class=\"chart-caption\">Click Compare on a player to see his full profile, then search below to add up to two more.</p>";
+    const model = charts.profile(records, subjects, chartPosition(subjects));
+    if (model.error) return `<h3>Player profile</h3><p class="chart-caption">${escapeHtml(model.error)}</p>`;
+    const stats = model.sections.flatMap((section) => section.stats.map((item) => ({ ...item, section: section.label })));
+    // The radar can only draw stats every player has; the table below shows all of them.
+    const visible = stats.filter((item) => item.values.every(Boolean));
     const colors = ["#005ea8", "#c23b22", "#7045a4"];
-    const legend = subjects.map((row, i) => `<li><span class="radar-key radar-key-${i}"></span>${escapeHtml(row.name)} · ${escapeHtml(row.team)} · ${escapeHtml(row.season)}</li>`).join("");
-    const table = `<div class="table-wrap"><table class="evidence-table"><caption>Percentiles and source values</caption><thead><tr><th scope="col">Metric</th><th scope="col">Sample</th>${subjects.map((row) => `<th scope="col">${escapeHtml(row.name)} (${escapeHtml(row.team)})</th>`).join("")}</tr></thead><tbody>${model.metrics.map((metric) => `<tr><th scope="row">${escapeHtml(metric.label)}${metric.direction === "lower" ? " (fewer)" : ""}</th><td>${metric.observed}${metric.observed < 30 ? " (provisional)" : ""}</td>${metric.values.map((value) => `<td>${escapeHtml(chartValue(value))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    if (visible.length < 3) return `<h3>Comparison radar</h3>${chartContext(model)}<p>At least three mutually available metrics are needed for a radar; ${visible.length} available. Select additional supported metrics or inspect the table below.</p>${table}${chartOmissions({ omitted })}`;
+    const legend = subjects.map((row, i) => {
+        const group = model.comparisonGroups[i];
+        return `<li><span class="radar-key radar-key-${i}"></span><strong>${escapeHtml(row.name)}</strong> · ${escapeHtml(row.team)} · ${escapeHtml(row.season)}<br><small>Ranked against ${group.size} ${escapeHtml(model.position)} players in ${escapeHtml(withArticle(group.league || row.league))}, ${escapeHtml(group.season || row.season)}, with ${group.minMinutes}+ minutes.</small></li>`;
+    }).join("");
+    const cell = (value) => value
+        ? `${escapeHtml(show(value.value, 2))} <span class="profile-pct${value.percentile >= 60 ? " high" : value.percentile < 40 ? " low" : ""}">${Math.round(value.percentile)}</span>`
+        : "<span class=\"chart-caption\">n/a</span>";
+    const table = `<div class="table-wrap"><table class="evidence-table profile-table"><thead><tr><th scope="col">Stat</th>${subjects.map((row) => `<th scope="col">${escapeHtml(row.name)}<br><small>${escapeHtml(row.team)}, ${escapeHtml(row.season)}</small></th>`).join("")}</tr></thead><tbody>${model.sections.map((section) =>
+        `<tr class="profile-section"><th scope="rowgroup" colspan="${subjects.length + 1}">${escapeHtml(section.label)}</th></tr>${section.stats.map((item) =>
+            `<tr><th scope="row">${escapeHtml(item.label)}${item.direction === "lower" ? " <small>(lower is better)</small>" : ""}</th>${item.values.map((value) => `<td>${cell(value)}</td>`).join("")}</tr>`).join("")}`).join("")}</tbody></table></div>`;
+    const caption = `<p class="chart-caption">Every aspect of the ${escapeHtml(model.position)} role, grouped. Numbers are per-90 values and percentiles (50 = typical). Each player is ranked within his own league and season, so players from different seasons or leagues can be compared without mixing data providers. n/a means the source doesn't record that stat for him.</p>`;
+    if (visible.length < 3) return `<h3>Player profile</h3>${caption}<ul class="radar-legend">${legend}</ul>${table}`;
     const point = (index, radius) => {
         const angle = -Math.PI / 2 + 2 * Math.PI * index / visible.length;
         return [200 + radius * Math.cos(angle), 200 + radius * Math.sin(angle)];
     };
     const coord = (xy) => xy.map((number) => number.toFixed(1)).join(",");
     const rings = [40, 80, 120, 160].map((radius) => `<polygon points="${visible.map((_, i) => coord(point(i, radius))).join(" ")}" class="radar-grid"></polygon>`).join("");
-    const axes = visible.map((metric, i) => {
+    const axes = visible.map((_, i) => {
         const [x, y] = point(i, 160), [lx, ly] = point(i, 180);
         return `<line x1="200" y1="200" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="radar-grid"></line><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">${i + 1}</text>`;
     }).join("");
-    const polygons = subjects.map((_, subject) => `<polygon points="${visible.map((metric, i) => coord(point(i, 160 * metric.values[subject].percentile / 100))).join(" ")}" fill="${colors[subject]}" fill-opacity="0.14" stroke="${colors[subject]}" stroke-width="2.5" ${subject === 1 ? 'stroke-dasharray="6 3"' : subject === 2 ? 'stroke-dasharray="2 3"' : ""}></polygon>`).join("");
-    return `<h3>Comparison radar</h3>${chartContext(model)}<p class="chart-caption">Centre = 0th percentile; outer edge = 100th. Numbered axes correspond to the list below.</p><div class="radar-layout"><svg class="radar-chart" viewBox="0 0 400 400" role="img" aria-label="Overlapping percentile radar; detailed values follow in the table">${rings}${axes}${polygons}</svg><div><ul class="radar-legend">${legend}</ul><ol>${visible.map((metric) => `<li>${escapeHtml(metric.label)}${metric.direction === "lower" ? " (fewer)" : ""} · n=${metric.observed}${metric.observed < 30 ? " (provisional)" : ""}</li>`).join("")}</ol></div></div>${table}${chartOmissions({ omitted })}`;
+    const polygons = subjects.map((_, subject) => `<polygon points="${visible.map((item, i) => coord(point(i, 160 * item.values[subject].percentile / 100))).join(" ")}" fill="${colors[subject]}" fill-opacity="0.14" stroke="${colors[subject]}" stroke-width="2.5" ${subject === 1 ? 'stroke-dasharray="6 3"' : subject === 2 ? 'stroke-dasharray="2 3"' : ""}></polygon>`).join("");
+    return `<h3>Player profile</h3>${caption}<div class="radar-layout"><svg class="radar-chart" viewBox="0 0 400 400" role="img" aria-label="Percentile radar for the compared players; every value is also in the table below">${rings}${axes}${polygons}</svg><div><ul class="radar-legend">${legend}</ul><ol>${visible.map((item) => `<li>${escapeHtml(item.label)}${item.direction === "lower" ? " (lower is better)" : ""} <small>· ${escapeHtml(item.section)}</small></li>`).join("")}</ol></div></div>${table}`;
 }
 
 function renderCharts() {
-    const inspection = document.querySelector("#inspection-chart");
-    const row = inspectedReference && records.find((item) => item.reference === inspectedReference);
-    if (inspection && row) inspection.innerHTML = inspectionChart(row);
     const comparison = document.querySelector("#comparison-chart");
     if (comparison) {
         const byReference = new Map(records.map((item) => [item.reference, item]));
         const subjects = [...selected.values()].map((item) => byReference.get(item.reference)).filter(Boolean);
         comparison.innerHTML = comparisonChart(subjects, selected.size - subjects.length);
     }
+}
+
+// "Compare with anyone": top-five-league players from 2024/25 and 2025/26,
+// and Premier League players from 2026/27, at the first compared player's position.
+const compareSeasons = ["2024/25", "2025/26"];
+function compareCandidates(query) {
+    const text = query.trim().toLocaleLowerCase();
+    if (text.length < 2) return [];
+    const byReference = new Map(records.map((item) => [item.reference, item]));
+    const anchor = [...selected.keys()].map((reference) => byReference.get(reference)).find(Boolean);
+    const position = anchor ? chartPosition([anchor]) : "";
+    return records.filter((row) => {
+        if (row.source !== "Merged player seasons" || selected.has(row.reference)) return false;
+        const season = core.canonicalSeason(row.season), league = core.canonicalLeague(row.league);
+        const inScope = (compareSeasons.includes(season) && league) || (season === liveSeason && league === "Premier League");
+        return inScope && (!position || row.position.split(",").map((part) => part.trim()).includes(position)) &&
+            `${row.name} ${row.team}`.toLocaleLowerCase().includes(text);
+    }).sort((a, b) => (b.minutes || 0) - (a.minutes || 0)).slice(0, 12);
+}
+function renderCompareSearch() {
+    const input = document.querySelector("#compare-search");
+    const byReference = new Map(records.map((item) => [item.reference, item]));
+    const anchor = [...selected.keys()].map((reference) => byReference.get(reference)).find(Boolean);
+    const position = anchor ? chartPosition([anchor]) : "";
+    document.querySelector("#compare-search-scope").textContent = `Searching ${position ? `${position} players` : "all players"}: top-five leagues in 2024/25 and 2025/26, and the Premier League in 2026/27.${selected.size >= 3 ? " Remove a player to add another (up to three)." : ""}`;
+    const matches = compareCandidates(input.value || "");
+    document.querySelector("#compare-search-results").innerHTML = matches.map((row) =>
+        `<li><button class="button button-secondary" type="button" data-compare-add="${row.id}"${selected.size >= 3 ? " disabled" : ""}>Add</button> ${escapeHtml(row.name)} · ${escapeHtml(row.team)} · ${escapeHtml(core.canonicalLeague(row.league) || row.league)} ${escapeHtml(row.season)} · ${escapeHtml(show(row.minutes))} min</li>`).join("") ||
+        ((input.value || "").trim().length >= 2 ? "<li class=\"chart-caption\">No players match.</li>" : "");
+}
+function addToComparison(row) {
+    if (selected.has(row.reference)) return;
+    if (selected.size >= 3) { comparisonStatus.textContent = "You can compare up to three players. Remove one before adding another."; return; }
+    selected.set(row.reference, { reference: row.reference, label: `${row.name} — ${row.team}, ${row.season} (${row.source})` });
+    renderResults();
+    renderComparison();
+    renderCompareSearch();
 }
 
 function currentSearchState() {
@@ -1017,7 +1011,7 @@ function renderResults() {
         <td><strong>${escapeHtml(row.name)}</strong><small>${escapeHtml(row.team)}${row.multiClub ? " · multi-club flag" : ""}</small><small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}</td>
         <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>
         ${columns.map((id) => `<td${columnClass(id, active)}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}
-        <td>${row.aggregate ? `<details><summary>Compare / Inspect / Investigate records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: <button class="button button-secondary data-compare-button" type="button" data-row="${member.id}" aria-pressed="${selected.has(member.reference)}">${selected.has(member.reference) ? "Remove" : "Compare"}</button> <button class="button button-secondary data-compare-button" type="button" data-inspect="${member.id}">Inspect</button> <button class="button button-secondary data-compare-button" type="button" data-investigate="${member.id}">${investigateLabel(member)}</button></p>`).join("")}</details>` : `<button class="button button-secondary data-compare-button" type="button" data-row="${row.id}" aria-pressed="${selected.has(row.reference)}">${selected.has(row.reference) ? "Remove" : "Compare"}</button> <button class="button button-secondary data-compare-button" type="button" data-inspect="${row.id}">Inspect</button> <button class="button button-secondary data-compare-button" type="button" data-investigate="${row.id}">${investigateLabel(row)}</button>`}</td></tr>`).join("");
+        <td>${row.aggregate ? `<details><summary>Compare / Investigate / Shortlist records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: ${rowActions(member)}</p>`).join("")}</details>` : rowActions(row)}</td></tr>`).join("");
     saveState();
     renderCharts();
 }
@@ -1075,14 +1069,15 @@ function renderComparison() {
     const items = [...selected.keys()].map((reference) => byReference.get(reference)).filter(Boolean);
     const missing = [...selected.values()].filter((item) => !byReference.has(item.reference));
     renderCharts();
+    renderCompareSearch();
     unavailable.innerHTML = missing.map((item) => `<p class="notice notice-warm">${escapeHtml(item.label)} — original dataset not loaded or changed. Select the exact original CSV to restore this comparison. <button class="button button-secondary" type="button" data-unavailable-reference="${escapeHtml(item.reference)}">Remove</button></p>`).join("");
     if (!selected.size) {
         comparisonTable.innerHTML = "";
         observations.innerHTML = "";
-        comparisonStatus.textContent = "Select up to three records. Different competitions and seasons are not directly equivalent.";
+        comparisonStatus.textContent = "Click Compare on a player, then search for anyone else to compare him with.";
         return;
     }
-    comparisonStatus.textContent = `${selected.size} source ${selected.size === 1 ? "record" : "records"} selected; ${missing.length} unavailable. Comparability of underlying source definitions is not established. Do not sum overlapping totals or assume names identify the same person.`;
+    comparisonStatus.textContent = `${selected.size} of 3 players in the comparison${missing.length ? ` (${missing.length} from a file that isn't loaded)` : ""}. Players with the same name are kept separate.`;
     if (!items.length) {
         comparisonTable.innerHTML = "";
         observations.innerHTML = "";
@@ -1257,7 +1252,6 @@ function setRecords(parsed) {
         nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
     }
     refreshResultChoices();
-    renderInspection();
     refillSources();
     renderSources();
     rebuildConfirmedProfiles();
@@ -1546,19 +1540,41 @@ function shortlistEntry(row) {
     try { return shortlistStore ? shortlistStore.list().find((doc) => doc.source.reference === row.reference) || null : null; }
     catch { return null; }
 }
-function investigateLabel(row) {
-    return shortlistEntry(row) ? "On shortlist ✓" : "Investigate + shortlist";
+// Each result gets Compare, Investigate + shortlist (opens notes) and Shortlist (stays here).
+function rowActions(row) {
+    const button = (data, label, extra = "") => `<button class="button button-secondary data-compare-button" type="button" ${data}="${row.id}"${extra}>${label}</button>`;
+    const listed = shortlistEntry(row);
+    return [
+        button("data-row", selected.has(row.reference) ? "Remove" : "Compare", ` aria-pressed="${selected.has(row.reference)}"`),
+        button("data-investigate", listed ? "Open notes" : "Investigate + shortlist"),
+        listed ? button("data-shortlist", "On shortlist ✓", " disabled") : button("data-shortlist", "Shortlist"),
+    ].join(" ");
+}
+// Saves the player to the shortlist (once) and returns his shortlist ID.
+async function saveToShortlist(row) {
+    const existing = shortlistEntry(row);
+    if (existing) return existing.id;
+    const id = crypto.randomUUID();
+    if (shortlistStore) {
+        const now = new Date().toISOString();
+        await shortlistStore.save(globalThis.InvestigationCore.create(row, id, now), null, now);
+    }
+    return id;
 }
 async function openInvestigation(row) {
     try {
-        const existing = shortlistEntry(row);
-        const id = existing ? existing.id : crypto.randomUUID();
+        const id = await saveToShortlist(row);
         sessionStorage.setItem(`tottenham-investigation-handoff:${id}`, JSON.stringify({ ...row, possibleDuplicateCount: possibleDuplicates(row) }));
-        if (!existing && shortlistStore) {
-            const now = new Date().toISOString();
-            await shortlistStore.save(globalThis.InvestigationCore.create(row, id, now), null, now);
-        }
         location.href = `/investigations#${id}`;
+    } catch (error) {
+        showStorageError(`Could not add the player to your shortlist: ${error.message}`);
+    }
+}
+async function shortlistOnly(row) {
+    try {
+        await saveToShortlist(row);
+        document.querySelector("#shortlist-status").textContent = `${row.name} (${row.team}, ${row.season}) added to your shortlist.`;
+        renderResults();
     } catch (error) {
         showStorageError(`Could not add the player to your shortlist: ${error.message}`);
     }
@@ -1569,41 +1585,36 @@ tbody.addEventListener("click", (event) => {
         const row = records[Number(investigate.dataset.investigate)];
         return row ? openInvestigation(row) : undefined;
     }
-    const inspect = event.target.closest("button[data-inspect]");
-    if (inspect) {
-        const row = records[Number(inspect.dataset.inspect)];
-        if (row) {
-            inspectedReference = row.reference;
-            renderInspection();
-            document.querySelector("#record-inspection-heading").focus();
-        }
-        return;
+    const shortlist = event.target.closest("button[data-shortlist]");
+    if (shortlist) {
+        const row = records[Number(shortlist.dataset.shortlist)];
+        return row ? shortlistOnly(row) : undefined;
     }
     const button = event.target.closest("button[data-row]");
     if (!button) return;
     const id = Number(button.dataset.row);
     const row = records[id];
     if (!row) return;
-    if (selected.has(row.reference)) selected.delete(row.reference);
-    else if (selected.size < 3) selected.set(row.reference, {
-        reference: row.reference, label: `${row.name} — ${row.team}, ${row.season} (${row.source})`,
-    });
-    else { comparisonStatus.textContent = "You can compare up to three records. Remove one before adding another."; return; }
-    renderResults();
-    renderComparison();
+    if (selected.has(row.reference)) {
+        selected.delete(row.reference);
+        renderResults();
+        renderComparison();
+        renderCompareSearch();
+        return;
+    }
+    addToComparison(row);
+    // Jump to the comparison so the "compare with anyone" search is right there.
+    const search = document.querySelector("#compare-search");
+    if (search.scrollIntoView) search.scrollIntoView({ block: "center" });
+    if (search.focus) search.focus();
 });
-document.querySelector("#record-inspection-close").addEventListener("click", () => {
-    inspectedReference = null;
-    renderInspection();
-    document.querySelector("#results-heading").focus();
+document.querySelector("#compare-search").addEventListener("input", renderCompareSearch);
+document.querySelector("#compare-search-results").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-compare-add]");
+    const row = button && records[Number(button.dataset.compareAdd)];
+    if (row) addToComparison(row);
 });
-document.querySelector("#record-inspection-content").addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-inspect-investigate]");
-    if (!button) return;
-    const row = records.find((item) => item.reference === inspectedReference);
-    if (row && row.id === Number(button.dataset.inspectInvestigate)) return openInvestigation(row);
-});
-document.querySelector("#data-clear").addEventListener("click", () => { selected.clear(); renderResults(); renderComparison(); });
+document.querySelector("#data-clear").addEventListener("click", () => { selected.clear(); renderResults(); renderComparison(); renderCompareSearch(); });
 unavailable.addEventListener("click", (event) => {
     const button = event.target.closest("button[data-unavailable-reference]");
     if (!button) return;

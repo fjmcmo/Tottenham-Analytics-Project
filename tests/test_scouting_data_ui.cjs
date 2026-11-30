@@ -120,32 +120,44 @@ function clickData(dataset) {
     } } };
 }
 
-test("inspect bars and comparison radar update with selected metrics and missing data", async () => {
+test("Compare opens a full position profile and a search to compare with anyone", async () => {
     const page = createPage(storage());
-    const csv = `${header},us_minutes,us_np_xg,ss_minutesPlayed,ss_accuratePasses
-Alpha,A,eng-Premier League,2024/25,FW,22,False,900,10,10,5,1,20,10,900,5,900,100
-Beta,B,ESP-La Liga,2024/25,FW,23,False,900,10,10,10,1,30,15,900,10,900,200
-Gamma,C,eng-Premier League,2024/25,FW,24,False,900,10,10,2,1,10,5,900,,900,
+    const csv = `${header},us_minutes,us_np_xg,ss_minutesPlayed,ss_accuratePasses,ss_keyPasses,ss_dispossessed
+Alpha Test,A,ENG-Premier League,2024/25,FW,22,False,900,10,10,5,1,20,10,900,5,900,100,10,5
+Beta Test,B,ESP-La Liga,2025/26,FW,23,False,900,10,10,10,1,30,15,900,10,900,200,10,5
+Gamma Test,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,2,1,10,5,900,,900,,10,5
+Keeper Test,K,ENG-Premier League,2024/25,GK,24,False,900,10,10,0,0,0,0,900,0,900,300,10,5
+Bundes Test,D,GER-Bundesliga,2026/27,FW,24,False,900,10,10,2,1,10,5,900,1,900,10,10,5
 `;
     page.element("dataset-file").files = [file("merged.csv", csv)];
     await page.element("dataset-file").trigger("change");
-    await page.element("data-results").trigger("click", clickData({ inspect: "0" }));
-    assert.match(page.element("inspection-chart").innerHTML, /<meter/);
-    assert.match(page.element("inspection-chart").innerHTML, /provisional/);
-    await page.element("data-results").trigger("click", clickData({ row: "0" }));
-    await page.element("data-results").trigger("click", clickData({ row: "1" }));
-    assert.match(page.element("comparison-chart").innerHTML, /<svg/);
-    assert.match(page.element("comparison-chart").innerHTML, /Alpha/);
-    assert.match(page.element("comparison-chart").innerHTML, /Beta/);
-    await page.element("data-results").trigger("click", clickData({ row: "1" }));
-    await page.element("data-results").trigger("click", clickData({ row: "2" }));
-    assert.match(page.element("comparison-chart").innerHTML, /missing for a selected record/);
-    assert.match(page.element("comparison-chart").innerHTML, /At least three mutually available metrics/);
-    page.run('metricSelections = [{id:"advanced:goals",operator:">=",threshold:""}]; renderResults();');
-    assert.match(page.element("comparison-chart").innerHTML, /At least three mutually available metrics/);
-    page.element("data-minutes").value = "";
-    await page.element("data-minutes").trigger("input");
-    assert.match(page.element("inspection-chart").innerHTML, /valid minimum minutes/);
+    page.run('seasonInput.value = "2024/25"; minutesInput.value = "0"; renderResults();');
+    assert.doesNotMatch(page.element("data-results").innerHTML, /data-inspect=/, "the Inspect button is gone");
+    const alpha = page.run('records.findIndex((row) => row.name === "Alpha Test")');
+    await page.element("data-results").trigger("click", clickData({ row: String(alpha) }));
+    // One player is enough for a profile, grouped by aspect of the position.
+    assert.match(page.element("comparison-chart").innerHTML, /Player profile/);
+    assert.match(page.element("comparison-chart").innerHTML, /Goal threat/);
+    assert.match(page.element("comparison-chart").innerHTML, /Pressing/);
+    assert.equal(page.element("compare-search").focused, true);
+
+    // The search covers 2024/25 + 2025/26 top-five players and 2026/27 Premier League players, at the same position.
+    page.element("compare-search").value = "test";
+    await page.element("compare-search").trigger("input");
+    const found = page.element("compare-search-results").innerHTML;
+    assert.match(found, /Beta/, "a 2025/26 La Liga forward can be added");
+    assert.doesNotMatch(found, /Keeper/, "other positions are left out");
+    assert.doesNotMatch(found, /Bundes/, "2026/27 only covers the Premier League");
+    assert.doesNotMatch(found, /Alpha/, "players already compared are left out");
+    const beta = page.run('records.findIndex((row) => row.name === "Beta Test")');
+    await page.element("compare-search-results").trigger("click", clickData({ compareAdd: String(beta) }));
+    assert.equal(page.run("selected.size"), 2);
+    const chart = page.element("comparison-chart").innerHTML;
+    assert.match(chart, /<svg/);
+    assert.match(chart, /Alpha/);
+    assert.match(chart, /Beta/);
+    assert.match(chart, /La Liga, 2025\/26/, "Beta is ranked within his own league and season");
+    assert.match(chart, /n\/a/, "stats a source doesn't record show as gaps");
 });
 
 test("fresh population defaults and confirmed profiles persist, refresh filters and retain original-record actions", async () => {
@@ -176,10 +188,8 @@ test("fresh population defaults and confirmed profiles persist, refresh filters 
     page.run('positionInput.value = "FW"; metricSelections = [{id:"advanced:goals",operator:">=",threshold:"",mode:"percentile",direction:"higher",level:5}]; renderMetricSelections(); renderResults();');
     assert.equal(page.run("metricSelections[0].threshold"), "0.5");
     assert.match(page.element("data-metrics").innerHTML, /1 numeric observations/);
-    assert.match(page.element("data-results").innerHTML, /Compare \/ Inspect \/ Investigate records/);
+    assert.match(page.element("data-results").innerHTML, /Compare \/ Investigate \/ Shortlist records/);
     assert.doesNotMatch(page.element("data-results").innerHTML, /Exact record/);
-    await page.element("data-results").trigger("click", clickData({ inspect: "0" }));
-    assert.match(page.element("record-inspection-content").innerHTML, /Technical source details/);
     await page.element("data-results").trigger("click", clickData({ row: "1" }));
     assert.equal(page.run("selected.size"), 1);
     await page.element("data-results").trigger("click", clickData({ investigate: "0" }));
@@ -767,7 +777,7 @@ test("same-name records warn without merging and comparison separates unverified
     await page.element("dataset-file").trigger("change");
     assert.match(page.element("data-results").innerHTML, /Possible duplicate-looking name/);
     page.run(`selected.set(records[0].reference, {reference:records[0].reference,label:"one"}); selected.set(records[1].reference, {reference:records[1].reference,label:"two"}); renderComparison();`);
-    assert.match(page.element("data-comparison-status").textContent, /Comparability of underlying source definitions is not established/);
+    assert.match(page.element("data-comparison-status").textContent, /2 of 3 players in the comparison. Players with the same name are kept separate/);
     assert.match(page.element("data-comparison-table").innerHTML, /OpenPlay player seasons/);
     assert.doesNotMatch(page.element("data-comparison-table").innerHTML, /<th scope="row">Goals<\/th>/);
     assert.match(page.element("data-observations").innerHTML, /Comparability not established/);
@@ -858,35 +868,31 @@ test("numeric sorting keeps missing values last, survives pagination and preserv
     assert.equal(page.run("filtered[0].raw.fb_sh"), "3");
 });
 
-test("inspection and investigation retain exact source reference, missing values and same-name separation", async () => {
-    const session = storage(), page = createPage(storage(), session);
+test("Investigate and Shortlist keep exact source references and same-name players apart", async () => {
+    const session = storage(), store = storage(), page = createPage(store, session);
     const csv = `${header}\nSame,Club A,League,2024/25,FW,22,False,900,10,10,0,,20,10\nSame,Club B,League,2024/25,FW,22,False,900,10,10,5,1,20,10\n`;
     page.element("dataset-file").files = [file("same.csv", csv)];
     await page.element("dataset-file").trigger("change");
     const reference = page.run("records[0].reference");
     assert.notEqual(reference, page.run("records[1].reference"));
-    assert.doesNotMatch(page.element("data-results").innerHTML, /Exact record:|<code>/);
-    assert.match(page.element("data-results").innerHTML, /Compare.*Inspect.*Investigate/);
-    await page.element("data-results").trigger("click", clickData({ inspect: "0" }));
-    assert.match(page.element("record-inspection-content").innerHTML, /Club A/);
-    assert.equal(page.element("record-inspection-heading").focused, true);
-    assert.match(page.element("record-inspection-content").innerHTML, /Not reported/);
-    assert.match(page.element("record-inspection-content").innerHTML, /unverified/i);
-    assert.match(page.element("record-inspection-content").innerHTML, /Dataset SHA-256 fingerprint/);
-    assert.match(page.element("record-inspection-content").innerHTML, /<details><summary>Technical source details<\/summary>.*Exact source-record reference:/);
-    await page.element("record-inspection-close").trigger("click");
-    assert.equal(page.element("record-inspection").hidden, true);
-    assert.equal(page.element("results-heading").focused, true);
-    await page.element("data-results").trigger("click", clickData({ inspect: "0" }));
+    assert.match(page.element("data-results").innerHTML, /Compare.*Investigate \+ shortlist.*Shortlist/);
     assert.equal(page.run(`resultsCore.display(records[0], "common:goals")`), "0");
     assert.equal(page.run(`resultsCore.display(records[0], "common:assists")`), "Not reported");
-    assert.equal(page.run(`resultsCore.value(records[0], resultsCore.rawId("OpenPlay player seasons", "goals"))`), null);
-    await page.element("record-inspection-content").trigger("click", clickData({ inspectInvestigate: "0" }));
+
+    // Shortlist saves the player and keeps you on the page.
+    await page.element("data-results").trigger("click", clickData({ shortlist: "1" }));
+    const saved = JSON.parse(store.getItem(investigationCore.storageKey)).investigations;
+    assert.equal(saved.length, 1);
+    assert.equal(saved[0].source.reference, page.run("records[1].reference"));
+    assert.equal(page.run("location.href"), undefined, "Shortlist doesn't navigate away");
+    assert.match(page.element("shortlist-status").textContent, /Same \(Club B, 2024\/25\) added to your shortlist/);
+    assert.match(page.element("data-results").innerHTML, /On shortlist ✓/);
+
+    // Investigate saves the other same-name player separately and opens his notes.
+    await page.element("data-results").trigger("click", clickData({ investigate: "0" }));
     const id = page.run("location.href.split('#')[1]");
     assert.equal(JSON.parse(session.getItem(`tottenham-investigation-handoff:${id}`)).reference, reference);
-    await page.element("clear-files").trigger("click");
-    assert.match(page.element("record-inspection-content").innerHTML, /exact source record is unavailable/);
-    assert.equal(page.run("inspectedReference"), reference);
+    assert.equal(JSON.parse(store.getItem(investigationCore.storageKey)).investigations.length, 2);
 });
 
 test("invalid and stale result preferences are reported without overwriting", async () => {
