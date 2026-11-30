@@ -100,3 +100,68 @@ main { min-width: 0; }
 /* Five steps fit on one row on wide screens, then wrap evenly. */
 .tool-steps { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
 .next-step { display: flex; justify-content: flex-end; }
+
+/* ===== Spurs look: navy and white, no club marks =====
+   Navy is close to the club's colours; the site never uses the crest, so it can't
+   be mistaken for an official Tottenham Hotspur site. */
+:root { --spurs-navy: #0b1d45; --spurs-navy-deep: #07132f; }
+
+.site-header {
+    background: var(--spurs-navy);
+    border-bottom: 0;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 18px rgba(7, 19, 47, 0.18);
+}
+.site-header .brand, .site-header .brand strong { color: #fff; }
+.site-header .brand-mark { background: #fff; color: var(--spurs-navy); }
+.site-header .site-nav a { color: rgba(255, 255, 255, 0.78); }
+.site-header .site-nav a:hover, .site-header .site-nav a:focus-visible,
+.site-header .site-nav a[aria-current="page"] { color: #fff; text-decoration-color: #fff; }
+
+.site-footer { background: var(--spurs-navy-deep); color: rgba(255, 255, 255, 0.72); border-top: 0; margin-top: 4rem; }
+.site-footer a { color: #fff; }
+
+/* Full-width photo hero with a navy overlay so white text stays readable. */
+.photo-hero {
+    position: relative;
+    margin: 0 calc(50% - 50vw) 2.5rem;
+    padding: clamp(4rem, 11vw, 8.5rem) max(1.5rem, calc(50vw - 540px)) clamp(3rem, 7vw, 5rem);
+    color: #fff;
+    background: var(--spurs-navy) center / cover no-repeat;
+}
+.photo-hero::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(100deg, rgba(7, 19, 47, 0.94) 0%, rgba(11, 29, 69, 0.82) 45%, rgba(11, 29, 69, 0.35) 100%);
+}
+.photo-hero > * { position: relative; max-width: 720px; }
+.photo-hero h1 { color: #fff; }
+.photo-hero .eyebrow { color: rgba(255, 255, 255, 0.75); }
+.photo-hero .hero-copy, .photo-hero .chart-caption { color: rgba(255, 255, 255, 0.86); }
+.photo-hero a:not(.button) { color: #fff; }
+.photo-hero .button-primary { background: #fff; color: var(--spurs-navy); border-color: #fff; }
+.photo-hero .button-secondary { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.7); }
+.photo-hero .button-primary:hover { background: rgba(255, 255, 255, 0.88); }
+.photo-hero .button-secondary:hover { background: rgba(255, 255, 255, 0.12); }
+.photo-credit {
+    position: absolute !important; right: 1rem; bottom: 0.6rem; max-width: none !important;
+    margin: 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.7);
+}
+.photo-credit a { color: rgba(255, 255, 255, 0.85) !important; }
+.hero-home { background-image: url("/images/stadium-2019.jpg"); }
+.hero-identity { background-image: url("/images/stadium-sunrise-2022.jpg"); background-position: center 40%; }
+.photo-hero .identity-jump a { color: #fff; }
+
+/* A strip of facts under the home hero. */
+.fact-strip {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px;
+    margin: -1rem 0 3rem; background: var(--line); border: 1px solid var(--line);
+}
+.fact-strip div { background: #fff; padding: 1rem 1.2rem; }
+.fact-strip strong { display: block; font-size: 1.35rem; color: var(--spurs-navy); }
+.fact-strip span { color: var(--muted); font-size: 0.85rem; }
+
+/* Slightly more depth on cards and panels. */
+.tool-card, .principle-card, .role-card { transition: box-shadow 0.15s, transform 0.15s, border-color 0.15s; }
+.tool-card:hover, .tool-card:focus-visible { box-shadow: 0 10px 24px rgba(11, 29, 69, 0.12); }
+.home-findings { border-left-color: var(--spurs-navy); }
+/* Pages that open with a photo start it right under the header, with no white gap. */
+.page-shell:has(> .photo-hero:first-child) { padding-top: 0; }

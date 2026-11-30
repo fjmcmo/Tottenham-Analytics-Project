@@ -5,7 +5,7 @@
 
 {% block content %}
 <main class="page-shell home">
-    <section class="home-hero">
+    <section class="photo-hero hero-home">
         <p class="eyebrow">Independent Spurs research</p>
         <h1>Find the players Tottenham should be looking at.</h1>
         <p class="hero-copy">Describe the player you want by role, then filter this season's Premier League (updated every gameweek) and about 5,700 player-seasons from Europe's top five leagues in 2024/25 and 2025/26 by the statistics that matter for that role. Save notes on the players you like and group them into recruitment cases.</p>
@@ -14,6 +14,14 @@
             <a class="button button-secondary" href="{{ url_for('discovery') }}">Go straight to Player discovery</a>
         </div>
         <p class="chart-caption">New here? <a href="{{ url_for('demo') }}">Try the 2-minute demo</a> with fictional players first.</p>
+        <p class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_new_stadium_2019.jpg">Acabashi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized with overlay</p>
+    </section>
+
+    <section class="fact-strip" aria-label="What's in the data">
+        <div><strong>3 seasons</strong><span>2024/25, 2025/26 and this season</span></div>
+        <div><strong>Top 5 leagues</strong><span>Premier League, La Liga, Serie A, Bundesliga, Ligue 1</span></div>
+        <div><strong>Every gameweek</strong><span>This season's Premier League data refreshes</span></div>
+        <div><strong>8 positions</strong><span>Reviewed in the Spurs squad, one rulebook</span></div>
     </section>
 
     <section class="home-findings" aria-labelledby="findings-heading">
