@@ -11,6 +11,9 @@
 
     function parse(raw) {
         const data = raw === null ? { version: 1, roles: [] } : JSON.parse(raw);
+        // Built-in roles that were removed; drop old saved copies instead of rejecting the whole file.
+        const retired = new Set(["tottenham-complete-striker"]);
+        if (data && Array.isArray(data.roles)) data.roles = data.roles.filter((role) => !role || !retired.has(role.id));
         if (!data || data.version !== 1 || !Array.isArray(data.roles) ||
             (data.positions !== undefined && (!Array.isArray(data.positions) ||
                 data.positions.some((item) => !item || !positionId.test(item.id) || typeof item.label !== "string" || !item.label.trim() || !broadPositions.includes(item.position)) ||

@@ -319,17 +319,6 @@
     for (const [id, label, position, metrics] of deZerbiProfiles) discoveryRoles.push({ id, label, position, metrics });
     // Stats where a lower number is better; the fit score flips their percentile.
     const lowerIsBetter = new Set([a("merged-dribbled-past"), a("merged-dispossessed")]);
-    discoveryRoles.push({
-        id: "tottenham-complete-striker",
-        label: "Tottenham Complete Striker",
-        position: "FW",
-        metrics: [
-            "advanced:merged-npxg", "advanced:merged-np-goals",
-            "advanced:merged-passes", "advanced:merged-key-passes", "advanced:xa",
-            "advanced:merged-aerials-won", `${datasetId}:ss_aerialDuelsWonPercentage`,
-            "advanced:merged-dispossessed",
-        ],
-    });
     const discoveryGroups = [
         { label: "Goalkeeper", ids: ["dz-goalkeeper", "goalkeeper", "traditional-keeper", "sweeper-keeper", "ball-playing-keeper"] },
         { label: "Centre back", ids: ["dz-centre-back", "centre-back", "stopper", "covering-centre-back", "ball-playing-centre-back", "progressive-centre-back"] },
@@ -337,7 +326,7 @@
         { label: "Defensive / central midfield", ids: ["dz-6", "dz-8", "defensive-midfielder", "central-midfielder", "holding-midfielder", "anchor", "deep-lying-playmaker", "ball-winning-midfielder", "box-to-box", "mezzala", "central-controller"] },
         { label: "Attacking midfield", ids: ["dz-10", "attacking-midfielder", "advanced-playmaker", "shadow-striker", "number-10", "half-space-creator"] },
         { label: "Winger", ids: ["dz-winger", "winger", "touchline-winger", "inverted-winger", "inside-forward", "wide-playmaker"] },
-        { label: "Striker", ids: ["dz-striker", "striker", "poacher", "false-nine", "pressing-forward", "target-man", "advanced-forward", "complete-forward", "tottenham-complete-striker"] },
+        { label: "Striker", ids: ["dz-striker", "striker", "poacher", "false-nine", "pressing-forward", "target-man", "advanced-forward", "complete-forward"] },
     ];
 
     const positionGroups = [
@@ -358,7 +347,6 @@
         "target-man": "Offers a focal point for direct passes and aerial contests.",
         "advanced-forward": "Attacks space behind the defensive line.",
         "complete-forward": "Combines finishing, link play and physical involvement.",
-        "tottenham-complete-striker": "A Tottenham-focused starting profile for scoring threat, combination involvement, chance creation, aerial contests and ball security. Select Merged player seasons and an individual season; set your own thresholds. Lay-offs, miscontrols, pressing and runs behind are not measured by this profile. Verify source scope and use video to assess tactical fit.",
         "box-to-box": "Contributes across both defensive and attacking phases.",
         "deep-lying-playmaker": "Helps organize possession from deeper midfield areas.",
         "mezzala": "Operates in midfield half-spaces and supports forward movement.",
@@ -386,23 +374,8 @@
         "number-10": "Connects midfield and attack from an advanced central area.",
         "half-space-creator": "Creates from spaces between central and wide channels.",
     };
-    const deZerbiRecommendations = {
-        "ball-playing-keeper": "Distribution from the goalkeeper can invite pressure and initiate buildup.",
-        "ball-playing-centre-back": "Passing from the defensive line can draw opponents out and connect buildup through pressure.",
-        "progressive-centre-back": "Advancing possession from defence can break lines after opponents commit to the press.",
-        "inverted-fullback": "Moving inside can create a central numerical advantage and support attacking rotations.",
-        "holding-midfielder": "A deeper midfielder can offer a central passing outlet and help protect defensive transitions.",
-        "deep-lying-playmaker": "Passing from deep can connect the buildup and progress through central pressing lines.",
-        "central-controller": "Central circulation can attract pressure and find the next passing outlet.",
-        "mezzala": "Movement through the half-spaces can support rotations and create local overloads.",
-        "half-space-creator": "Creating between the lines supports central combinations and attacking rotations.",
-        "touchline-winger": "Holding width stretches the defensive shape and creates space for central combinations.",
-        "false-nine": "Dropping toward midfield can create an extra passing option and draw defenders out of position.",
-        "pressing-forward": "Leading pressure can disrupt buildup and support counterpressing after possession is lost.",
-        "tottenham-complete-striker": "A combination of scoring threat, link involvement and aerial competition can support a striker who both connects attacks and threatens the goal. The selected metrics do not measure pressing, runs or link-play quality.",
-    };
     for (const role of discoveryRoles) role.description = roleDescriptions[role.id] || `A flexible ${role.label.toLowerCase()} research lens; tactical responsibilities depend on context.`;
-    const api = { datasets, roles, discoveryRoles, discoveryGroups, positionGroups, deZerbiRecommendations, lowerIsBetter, metric, metricGroup, metricGroupOrder };
+    const api = { datasets, roles, discoveryRoles, discoveryGroups, positionGroups, lowerIsBetter, metric, metricGroup, metricGroupOrder };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     else root.ScoutingCatalogue = api;
 })(globalThis);

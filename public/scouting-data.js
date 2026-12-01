@@ -673,12 +673,7 @@ function refreshRoles(selectedValue = roleInput.value) {
         if (!entries.length) continue;
         const group = document.createElement("optgroup");
         group.label = section.label;
-        for (const role of entries) {
-            const reason = catalogue.deZerbiRecommendations[role.id];
-            const option = new Option(`${role.label} (${role.position})${reason ? " — De Zerbi Recommended" : ""}`, role.id);
-            if (reason) option.title = reason;
-            group.append(option);
-        }
+        for (const role of entries) group.append(new Option(`${role.label} (${role.position})`, role.id));
         roleInput.add(group);
     }
     const custom = visible.filter((role) => role.id.startsWith("custom:"));
@@ -693,19 +688,6 @@ function refreshRoles(selectedValue = roleInput.value) {
     }
     roleInput.value = selectedValue;
     roleAdd.disabled = !availableRoles.some((role) => role.id === selectedValue);
-    renderRoleRecommendation();
-}
-function renderRoleRecommendation() {
-    const details = document.querySelector("#role-recommendation");
-    const id = roleInput.value;
-    const reason = roleCore.defaults.has(id) && catalogue.deZerbiRecommendations[id];
-    if (details.dataset.roleId !== id) details.open = false;
-    details.dataset.roleId = id;
-    details.hidden = !reason;
-    document.querySelector("#role-recommendation-label").title = reason || "";
-    document.querySelector("#role-recommendation-reason").textContent = reason
-        ? `${reason} This is an editorial view of the built-in role, not a player rating; customized criteria are not assessed.`
-        : "";
 }
 try {
     if (local) {
@@ -738,7 +720,6 @@ roleInput.addEventListener("change", () => {
     libraryEditor.hidden = true;
     selectedRoleName = role?.label || "";
     roleAdd.disabled = !role;
-    renderRoleRecommendation();
     renderLibrary();
     if (role) {
         metricSelections = JSON.parse(JSON.stringify(role.metrics));

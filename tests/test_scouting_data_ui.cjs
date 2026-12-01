@@ -333,11 +333,6 @@ test("advanced metric options group topics while retaining source identity and s
 
 test("every existing position and role still loads its original metric suggestions", async () => {
     const page = createPage(storage());
-    const recommended = new Set([
-        "ball-playing-keeper", "ball-playing-centre-back", "progressive-centre-back", "inverted-fullback",
-        "holding-midfielder", "deep-lying-playmaker", "central-controller", "mezzala",
-        "half-space-creator", "touchline-winger", "false-nine", "pressing-forward", "tottenham-complete-striker",
-    ]);
     for (const group of catalogue.positionGroups) {
         page.element("library-position").value = group.id;
         await page.element("library-position").trigger("change");
@@ -345,62 +340,29 @@ test("every existing position and role still loads its original metric suggestio
             const role = catalogue.discoveryRoles.find((item) => item.id === id);
             const option = page.element("data-role").options.find((entry) => entry.value === id);
             assert.ok(option, `${group.id}: ${id}`);
-            const reason = catalogue.deZerbiRecommendations[id];
-            assert.equal(!!reason, recommended.has(id), id);
-            assert.equal(option.label.includes("De Zerbi Recommended"), !!reason, id);
-            if (reason) assert.equal(option.title, reason);
+            assert.equal(option.label, `${role.label} (${role.position})`, id);
             page.element("data-role").value = id;
             await page.element("data-role").trigger("change");
-            assert.equal(page.element("role-recommendation").hidden, !reason, id);
-            if (reason) assert.match(page.element("role-recommendation-reason").textContent, /editorial view.*not a player rating/);
             assert.deepEqual(JSON.parse(JSON.stringify(page.run("metricSelections.map(item => item.id)"))), role.metrics, id);
         }
     }
 });
 
-test("Tottenham complete striker loads editable, source-specific suggestions without silently filtering", async () => {
-    const page = createPage(storage());
-    page.element("library-position").value = "striker";
-    await page.element("library-position").trigger("change");
-    page.element("data-role").value = "tottenham-complete-striker";
-    await page.element("data-role").trigger("change");
-    const role = catalogue.discoveryRoles.find((item) => item.id === "tottenham-complete-striker");
-    assert.deepEqual(JSON.parse(JSON.stringify(page.run("metricSelections.map(item => item.id)"))), role.metrics);
-    assert.equal(page.run("metricQueries().queries.length"), 0);
-    assert.match(page.element("role-overview").textContent, /individual season/);
-    assert.match(page.element("role-overview").textContent, /pressing and runs behind are not measured/);
-    assert.match(page.element("data-metrics").innerHTML, /Non-penalty xG \/ 90/);
-    assert.match(page.element("data-metrics").innerHTML, /Dispossessions \/ 90/);
-    assert.equal(page.element("data-position").value, "FW");
-});
-
-test("recommendations stay editorial for customized templates and never attach to custom names", async () => {
+test("the removed Tottenham complete striker role is gone, and old saved copies don't break saved roles", async () => {
+    assert.ok(!catalogue.discoveryRoles.some((role) => role.id === "tottenham-complete-striker"));
     const store = storage(), roles = roleCore.createStore(store, { request: async (_name, operation) => operation() });
     const initial = roles.read();
     const template = initial.roles.find((entry) => entry.id === "false-nine");
     template.metrics[0].threshold = "7";
     await roles.write(template, false, initial.raw);
+    // Simulate a browser that saved the old role before it was removed.
+    const saved = JSON.parse(store.getItem(roleCore.storageKey));
+    saved.roles.push({ id: "tottenham-complete-striker", label: "Tottenham Complete Striker", position: "FW", metrics: [] });
+    store.setItem(roleCore.storageKey, JSON.stringify(saved));
     const page = createPage(store);
-    page.element("library-position").value = "striker";
-    await page.element("library-position").trigger("change");
-    page.element("data-role").value = "false-nine";
-    await page.element("data-role").trigger("change");
-    assert.equal(page.element("role-recommendation").hidden, false);
-    assert.match(page.element("role-recommendation-reason").textContent, /customized criteria are not assessed/);
-    assert.equal(page.run("metricSelections[0].threshold"), "7");
-    await page.element("library-new").trigger("click");
-    page.element("library-name").value = "False Nine";
-    await page.element("library-name").trigger("input", { target: page.element("library-name") });
-    await page.element("library-save").trigger("click");
-    const customId = page.run('availableRoles.find(role => role.id.startsWith("custom:")).id');
-    page.element("data-role").value = customId;
-    await page.element("data-role").trigger("change");
-    assert.equal(page.element("role-recommendation").hidden, true);
-    assert.doesNotMatch(page.element("data-role").options.find((option) => option.value === customId).label, /De Zerbi Recommended/);
-    const reload = createPage(store);
-    assert.equal(reload.element("data-role").value, customId);
-    assert.equal(reload.element("role-recommendation").hidden, true);
-    assert.equal(reload.run('availableRoles.find(role => role.id === "false-nine").metrics[0].threshold'), "7");
+    assert.doesNotMatch(page.element("data-role-error").textContent || "", /could not be loaded/);
+    assert.equal(page.run('availableRoles.find(role => role.id === "false-nine").metrics[0].threshold'), "7");
+    assert.ok(!page.element("data-role").options.some((option) => option.value === "tottenham-complete-striker"));
 });
 
 test("position library edits saved roles separately from search and applies them explicitly", async () => {

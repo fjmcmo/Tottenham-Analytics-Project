@@ -72,11 +72,6 @@
     gap: 0.5rem;
     margin: 1rem 0;
 }
-.role-recommendation { margin-top: 0.4rem; font-size: 0.75rem; color: #334d6c; }
-.role-recommendation[hidden] { display: none; }
-.role-recommendation summary { display: inline-block; cursor: pointer; border: 1px solid #cbd6e2; border-radius: 999px; padding: 0.2rem 0.55rem; background: #f3f6fa; font-weight: 600; }
-.role-recommendation summary:focus-visible { outline: 2px solid #334d6c; outline-offset: 2px; }
-.role-recommendation p { margin: 0.4rem 0 0; line-height: 1.4; }
 
 #library-editor {
     margin-top: 1rem;
