@@ -69,9 +69,9 @@ class SitePageTests(unittest.TestCase):
         self.assertIn("Build from the goalkeeper", page)
         for role in ["Goalkeeper", "Centre-back", "Full-back / wing-back", "Striker"]:
             self.assertIn(f"<h3>{role}</h3>", page)
-        self.assertIn(href=/discovery?need=ST, page)
+        self.assertIn('href="/discovery?need=ST"', page)
         self.assertIn("Who Spurs sign", page)
-        self.assertIn(id=identity-records, page)  # the recruitment sample still renders here
+        self.assertIn('id="identity-records"', page)  # the recruitment sample still renders here
         old = self.client.get("/recruitment-history")
         self.assertEqual(old.status_code, 301)
         self.assertEqual(old.headers["Location"], "/identity")

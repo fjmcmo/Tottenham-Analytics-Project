@@ -23,6 +23,14 @@ jobs:
         with:
           node-version: 22
 
+      # Same Python version as the live site on Vercel.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the site's Python packages
+        run: pip install -r requirements.txt
+
       - name: Download the latest gameweeks and rebuild season totals
         run: node scripts/refresh_2026_27.cjs
 
@@ -31,7 +39,9 @@ jobs:
 
       # If the new data breaks anything, stop here so nothing broken goes live.
       - name: Run the tests
-        run: node --test "tests/*.cjs"
+        run: |
+          node --test "tests/*.cjs"
+          python -m unittest discover -s tests
 
       - name: Commit the new data if anything changed
         run: |

@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from app import main as web
@@ -9,7 +10,13 @@ from app.squad_analysis import (
     load_fotmob_team_snapshot,
 )
 
+# The FotMob reports and Football-Data files are local-only (git-ignored), so
+# these tests run on the owner's computer and are skipped on GitHub.
+HAS_LOCAL_DATA = (Path(__file__).resolve().parents[1] / "data" / "derived").is_dir()
+needs_local_data = unittest.skipUnless(HAS_LOCAL_DATA, "needs the local-only data/derived folder")
 
+
+@needs_local_data
 class SquadAnalysisDataTests(unittest.TestCase):
     def test_football_data_summary_uses_spurs_match_rows_and_home_away_context(self):
         summary = load_football_data_summary()
@@ -120,11 +127,13 @@ class SquadAnalysisRouteTests(unittest.TestCase):
     def setUp(self):
         self.client = web.app.test_client()
 
+    @needs_local_data
     def test_removed_assessment_is_not_routed_or_linked(self):
         self.assertEqual(self.client.get("/squad-assessment").status_code, 404)
         self.assertNotIn(b"/squad-assessment", self.client.get("/").data)
         self.assertEqual(self.client.get("/squad-analysis").status_code, 200)
 
+    @needs_local_data
     def test_squad_analysis_route_renders_depth_findings_and_snapshot(self):
         response = self.client.get("/squad-analysis")
 
@@ -154,6 +163,7 @@ class SquadAnalysisRouteTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 404)
 
+    @needs_local_data
     def test_missing_local_team_source_is_reported_as_unavailable(self):
         error = FileNotFoundError(2, "No such file", "team_snapshot.csv")
         with patch("app.main.build_squad_analysis", side_effect=error):

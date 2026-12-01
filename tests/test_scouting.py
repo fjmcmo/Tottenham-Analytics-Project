@@ -13,6 +13,11 @@ from app.scouting import (
     load_scouting_players,
 )
 
+# The FotMob reports are local-only (git-ignored), so tests that read them
+# run on the owner's computer and are skipped on GitHub.
+HAS_LOCAL_DATA = (Path(__file__).resolve().parents[1] / "data" / "derived").is_dir()
+needs_local_data = unittest.skipUnless(HAS_LOCAL_DATA, "needs the local-only data/derived folder")
+
 
 def report_row(player_id: int, name: str) -> dict[str, str]:
     row = {
@@ -125,6 +130,7 @@ class ScoutingDataTests(unittest.TestCase):
             self.assertEqual(signal["value"], "Source value needs review")
             self.assertIsNone(signal["per90"])
 
+    @needs_local_data
     def test_supplemental_reports_do_not_become_current_season_stats(self):
         players = attach_dashboard_fields(load_scouting_players(include_supplemental=True))
         by_name = {player["name"]: player for player in players}
@@ -203,6 +209,7 @@ class ScoutingRouteTests(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertIn(b"Local scouting file not found", response.data)
 
+    @needs_local_data
     def test_additional_players_and_historical_reports_render_separately(self):
         dashboard = self.client.get("/scouting")
         self.assertIn(b"29 supplied player identities", dashboard.data)
