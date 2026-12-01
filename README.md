@@ -17,7 +17,7 @@ node scripts/refresh_2026_27.cjs       # download the latest gameweeks, rebuild 
 node scripts/build_squad_2026_27.cjs   # rebuild the squad review
 ```
 
-Then commit the changed files in `public/data/` and `app/data/` and deploy. 2026/27 data is FotMob match data from [FPL-Core-Insights](https://github.com/olbauday/FPL-Core-Insights).
+This runs automatically every Tuesday through GitHub Actions (`.github/workflows/weekly-data-refresh.yml`): it refreshes the data, runs the tests, and commits any changes, which Vercel then deploys. You can also run it by hand from the Actions tab, or run the two commands above locally and commit the changed files in `public/data/` and `app/data/`. 2026/27 data is FotMob match data from [FPL-Core-Insights](https://github.com/olbauday/FPL-Core-Insights).
 
 Notes and saved searches are stored in your browser's local storage. Nothing is uploaded.
 

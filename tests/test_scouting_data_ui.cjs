@@ -13,6 +13,8 @@ const roleCore = require("../public/scouting-roles.js");
 const resultsCore = require("../public/scouting-results-core.js");
 const charts = require("../public/scouting-charts.js");
 const investigationCore = require("../public/investigation-core.js");
+// OpenPlay data is git-ignored (local only), so tests that need it skip on GitHub.
+const hasOpenPlay = fs.existsSync(path.join(__dirname, "..", "data", "derived", "openplay", "player_season_stats.csv"));
 
 const script = fs.readFileSync(path.join(__dirname, "..", "public", "scouting-data.js"), "utf8");
 const header = "player,team,league,season_label,pos,age,multi_club,playing_time_min,playing_time_mp,playing_time_starts,fb_gls,fb_ast,fb_sh,fb_sot";
@@ -236,7 +238,7 @@ test("fresh population defaults and confirmed profiles persist, refresh filters 
     assert.equal(reload.element("data-count").textContent, "0 records");
 });
 
-test("OpenPlay underlying and actual filters stay source-specific and persist through reload", async () => {
+test("OpenPlay underlying and actual filters stay source-specific and persist through reload", { skip: !hasOpenPlay && "local-only OpenPlay data not present" }, async () => {
     const store = storage(), page = createPage(store);
     const csv = fs.readFileSync(path.join(__dirname, "..", "data", "derived", "openplay", "player_season_stats.csv"), "utf8");
     page.element("dataset-file").files = [file("openplay.csv", csv)];
@@ -268,7 +270,7 @@ test("OpenPlay underlying and actual filters stay source-specific and persist th
     assert.equal(reload.run("metricSelections[0].id"), "advanced:openplay-xg");
 });
 
-test("OpenPlay progressive-pass rates are selectable and filter the audited population", async () => {
+test("OpenPlay progressive-pass rates are selectable and filter the audited population", { skip: !hasOpenPlay && "local-only OpenPlay data not present" }, async () => {
     const store = storage(), page = createPage(store);
     const csv = fs.readFileSync(path.join(__dirname, "..", "data", "derived", "openplay", "player_season_stats.csv"), "utf8");
     page.element("dataset-file").files = [file("openplay.csv", csv)];

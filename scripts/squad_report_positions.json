@@ -1,0 +1,150 @@
+{
+ "source": "Positions and ages as listed in the FotMob player reports (November 2026 snapshot). Saved here so the squad review can be rebuilt without the local-only report files.",
+ "players": {
+  "Andrew Robertson": {
+   "primary": "Left-Back",
+   "secondary": "Left Wing Back",
+   "age": 32
+  },
+  "Antonin Kinsky": {
+   "primary": "Keeper",
+   "secondary": "",
+   "age": 23
+  },
+  "Archie Gray": {
+   "primary": "Defensive Midfielder",
+   "secondary": "Right-Back, Right Wing Back, Central Midfielder",
+   "age": 20
+  },
+  "Ben Davies": {
+   "primary": "Center-Back",
+   "secondary": "Left-Back",
+   "age": 33
+  },
+  "Brandon Austin": {
+   "primary": "Keeper",
+   "secondary": "",
+   "age": 27
+  },
+  "Conor Gallagher": {
+   "primary": "Attacking Midfielder",
+   "secondary": "Defensive Midfielder, Central Midfielder",
+   "age": 26
+  },
+  "Dejan Kulusevski": {
+   "primary": "Midfielder",
+   "secondary": "",
+   "age": 26
+  },
+  "Destiny Udogie": {
+   "primary": "Left-Back",
+   "secondary": "Left Wing Back",
+   "age": 23
+  },
+  "Dominic Solanke": {
+   "primary": "Striker",
+   "secondary": "",
+   "age": 29
+  },
+  "James Maddison": {
+   "primary": "Attacking Midfielder",
+   "secondary": "",
+   "age": 29
+  },
+  "Jan Paul van Hecke": {
+   "primary": "Center-Back",
+   "secondary": "",
+   "age": 26
+  },
+  "Luca Williams-Barnett": {
+   "primary": "Attacking Midfielder",
+   "secondary": "Central Midfielder",
+   "age": 18
+  },
+  "Lucas Bergvall": {
+   "primary": "Central Midfielder",
+   "secondary": "Defensive Midfielder, Left Midfielder, Attacking Midfielder",
+   "age": 20
+  },
+  "Marcos Senesi": {
+   "primary": "Center-Back",
+   "secondary": "",
+   "age": 29
+  },
+  "Martin Dubravka": {
+   "primary": "Keeper",
+   "secondary": "",
+   "age": 37
+  },
+  "Mateus Fernandes": {
+   "primary": "Central Midfielder",
+   "secondary": "Defensive Midfielder, Attacking Midfielder, Left Winger",
+   "age": 22
+  },
+  "Mathys Tel": {
+   "primary": "Left Winger",
+   "secondary": "Left Midfielder, Striker",
+   "age": 21
+  },
+  "Micky van de Ven": {
+   "primary": "Center-Back",
+   "secondary": "Left-Back, CB",
+   "age": 25
+  },
+  "Mohammed Kudus": {
+   "primary": "Right Winger",
+   "secondary": "Right Midfielder",
+   "age": 26
+  },
+  "Mykhaylo Mudryk": {
+   "primary": "Forward",
+   "secondary": "",
+   "age": 25
+  },
+  "Omar Marmoush": {
+   "primary": "Striker",
+   "secondary": "Attacking Midfielder, Left Winger",
+   "age": 27
+  },
+  "Pedro Porro": {
+   "primary": "Right-Back",
+   "secondary": "Right Midfielder",
+   "age": 27
+  },
+  "Richarlison": {
+   "primary": "Striker",
+   "secondary": "Left Winger",
+   "age": 29
+  },
+  "Rodrigo Bentancur": {
+   "primary": "Defensive Midfielder",
+   "secondary": "Central Midfielder, Attacking Midfielder",
+   "age": 29
+  },
+  "Sandro Tonali": {
+   "primary": "Central Midfielder",
+   "secondary": "Defensive Midfielder",
+   "age": 26
+  },
+  "Savio": {
+   "primary": "Right Winger",
+   "secondary": "Left Winger",
+   "age": 22
+  },
+  "Tosin Adarabioyo": {
+   "primary": "Center-Back",
+   "secondary": "",
+   "age": 29
+  },
+  "Wilson Odobert": {
+   "primary": "Right Winger",
+   "secondary": "Attacking Midfielder, Left Winger",
+   "age": 21
+  },
+  "Xavi Simons": {
+   "primary": "Attacking Midfielder",
+   "secondary": "Right Winger, Left Winger",
+   "age": 23
+  }
+ }
+}

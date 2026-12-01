@@ -3,7 +3,7 @@
 // Builds the Tottenham squad analysis (app/data/squad_2026_27.json) from:
 //   - 2026/27 Premier League match data (run scripts/refresh_2026_27.cjs first)
 //   - 2024/25 and 2025/26 player seasons (public/data/player_seasons.csv)
-//   - positions and ages listed in the FotMob player reports (data/derived/fotmob_pdf)
+//   - positions and ages listed in the FotMob player reports (scripts/squad_report_positions.json)
 //
 //   node scripts/build_squad_2026_27.cjs
 //
@@ -263,7 +263,9 @@ function discoveryNeeds(result) {
 function build() {
     const current = read(path.join(ROOT, "public", "data", "player_seasons_2026_27.csv"));
     const past = read(path.join(ROOT, "public", "data", "player_seasons.csv"));
-    const reports = read(path.join(ROOT, "data", "derived", "fotmob_pdf", "player_season_stats.csv"));
+    // Positions and ages from the FotMob reports, saved in a small committed file so this
+    // build also runs on GitHub, where the local-only report files are not available.
+    const reportProfiles = JSON.parse(fs.readFileSync(path.join(__dirname, "squad_report_positions.json"), "utf8")).players;
     const fplPlayers = read(path.join(RAW, "players.csv"));
     const fplStats = read(path.join(RAW, "playerstats.csv"));
     const matchFolders = fs.readdirSync(path.join(RAW, "By Tournament", "Premier League"));
@@ -286,8 +288,6 @@ function build() {
     const latestNews = new Map();
     for (const r of fplStats) if (!latestNews.has(r.id) || Number(r.gw) >= Number(latestNews.get(r.id).gw)) latestNews.set(r.id, r);
     const fplById = new Map(fplPlayers.map((p) => [String(p.player_id), p]));
-    const reportByName = new Map();
-    for (const r of reports) if (!reportByName.has(r.player_name) || r.season === "2026/2027") reportByName.set(r.player_name, r);
 
     const seasonRows = (label) => label === "2026/27" ? current : past.filter((r) => r.season_label === label);
     const broadOf = (row) => (row.pos || "").split(",")[0];
@@ -315,9 +315,9 @@ function build() {
     const players = SQUAD.map((entry) => {
         const fpl = fplById.get(String(entry.fpl));
         const news = latestNews.get(String(entry.fpl)) || {};
-        const report = entry.report ? reportByName.get(entry.report) : null;
-        const primary = report ? report.primary_position : entry.position;
-        const secondary = report ? report.secondary_positions.split(/[,;]/).map((s) => s.trim()).filter((s) => GROUP_OF[s]) : [];
+        const report = entry.report ? reportProfiles[entry.report] || null : null;
+        const primary = report ? report.primary : entry.position;
+        const secondary = report ? report.secondary.split(/[,;]/).map((s) => s.trim()).filter((s) => GROUP_OF[s]) : [];
         const rows = [];
         const live = current.find((r) => r.team === "Tottenham" && fpl && r.player === `${fpl.first_name} ${fpl.second_name}`.trim());
         if (live) rows.push(["2026/27", live]);
@@ -327,7 +327,7 @@ function build() {
             rows.push([season, row]);
         }
         const born = rows.map(([, r]) => num(r.born)).find((b) => b);
-        const age = report && report.age_years ? Number(report.age_years) : born ? 2026 - born : null;
+        const age = report && report.age !== null ? report.age : born ? 2026 - born : null;
         return { entry, fpl, news, primary, secondary, rows, age };
     });
 
@@ -394,7 +394,6 @@ function build() {
     });
 
     return {
-        generatedAt: new Date().toISOString().slice(0, 10),
         dataThrough: lastKickoff.slice(0, 10),
         spursMatches: spursMatches.size,
         rules: POSITION_RULES,

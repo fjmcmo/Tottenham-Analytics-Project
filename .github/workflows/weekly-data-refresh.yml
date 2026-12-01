@@ -1,0 +1,45 @@
+# Refreshes the 2026/27 Premier League data and the squad review once a week.
+# If anything changed, it commits the new data to main; Vercel then deploys it automatically.
+name: Weekly data refresh
+
+on:
+  schedule:
+    # Tuesdays at 06:00 UTC, after the weekend's and Monday night's matches.
+    - cron: "0 6 * * 2"
+  # Lets you run it by hand from the Actions tab on GitHub.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download the latest gameweeks and rebuild season totals
+        run: node scripts/refresh_2026_27.cjs
+
+      - name: Rebuild the squad review
+        run: node scripts/build_squad_2026_27.cjs
+
+      # If the new data breaks anything, stop here so nothing broken goes live.
+      - name: Run the tests
+        run: node --test "tests/*.cjs"
+
+      - name: Commit the new data if anything changed
+        run: |
+          if git diff --quiet -- public/data app/data; then
+            echo "No new data this week."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/data app/data
+          git commit -m "Weekly data refresh: $(date -u +%Y-%m-%d)"
+          git push
