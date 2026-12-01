@@ -29,7 +29,6 @@ Do not suggest Django, FastAPI, SQLite, Postgres, or an ORM unless I ask.
 - `app/db.py`: the only file that opens a database connection.
 - `public/`: CSS, JS and `public/data/player_seasons.csv` (served as static files; Flask's static folder).
 - `scripts/`: one-off data acquisition/audit scripts and the optional local data server.
-- `fpl_draft/`: separate FPL Draft analysis package.
 - `tests/`: Python tests (`python -m unittest discover -s tests`) and JS tests (`node --test "tests/*.cjs"`).
 - `data/`: research reports (committed). `data/raw/` and `data/derived/` are large local-only snapshots and are git-ignored.
 

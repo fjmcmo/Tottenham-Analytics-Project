@@ -4,4 +4,3 @@ data/**
 .env*
 .venv/
 tests/
-fpl_draft/.cache/
