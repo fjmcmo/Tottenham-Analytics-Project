@@ -1,11 +1,12 @@
-# Refreshes the 2026/27 Premier League data and the squad review once a week.
+# Refreshes the 2026/27 Premier League data and the squad review every morning, so
+# midweek gameweeks go live the next day too. Days with no new matches change nothing.
 # If anything changed, it commits the new data to main; Vercel then deploys it automatically.
-name: Weekly data refresh
+name: Daily data refresh
 
 on:
   schedule:
-    # Tuesdays at 06:00 UTC, after the weekend's and Monday night's matches.
-    - cron: "0 6 * * 2"
+    # Every day at 09:00 UTC, after FPL-Core-Insights' 07:30 UTC data update.
+    - cron: "0 9 * * *"
   # Lets you run it by hand from the Actions tab on GitHub.
   workflow_dispatch:
 
@@ -35,11 +36,11 @@ jobs:
       - name: Commit the new data if anything changed
         run: |
           if git diff --quiet -- public/data app/data; then
-            echo "No new data this week."
+            echo "No new matches since the last run."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add public/data app/data
-          git commit -m "Weekly data refresh: $(date -u +%Y-%m-%d)"
+          git commit -m "Data refresh: $(date -u +%Y-%m-%d)"
           git push
