@@ -169,7 +169,63 @@
         };
     }
 
-    const api = { profile, percentile, PROFILES, MIN_MINUTES, DEFAULT_MIN_MINUTES };
+    // Plain-English band for a percentile, so a number like 83 reads as "Top 20%".
+    function band(percentile) {
+        if (percentile >= 80) return "Top 20%";
+        if (percentile >= 60) return "Above average";
+        if (percentile >= 40) return "Around average";
+        if (percentile >= 20) return "Below average";
+        return "Bottom 20%";
+    }
+
+    // What type of player one subject is: an average percentile per part of the game,
+    // plus the single stats where he ranks highest and lowest.
+    function typeSummary(model) {
+        const sections = model.sections.map((section) => {
+            const percentiles = section.stats.map((item) => item.values[0]).filter(Boolean).map((value) => value.percentile);
+            const average = percentiles.length ? percentiles.reduce((sum, value) => sum + value, 0) / percentiles.length : null;
+            return { label: section.label, average, measured: percentiles.length };
+        });
+        const stats = model.sections.flatMap((section) => section.stats
+            .filter((item) => item.values[0])
+            .map((item) => ({ label: item.label, section: section.label, direction: item.direction, ...item.values[0] })));
+        return {
+            sections,
+            strengths: stats.filter((item) => item.percentile >= 75).sort((a, b) => b.percentile - a.percentile).slice(0, 4),
+            weaknesses: stats.filter((item) => item.percentile <= 25).sort((a, b) => a.percentile - b.percentile).slice(0, 3),
+        };
+    }
+
+    // One question per part of the game: what the film can tell you that the numbers can't.
+    const FILM_CHECKS = {
+        GK: {
+            "Shot-stopping": "Watch the goals he concedes and his big saves. Is his positioning good, or is he relying on reflexes?",
+            "Claiming and sweeping": "Watch crosses and balls in behind. Does he come for them decisively and read danger early?",
+            "Distribution": "Watch him on the ball when pressed. Does he find the free player and break the first line, or play it safe and long?",
+        },
+        DF: {
+            "Defending": "Watch 1v1s and defending his own box. Does he win the ball cleanly, or dive in and get beaten?",
+            "Duels": "Watch his aerial and physical battles. Is his timing good, and does he win them against strong forwards?",
+            "Build-up": "Watch him on the ball when pressed. Does he pass or carry through the press, or go sideways and back?",
+            "Attacking": "Watch his forward runs and deliveries. Does he arrive in good areas, and is the final ball deliberate?",
+        },
+        MF: {
+            "Passing": "Watch him receive under pressure. Does he scan before the ball arrives, open his body and play forward?",
+            "Creating": "Watch the passes that lead to chances. Is he creating them, or making the last pass in moves others built?",
+            "Carrying": "Watch him in tight spaces. Does he beat the first presser and move the ball forward, or lose it?",
+            "Defending": "Watch him when his team loses the ball. Does he counter-press and cover space, or chase?",
+            "Goal threat": "Watch his runs into the box and his shot choices. Does he arrive at the right time?",
+        },
+        FW: {
+            "Goal threat": "Watch his movement in the box. Does he find space and create his own chances, and how clean is his finishing?",
+            "Creating": "Watch his link play: lay-offs, passes into runners, and whether he brings team-mates into the game.",
+            "Carrying": "Watch him running at defenders. Does he beat players and keep the ball under contact?",
+            "Aerial duels": "Watch long balls and crosses aimed at him. Does he win them, and do his flick-ons find team-mates?",
+            "Pressing": "Watch him without the ball. Does he press with intent and cut passing lanes, and for how long in a game?",
+        },
+    };
+
+    const api = { profile, percentile, band, typeSummary, FILM_CHECKS, PROFILES, MIN_MINUTES, DEFAULT_MIN_MINUTES };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     else root.ScoutingCharts = api;
 })(globalThis);

@@ -13,6 +13,7 @@
 {% block head %}
     <script src="/scouting-data-core.js" defer></script>
     <script src="/scouting-catalogue.js" defer></script>
+    <script src="/scouting-charts.js" defer></script>
     <script src="/investigation-core.js" defer></script>
     <script src="/player-investigation.js" defer></script>
 {% endblock %}
@@ -26,8 +27,7 @@
             <a class="button button-secondary" href="{{ url_for('discovery') }}">← Back to Player Discovery</a>
         </section>
         <section class="context-note" aria-label="Investigation context">
-            <p>Your notes are saved locally in this browser.</p>
-            <details><summary>Sources and data notes</summary><p>Source records are not verified identities. Statistics do not establish tactical fit. Personal observations and verdicts are your own, not generated from the data; no automatic tactical suitability score is calculated.</p></details>
+            <p>Your notes are saved in this browser. Where the numbers come from, and their limits, is explained on the <a href="{{ url_for('about') }}">About page</a>.</p>
         </section>
         <details class="panel recruitment-search investigation-library" id="investigation-library" open>
             <summary id="investigation-list-heading">Shortlisted players</summary>
@@ -47,26 +47,35 @@
         </details>
         <section id="investigation-editor" hidden>
             <section class="panel recruitment-section">
-                <div class="section-heading"><div><p class="eyebrow">Player investigation</p><h2 id="editor-title" tabindex="-1"></h2></div><span class="source-tag">SOURCE-REPORTED</span></div>
+                <div class="section-heading"><div><p class="eyebrow">Player notes</p><h2 id="editor-title" tabindex="-1"></h2></div></div>
                 <p id="editor-context" class="chart-caption"></p>
-                <p id="source-status" class="notice notice-warm" role="status"></p>
+                <p id="source-status" class="chart-caption" role="status"></p>
                 <p id="source-error" class="notice notice-warm" role="alert" hidden></p>
                 <div id="source-details"></div>
-                <details id="source-reload">
-                    <summary>Reload the original data file</summary>
-                    <p class="chart-caption">If the statistics are unavailable, select the exact original CSV. A source row is not a verified player identity; names and providers are not automatically matched.</p>
-                    <label class="dataset-file">Original player-season CSV
+                <details id="source-reload" hidden>
+                    <summary>Load the data file by hand</summary>
+                    <p class="chart-caption">If his numbers didn't load, choose the CSV file he came from.</p>
+                    <label class="dataset-file">Player-season CSV
                         <input type="file" id="source-file" accept=".csv,text/csv">
                     </label>
                 </details>
+                <ol class="evaluate-steps" aria-label="How to evaluate a player">
+                    <li><strong>Data: what type of player is he?</strong> The numbers cover every minute of a season, so they're best for spotting what he does often and how he compares with others in his position.</li>
+                    <li><strong>Film: is it real, and why?</strong> The data shows what happened; film shows how. Check that his strengths are repeatable and whether his weaknesses matter for the role you want.</li>
+                    <li><strong>Your view: write it down.</strong> What would you tell a manager in two sentences, and what do you still need to find out?</li>
+                </ol>
             </section>
             <section class="panel recruitment-section">
-                <div class="section-heading"><div><p class="eyebrow">1 / Review the numbers</p><h2>Player statistics</h2></div></div>
-                <p class="chart-caption">These figures describe the selected record, not a tactical-fit rating. Sources and definitions may differ; missing values are not zero.</p>
+                <div class="section-heading"><div><p class="eyebrow">1 / The data</p><h2>What type of player is he?</h2></div></div>
                 <div id="statistical-profile"></div>
             </section>
             <section class="panel recruitment-section">
-                <div class="section-heading"><div><p class="eyebrow">2 / Add your assessment</p><h2>Your notes</h2></div><span class="source-tag">USER-WRITTEN</span></div>
+                <div class="section-heading"><div><p class="eyebrow">2 / The film</p><h2>What to check on film</h2></div></div>
+                <p class="chart-caption">One question for each part of his game, starting with where the data says he's strongest or weakest. Add the clips you watch under “Video references” below.</p>
+                <div id="film-checks"></div>
+            </section>
+            <section class="panel recruitment-section">
+                <div class="section-heading"><div><p class="eyebrow">3 / Your view</p><h2>Your notes</h2></div></div>
                 <div class="investigation-grid">
                     <label>Review status<select id="editor-status"></select></label>
                     <label>Role to consider (optional)<select id="editor-role"><option value="">No role selected</option></select></label>

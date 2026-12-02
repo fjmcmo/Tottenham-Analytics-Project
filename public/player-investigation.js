@@ -3,6 +3,7 @@
 const dataCore = globalThis.ScoutingDataCore;
 const catalogue = globalThis.ScoutingCatalogue;
 const investigationCore = globalThis.InvestigationCore;
+const charts = globalThis.ScoutingCharts;
 const $ = (selector) => document.querySelector(selector);
 // Any web address works (local or deployed); notes are saved in this site's browser storage.
 const local = ["http:", "https:"].includes(location.protocol);
@@ -10,7 +11,8 @@ const editor = $("#investigation-editor");
 const libraryError = $("#library-error");
 const saveError = $("#save-error");
 const sourceError = $("#source-error");
-let store = null, current = null, sourceRow = null, expectedRevision = null;
+// datasetRows: every player in his data file, needed to rank him against his position.
+let store = null, current = null, sourceRow = null, datasetRows = null, expectedRevision = null, sameNameNote = "";
 let dirty = false, saving = false, generation = 0, currentHash = "", loadVersion = 0;
 
 function escapeHtml(value) {
@@ -66,23 +68,88 @@ async function removeFromShortlist(id) {
     }
 }
 
+// Where this player's numbers come from, in one plain sentence.
+function sourceDescription(row) {
+    if (row.source !== "Merged player seasons") return `From your own ${row.source} file.`;
+    if (dataCore.canonicalSeason(row.season) === "2026/27") return "From the site's 2026/27 Premier League data (FotMob match data via FPL-Core-Insights), updated after every gameweek.";
+    return "From the site's player_seasons.csv: Europe's top five leagues, 2024/25 and 2025/26.";
+}
+
+const ordinal = (number) => {
+    const rounded = Math.round(number), lastTwo = rounded % 100;
+    const suffix = lastTwo >= 11 && lastTwo <= 13 ? "th" : ({ 1: "st", 2: "nd", 3: "rd" })[rounded % 10] || "th";
+    return `${rounded}${suffix}`;
+};
+// Colour class for a percentile: the same thresholds as Discovery's profile table.
+const tone = (percentile) => percentile >= 60 ? "high" : percentile < 40 ? "low" : "mid";
+
+// Drawn as SVG because the page's security policy blocks inline style="width:…" attributes.
+function percentileBar(label, percentile, detail) {
+    const width = Math.max(2, Math.round(percentile));
+    return `<div class="pct-row"><span class="pct-label">${label}</span>
+        <svg class="pct-track" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><rect class="pct-bg" width="100" height="10" rx="5"></rect><rect class="pct-fill ${tone(percentile)}" width="${width}" height="10" rx="5"></rect><line class="pct-mid" x1="50" x2="50" y1="0" y2="10"></line></svg>
+        <span class="pct-value">${detail}</span></div>`;
+}
+
+// The "type of player" charts. Returns HTML, or a short message when there's nothing to compare against.
+function playerTypeHtml() {
+    if (sourceRow.source !== "Merged player seasons") return "<p class=\"chart-caption\">Charts need the site's own data files, which have the full set of stats.</p>";
+    if (!datasetRows) return "<p class=\"chart-caption\">Loading the players he's compared with…</p>";
+    const position = String(sourceRow.position).split(",")[0].trim();
+    const model = charts.profile(datasetRows, [sourceRow], position);
+    if (model.error) return `<p class="chart-caption">${escapeHtml(model.error)}</p>`;
+    const group = model.comparisonGroups[0];
+    if (group.size < 10) return `<p class="chart-caption">Only ${group.size} ${escapeHtml(position)} players in ${escapeHtml(group.league)} ${escapeHtml(group.season)} have ${group.minMinutes}+ minutes, too few to rank him fairly.</p>`;
+    const summary = charts.typeSummary(model);
+    const who = `${escapeHtml(position)} players in ${escapeHtml(group.league)}, ${escapeHtml(group.season)}`;
+    const thin = sourceRow.minutes !== null && sourceRow.minutes < group.minMinutes
+        ? `<p class="notice notice-warm">He has played ${sourceRow.minutes} minutes, fewer than the ${group.minMinutes} the comparison group needs, so treat these percentiles as rough.</p>` : "";
+    const fingerprint = summary.sections.filter((section) => section.average !== null).map((section) =>
+        percentileBar(escapeHtml(section.label), section.average, `<strong>${escapeHtml(charts.band(section.average))}</strong>`)).join("");
+    const listItem = (item) => `<li><strong>${escapeHtml(item.label)}</strong>: ${escapeHtml(item.value.toFixed(2))}, ${ordinal(item.percentile)} percentile${item.direction === "lower" ? " (lower is better)" : ""}</li>`;
+    const standouts = `<div class="type-lists">
+        <div><h4>Stands out for</h4>${summary.strengths.length ? `<ul>${summary.strengths.map(listItem).join("")}</ul>` : "<p class=\"chart-caption\">Nothing in the top 25% of his group.</p>"}</div>
+        <div><h4>Below average for</h4>${summary.weaknesses.length ? `<ul>${summary.weaknesses.map(listItem).join("")}</ul>` : "<p class=\"chart-caption\">Nothing in the bottom 25% of his group.</p>"}</div></div>`;
+    const detail = model.sections.map((section) => `<h4>${escapeHtml(section.label)}</h4>${section.stats.map((item) => {
+        const value = item.values[0];
+        const label = `${escapeHtml(item.label)}${item.direction === "lower" ? " <small>(lower is better)</small>" : ""}`;
+        return value ? percentileBar(label, value.percentile, `${escapeHtml(value.value.toFixed(2))} · <strong>${ordinal(value.percentile)}</strong>`)
+            : `<div class="pct-row"><span class="pct-label">${label}</span><span class="pct-track empty" aria-hidden="true"></span><span class="pct-value">not recorded</span></div>`;
+    }).join("")}`).join("");
+    return `${thin}<p class="chart-caption">Ranked against ${group.size} ${who} with ${group.minMinutes}+ minutes. 50 is a typical player; bars past the middle line are better than most.</p>
+        <h3>His game at a glance</h3><div class="pct-chart">${fingerprint}</div>
+        ${standouts}
+        <details class="type-detail"><summary>Every stat for his position (percentile bars)</summary><div class="pct-chart">${detail}</div></details>`;
+}
+
+// One film question per part of his game, the most extreme (best or worst) first.
+function renderFilmChecks() {
+    const box = $("#film-checks");
+    if (!sourceRow || sourceRow.source !== "Merged player seasons" || !datasetRows) {
+        box.innerHTML = "<p class=\"chart-caption\">These appear once his numbers have loaded.</p>";
+        return;
+    }
+    const position = String(sourceRow.position).split(",")[0].trim();
+    const model = charts.profile(datasetRows, [sourceRow], position);
+    if (model.error || model.comparisonGroups[0].size < 10) { box.innerHTML = ""; return; }
+    const checks = charts.FILM_CHECKS[position] || {};
+    const sections = charts.typeSummary(model).sections.filter((section) => section.average !== null && checks[section.label])
+        .sort((a, b) => Math.abs(b.average - 50) - Math.abs(a.average - 50));
+    box.innerHTML = `<ol class="film-checks">${sections.map((section) => `<li><span class="film-band ${tone(section.average)}">${escapeHtml(section.label)} · ${escapeHtml(charts.band(section.average))}</span><p>${escapeHtml(checks[section.label])}</p></li>`).join("")}</ol>`;
+}
+
 function renderSource() {
     if (!current) return;
     $("#editor-title").textContent = current.source.name;
-    $("#editor-context").textContent = `${current.source.team} · ${current.source.league} · ${current.source.season} · ${current.source.position} · ${current.source.source}`;
+    $("#editor-context").textContent = [current.source.team, dataCore.canonicalLeague(current.source.league) || current.source.league, current.source.season, current.source.position].join(" · ");
     if (!sourceRow) {
         $("#source-details").innerHTML = "";
-        $("#statistical-profile").innerHTML = "<p class=\"empty-note\">Statistics are unavailable until the original data file is loaded. Your saved notes are still available.</p>";
+        $("#statistical-profile").innerHTML = "<p class=\"empty-note\">His numbers couldn't be loaded. Your saved notes are still here.</p>";
+        renderFilmChecks();
         return;
     }
-    const value = (item) => item == null ? "Not reported" : String(item);
-    const fields = [
-        ["Reported age", value(sourceRow.age)], ["Minutes", value(sourceRow.minutes)],
-        ["Appearances", value(sourceRow.appearances)], ["Starts", value(sourceRow.starts)],
-    ];
-    $("#source-details").innerHTML = `<p class="chart-caption">${fields.map(([name, item]) => `${escapeHtml(name)}: ${escapeHtml(item)}`).join(" · ")}${sourceRow.multiClub ? " · Multi-club flag: review transfer scope" : ""}</p>`;
-    const reference = JSON.parse(current.source.reference);
-    const provenance = `<details><summary>Technical source details</summary><p class="chart-caption">Dataset fingerprint: <code>${escapeHtml(reference[0])}</code> · Source record key: <code>${escapeHtml(reference[2])}</code>. Identity, provider provenance and scope are not established.</p></details>`;
+    const value = (item) => item == null ? "not reported" : String(item);
+    $("#source-details").innerHTML = `<p class="chart-caption">Age ${escapeHtml(value(sourceRow.age))} · ${escapeHtml(value(sourceRow.minutes))} minutes · ${escapeHtml(value(sourceRow.appearances))} appearances (${escapeHtml(value(sourceRow.starts))} starts)</p>`;
     const merged = sourceRow.source === "Merged player seasons";
     const summary = [
         ["Goals", sourceRow.goals], ["Assists", sourceRow.assists],
@@ -94,22 +161,20 @@ function renderSource() {
             ["xA / 90", dataCore.thresholdValue(sourceRow, { metric: "xa" })],
         );
     }
-    const display = (item) => item == null ? "Not reported" : Number.isInteger(item) ? String(item) : item.toFixed(2);
+    const display = (item) => item == null ? "–" : Number.isInteger(item) ? String(item) : item.toFixed(2);
     const overview = `<div class="investigation-stat-grid">${summary.map(([label, item]) =>
         `<div class="investigation-stat"><span>${escapeHtml(label)}</span><strong>${escapeHtml(display(item))}</strong></div>`).join("")}</div>
-        <p class="chart-caption">${merged ? "Goals, assists and shots are season totals from the fb_ field family. Per-90 figures use the us_ field family and its minutes; they exclude multi-club or unverified club-scope records. Provider and scope are unverified." : "These are source-reported totals for this record; definitions may differ from other datasets."}</p>`;
-    if (sourceRow.source === "Merged player seasons") {
+        <p class="chart-caption">Goals, assists and shots are season totals.${sourceRow.multiClub ? " He played for more than one club this season, so per-90 figures aren't shown." : ""}</p>`;
+    let everything = "";
+    if (merged) {
         const fields = catalogue.datasets["merged-player-seasons"].fields.filter((field) => field.classification === "performance-candidate");
-        const rows = fields.map((field) => {
+        everything = `<details class="type-detail"><summary>Every number in the file for him (${fields.length})</summary><div class="table-wrap"><table class="evidence-table"><tbody>${fields.map((field) => {
             const raw = sourceRow.raw[field.field];
-            const unit = field.unit ? `${field.unit} (${field.unitStatus})` : "Unverified";
-            return `<tr><th scope="row">${escapeHtml(field.label)} <small>(${escapeHtml(field.field)})</small></th><td>${raw == null || !raw.trim() ? "Not reported" : escapeHtml(raw)}</td><td>${escapeHtml(field.category)} · ${escapeHtml(field.sourceFamily)}</td><td>${escapeHtml(unit)}</td><td>Definition: ${escapeHtml(field.definition || "Unverified")} · Provenance: ${escapeHtml(field.sourceProvenance || "Unverified")} · Scope: ${escapeHtml(field.verification.scope)}</td></tr>`;
-        }).join("");
-        $("#statistical-profile").innerHTML = `${overview}<details><summary>All source-reported performance fields (${fields.length})</summary><div class="table-wrap"><table class="evidence-table"><thead><tr><th>Metric</th><th>Raw value</th><th>Group / family</th><th>Unit</th><th>Verification</th></tr></thead><tbody>${rows}</tbody></table></div></details>${provenance}`;
-    } else {
-        $("#statistical-profile").innerHTML = `${overview}<p class="chart-caption">No curated catalogue mapping is available for this dataset. Source-reported values are not harmonized.</p>${provenance}`;
+            return `<tr><th scope="row">${escapeHtml(field.label)}</th><td>${raw == null || !raw.trim() ? "–" : escapeHtml(raw)}</td></tr>`;
+        }).join("")}</tbody></table></div></details>`;
     }
-    $("#statistical-profile").insertAdjacentHTML("beforeend", `<details><summary>Original source fields</summary><p class="chart-caption">Raw values may include IDs or game-linked fields and are not necessarily performance evidence.</p><div class="table-wrap"><table class="evidence-table"><tbody>${Object.entries(sourceRow.raw).map(([field, value]) => `<tr><th scope="row">${escapeHtml(field)}</th><td>${value.trim() ? escapeHtml(value) : "Not reported"}</td></tr>`).join("")}</tbody></table></div></details>`);
+    $("#statistical-profile").innerHTML = `${overview}${playerTypeHtml()}${everything}`;
+    renderFilmChecks();
 }
 
 function renderRole() {
@@ -170,13 +235,20 @@ function validHandoff(row) {
 async function findSource(text, version) {
     const dataset = await dataCore.prepareDataset(text);
     if (version !== loadVersion || !current) return;
-    const found = dataset.rows.find((row) => row.reference === current.source.reference);
-    if (!found) throw new Error(current.source.season === "2026/27"
-        ? "This 2026/27 record has been updated since you saved it (the season data refreshes after every gameweek). Your notes are kept; open the player again from Player discovery to see current numbers."
-        : "This dataset does not contain the exact saved source record. No replacement was matched.");
-    if (!investigationCore.matchesSource(current.source, found)) throw new Error("The saved source context does not match the exact record. No statistics were displayed; review the backup or saved investigation.");
+    // The exact saved record first. Failing that, the same record (league, season, club and name)
+    // in this same file: the 2026/27 file is rebuilt after every gameweek, which changes its fingerprint.
+    const savedKey = JSON.parse(current.source.reference)[2];
+    const found = dataset.rows.find((row) => row.reference === current.source.reference) ||
+        dataset.rows.find((row) => row.source === current.source.source && row.sourceKey === savedKey);
+    if (!found) {
+        // Opened from Discovery with a file the site doesn't have: keep those numbers, just no ranking.
+        if (sourceRow) return;
+        throw new Error("He isn't in this data file (for example after a mid-season transfer). Your notes are kept.");
+    }
     sourceRow = found;
-    $("#source-status").textContent = "Exact original dataset and source record loaded. Source identity, scope and definitions remain unverified.";
+    datasetRows = dataset.rows;
+    $("#source-status").textContent = `${sourceDescription(found)}${sameNameNote}`;
+    $("#source-reload").hidden = true;
     sourceError.hidden = true;
     renderSource();
 }
@@ -185,14 +257,16 @@ async function loadAutomatic(version) {
     if (current.source.source !== "Merged player seasons") return;
     try {
         // 2026/27 players live in their own file, which is rebuilt after every gameweek.
-        const file = current.source.season === "2026/27" ? "/data/player_seasons_2026_27.csv" : "/data/player_seasons.csv";
+        const file = dataCore.canonicalSeason(current.source.season) === "2026/27" ? "/data/player_seasons_2026_27.csv" : "/data/player_seasons.csv";
         const response = await fetch(file);
         if (!response.ok) throw new Error(`Player data returned HTTP ${response.status}.`);
         await findSource(await response.text(), version);
     } catch (error) {
         if (version !== loadVersion) return;
-        sourceRow = null;
-        $("#source-status").textContent = "Source record unavailable. Reselect the exact original CSV; personal notes remain available.";
+        if (!sourceRow) {
+            $("#source-status").textContent = "";
+            $("#source-reload").hidden = false;
+        }
         message(sourceError, error);
         renderSource();
     }
@@ -202,6 +276,7 @@ function openInvestigation(id) {
     loadVersion++;
     current = null;
     sourceRow = null;
+    datasetRows = null;
     expectedRevision = null;
     saveError.hidden = true;
     sourceError.hidden = true;
@@ -220,16 +295,17 @@ function openInvestigation(id) {
         throw new Error("Investigation not found in this browser. Open one from Player Discovery or import a backup.");
     }
     sourceRow = handoff;
-    $("#source-reload").open = !sourceRow;
+    $("#source-reload").hidden = true;
     dirty = !saved;
     generation = 0;
     $("#save-status").textContent = dirty ? "New investigation; not saved yet." : `Saved ${saved.updatedAt}.`;
-    $("#source-status").textContent = sourceRow
-        ? `Source record passed from the current Discovery session. Identity, scope and definitions remain unverified.${Number.isSafeInteger(sourceRow.possibleDuplicateCount) && sourceRow.possibleDuplicateCount > 0 ? ` ${sourceRow.possibleDuplicateCount} other loaded records had the same name; this does not establish identity.` : ""}`
-        : "Source record unavailable. Reselect the exact original CSV; personal notes remain available.";
+    sameNameNote = sourceRow && Number.isSafeInteger(sourceRow.possibleDuplicateCount) && sourceRow.possibleDuplicateCount > 0
+        ? ` ${sourceRow.possibleDuplicateCount} other player${sourceRow.possibleDuplicateCount === 1 ? " has" : "s have"} the same name in the data, so check this is the right one.` : "";
+    $("#source-status").textContent = sourceRow ? `${sourceDescription(sourceRow)}${sameNameNote}` : "Loading his numbers…";
     renderEditor();
     $("#editor-title").focus();
-    if (!sourceRow) loadAutomatic(loadVersion);
+    // Always load his whole data file: the charts rank him against everyone in his position.
+    loadAutomatic(loadVersion);
 }
 
 function changeHash() {
@@ -370,7 +446,7 @@ $("#source-file").addEventListener("change", async (event) => {
         await findSource(await file.text(), version);
     } catch (error) {
         if (version !== loadVersion) return;
-        $("#source-status").textContent = "Source record unavailable. Personal notes remain available.";
+        $("#source-status").textContent = "His numbers couldn't be loaded from that file. Your notes are kept.";
         message(sourceError, error);
         renderSource();
     }

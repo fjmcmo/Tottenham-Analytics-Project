@@ -57,3 +57,27 @@ test("every position has a grouped profile and bad requests explain themselves",
     assert.match(charts.profile(rows, [], "FW").error, /Choose a player/);
     assert.match(charts.profile(rows, [byName("A")], "").error, /no broad position/);
 });
+
+test("the player-type summary averages each part of the game and lists his best and worst stats", () => {
+    const model = charts.profile(rows, [byName("C")], "FW");
+    const summary = charts.typeSummary(model);
+    assert.deepEqual(summary.sections.map((section) => section.label), ["Goal threat", "Creating", "Carrying", "Aerial duels", "Pressing"]);
+    const aerial = summary.sections.find((section) => section.label === "Aerial duels");
+    assert.equal(aerial.measured, 2);
+    assert.ok(Math.abs(aerial.average - (stat(model, "Aerial duels won / 90").values[0].percentile + stat(model, "Aerial duels won %").values[0].percentile) / 2) < 1e-9);
+    assert.ok(summary.strengths.every((item) => item.percentile >= 75));
+    assert.ok(summary.weaknesses.every((item) => item.percentile <= 25));
+    assert.ok(summary.strengths.some((item) => item.label === "Aerial duels won %"), "C wins the most aerials");
+    assert.ok(summary.weaknesses.some((item) => item.label === "Dispossessed / 90"), "C is dispossessed most, and lower is better");
+});
+
+test("percentile bands read in plain English", () => {
+    assert.deepEqual([95, 80, 65, 50, 30, 5].map(charts.band),
+        ["Top 20%", "Top 20%", "Above average", "Around average", "Below average", "Bottom 20%"]);
+});
+
+test("every part of every position profile has a film question", () => {
+    for (const [position, sections] of Object.entries(charts.PROFILES)) {
+        for (const [label] of sections) assert.ok(charts.FILM_CHECKS[position]?.[label], `${position}: ${label}`);
+    }
+});

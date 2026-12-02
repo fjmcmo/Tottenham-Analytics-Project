@@ -22,7 +22,46 @@
 .investigation-stat { display: grid; gap: 0.25rem; padding: 1rem; background: #f5f7fa; border: 1px solid var(--line); }
 .investigation-stat span { color: var(--muted); font-size: 0.8rem; }
 .investigation-stat strong { color: var(--text); font-size: 1.3rem; }
+/* How-to-evaluate steps at the top of a player's notes. */
+.evaluate-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin: 1rem 0 0; padding: 0; list-style: none; counter-reset: step; }
+.evaluate-steps li { counter-increment: step; padding: 0.9rem 1rem; border: 1px solid var(--line); border-top: 3px solid var(--accent); background: var(--accent-soft); font-size: 0.85rem; line-height: 1.45; }
+.evaluate-steps li::before { content: counter(step); display: block; font-weight: 800; color: var(--accent); }
+.evaluate-steps strong { display: block; margin-bottom: 0.2rem; }
+
+/* Percentile bars: the middle line marks a typical (50th percentile) player. */
+.pct-chart { display: grid; gap: 0.45rem; margin: 0.6rem 0 1rem; }
+.pct-chart h4 { margin: 0.9rem 0 0.1rem; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.pct-row { display: grid; grid-template-columns: minmax(9rem, 15rem) minmax(6rem, 1fr) minmax(7.5rem, auto); align-items: center; gap: 0.75rem; font-size: 0.85rem; }
+.pct-track { display: block; width: 100%; height: 0.85rem; }
+span.pct-track.empty { border-radius: 999px; background: repeating-linear-gradient(90deg, #eef1f5 0 6px, #f8f9fb 6px 12px); }
+.pct-bg { fill: #e6ebf1; }
+.pct-fill.high { fill: #1f7a54; }
+.pct-fill.mid { fill: #5b6f8c; }
+.pct-fill.low { fill: #b4483a; }
+.pct-mid { stroke: #0b1d45; stroke-width: 1.5; opacity: 0.55; vector-effect: non-scaling-stroke; }
+.pct-value { color: var(--muted); white-space: nowrap; }
+.pct-value strong { color: var(--text); }
+.type-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0.5rem 0 1rem; }
+.type-lists > div { padding: 0.9rem 1rem; border: 1px solid var(--line); background: #f8f9fb; }
+.type-lists h4 { margin: 0 0 0.4rem; }
+.type-lists ul { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.5; }
+.type-lists > div:first-child { border-left: 4px solid #1f7a54; }
+.type-lists > div:last-child { border-left: 4px solid #b4483a; }
+.type-detail { border-top: 1px solid var(--line); padding: 0.8rem 0; }
+.type-detail > summary { cursor: pointer; font-weight: 700; }
+
+/* What to check on film. */
+.film-checks { display: grid; gap: 0.6rem; margin: 0.5rem 0 0; padding: 0; list-style: none; }
+.film-checks li { padding: 0.8rem 1rem; border: 1px solid var(--line); background: #f8f9fb; }
+.film-checks p { margin: 0.35rem 0 0; line-height: 1.5; }
+.film-band { display: inline-block; padding: 0.1rem 0.5rem; font-size: 0.75rem; font-weight: 700; border-radius: 999px; }
+.film-band.high { background: #e3f2ec; color: #1f7a54; }
+.film-band.mid { background: #edf1f6; color: #33475f; }
+.film-band.low { background: #fbe9e7; color: #a33a2b; }
+
 @media (max-width: 700px) {
+    .evaluate-steps, .type-lists { grid-template-columns: 1fr; }
+    .pct-row { grid-template-columns: 1fr; gap: 0.2rem; }
     .investigation-filters, .investigation-grid { grid-template-columns: 1fr; }
     .investigation-record { align-items: flex-start; flex-direction: column; }
 }

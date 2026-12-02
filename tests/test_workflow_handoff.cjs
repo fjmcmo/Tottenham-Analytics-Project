@@ -11,6 +11,7 @@ const catalogue = require("../public/scouting-catalogue.js");
 const investigationCore = require("../public/investigation-core.js");
 const casesCore = require("../public/recruitment-cases-core.js");
 const searchState = require("../public/scouting-search-state.js");
+const charts = require("../public/scouting-charts.js");
 
 const locks = { request: async (_name, operation) => operation() };
 const now = "2026-01-01T00:00:00.000Z";
@@ -53,7 +54,7 @@ function page(scriptName, sharedStorage, location, session = storage(), fetch = 
     };
     const context = vm.createContext({
         ScoutingDataCore: dataCore, ScoutingCatalogue: catalogue, InvestigationCore: investigationCore,
-        RecruitmentCasesCore: casesCore, ScoutingSearchState: searchState,
+        RecruitmentCasesCore: casesCore, ScoutingSearchState: searchState, ScoutingCharts: charts,
         location, localStorage: sharedStorage, sessionStorage: session, navigator: { locks },
         document: { querySelector: (selector) => element(selector.slice(1)) },
         window: { addEventListener() {} }, history: { replaceState() {} },
@@ -195,4 +196,31 @@ test("a first visit to Research cases explains itself: no tools for an empty lis
     const statuses = ui.element("case-status").options.map((option) => [option.label, option.value]);
     assert.deepEqual(statuses[0], ["Still researching", "Research"], "labels are friendly; stored values unchanged");
     assert.ok(statuses.some(([label, value]) => label === "Decision made" && value === "Closed"));
+});
+
+test("a saved player's notes find him again after a data refresh and show what type of player he is", async () => {
+    // Twelve 2026/27 forwards; the refreshed file adds a gameweek to Striker 1, which changes the file's fingerprint.
+    const header = "player,team,league,season_label,pos,multi_club,playing_time_min,playing_time_mp,playing_time_starts,fb_gls,fb_ast,fb_sh,fb_sot,us_minutes,us_np_xg,us_np_goals,ss_minutesPlayed,ss_aerialDuelsWon,ss_ballRecovery";
+    const file = (minutes) => `${header}\n${Array.from({ length: 12 }, (_, i) =>
+        `Striker ${i + 1},Club ${i + 1},ENG-Premier League,2026/27,FW,False,${i === 0 ? minutes : 900},10,10,${i},0,20,10,${i === 0 ? minutes : 900},${i},${i},${i === 0 ? minutes : 900},${12 - i},${i}`).join("\n")}\n`;
+    const shared = storage();
+    const original = (await dataCore.prepareDataset(file(900))).rows[0];
+    const doc = await investigationCore.createStore(shared, locks).save(investigationCore.create(original, randomUUID(), now), null, now);
+    const refreshed = file(990);
+    const fetch = async (url) => ({ ok: true, text: async () => { assert.equal(url, "/data/player_seasons_2026_27.csv"); return refreshed; } });
+    const location = { protocol: "http:", hostname: "127.0.0.1", hash: `#${doc.id}`, pathname: "/investigations", href: "" };
+    const ui = page("player-investigation.js", shared, location, storage(), fetch);
+    for (let attempt = 0; attempt < 100 && !ui.element("film-checks").innerHTML.includes("film-band"); attempt++) {
+        await new Promise((resolve) => setTimeout(resolve, 5));
+    }
+    assert.doesNotMatch(ui.element("source-error").textContent, /\S/, "no error");
+    assert.match(ui.element("source-status").textContent, /2026\/27 Premier League data/);
+    assert.match(ui.element("source-details").innerHTML, /990 minutes/, "the refreshed numbers, not the saved ones");
+    const profile = ui.element("statistical-profile").innerHTML;
+    assert.match(profile, /Ranked against 12 FW players in Premier League, 2026\/27/);
+    assert.match(profile, /His game at a glance/);
+    assert.match(profile, /Aerial duels<\/span>[\s\S]*?Top 20%/, "Striker 1 wins the most aerials");
+    assert.match(profile, /Below average for[\s\S]*Non-penalty xG \/ 90/, "and has the lowest xG");
+    assert.doesNotMatch(profile, /style=/, "no inline styles: the page's security policy blocks them");
+    assert.match(ui.element("film-checks").innerHTML, /Watch long balls and crosses aimed at him/);
 });
