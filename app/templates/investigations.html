@@ -71,7 +71,7 @@
             </section>
             <section class="panel recruitment-section">
                 <div class="section-heading"><div><p class="eyebrow">2 / The film</p><h2>What to check on film</h2></div></div>
-                <p class="chart-caption">One question for each part of his game, starting with where the data says he's strongest or weakest. Add the clips you watch under “Video references” below.</p>
+                <p class="chart-caption">One question for each part of his game, starting with where the data says he's strongest or weakest. Write what you find in your notes below.</p>
                 <div id="film-checks"></div>
                 <details class="investigation-extra watch-guide" id="watch-guide">
                     <summary>How to watch a game to profile a player</summary>
@@ -95,9 +95,6 @@
                         <li><strong>Note his team's system.</strong> If he plays in a different system from the one Spurs use (for example in a strike partnership), ask whether he could do the job in theirs.</li>
                     </ul>
                 </details>
-                <div class="section-heading match-heading"><h3>Match notes</h3><button class="button button-secondary" id="match-add" type="button">Add a match</button></div>
-                <p class="chart-caption">One entry for each game you watch. Saved with the “Save investigation” button below.</p>
-                <div id="match-list"></div>
             </section>
             <section class="panel recruitment-section">
                 <div class="section-heading"><div><p class="eyebrow">3 / Your view</p><h2>Your notes</h2></div></div>
@@ -107,7 +104,9 @@
                 </div>
                 <p class="chart-caption">The role is a research lens, not an assigned position or a fit score.</p>
                 <div id="role-evidence" class="chart-caption"></div>
-                <label class="investigation-field">Scouting notes<textarea id="editor-notes" rows="4" placeholder="What stands out? What would you like to watch next?"></textarea></label>
+                <label class="investigation-field">Scouting notes<textarea id="editor-notes" rows="5" placeholder="What stands out in the data and on film? What would you like to watch next?"></textarea></label>
+                <label class="investigation-field">Your overall view<textarea id="editor-verdict" rows="4" placeholder="What would you tell a manager in two sentences? Your conclusion so far, not an automatic rating."></textarea></label>
+                <p class="chart-caption notes-extras-caption">Optional extras, to back up your view:</p>
                 <details class="investigation-extra" id="assessment-details">
                 <summary>Detailed observations and tactical notes (optional)</summary>
                 <label class="investigation-field">Information you have verified and its supporting source
@@ -120,13 +119,18 @@
                 <label class="investigation-field">Tactical questions<textarea id="editor-questions" rows="3"></textarea></label>
                 <label class="investigation-field">Personal tactical interpretation<textarea id="editor-interpretation" rows="4"></textarea></label>
                 </details>
+                <details class="investigation-extra" id="match-details">
+                <summary>Match notes: one entry per game you watch (optional)</summary>
+                <p class="chart-caption">Notes from each full game, using the “How to watch a game” guide above.</p>
+                <button class="button button-secondary" id="match-add" type="button">Add a match</button>
+                <div id="match-list"></div>
+                </details>
                 <details class="investigation-extra" id="video-details">
                 <summary>Video references (optional)</summary>
                 <p class="chart-caption">Add links and timestamps for footage you want to review. No video is uploaded; use lawful sources.</p>
                 <button class="button button-secondary" id="video-add" type="button">Add video</button>
                 <div id="video-list"></div>
                 </details>
-                <label class="investigation-field">Your overall view (optional)<textarea id="editor-verdict" rows="3" placeholder="Your conclusion so far, not an automatic rating."></textarea></label>
                 <details class="investigation-extra" id="next-steps">
                     <summary>Next steps (optional)</summary>
                     <label class="investigation-field">Outstanding questions<textarea id="editor-outstanding" rows="3"></textarea></label>

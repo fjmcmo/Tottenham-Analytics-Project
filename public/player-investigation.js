@@ -222,6 +222,7 @@ function renderEditor() {
     $("#investigation-library").open = false;
     $("#assessment-details").open = !!(current.verifiedInformation || current.observations.length || current.tacticalQuestions || current.tacticalInterpretation);
     $("#video-details").open = current.videos.length > 0;
+    $("#match-details").open = current.matches.length > 0;
     $("#next-steps").open = !!(current.outstandingQuestions || current.priority);
     $("#editor-status").value = current.status;
     const roleSelect = $("#editor-role");
