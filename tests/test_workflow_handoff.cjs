@@ -224,3 +224,25 @@ test("a saved player's notes find him again after a data refresh and show what t
     assert.doesNotMatch(profile, /style=/, "no inline styles: the page's security policy blocks them");
     assert.match(ui.element("film-checks").innerHTML, /Watch long balls and crosses aimed at him/);
 });
+
+test("a match-notes entry can be added, typed into and saved on an older note without match notes", async () => {
+    const shared = storage();
+    const doc = await savedInvestigation(shared);
+    // Simulate a note saved before match notes existed.
+    const raw = JSON.parse(shared.getItem(investigationCore.storageKey));
+    delete raw.investigations[0].matches;
+    shared.setItem(investigationCore.storageKey, JSON.stringify(raw));
+    const location = { protocol: "http:", hostname: "127.0.0.1", hash: `#${doc.id}`, pathname: "/investigations", href: "" };
+    const ui = page("player-investigation.js", shared, location);
+    assert.equal(ui.element("library-error").textContent, "");
+    await ui.element("match-add").trigger("click");
+    assert.match(ui.element("match-list").innerHTML, /Before watching: what would change your mind\?/);
+    const id = ui.run("current.matches[0].id");
+    const target = (field, value) => ({ dataset: { field }, value, tagName: "TEXTAREA", closest: () => ({ dataset: { match: id } }) });
+    await ui.element("match-list").trigger("input", { target: target("match", "Inter vs Arsenal") });
+    await ui.element("match-list").trigger("input", { target: target("withBall", "34:10 lay-off ✓") });
+    await ui.element("investigation-save").trigger("click");
+    const saved = investigationCore.createStore(shared, locks).list()[0].matches[0];
+    assert.equal(saved.match, "Inter vs Arsenal");
+    assert.equal(saved.withBall, "34:10 lay-off ✓");
+});

@@ -117,3 +117,22 @@ test("storage failures and missing locks never replace saved data", async () => 
     assert.throws(() => noLocks.import(store.export()), /cannot safely coordinate/);
     assert.equal(storage.getItem(core.storageKey), before);
 });
+
+test("match notes save and reload, and notes saved before match notes existed still load", async () => {
+    const store = core.createStore(memory(), locks);
+    const doc = core.create(await fixture(), randomUUID(), now);
+    assert.deepEqual(doc.matches, []);
+    const entry = { id: randomUUID(), date: "2026-12-01" };
+    for (const field of core.matchFields) entry[field] = "";
+    entry.match = "Inter vs Arsenal";
+    entry.withoutBall = "62:15 pressed CB ✓";
+    doc.matches.push(entry);
+    await store.save(doc, null, now);
+    assert.equal(store.list()[0].matches[0].withoutBall, "62:15 pressed CB ✓");
+    // An older saved note has no "matches" key at all.
+    const old = core.create(await fixture(), randomUUID(), now);
+    delete old.matches;
+    assert.doesNotThrow(() => core.validate(old));
+    assert.throws(() => core.validate({ ...doc, matches: [{ ...entry, date: "1 December" }] }), /Invalid match notes/);
+    assert.throws(() => core.validate({ ...doc, matches: [{ ...entry, summary: undefined }] }), /Invalid match notes/);
+});

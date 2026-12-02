@@ -59,6 +59,13 @@ span.pct-track.empty { border-radius: 999px; background: repeating-linear-gradie
 .film-band.mid { background: #edf1f6; color: #33475f; }
 .film-band.low { background: #fbe9e7; color: #a33a2b; }
 
+/* How-to-watch guide and match notes. */
+.watch-guide h4 { margin: 1rem 0 0.3rem; }
+.watch-guide ul, .watch-guide ol { margin: 0; padding-left: 1.2rem; line-height: 1.55; font-size: 0.9rem; }
+.watch-guide p { font-size: 0.9rem; line-height: 1.55; }
+.match-heading { margin-top: 1.2rem; }
+.match-entry { border-left: 4px solid var(--accent); }
+
 @media (max-width: 700px) {
     .evaluate-steps, .type-lists { grid-template-columns: 1fr; }
     .pct-row { grid-template-columns: 1fr; gap: 0.2rem; }

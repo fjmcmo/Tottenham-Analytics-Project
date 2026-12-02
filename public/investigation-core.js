@@ -6,6 +6,8 @@
     const statuses = ["Unreviewed", "Initial review", "Further scouting required", "Under consideration", "Rejected", "Archived"];
     const categories = ["Strength", "Weakness", "Unresolved question"];
     const priorities = ["", "Low", "Medium", "High"];
+    // The text boxes in one match-notes entry (one entry per game watched).
+    const matchFields = ["match", "beforeWatching", "withBall", "withoutBall", "transitions", "summary"];
     const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
     function validReference(reference) {
@@ -59,6 +61,12 @@
             new Set(doc.videos.map((item) => item.id)).size !== doc.videos.length) {
             throw new Error("Each video needs a valid http or https URL without credentials.");
         }
+        // Match notes were added later, so notes saved before then don't have them.
+        if (doc.matches !== undefined && (!Array.isArray(doc.matches) ||
+            doc.matches.some((item) => !item || !identity(item.id) || !date(item.date) || !matchFields.every((field) => text(item[field]))) ||
+            new Set(doc.matches.map((item) => item.id)).size !== doc.matches.length)) {
+            throw new Error("Invalid match notes.");
+        }
         return doc;
     }
 
@@ -72,7 +80,7 @@
                 reference: row.reference, name: row.name, team: row.team, league: row.league,
                 season: row.season, position: row.position, source: row.source,
             },
-            status: "Unreviewed", role: "", observations: [], videos: [],
+            status: "Unreviewed", role: "", observations: [], videos: [], matches: [],
             verifiedInformation: "", personalNotes: "", tacticalQuestions: "", tacticalInterpretation: "",
             verdict: "", outstandingQuestions: "", priority: "",
         };
@@ -138,7 +146,7 @@
         };
     }
 
-    const api = { storageKey, statuses, categories, priorities, validReference, validVideoUrl, matchesSource, validate, create, parseCollection, createStore };
+    const api = { storageKey, statuses, categories, priorities, matchFields, validReference, validVideoUrl, matchesSource, validate, create, parseCollection, createStore };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     else root.InvestigationCore = api;
 })(globalThis);

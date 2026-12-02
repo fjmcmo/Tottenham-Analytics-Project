@@ -200,6 +200,19 @@ function renderEntries() {
         <label class="investigation-field">Personal video observations<textarea data-field="notes" rows="3">${escapeHtml(item.notes)}</textarea></label>
         <a data-video-link href="${investigationCore.validVideoUrl(item.url) ? escapeHtml(item.url) : "#"}" target="_blank" rel="noopener noreferrer"${investigationCore.validVideoUrl(item.url) ? "" : " hidden"}>Open video ↗</a>
         <button class="button button-secondary" data-remove-video type="button">Delete video</button></article>`).join("");
+    const box = (item, field, label, placeholder, rows = 3) =>
+        `<label class="investigation-field">${label}<textarea data-field="${field}" rows="${rows}" placeholder="${escapeHtml(placeholder)}">${escapeHtml(item[field])}</textarea></label>`;
+    $("#match-list").innerHTML = current.matches.map((item) => `<article class="investigation-entry match-entry" data-match="${escapeHtml(item.id)}">
+        <div class="investigation-grid"><label>Match<input data-field="match" value="${escapeHtml(item.match)}" placeholder="e.g. Inter vs Arsenal, Champions League"></label>
+        <label>Date watched<input data-field="date" type="date" value="${escapeHtml(item.date)}"></label></div>
+        ${box(item, "beforeWatching", "Before watching: what would change your mind?", "e.g. If he stops pressing after 60 minutes, he doesn't fit De Zerbi.", 2)}
+        <div class="investigation-grid">
+        ${box(item, "withBall", "With the ball", "Back to goal, lay-offs, link play, runs, movement in the box, finishing. e.g. 34:10 dropped deep, first-time lay-off ✓")}
+        ${box(item, "withoutBall", "Without the ball", "Does he start the press or follow? Cut passing lanes? Still doing it late on? e.g. 62:15 pressed CB, forced long ball ✓")}
+        </div>
+        ${box(item, "transitions", "Transitions", "When his team loses the ball: press straight away or switch off? On the counter: does he run?", 2)}
+        ${box(item, "summary", "Summary: what did you learn?", "Three sentences. Context too: score, opponent, his team's system.", 3)}
+        <button class="button button-secondary" data-remove-match type="button">Delete match</button></article>`).join("");
 }
 
 function renderEditor() {
@@ -287,6 +300,8 @@ function openInvestigation(id) {
     if (handoff && !validHandoff(handoff)) throw new Error("The temporary source-record handoff is invalid.");
     if (saved) {
         current = saved;
+        // Notes saved before match notes existed start with an empty list.
+        if (!current.matches) current.matches = [];
         expectedRevision = saved.revision;
         if (handoff && !investigationCore.matchesSource(saved.source, handoff)) throw new Error("The temporary record does not match the saved investigation.");
     } else if (handoff) {
@@ -408,7 +423,15 @@ $("#video-add").addEventListener("click", () => {
     markDirty();
     renderEntries();
 });
-for (const [selector, attribute, collection] of [["#observation-list", "observation", "observations"], ["#video-list", "video", "videos"]]) {
+$("#match-add").addEventListener("click", () => {
+    if (!current) return;
+    const entry = { id: crypto.randomUUID(), date: new Date().toISOString().slice(0, 10) };
+    for (const field of investigationCore.matchFields) entry[field] = "";
+    current.matches.push(entry);
+    markDirty();
+    renderEntries();
+});
+for (const [selector, attribute, collection] of [["#observation-list", "observation", "observations"], ["#video-list", "video", "videos"], ["#match-list", "match", "matches"]]) {
     $(selector).addEventListener("input", (event) => {
         const entry = event.target.closest(`[data-${attribute}]`);
         if (!entry || !event.target.dataset.field) return;
