@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-11-29",
+ "dataThrough": "2026-12-01",
  "spursMatches": 12,
  "rules": {
   "qualityBelow": 50,
@@ -722,7 +722,7 @@
         {
          "label": "Chances created / 90",
          "value": 0.44,
-         "percentile": 48,
+         "percentile": 47,
          "lowerIsBetter": false
         },
         {
@@ -929,13 +929,13 @@
         {
          "label": "Ground duels won %",
          "value": 55,
-         "percentile": 49,
+         "percentile": 50,
          "lowerIsBetter": false
         },
         {
          "label": "Dribbled past / 90",
          "value": 0.23,
-         "percentile": 87,
+         "percentile": 86,
          "lowerIsBetter": true
         },
         {
@@ -1160,7 +1160,7 @@
         {
          "label": "Dribbled past / 90",
          "value": 0.35,
-         "percentile": 70,
+         "percentile": 71,
          "lowerIsBetter": true
         },
         {
@@ -1689,7 +1689,7 @@
         {
          "label": "Chances created / 90",
          "value": 0.83,
-         "percentile": 27,
+         "percentile": 26,
          "lowerIsBetter": false
         },
         {
@@ -2092,7 +2092,7 @@
         {
          "label": "xA / 90",
          "value": 0.03,
-         "percentile": 14,
+         "percentile": 13,
          "lowerIsBetter": false
         },
         {
@@ -2116,7 +2116,7 @@
         {
          "label": "Shots / 90",
          "value": 0.54,
-         "percentile": 11,
+         "percentile": 12,
          "lowerIsBetter": false
         }
        ]
@@ -2267,19 +2267,19 @@
         {
          "label": "Non-penalty xG / 90",
          "value": 0.3,
-         "percentile": 79,
+         "percentile": 78,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.06,
-         "percentile": 31,
+         "percentile": 32,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.42,
-         "percentile": 7,
+         "percentile": 8,
          "lowerIsBetter": false
         },
         {
@@ -2453,7 +2453,7 @@
       },
       {
        "label": "xA / 90",
-       "percentile": 24
+       "percentile": 25
       },
       {
        "label": "Chances created / 90",
@@ -2489,13 +2489,13 @@
        "league": "Premier League",
        "minutes": 330,
        "share": 31,
-       "score": 60,
+       "score": 59,
        "poolSize": 127,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.27,
-         "percentile": 76,
+         "percentile": 75,
          "lowerIsBetter": false
         },
         {
@@ -2676,7 +2676,7 @@
         {
          "label": "Non-penalty xG / 90",
          "value": 0.06,
-         "percentile": 27,
+         "percentile": 26,
          "lowerIsBetter": false
         },
         {
@@ -3249,7 +3249,7 @@
        "Conor Gallagher (26) has played 426 of 1,080 Premier League minutes this season (39%). Across 3,922 minutes since 2024/25 he combines to the 39th percentile for the position.",
        "Season by season: 2024/25 44 (Atlético Madrid, 1,633 min); 2025/26 32 (Atlético Madrid / Tottenham, 1,863 min); 2026/27 47 (Tottenham, 426 min). His output has dropped: 44 in 2024/25 to 32 in 2025/26.",
        "No stat stands out at the 65th percentile or above.",
-       "Weakest areas: chances created / 90 (19th) and xA / 90 (24th)."
+       "Weakest areas: chances created / 90 (19th) and xA / 90 (25th)."
       ]
      },
      {
@@ -3257,7 +3257,7 @@
       "paragraphs": [
        "James Maddison played 1% of league minutes in 2025/26 and 31% this season.",
        "James Maddison (29) has played 330 of 1,080 Premier League minutes this season (31%). Across 2,176 minutes since 2024/25 he combines to the 78th percentile for the position.",
-       "Season by season: 2024/25 82 (Tottenham, 1,809 min); 2025/26 50 (Tottenham, 37 min); 2026/27 60 (Tottenham, 330 min). There isn't enough playing time across seasons to judge a trend.",
+       "Season by season: 2024/25 82 (Tottenham, 1,809 min); 2025/26 50 (Tottenham, 37 min); 2026/27 59 (Tottenham, 330 min). There isn't enough playing time across seasons to judge a trend.",
        "Strongest areas: final-third passes / 90 (96th), xA / 90 (82nd) and successful dribbles / 90 (78th).",
        "No stat falls below the 35th percentile."
       ]
@@ -3367,13 +3367,13 @@
         {
          "label": "Non-penalty goals / 90",
          "value": 0.12,
-         "percentile": 11,
+         "percentile": 7,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
          "value": 2.38,
-         "percentile": 30,
+         "percentile": 34,
          "lowerIsBetter": false
         },
         {
@@ -3571,11 +3571,11 @@
       },
       {
        "label": "Non-penalty goals / 90",
-       "percentile": 77
+       "percentile": 76
       },
       {
        "label": "Shots / 90",
-       "percentile": 86
+       "percentile": 87
       },
       {
        "label": "xA / 90",
@@ -3623,7 +3623,7 @@
         {
          "label": "Non-penalty goals / 90",
          "value": 0.28,
-         "percentile": 30,
+         "percentile": 25,
          "lowerIsBetter": false
         },
         {
@@ -3774,7 +3774,7 @@
       },
       {
        "label": "Non-penalty goals / 90",
-       "percentile": 43
+       "percentile": 42
       },
       {
        "label": "Shots / 90",
@@ -3814,7 +3814,7 @@
        "league": "Premier League",
        "minutes": 482,
        "share": 45,
-       "score": 42,
+       "score": 41,
        "poolSize": 22,
        "metrics": [
         {
@@ -3826,7 +3826,7 @@
         {
          "label": "Non-penalty goals / 90",
          "value": 0.19,
-         "percentile": 23,
+         "percentile": 18,
          "lowerIsBetter": false
         },
         {
@@ -4030,7 +4030,7 @@
       },
       {
        "label": "Non-penalty goals / 90",
-       "percentile": 26
+       "percentile": 25
       },
       {
        "label": "Shots / 90",
@@ -4065,7 +4065,7 @@
       "paragraphs": [
        "Omar Marmoush (27) has played 756 of 1,080 Premier League minutes this season (70%). Across 4,079 minutes since 2024/25 he combines to the 62nd percentile for the position.",
        "Season by season: 2024/25 73 (Frankfurt / Manchester City, 2,623 min); 2025/26 66 (Manchester City, 700 min); 2026/27 19 (Tottenham, 756 min). His output has dropped: 73 in 2024/25 to 19 in 2026/27.",
-       "Strongest areas: xA / 90 (88th), shots / 90 (86th) and chances created / 90 (85th).",
+       "Strongest areas: xA / 90 (88th), shots / 90 (87th) and chances created / 90 (85th).",
        "Weakest areas: aerial duels won / 90 (8th) and aerial duels won % (26th)."
       ]
      },
@@ -4126,7 +4126,7 @@
     "crosses"
    ],
    "firstChoice": "Mohammed Kudus",
-   "firstScore": 67,
+   "firstScore": 66,
    "backup": "Savinho",
    "backupScore": 75,
    "bestRated": "Savinho",
@@ -4172,7 +4172,7 @@
         {
          "label": "Chances created / 90",
          "value": 0.83,
-         "percentile": 27,
+         "percentile": 26,
          "lowerIsBetter": false
         },
         {
@@ -4382,7 +4382,7 @@
        "league": "Premier League",
        "minutes": 704,
        "share": 65,
-       "score": 67,
+       "score": 66,
        "poolSize": 127,
        "metrics": [
         {
@@ -4400,7 +4400,7 @@
         {
          "label": "Chances created / 90",
          "value": 1.53,
-         "percentile": 67,
+         "percentile": 66,
          "lowerIsBetter": false
         },
         {
@@ -4518,7 +4518,7 @@
        ]
       }
      ],
-     "combined": 67,
+     "combined": 66,
      "evidenceMinutes": 4829,
      "metricSummary": [
       {
@@ -5340,7 +5340,7 @@
         {
          "label": "Non-penalty xG / 90",
          "value": 0.06,
-         "percentile": 27,
+         "percentile": 26,
          "lowerIsBetter": false
         },
         {
@@ -5823,8 +5823,8 @@
      {
       "heading": "Most-used this season: Mohammed Kudus",
       "paragraphs": [
-       "Mohammed Kudus (26) has played 704 of 1,080 Premier League minutes this season (65%). Across 4,829 minutes since 2024/25 he combines to the 67th percentile for the position.",
-       "Season by season: 2024/25 62 (West Ham, 2,590 min); 2025/26 74 (Tottenham, 1,535 min); 2026/27 67 (Tottenham, 704 min). His level has been steady (62 in 2024/25, 67 in 2026/27).",
+       "Mohammed Kudus (26) has played 704 of 1,080 Premier League minutes this season (65%). Across 4,829 minutes since 2024/25 he combines to the 66th percentile for the position.",
+       "Season by season: 2024/25 62 (West Ham, 2,590 min); 2025/26 74 (Tottenham, 1,535 min); 2026/27 66 (Tottenham, 704 min). His level has been steady (62 in 2024/25, 66 in 2026/27).",
        "Strongest areas: successful dribbles / 90 (92nd) and accurate crosses / 90 (82nd).",
        "No stat falls below the 35th percentile."
       ]
@@ -5843,7 +5843,7 @@
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Savinho, actually scores 8 points higher than the most-used player."
+       "The best backup, Savinho, actually scores 9 points higher than the most-used player."
       ],
       "bullets": [
        "Omar Marmoush (cover, listed as Striker, 27): 74th percentile over 4,079 minutes, highest stat successful dribbles / 90 (86th).",
@@ -5954,7 +5954,7 @@
         {
          "label": "Interceptions / 90",
          "value": 1.17,
-         "percentile": 58,
+         "percentile": 59,
          "lowerIsBetter": false
         },
         {
@@ -5966,7 +5966,7 @@
         {
          "label": "Pass accuracy %",
          "value": 91.37,
-         "percentile": 92,
+         "percentile": 93,
          "lowerIsBetter": false
         },
         {
@@ -5978,7 +5978,7 @@
         {
          "label": "Dribbled past / 90",
          "value": 0.5,
-         "percentile": 53,
+         "percentile": 52,
          "lowerIsBetter": true
         }
        ]
@@ -6135,7 +6135,7 @@
       },
       {
        "label": "Dribbled past / 90",
-       "percentile": 41
+       "percentile": 40
       }
      ]
     },
@@ -6161,7 +6161,7 @@
         {
          "label": "Aerial duels won %",
          "value": 61.76,
-         "percentile": 63,
+         "percentile": 59,
          "lowerIsBetter": false
         },
         {
@@ -6386,7 +6386,7 @@
         {
          "label": "Aerial duels won %",
          "value": 46.67,
-         "percentile": 16,
+         "percentile": 17,
          "lowerIsBetter": false
         },
         {
@@ -7128,7 +7128,7 @@
     "dispossessed"
    ],
    "firstChoice": "Sandro Tonali",
-   "firstScore": 67,
+   "firstScore": 68,
    "backup": "Rodrigo Bentancur",
    "backupScore": 70,
    "bestRated": "Rodrigo Bentancur",
@@ -7151,7 +7151,7 @@
        "league": "Premier League",
        "minutes": 968,
        "share": 90,
-       "score": 62,
+       "score": 63,
        "poolSize": 105,
        "metrics": [
         {
@@ -7169,19 +7169,19 @@
         {
          "label": "Final-third passes / 90",
          "value": 6.6,
-         "percentile": 73,
+         "percentile": 74,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 1.02,
-         "percentile": 36,
+         "percentile": 35,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
          "value": 2.23,
-         "percentile": 73,
+         "percentile": 74,
          "lowerIsBetter": false
         },
         {
@@ -7199,7 +7199,7 @@
         {
          "label": "Dispossessed / 90",
          "value": 1.3,
-         "percentile": 29,
+         "percentile": 30,
          "lowerIsBetter": true
         }
        ]
@@ -7323,7 +7323,7 @@
        ]
       }
      ],
-     "combined": 67,
+     "combined": 68,
      "evidenceMinutes": 6132,
      "metricSummary": [
       {
@@ -7340,7 +7340,7 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 41
+       "percentile": 40
       },
       {
        "label": "Tackles won / 90",
@@ -7356,7 +7356,7 @@
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 69
+       "percentile": 70
       }
      ]
     },
@@ -7406,7 +7406,7 @@
         {
          "label": "Tackles won / 90",
          "value": 1.79,
-         "percentile": 59,
+         "percentile": 58,
          "lowerIsBetter": false
         },
         {
@@ -7569,7 +7569,7 @@
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 18
+       "percentile": 17
       },
       {
        "label": "Interceptions / 90",
@@ -8057,13 +8057,13 @@
         {
          "label": "Accurate passes / 90",
          "value": 45.63,
-         "percentile": 72,
+         "percentile": 73,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
          "value": 86.75,
-         "percentile": 73,
+         "percentile": 72,
          "lowerIsBetter": false
         },
         {
@@ -8075,7 +8075,7 @@
         {
          "label": "Chances created / 90",
          "value": 0.42,
-         "percentile": 8,
+         "percentile": 9,
          "lowerIsBetter": false
         },
         {
@@ -8099,7 +8099,7 @@
         {
          "label": "Dispossessed / 90",
          "value": 1.9,
-         "percentile": 10,
+         "percentile": 9,
          "lowerIsBetter": true
         }
        ]
@@ -8299,7 +8299,7 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 17
+       "percentile": 18
       },
       {
        "label": "Tackles won / 90",
@@ -8608,7 +8608,7 @@
         {
          "label": "Dispossessed / 90",
          "value": 1.96,
-         "percentile": 8,
+         "percentile": 7,
          "lowerIsBetter": true
         }
        ]
@@ -8647,7 +8647,7 @@
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 8
+       "percentile": 7
       }
      ]
     }
@@ -8660,8 +8660,8 @@
      {
       "heading": "Most-used this season: Sandro Tonali",
       "paragraphs": [
-       "Sandro Tonali (26) has played 968 of 1,080 Premier League minutes this season (90%). Across 6,132 minutes since 2024/25 he combines to the 67th percentile for the position.",
-       "Season by season: 2024/25 68 (Newcastle, 2,630 min); 2025/26 69 (Newcastle, 2,534 min); 2026/27 62 (Tottenham, 968 min). His level has been steady (68 in 2024/25, 62 in 2026/27).",
+       "Sandro Tonali (26) has played 968 of 1,080 Premier League minutes this season (90%). Across 6,132 minutes since 2024/25 he combines to the 68th percentile for the position.",
+       "Season by season: 2024/25 68 (Newcastle, 2,630 min); 2025/26 69 (Newcastle, 2,534 min); 2026/27 63 (Tottenham, 968 min). His level has been steady (68 in 2024/25, 63 in 2026/27).",
        "Strongest areas: accurate passes / 90 (86th), ball recoveries / 90 (80th) and interceptions / 90 (76th).",
        "No stat falls below the 35th percentile."
       ]
@@ -8679,7 +8679,7 @@
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Rodrigo Bentancur, actually scores 3 points higher than the most-used player."
+       "The best backup, Rodrigo Bentancur, actually scores 2 points higher than the most-used player."
       ],
       "bullets": [
        "Archie Gray (Defensive Midfielder, 20): 43rd percentile over 4,035 minutes, highest stat pass accuracy % (76th).",
@@ -8693,7 +8693,7 @@
      {
       "heading": "If Spurs did recruit here",
       "paragraphs": [
-       "Weighted across Sandro Tonali, Archie Gray, Mateus Fernandes, Rodrigo Bentancur and Lucas Bergvall, the position group is weakest in chances created / 90 (29th), final-third passes / 90 (53rd) and tackles won / 90 (61st). By the data, a player strong in those areas would add the most here."
+       "Weighted across Sandro Tonali, Archie Gray, Mateus Fernandes, Rodrigo Bentancur and Lucas Bergvall, the position group is weakest in chances created / 90 (28th), final-third passes / 90 (53rd) and tackles won / 90 (61st). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -8701,7 +8701,7 @@
      {
       "key": "keyPasses",
       "label": "Chances created / 90",
-      "percentile": 29
+      "percentile": 28
      },
      {
       "key": "finalThird",
@@ -8770,19 +8770,19 @@
         {
          "label": "Tackles won / 90",
          "value": 1.79,
-         "percentile": 63,
+         "percentile": 62,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
          "value": 1.23,
-         "percentile": 62,
+         "percentile": 61,
          "lowerIsBetter": false
         },
         {
          "label": "Ground duels won %",
          "value": 59.65,
-         "percentile": 62,
+         "percentile": 61,
          "lowerIsBetter": false
         },
         {
@@ -8812,7 +8812,7 @@
         {
          "label": "xA / 90",
          "value": 0.08,
-         "percentile": 73,
+         "percentile": 74,
          "lowerIsBetter": false
         }
        ]
@@ -8949,7 +8949,7 @@
       },
       {
        "label": "Ground duels won %",
-       "percentile": 14
+       "percentile": 13
       },
       {
        "label": "Dribbled past / 90",
