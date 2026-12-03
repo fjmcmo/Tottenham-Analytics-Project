@@ -4,6 +4,8 @@ const dataCore = globalThis.ScoutingDataCore;
 const catalogue = globalThis.ScoutingCatalogue;
 const investigationCore = globalThis.InvestigationCore;
 const charts = globalThis.ScoutingCharts;
+// Club crest next to a team name; the tests run without club-crests.js, so fall back to nothing.
+const crest = globalThis.crestImg || (() => "");
 const $ = (selector) => document.querySelector(selector);
 // Any web address works (local or deployed); notes are saved in this site's browser storage.
 const local = ["http:", "https:"].includes(location.protocol);
@@ -48,7 +50,7 @@ function renderList() {
     ).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     $("#investigation-list").innerHTML = docs.length ? docs.map((doc) =>
         `<article class="investigation-record"><div><strong>${escapeHtml(doc.source.name)}</strong>
-        <p>${escapeHtml(doc.source.team)} · ${escapeHtml(doc.source.league)} · ${escapeHtml(doc.source.season)}</p>
+        <p>${crest(doc.source.team)}${escapeHtml(doc.source.team)} · ${escapeHtml(doc.source.league)} · ${escapeHtml(doc.source.season)}</p>
         <p>${escapeHtml(doc.source.source)} · ${escapeHtml(doc.status)} · Updated ${escapeHtml(doc.updatedAt)}</p></div>
         <div class="investigation-actions"><a class="button button-secondary" href="#${escapeHtml(doc.id)}">Open notes</a>
         <button class="button button-secondary" type="button" data-remove="${escapeHtml(doc.id)}">Remove</button></div></article>`
@@ -141,7 +143,7 @@ function renderFilmChecks() {
 function renderSource() {
     if (!current) return;
     $("#editor-title").textContent = current.source.name;
-    $("#editor-context").textContent = [current.source.team, dataCore.canonicalLeague(current.source.league) || current.source.league, current.source.season, current.source.position].join(" · ");
+    $("#editor-context").innerHTML = crest(current.source.team) + [current.source.team, dataCore.canonicalLeague(current.source.league) || current.source.league, current.source.season, current.source.position].map(escapeHtml).join(" · ");
     if (!sourceRow) {
         $("#source-details").innerHTML = "";
         $("#statistical-profile").innerHTML = "<p class=\"empty-note\">His numbers couldn't be loaded. Your saved notes are still here.</p>";

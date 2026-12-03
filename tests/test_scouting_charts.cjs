@@ -81,3 +81,13 @@ test("every part of every position profile has a film question", () => {
         for (const [label] of sections) assert.ok(charts.FILM_CHECKS[position]?.[label], `${position}: ${label}`);
     }
 });
+
+test("every club crest the site refers to exists, and an unknown club simply gets no crest", () => {
+    const fs = require("node:fs"), path = require("node:path");
+    require("../public/club-crests.js");
+    for (const [team, src] of Object.entries(globalThis.ClubCrests)) {
+        assert.ok(fs.existsSync(path.join(__dirname, "..", "public", src)), `${team}: ${src}`);
+    }
+    assert.match(globalThis.crestImg("Tottenham"), /src="\/images\/crests\/tottenham\.png" alt=""/);
+    assert.equal(globalThis.crestImg("A club promoted next season"), "");
+});

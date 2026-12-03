@@ -112,7 +112,10 @@ main { min-width: 0; }
     box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 18px rgba(7, 19, 47, 0.18);
 }
 .site-header .brand, .site-header .brand strong { color: #fff; }
-.site-header .brand-mark { background: #fff; color: var(--spurs-navy); }
+/* The Spurs crest is navy, so it sits on a white circle to show up on the navy header. */
+.brand-crest { width: 34px; height: 34px; padding: 3px; border-radius: 50%; background: #fff; object-fit: contain; flex: none; }
+/* Small club crest shown before a team name. */
+.crest { width: 20px; height: 20px; object-fit: contain; vertical-align: -5px; margin-right: 0.3rem; }
 .site-header .site-nav a { color: rgba(255, 255, 255, 0.78); }
 .site-header .site-nav a:hover, .site-header .site-nav a:focus-visible,
 .site-header .site-nav a[aria-current="page"] { color: #fff; text-decoration-color: #fff; }
@@ -141,11 +144,6 @@ main { min-width: 0; }
 .photo-hero .button-secondary { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.7); }
 .photo-hero .button-primary:hover { background: rgba(255, 255, 255, 0.88); }
 .photo-hero .button-secondary:hover { background: rgba(255, 255, 255, 0.12); }
-.photo-credit {
-    position: absolute !important; right: 1rem; bottom: 0.6rem; max-width: none !important;
-    margin: 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.7);
-}
-.photo-credit a { color: rgba(255, 255, 255, 0.85) !important; }
 .hero-home { background-image: url("/images/stadium-2019.jpg"); }
 .hero-identity { background-image: url("/images/stadium-sunrise-2022.jpg"); background-position: center 40%; }
 .photo-hero .identity-jump a { color: #fff; }

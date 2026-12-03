@@ -6,6 +6,8 @@ const searchState = globalThis.ScoutingSearchState;
 const roleCore = globalThis.ScoutingRoles;
 const resultsCore = globalThis.ScoutingResultsCore;
 const charts = globalThis.ScoutingCharts;
+// Club crest next to a team name; the tests run without club-crests.js, so fall back to nothing.
+const crest = globalThis.crestImg || (() => "");
 const fileInput = document.querySelector("#dataset-file");
 const fileStatus = document.querySelector("#file-status");
 const fileError = document.querySelector("#file-error");
@@ -370,12 +372,12 @@ function comparisonChart(subjects, missingCount) {
     const colors = ["#005ea8", "#c23b22", "#7045a4"];
     const legend = subjects.map((row, i) => {
         const group = model.comparisonGroups[i];
-        return `<li><span class="radar-key radar-key-${i}"></span><strong>${escapeHtml(row.name)}</strong> · ${escapeHtml(row.team)} · ${escapeHtml(row.season)}<br><small>Ranked against ${group.size} ${escapeHtml(model.position)} players in ${escapeHtml(withArticle(group.league || row.league))}, ${escapeHtml(group.season || row.season)}, with ${group.minMinutes}+ minutes.</small></li>`;
+        return `<li><span class="radar-key radar-key-${i}"></span><strong>${escapeHtml(row.name)}</strong> · ${crest(row.team)}${escapeHtml(row.team)} · ${escapeHtml(row.season)}<br><small>Ranked against ${group.size} ${escapeHtml(model.position)} players in ${escapeHtml(withArticle(group.league || row.league))}, ${escapeHtml(group.season || row.season)}, with ${group.minMinutes}+ minutes.</small></li>`;
     }).join("");
     const cell = (value) => value
         ? `${escapeHtml(show(value.value, 2))} <span class="profile-pct${value.percentile >= 60 ? " high" : value.percentile < 40 ? " low" : ""}">${Math.round(value.percentile)}</span>`
         : "<span class=\"chart-caption\">n/a</span>";
-    const table = `<div class="table-wrap"><table class="evidence-table profile-table"><thead><tr><th scope="col">Stat</th>${subjects.map((row) => `<th scope="col">${escapeHtml(row.name)}<br><small>${escapeHtml(row.team)}, ${escapeHtml(row.season)}</small></th>`).join("")}</tr></thead><tbody>${model.sections.map((section) =>
+    const table = `<div class="table-wrap"><table class="evidence-table profile-table"><thead><tr><th scope="col">Stat</th>${subjects.map((row) => `<th scope="col">${escapeHtml(row.name)}<br><small>${crest(row.team)}${escapeHtml(row.team)}, ${escapeHtml(row.season)}</small></th>`).join("")}</tr></thead><tbody>${model.sections.map((section) =>
         `<tr class="profile-section"><th scope="rowgroup" colspan="${subjects.length + 1}">${escapeHtml(section.label)}</th></tr>${section.stats.map((item) =>
             `<tr><th scope="row">${escapeHtml(item.label)}${item.direction === "lower" ? " <small>(lower is better)</small>" : ""}</th>${item.values.map((value) => `<td>${cell(value)}</td>`).join("")}</tr>`).join("")}`).join("")}</tbody></table></div>`;
     const caption = `<p class="chart-caption">Every aspect of the ${escapeHtml(model.position)} role, grouped. Numbers are per-90 values and percentiles (50 = typical). Each player is ranked within his own league and season, so players from different seasons or leagues can be compared without mixing data providers. n/a means the source doesn't record that stat for him.</p>`;
@@ -428,7 +430,7 @@ function renderCompareSearch() {
     document.querySelector("#compare-search-scope").textContent = `Searching ${position ? `${position} players` : "all players"}: top-five leagues in 2024/25 and 2025/26, and the Premier League in 2026/27.${selected.size >= 3 ? " Remove a player to add another (up to three)." : ""}`;
     const matches = compareCandidates(input.value || "");
     document.querySelector("#compare-search-results").innerHTML = matches.map((row) =>
-        `<li><button class="button button-secondary" type="button" data-compare-add="${row.id}"${selected.size >= 3 ? " disabled" : ""}>Add</button> ${escapeHtml(row.name)} · ${escapeHtml(row.team)} · ${escapeHtml(core.canonicalLeague(row.league) || row.league)} ${escapeHtml(row.season)} · ${escapeHtml(show(row.minutes))} min</li>`).join("") ||
+        `<li><button class="button button-secondary" type="button" data-compare-add="${row.id}"${selected.size >= 3 ? " disabled" : ""}>Add</button> ${escapeHtml(row.name)} · ${crest(row.team)}${escapeHtml(row.team)} · ${escapeHtml(core.canonicalLeague(row.league) || row.league)} ${escapeHtml(row.season)} · ${escapeHtml(show(row.minutes))} min</li>`).join("") ||
         ((input.value || "").trim().length >= 2 ? "<li class=\"chart-caption\">No players match.</li>" : "");
 }
 function addToComparison(row) {
@@ -1043,7 +1045,7 @@ function renderResults() {
     previous.disabled = currentPage <= 0;
     next.disabled = currentPage >= pages - 1;
     tbody.innerHTML = visible.map((row) => `<tr>
-        <td><strong>${escapeHtml(row.name)}</strong><small>${escapeHtml(row.team)}${row.multiClub ? " · multi-club flag" : ""}</small><small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}</td>
+        <td><strong>${escapeHtml(row.name)}</strong><small>${crest(row.team)}${escapeHtml(row.team)}${row.multiClub ? " · multi-club flag" : ""}</small><small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}</td>
         <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>
         ${fit.size ? `<td class="fit-column">${fit.has(row.reference) ? `<span class="fit-score">${fit.get(row.reference)}</span>` : "<span class=\"chart-caption\">n/a</span>"}</td>` : ""}
         ${columns.map((id) => `<td${columnClass(id, active)}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}

@@ -43,7 +43,8 @@ Do not suggest Django, FastAPI, SQLite, Postgres, or an ORM unless I ask.
 - FotMob PDF/OCR player reports (the November snapshot at `/squad-analysis`): **local only**. `is_local_scouting_enabled()` turns them off on Vercel. Don't publish them.
 - OpenPlay, FPL and Football-Data snapshots in `data/derived/`: **local only** until rights are confirmed (see `data/FREE_DATA_SOURCE_REPORT.md`). Visitors can add their own copies under "Advanced: add your own data". Locally, `node scripts/scouting-data-server.cjs` serves them to Discovery automatically.
 - Do not guess column names. Check the CSV header.
-- Images: only freely licensed photos (e.g. Wikimedia Commons CC BY / CC BY-SA), credited on the image and in About > Image credits. Never use the Tottenham crest, club marks, or official/agency player photos.
+- Images: photos must be freely licensed (e.g. Wikimedia Commons CC BY / CC BY-SA) and credited in About > Image credits (Dec 2026: I chose to drop the on-photo credit line). Never use official or agency player photos.
+- Club crests: I chose (Dec 2026) to show crests to identify teams, including the Tottenham crest in the header. They live in `public/images/crests/`, downloaded by `node scripts/fetch_club_crests.cjs` from a hand-written club -> Wikipedia article table. Add new clubs to that table by hand.
 
 ## Rules
 

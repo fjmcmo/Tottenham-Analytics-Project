@@ -99,6 +99,16 @@ class SitePageTests(unittest.TestCase):
         for label in ["Goalkeeper", "Centre-back", "Right-back", "Left-back", "Central midfield", "Attacking midfield", "Wingers", "Striker"]:
             self.assertIn(f">{label}</a>", page)
 
+    def test_header_shows_the_spurs_crest_and_photo_credits_stay_on_about(self):
+        home = self.client.get("/").get_data(as_text=True)
+        self.assertIn('src="/images/crests/tottenham.png"', home)
+        self.assertEqual(self.client.get("/images/crests/tottenham.png").status_code, 200)
+        self.assertNotIn("photo-credit", home)
+        # The stadium photos are CC BY-SA: crediting them is a licence condition.
+        about = self.client.get("/about").get_data(as_text=True)
+        self.assertIn("Acabashi", about)
+        self.assertIn("creativecommons.org/licenses/by-sa/4.0", about)
+
     def test_unknown_page_gets_friendly_404(self):
         response = self.client.get("/no-such-page")
         self.assertEqual(response.status_code, 404)
