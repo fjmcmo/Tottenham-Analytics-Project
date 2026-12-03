@@ -163,3 +163,51 @@ main { min-width: 0; }
 .home-findings { border-left-color: var(--spurs-navy); }
 /* Pages that open with a photo start it right under the header, with no white gap. */
 .page-shell:has(> .photo-hero:first-child) { padding-top: 0; }
+
+/* ---------------------------------------------------------------------------
+   Compact layout: fit more of each page into one screen, so the useful part
+   (tables, charts, forms) is visible without scrolling past big headings.
+   --------------------------------------------------------------------------- */
+.site-header { min-height: 60px; }
+.page-shell { padding-top: 1.25rem; }
+.page-heading { margin-bottom: 1.1rem; padding: 0; }
+h1 { font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.08; margin: 0.15rem 0 0.45rem; }
+.hero-copy { font-size: 1rem; line-height: 1.5; max-width: 80ch; margin: 0; }
+.page-heading .eyebrow, .photo-hero .eyebrow { margin-bottom: 0.2rem; }
+h2 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); }
+
+/* Panels: less padding and smaller gaps between them. */
+.panel { padding: clamp(0.9rem, 1.5vw, 1.3rem); }
+.recruitment-search, .recruitment-section, .panel + .panel { margin-bottom: 0.9rem; }
+.section-heading { margin-bottom: 0.6rem; }
+
+/* Photo banners: still a photo, but about half the height. */
+.photo-hero { padding-top: clamp(2rem, 4.5vw, 3.25rem); padding-bottom: clamp(1.75rem, 3.5vw, 2.5rem); margin-bottom: 1.5rem; }
+.photo-hero h1 { font-size: clamp(2.1rem, 3.8vw, 3.1rem); }
+
+/* Player discovery: normal-sized controls and headings. */
+.discovery-page .page-shell { padding-top: 1.25rem; }
+.discovery-page h1 { font-size: clamp(1.9rem, 3vw, 2.6rem); }
+.discovery-section-heading h2 { font-size: 1.3rem; }
+#role-library > .data-filters select { min-height: 42px; font-size: 0.95rem; }
+
+/* Research cases: the four steps side by side instead of a tall list. */
+.case-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; max-width: none; padding-left: 0; list-style: none; counter-reset: case-step; }
+.case-steps li { counter-increment: case-step; padding: 0.7rem 0.8rem; background: var(--accent-soft); font-size: 0.88rem; line-height: 1.45; }
+.case-steps li::before { content: counter(case-step); display: block; font-weight: 800; }
+.case-howto h2 { margin-top: 0; }
+.case-howto .investigation-actions { margin: 0.5rem 0 0.25rem; }
+
+@media (max-width: 800px) {
+    .case-steps { grid-template-columns: 1fr 1fr; }
+}
+
+/* Tottenham identity: tighter gaps between sections, and none above the first one. */
+.identity-section { margin-top: 1.5rem; padding-top: 1.25rem; }
+.photo-hero + .identity-section { margin-top: 0; padding-top: 0; border-top: 0; }
+
+/* Shortlist and notes: normal-height inputs and buttons. */
+.investigation input:not([type="file"]), .investigation select { padding: 0.45rem 0.6rem; }
+.investigation-actions { margin: 0.6rem 0; gap: 0.5rem; }
+.investigation-import { display: inline-flex; flex-direction: column; gap: 0.15rem; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+.page-heading > .button { margin-top: 0.6rem; }
