@@ -25,18 +25,19 @@
     <section class="panel" aria-labelledby="ranking-heading">
         <h2 id="ranking-heading">Positions ranked by how strongly the data flags them</h2>
         <div class="table-scroll">
-        <table class="squad-table">
+        {# data-label: on phones each row becomes a stacked block, labelled from these. #}
+        <table class="squad-table squad-ranking">
             <thead><tr><th>#</th><th>Position</th><th>Data signal</th><th>Most-used this season</th><th>Best-rated option</th><th>Best backup</th><th>What the rules found</th></tr></thead>
             <tbody>
             {% for position in squad.positions %}
             <tr>
-                <td>{{ position.rank }}</td>
-                <td><a href="#pos-{{ position.key }}">{{ position.label }}</a></td>
-                <td><span class="need need-{{ position.need|lower }}">{{ position.need }}</span></td>
-                <td>{{ position.firstChoice or "None" }} {{ score(position.firstScore) }}</td>
-                <td>{% if position.bestRated and position.bestRated != position.firstChoice %}{{ position.bestRated }} {{ score(position.bestRatedScore) }}{% else %}<span class="chart-caption">Same player</span>{% endif %}</td>
-                <td>{{ position.backup or "None" }} {{ score(position.backupScore) }}</td>
-                <td>{% if position.flags %}<ul class="flag-list">{% for flag in position.flags %}<li>{{ flag.text }}</li>{% endfor %}</ul>{% else %}<span class="chart-caption">No rule triggered.</span>{% endif %}</td>
+                <td data-label="#">{{ position.rank }}</td>
+                <td data-label="Position"><a href="#pos-{{ position.key }}">{{ position.label }}</a></td>
+                <td data-label="Data signal"><span class="need need-{{ position.need|lower }}">{{ position.need }}</span></td>
+                <td data-label="Most-used">{{ position.firstChoice or "None" }} {{ score(position.firstScore) }}</td>
+                <td data-label="Best-rated">{% if position.bestRated and position.bestRated != position.firstChoice %}{{ position.bestRated }} {{ score(position.bestRatedScore) }}{% else %}<span class="chart-caption">Same player</span>{% endif %}</td>
+                <td data-label="Backup">{{ position.backup or "None" }} {{ score(position.backupScore) }}</td>
+                <td data-label="Rules found">{% if position.flags %}<ul class="flag-list">{% for flag in position.flags %}<li>{{ flag.text }}</li>{% endfor %}</ul>{% else %}<span class="chart-caption">No rule triggered.</span>{% endif %}</td>
             </tr>
             {% endfor %}
             </tbody>
