@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-12-01",
+ "dataThrough": "2026-12-03",
  "positions": {
   "GK": {
    "label": "Goalkeeper",
@@ -35,7 +35,7 @@
    "stats": [
     {
      "label": "Interceptions / 90",
-     "squadPercentile": 27,
+     "squadPercentile": 28,
      "id": "advanced:merged-interceptions",
      "direction": "higher"
     },
@@ -57,11 +57,11 @@
    "label": "Attacking midfield",
    "need": "Medium",
    "position": "MF",
-   "verdict": "The data raises one question: the most-used player's output is below a typical player in his position. On its own that's something to look into, not a case for a signing. Better-rated options are in the squad (James Maddison, 78 and Xavi Simons, 70), but James Maddison played 1% of league minutes in 2025/26 and 31% this season and Xavi Simons played 54% of league minutes in 2025/26 and 0% this season and is currently out (Knee injury - Unknown return date). To the data, the gap looks like availability more than quality.",
+   "verdict": "The data raises one question: the most-used player's output is below a typical player in his position. On its own that's something to look into, not a case for a signing. Better-rated options are in the squad (James Maddison, 78 and Xavi Simons, 70), but James Maddison played 1% of league minutes in 2025/26 and 28% this season and Xavi Simons played 54% of league minutes in 2025/26 and 0% this season and is currently out (Knee injury - Unknown return date). To the data, the gap looks like availability more than quality.",
    "stats": [
     {
      "label": "Chances created / 90",
-     "squadPercentile": 51,
+     "squadPercentile": 50,
      "id": "advanced:merged-key-passes",
      "direction": "higher"
     },
@@ -93,13 +93,13 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 37,
+     "squadPercentile": 38,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     },
     {
      "label": "Chances created / 90",
-     "squadPercentile": 51,
+     "squadPercentile": 55,
      "id": "advanced:merged-key-passes",
      "direction": "higher"
     }
@@ -119,7 +119,7 @@
     },
     {
      "label": "Non-penalty xG / 90",
-     "squadPercentile": 59,
+     "squadPercentile": 58,
      "id": "advanced:merged-npxg",
      "direction": "higher"
     },
