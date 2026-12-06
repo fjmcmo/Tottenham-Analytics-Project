@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-12-03",
+ "dataThrough": "2026-12-05",
  "spursMatches": 13,
  "rules": {
   "qualityBelow": 50,
@@ -58,7 +58,7 @@
     "highClaims"
    ],
    "firstChoice": "Antonín Kinský",
-   "firstScore": 45,
+   "firstScore": 44,
    "backup": "Martin Dúbravka",
    "backupScore": 46,
    "bestRated": "Martin Dúbravka",
@@ -66,7 +66,7 @@
    "flags": [
     {
      "code": "quality",
-     "text": "Most-used player Antonín Kinský combines to the 45th percentile for the position (below 50)."
+     "text": "Most-used player Antonín Kinský combines to the 44th percentile for the position (below 50)."
     },
     {
      "code": "minutes",
@@ -90,19 +90,19 @@
        "league": "Premier League",
        "minutes": 1170,
        "share": 100,
-       "score": 45,
+       "score": 43,
        "poolSize": 21,
        "metrics": [
         {
          "label": "Goals prevented / 90",
          "value": -0.08,
-         "percentile": 31,
+         "percentile": 21,
          "lowerIsBetter": false
         },
         {
          "label": "Save %",
          "value": 70.73,
-         "percentile": 60,
+         "percentile": 64,
          "lowerIsBetter": false
         },
         {
@@ -132,7 +132,7 @@
         {
          "label": "High claims / 90",
          "value": 0.69,
-         "percentile": 55,
+         "percentile": 48,
          "lowerIsBetter": false
         }
        ]
@@ -244,16 +244,16 @@
        ]
       }
      ],
-     "combined": 45,
+     "combined": 44,
      "evidenceMinutes": 2340,
      "metricSummary": [
       {
        "label": "Goals prevented / 90",
-       "percentile": 31
+       "percentile": 26
       },
       {
        "label": "Save %",
-       "percentile": 43
+       "percentile": 45
       },
       {
        "label": "Pass accuracy %",
@@ -273,7 +273,7 @@
       },
       {
        "label": "High claims / 90",
-       "percentile": 52
+       "percentile": 48
       }
      ]
     },
@@ -576,10 +576,10 @@
      {
       "heading": "Most-used this season: Antonín Kinský",
       "paragraphs": [
-       "Antonín Kinský (23) has played 1,170 of 1,170 Premier League minutes this season (100%). Across 2,340 minutes since 2024/25 he combines to the 45th percentile for the position.",
-       "Season by season: 2024/25 54 (Tottenham, 540 min); 2025/26 37 (Tottenham, 630 min); 2026/27 45 (Tottenham, 1,170 min). There isn't enough playing time across seasons to judge a trend.",
+       "Antonín Kinský (23) has played 1,170 of 1,170 Premier League minutes this season (100%). Across 2,340 minutes since 2024/25 he combines to the 44th percentile for the position.",
+       "Season by season: 2024/25 54 (Tottenham, 540 min); 2025/26 37 (Tottenham, 630 min); 2026/27 43 (Tottenham, 1,170 min). There isn't enough playing time across seasons to judge a trend.",
        "No stat stands out at the 65th percentile or above.",
-       "Weakest areas: goals prevented / 90 (31st) and accurate long balls / 90 (32nd)."
+       "Weakest areas: goals prevented / 90 (26th) and accurate long balls / 90 (32nd)."
       ]
      },
      {
@@ -595,7 +595,7 @@
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Martin Dúbravka, actually scores 1 points higher than the most-used player."
+       "The best backup, Martin Dúbravka, actually scores 2 points higher than the most-used player."
       ],
       "bullets": [
        "Martin Dúbravka (Keeper, 37): 46th percentile over 4,050 minutes, highest stat accurate long balls / 90 (68th).",
@@ -606,7 +606,7 @@
      {
       "heading": "Where the data says this group is weakest",
       "paragraphs": [
-       "Weighted across Antonín Kinský, Martin Dúbravka and Brandon Austin, the position group is weakest in save % (36th), goals prevented / 90 (41st) and accurate passes / 90 (47th). By the data, a player strong in those areas would add the most here."
+       "Weighted across Antonín Kinský, Martin Dúbravka and Brandon Austin, the position group is weakest in save % (37th), goals prevented / 90 (39th) and accurate passes / 90 (47th). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -614,12 +614,12 @@
      {
       "key": "savePct",
       "label": "Save %",
-      "percentile": 36
+      "percentile": 37
      },
      {
       "key": "goalsPrevented",
       "label": "Goals prevented / 90",
-      "percentile": 41
+      "percentile": 39
      },
      {
       "key": "passes",
@@ -686,25 +686,25 @@
        "league": "Premier League",
        "minutes": 916,
        "share": 78,
-       "score": 48,
-       "poolSize": 94,
+       "score": 47,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Tackles won / 90",
          "value": 0.98,
-         "percentile": 24,
+         "percentile": 23,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
          "value": 0.49,
-         "percentile": 6,
+         "percentile": 3,
          "lowerIsBetter": false
         },
         {
          "label": "Ground duels won %",
          "value": 62.5,
-         "percentile": 76,
+         "percentile": 74,
          "lowerIsBetter": false
         },
         {
@@ -716,13 +716,13 @@
         {
          "label": "Accurate crosses / 90",
          "value": 0,
-         "percentile": 19,
+         "percentile": 18,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.49,
-         "percentile": 49,
+         "percentile": 48,
          "lowerIsBetter": false
         },
         {
@@ -863,15 +863,15 @@
      "metricSummary": [
       {
        "label": "Tackles won / 90",
-       "percentile": 12
+       "percentile": 11
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 18
+       "percentile": 17
       },
       {
        "label": "Ground duels won %",
-       "percentile": 59
+       "percentile": 58
       },
       {
        "label": "Dribbled past / 90",
@@ -912,12 +912,12 @@
        "minutes": 785,
        "share": 67,
        "score": 69,
-       "poolSize": 94,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Tackles won / 90",
          "value": 0.92,
-         "percentile": 21,
+         "percentile": 18,
          "lowerIsBetter": false
         },
         {
@@ -929,19 +929,19 @@
         {
          "label": "Ground duels won %",
          "value": 55,
-         "percentile": 52,
+         "percentile": 49,
          "lowerIsBetter": false
         },
         {
          "label": "Dribbled past / 90",
          "value": 0.23,
-         "percentile": 89,
+         "percentile": 87,
          "lowerIsBetter": true
         },
         {
          "label": "Accurate crosses / 90",
          "value": 1.26,
-         "percentile": 95,
+         "percentile": 96,
          "lowerIsBetter": false
         },
         {
@@ -953,7 +953,7 @@
         {
          "label": "Final-third passes / 90",
          "value": 8.37,
-         "percentile": 86,
+         "percentile": 88,
          "lowerIsBetter": false
         },
         {
@@ -1088,7 +1088,7 @@
      "metricSummary": [
       {
        "label": "Tackles won / 90",
-       "percentile": 25
+       "percentile": 24
       },
       {
        "label": "Interceptions / 90",
@@ -1096,7 +1096,7 @@
       },
       {
        "label": "Ground duels won %",
-       "percentile": 34
+       "percentile": 33
       },
       {
        "label": "Dribbled past / 90",
@@ -1136,13 +1136,13 @@
        "league": "Premier League",
        "minutes": 327,
        "share": 28,
-       "score": 55,
-       "poolSize": 94,
+       "score": 56,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Tackles won / 90",
          "value": 1.65,
-         "percentile": 53,
+         "percentile": 54,
          "lowerIsBetter": false
         },
         {
@@ -1166,19 +1166,19 @@
         {
          "label": "Accurate crosses / 90",
          "value": 0,
-         "percentile": 19,
+         "percentile": 18,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.83,
-         "percentile": 72,
+         "percentile": 74,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
          "value": 8.53,
-         "percentile": 89,
+         "percentile": 91,
          "lowerIsBetter": false
         },
         {
@@ -1362,12 +1362,12 @@
        "minutes": 22,
        "share": 2,
        "score": 30,
-       "poolSize": 94,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Tackles won / 90",
          "value": 4.09,
-         "percentile": 100,
+         "percentile": 99,
          "lowerIsBetter": false
         },
         {
@@ -1391,7 +1391,7 @@
         {
          "label": "Accurate crosses / 90",
          "value": 0,
-         "percentile": 19,
+         "percentile": 18,
          "lowerIsBetter": false
         },
         {
@@ -1403,7 +1403,7 @@
         {
          "label": "Final-third passes / 90",
          "value": 4.09,
-         "percentile": 23,
+         "percentile": 21,
          "lowerIsBetter": false
         },
         {
@@ -1582,7 +1582,7 @@
        "Andrew Robertson (32) has played 785 of 1,170 Premier League minutes this season (67%). Across 4,443 minutes since 2024/25 he combines to the 63rd percentile for the position.",
        "Season by season: 2024/25 59 (Liverpool, 2,482 min); 2025/26 67 (Liverpool, 1,176 min); 2026/27 69 (Tottenham, 785 min). He is improving: 59 in 2024/25 to 69 in 2026/27.",
        "Strongest areas: chances created / 90 (95th), accurate crosses / 90 (93rd) and final-third passes / 90 (92nd).",
-       "Weakest areas: interceptions / 90 (20th), tackles won / 90 (25th) and ground duels won % (34th)."
+       "Weakest areas: interceptions / 90 (20th), tackles won / 90 (24th) and ground duels won % (33rd)."
       ]
      },
      {
@@ -1599,7 +1599,7 @@
      {
       "heading": "Where the data says this group is weakest",
       "paragraphs": [
-       "Weighted across Andrew Robertson and Destiny Udogie, the position group is weakest in interceptions / 90 (28th), ground duels won % (41st) and dribbled past / 90 (43rd). By the data, a player strong in those areas would add the most here."
+       "Weighted across Andrew Robertson and Destiny Udogie, the position group is weakest in interceptions / 90 (28th), ground duels won % (40th) and dribbled past / 90 (43rd). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -1612,7 +1612,7 @@
      {
       "key": "groundPct",
       "label": "Ground duels won %",
-      "percentile": 41
+      "percentile": 40
      },
      {
       "key": "dribbledPast",
@@ -1671,19 +1671,19 @@
        "league": "Premier League",
        "minutes": 840,
        "share": 72,
-       "score": 37,
-       "poolSize": 133,
+       "score": 38,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.13,
-         "percentile": 42,
+         "percentile": 43,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.05,
-         "percentile": 18,
+         "percentile": 19,
          "lowerIsBetter": false
         },
         {
@@ -1707,7 +1707,7 @@
         {
          "label": "Shots / 90",
          "value": 2.46,
-         "percentile": 72,
+         "percentile": 73,
          "lowerIsBetter": false
         }
        ]
@@ -1899,25 +1899,25 @@
        "league": "Premier League",
        "minutes": 696,
        "share": 59,
-       "score": 55,
-       "poolSize": 133,
+       "score": 56,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.05,
-         "percentile": 17,
+         "percentile": 18,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.13,
-         "percentile": 65,
+         "percentile": 66,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 1.68,
-         "percentile": 70,
+         "percentile": 72,
          "lowerIsBetter": false
         },
         {
@@ -1929,7 +1929,7 @@
         {
          "label": "Final-third passes / 90",
          "value": 8.15,
-         "percentile": 88,
+         "percentile": 89,
          "lowerIsBetter": false
         },
         {
@@ -2081,18 +2081,18 @@
        "minutes": 499,
        "share": 43,
        "score": 30,
-       "poolSize": 133,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.08,
-         "percentile": 33,
+         "percentile": 32,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.03,
-         "percentile": 12,
+         "percentile": 13,
          "lowerIsBetter": false
         },
         {
@@ -2110,7 +2110,7 @@
         {
          "label": "Final-third passes / 90",
          "value": 5.95,
-         "percentile": 72,
+         "percentile": 71,
          "lowerIsBetter": false
         },
         {
@@ -2225,7 +2225,7 @@
       },
       {
        "label": "xA / 90",
-       "percentile": 7
+       "percentile": 8
       },
       {
        "label": "Chances created / 90",
@@ -2262,7 +2262,7 @@
        "minutes": 471,
        "share": 40,
        "score": 45,
-       "poolSize": 133,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
@@ -2273,13 +2273,13 @@
         {
          "label": "xA / 90",
          "value": 0.06,
-         "percentile": 32,
+         "percentile": 30,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.38,
-         "percentile": 6,
+         "percentile": 7,
          "lowerIsBetter": false
         },
         {
@@ -2291,7 +2291,7 @@
         {
          "label": "Final-third passes / 90",
          "value": 4.59,
-         "percentile": 58,
+         "percentile": 57,
          "lowerIsBetter": false
         },
         {
@@ -2453,7 +2453,7 @@
       },
       {
        "label": "xA / 90",
-       "percentile": 25
+       "percentile": 24
       },
       {
        "label": "Chances created / 90",
@@ -2489,25 +2489,25 @@
        "league": "Premier League",
        "minutes": 330,
        "share": 28,
-       "score": 59,
-       "poolSize": 133,
+       "score": 58,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.27,
-         "percentile": 73,
+         "percentile": 72,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.06,
-         "percentile": 31,
+         "percentile": 30,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.55,
-         "percentile": 12,
+         "percentile": 9,
          "lowerIsBetter": false
         },
         {
@@ -2525,7 +2525,7 @@
         {
          "label": "Shots / 90",
          "value": 3,
-         "percentile": 90,
+         "percentile": 89,
          "lowerIsBetter": false
         }
        ]
@@ -2638,7 +2638,7 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 76
+       "percentile": 75
       },
       {
        "label": "Successful dribbles / 90",
@@ -2671,24 +2671,24 @@
        "minutes": 215,
        "share": 18,
        "score": 37,
-       "poolSize": 133,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.08,
-         "percentile": 32,
+         "percentile": 30,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.13,
-         "percentile": 62,
+         "percentile": 64,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.42,
-         "percentile": 8,
+         "percentile": 7,
          "lowerIsBetter": false
         },
         {
@@ -2700,7 +2700,7 @@
         {
          "label": "Final-third passes / 90",
          "value": 2.93,
-         "percentile": 40,
+         "percentile": 39,
          "lowerIsBetter": false
         },
         {
@@ -2851,8 +2851,8 @@
        "league": "Premier League",
        "minutes": 182,
        "share": 16,
-       "score": 60,
-       "poolSize": 133,
+       "score": 61,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
@@ -2887,13 +2887,13 @@
         {
          "label": "Shots / 90",
          "value": 2.47,
-         "percentile": 72,
+         "percentile": 74,
          "lowerIsBetter": false
         }
        ]
       }
      ],
-     "combined": 60,
+     "combined": 61,
      "evidenceMinutes": 182,
      "metricSummary": [
       {
@@ -2918,7 +2918,7 @@
       },
       {
        "label": "Shots / 90",
-       "percentile": 72
+       "percentile": 74
       }
      ]
     },
@@ -3249,7 +3249,7 @@
        "Conor Gallagher (26) has played 471 of 1,170 Premier League minutes this season (40%). Across 3,967 minutes since 2024/25 he combines to the 39th percentile for the position.",
        "Season by season: 2024/25 44 (Atlético Madrid, 1,633 min); 2025/26 32 (Atlético Madrid / Tottenham, 1,863 min); 2026/27 45 (Tottenham, 471 min). His level has been steady (44 in 2024/25, 45 in 2026/27).",
        "No stat stands out at the 65th percentile or above.",
-       "Weakest areas: chances created / 90 (18th) and xA / 90 (25th)."
+       "Weakest areas: chances created / 90 (18th) and xA / 90 (24th)."
       ]
      },
      {
@@ -3257,7 +3257,7 @@
       "paragraphs": [
        "James Maddison played 1% of league minutes in 2025/26 and 28% this season.",
        "James Maddison (29) has played 330 of 1,170 Premier League minutes this season (28%). Across 2,176 minutes since 2024/25 he combines to the 78th percentile for the position.",
-       "Season by season: 2024/25 82 (Tottenham, 1,809 min); 2025/26 50 (Tottenham, 37 min); 2026/27 59 (Tottenham, 330 min). There isn't enough playing time across seasons to judge a trend.",
+       "Season by season: 2024/25 82 (Tottenham, 1,809 min); 2025/26 50 (Tottenham, 37 min); 2026/27 58 (Tottenham, 330 min). There isn't enough playing time across seasons to judge a trend.",
        "Strongest areas: final-third passes / 90 (96th), xA / 90 (82nd) and successful dribbles / 90 (78th).",
        "No stat falls below the 35th percentile."
       ]
@@ -3355,49 +3355,49 @@
        "league": "Premier League",
        "minutes": 840,
        "share": 72,
-       "score": 28,
-       "poolSize": 23,
+       "score": 29,
+       "poolSize": 24,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.13,
-         "percentile": 7,
+         "percentile": 6,
          "lowerIsBetter": false
         },
         {
          "label": "Non-penalty goals / 90",
          "value": 0.11,
-         "percentile": 7,
+         "percentile": 6,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
          "value": 2.46,
-         "percentile": 46,
+         "percentile": 44,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.05,
-         "percentile": 46,
+         "percentile": 48,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won / 90",
          "value": 0.54,
-         "percentile": 7,
+         "percentile": 6,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won %",
          "value": 31.25,
-         "percentile": 20,
+         "percentile": 19,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.96,
-         "percentile": 65,
+         "percentile": 73,
          "lowerIsBetter": false
         }
        ]
@@ -3567,7 +3567,7 @@
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 61
+       "percentile": 60
       },
       {
        "label": "Non-penalty goals / 90",
@@ -3579,11 +3579,11 @@
       },
       {
        "label": "xA / 90",
-       "percentile": 87
+       "percentile": 88
       },
       {
        "label": "Aerial duels won / 90",
-       "percentile": 9
+       "percentile": 8
       },
       {
        "label": "Aerial duels won %",
@@ -3591,7 +3591,7 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 90
+       "percentile": 92
       }
      ]
     },
@@ -3612,48 +3612,48 @@
        "minutes": 644,
        "share": 55,
        "score": 41,
-       "poolSize": 23,
+       "poolSize": 24,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.46,
-         "percentile": 63,
+         "percentile": 60,
          "lowerIsBetter": false
         },
         {
          "label": "Non-penalty goals / 90",
          "value": 0.28,
-         "percentile": 24,
+         "percentile": 23,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
          "value": 3.07,
-         "percentile": 85,
+         "percentile": 90,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.02,
-         "percentile": 20,
+         "percentile": 19,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won / 90",
          "value": 1.54,
-         "percentile": 24,
+         "percentile": 23,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won %",
          "value": 37.93,
-         "percentile": 28,
+         "percentile": 31,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.84,
-         "percentile": 46,
+         "percentile": 40,
          "lowerIsBetter": false
         }
        ]
@@ -3770,7 +3770,7 @@
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 54
+       "percentile": 53
       },
       {
        "label": "Non-penalty goals / 90",
@@ -3778,7 +3778,7 @@
       },
       {
        "label": "Shots / 90",
-       "percentile": 45
+       "percentile": 46
       },
       {
        "label": "xA / 90",
@@ -3794,7 +3794,7 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 17
+       "percentile": 16
       }
      ]
     },
@@ -3815,7 +3815,7 @@
        "minutes": 482,
        "share": 41,
        "score": 40,
-       "poolSize": 23,
+       "poolSize": 24,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
@@ -3832,13 +3832,13 @@
         {
          "label": "Shots / 90",
          "value": 2.43,
-         "percentile": 39,
+         "percentile": 38,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.1,
-         "percentile": 87,
+         "percentile": 88,
          "lowerIsBetter": false
         },
         {
@@ -3850,7 +3850,7 @@
         {
          "label": "Aerial duels won %",
          "value": 35.71,
-         "percentile": 26,
+         "percentile": 25,
          "lowerIsBetter": false
         },
         {
@@ -4034,7 +4034,7 @@
       },
       {
        "label": "Shots / 90",
-       "percentile": 42
+       "percentile": 41
       },
       {
        "label": "xA / 90",
@@ -4064,9 +4064,9 @@
       "heading": "Most-used this season: Omar Marmoush",
       "paragraphs": [
        "Omar Marmoush (27) has played 840 of 1,170 Premier League minutes this season (72%). Across 4,163 minutes since 2024/25 he combines to the 63rd percentile for the position.",
-       "Season by season: 2024/25 73 (Frankfurt / Manchester City, 2,623 min); 2025/26 66 (Manchester City, 700 min); 2026/27 28 (Tottenham, 840 min). His output has dropped: 73 in 2024/25 to 28 in 2026/27.",
-       "Strongest areas: chances created / 90 (90th), shots / 90 (88th) and xA / 90 (87th).",
-       "Weakest areas: aerial duels won / 90 (9th) and aerial duels won % (28th)."
+       "Season by season: 2024/25 73 (Frankfurt / Manchester City, 2,623 min); 2025/26 66 (Manchester City, 700 min); 2026/27 29 (Tottenham, 840 min). His output has dropped: 73 in 2024/25 to 29 in 2026/27.",
+       "Strongest areas: chances created / 90 (92nd), shots / 90 (88th) and xA / 90 (88th).",
+       "Weakest areas: aerial duels won / 90 (8th) and aerial duels won % (28th)."
       ]
      },
      {
@@ -4082,7 +4082,7 @@
      {
       "heading": "Where the data says this group is weakest",
       "paragraphs": [
-       "Weighted across Omar Marmoush and Dominic Solanke, the position group is weakest in aerial duels won / 90 (32nd), aerial duels won % (38th) and chances created / 90 (55th). By the data, a player strong in those areas would add the most here."
+       "Weighted across Omar Marmoush and Dominic Solanke, the position group is weakest in aerial duels won / 90 (31st), aerial duels won % (38th) and chances created / 90 (56th). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -4090,7 +4090,7 @@
      {
       "key": "aerialsWon",
       "label": "Aerial duels won / 90",
-      "percentile": 32
+      "percentile": 31
      },
      {
       "key": "aerialPct",
@@ -4100,7 +4100,7 @@
      {
       "key": "keyPasses",
       "label": "Chances created / 90",
-      "percentile": 55
+      "percentile": 56
      }
     ],
     "caveat": null
@@ -4154,19 +4154,19 @@
        "league": "Premier League",
        "minutes": 840,
        "share": 72,
-       "score": 32,
-       "poolSize": 133,
+       "score": 33,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.13,
-         "percentile": 42,
+         "percentile": 43,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.05,
-         "percentile": 18,
+         "percentile": 19,
          "lowerIsBetter": false
         },
         {
@@ -4337,7 +4337,7 @@
        ]
       }
      ],
-     "combined": 73,
+     "combined": 74,
      "evidenceMinutes": 4163,
      "metricSummary": [
       {
@@ -4383,24 +4383,24 @@
        "minutes": 749,
        "share": 64,
        "score": 67,
-       "poolSize": 133,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.16,
-         "percentile": 51,
+         "percentile": 52,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.15,
-         "percentile": 70,
+         "percentile": 72,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 1.68,
-         "percentile": 71,
+         "percentile": 73,
          "lowerIsBetter": false
         },
         {
@@ -4418,7 +4418,7 @@
         {
          "label": "Accurate crosses / 90",
          "value": 1.32,
-         "percentile": 91,
+         "percentile": 90,
          "lowerIsBetter": false
         }
        ]
@@ -4563,25 +4563,25 @@
        "league": "Premier League",
        "minutes": 696,
        "share": 59,
-       "score": 57,
-       "poolSize": 133,
+       "score": 58,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.05,
-         "percentile": 17,
+         "percentile": 18,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.13,
-         "percentile": 65,
+         "percentile": 66,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 1.68,
-         "percentile": 70,
+         "percentile": 72,
          "lowerIsBetter": false
         },
         {
@@ -4745,24 +4745,24 @@
        "minutes": 482,
        "share": 41,
        "score": 59,
-       "poolSize": 133,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.12,
-         "percentile": 39,
+         "percentile": 40,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.1,
-         "percentile": 52,
+         "percentile": 53,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 1.87,
-         "percentile": 79,
+         "percentile": 81,
          "lowerIsBetter": false
         },
         {
@@ -4972,25 +4972,25 @@
        "league": "Premier League",
        "minutes": 469,
        "share": 40,
-       "score": 60,
-       "poolSize": 133,
+       "score": 62,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.12,
-         "percentile": 37,
+         "percentile": 39,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.12,
-         "percentile": 60,
+         "percentile": 63,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 1.54,
-         "percentile": 64,
+         "percentile": 66,
          "lowerIsBetter": false
         },
         {
@@ -5154,12 +5154,12 @@
        "minutes": 356,
        "share": 30,
        "score": 76,
-       "poolSize": 133,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.15,
-         "percentile": 47,
+         "percentile": 48,
          "lowerIsBetter": false
         },
         {
@@ -5335,24 +5335,24 @@
        "minutes": 215,
        "share": 18,
        "score": 42,
-       "poolSize": 133,
+       "poolSize": 137,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.08,
-         "percentile": 32,
+         "percentile": 30,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.13,
-         "percentile": 62,
+         "percentile": 64,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.42,
-         "percentile": 8,
+         "percentile": 7,
          "lowerIsBetter": false
         },
         {
@@ -5370,7 +5370,7 @@
         {
          "label": "Accurate crosses / 90",
          "value": 0.42,
-         "percentile": 56,
+         "percentile": 58,
          "lowerIsBetter": false
         }
        ]
@@ -5846,7 +5846,7 @@
        "The best backup, Savinho, actually scores 8 points higher than the most-used player."
       ],
       "bullets": [
-       "Omar Marmoush (cover, listed as Striker, 27): 73rd percentile over 4,163 minutes, highest stat successful dribbles / 90 (85th).",
+       "Omar Marmoush (cover, listed as Striker, 27): 74th percentile over 4,163 minutes, highest stat successful dribbles / 90 (85th).",
        "Mateus Fernandes (cover, listed as Central Midfielder, 22): 56th percentile over 6,621 minutes, highest stat dribble success % (74th).",
        "Mathys Tel (Left Winger, 21): 70th percentile over 2,998 minutes, highest stat successful dribbles / 90 (84th). Ankle injury - Expected back 6 Dec.",
        "Pedro Porro (cover, listed as Right-Back, 27): 55th percentile over 5,875 minutes, highest stat accurate crosses / 90 (98th).",
@@ -5930,13 +5930,13 @@
        "league": "Premier League",
        "minutes": 1125,
        "share": 96,
-       "score": 72,
-       "poolSize": 94,
+       "score": 73,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Aerial duels won %",
          "value": 66.67,
-         "percentile": 78,
+         "percentile": 77,
          "lowerIsBetter": false
         },
         {
@@ -5948,19 +5948,19 @@
         {
          "label": "Tackles won / 90",
          "value": 1.36,
-         "percentile": 37,
+         "percentile": 36,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
          "value": 1.28,
-         "percentile": 62,
+         "percentile": 65,
          "lowerIsBetter": false
         },
         {
          "label": "Clearances / 90",
          "value": 4.4,
-         "percentile": 59,
+         "percentile": 61,
          "lowerIsBetter": false
         },
         {
@@ -5978,7 +5978,7 @@
         {
          "label": "Dribbled past / 90",
          "value": 0.48,
-         "percentile": 58,
+         "percentile": 62,
          "lowerIsBetter": true
         }
        ]
@@ -6119,7 +6119,7 @@
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 51
+       "percentile": 52
       },
       {
        "label": "Clearances / 90",
@@ -6135,7 +6135,7 @@
       },
       {
        "label": "Dribbled past / 90",
-       "percentile": 41
+       "percentile": 42
       }
      ]
     },
@@ -6156,12 +6156,12 @@
        "minutes": 916,
        "share": 78,
        "score": 50,
-       "poolSize": 94,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Aerial duels won %",
          "value": 61.11,
-         "percentile": 57,
+         "percentile": 58,
          "lowerIsBetter": false
         },
         {
@@ -6173,19 +6173,19 @@
         {
          "label": "Tackles won / 90",
          "value": 0.98,
-         "percentile": 24,
+         "percentile": 23,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
          "value": 0.49,
-         "percentile": 6,
+         "percentile": 3,
          "lowerIsBetter": false
         },
         {
          "label": "Clearances / 90",
          "value": 3.83,
-         "percentile": 48,
+         "percentile": 46,
          "lowerIsBetter": false
         },
         {
@@ -6340,11 +6340,11 @@
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 12
+       "percentile": 11
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 18
+       "percentile": 17
       },
       {
        "label": "Clearances / 90",
@@ -6380,13 +6380,13 @@
        "league": "Premier League",
        "minutes": 314,
        "share": 27,
-       "score": 64,
-       "poolSize": 94,
+       "score": 65,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Aerial duels won %",
          "value": 47.37,
-         "percentile": 20,
+         "percentile": 21,
          "lowerIsBetter": false
         },
         {
@@ -6416,7 +6416,7 @@
         {
          "label": "Pass accuracy %",
          "value": 90.19,
-         "percentile": 89,
+         "percentile": 88,
          "lowerIsBetter": false
         },
         {
@@ -6428,7 +6428,7 @@
         {
          "label": "Dribbled past / 90",
          "value": 0.86,
-         "percentile": 18,
+         "percentile": 19,
          "lowerIsBetter": true
         }
        ]
@@ -6606,12 +6606,12 @@
        "minutes": 76,
        "share": 6,
        "score": 76,
-       "poolSize": 94,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Aerial duels won %",
          "value": 77.78,
-         "percentile": 98,
+         "percentile": 97,
          "lowerIsBetter": false
         },
         {
@@ -6623,7 +6623,7 @@
         {
          "label": "Tackles won / 90",
          "value": 3.55,
-         "percentile": 99,
+         "percentile": 98,
          "lowerIsBetter": false
         },
         {
@@ -6635,7 +6635,7 @@
         {
          "label": "Clearances / 90",
          "value": 7.11,
-         "percentile": 89,
+         "percentile": 91,
          "lowerIsBetter": false
         },
         {
@@ -6647,7 +6647,7 @@
         {
          "label": "Accurate long balls / 90",
          "value": 1.18,
-         "percentile": 24,
+         "percentile": 25,
          "lowerIsBetter": false
         },
         {
@@ -6831,7 +6831,7 @@
        "minutes": 22,
        "share": 2,
        "score": 50,
-       "poolSize": 94,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Aerial duels won %",
@@ -6848,7 +6848,7 @@
         {
          "label": "Tackles won / 90",
          "value": 4.09,
-         "percentile": 100,
+         "percentile": 99,
          "lowerIsBetter": false
         },
         {
@@ -7049,7 +7049,7 @@
       "heading": "Most-used this season: Jan Paul van Hecke",
       "paragraphs": [
        "Jan Paul van Hecke (26) has played 1,125 of 1,170 Premier League minutes this season (96%). Across 7,293 minutes since 2024/25 he combines to the 64th percentile for the position.",
-       "Season by season: 2024/25 60 (Brighton, 2,958 min); 2025/26 65 (Brighton, 3,210 min); 2026/27 72 (Tottenham, 1,125 min). He is improving: 60 in 2024/25 to 72 in 2026/27.",
+       "Season by season: 2024/25 60 (Brighton, 2,958 min); 2025/26 65 (Brighton, 3,210 min); 2026/27 73 (Tottenham, 1,125 min). He is improving: 60 in 2024/25 to 73 in 2026/27.",
        "Strongest areas: accurate long balls / 90 (95th), aerial duels won / 90 (84th) and pass accuracy % (72nd).",
        "No stat falls below the 35th percentile."
       ]
@@ -7150,37 +7150,37 @@
        "league": "Premier League",
        "minutes": 1058,
        "share": 90,
-       "score": 61,
-       "poolSize": 110,
+       "score": 60,
+       "poolSize": 113,
        "metrics": [
         {
          "label": "Accurate passes / 90",
          "value": 52.91,
-         "percentile": 84,
+         "percentile": 85,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
          "value": 88.48,
-         "percentile": 81,
+         "percentile": 80,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
          "value": 6.72,
-         "percentile": 74,
+         "percentile": 75,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.94,
-         "percentile": 30,
+         "percentile": 28,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
          "value": 2.38,
-         "percentile": 77,
+         "percentile": 78,
          "lowerIsBetter": false
         },
         {
@@ -7192,7 +7192,7 @@
         {
          "label": "Ball recoveries / 90",
          "value": 4.51,
-         "percentile": 60,
+         "percentile": 58,
          "lowerIsBetter": false
         },
         {
@@ -7335,7 +7335,7 @@
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 74
+       "percentile": 75
       },
       {
        "label": "Chances created / 90",
@@ -7343,7 +7343,7 @@
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 51
+       "percentile": 52
       },
       {
        "label": "Interceptions / 90",
@@ -7376,12 +7376,12 @@
        "minutes": 896,
        "share": 77,
        "score": 62,
-       "poolSize": 110,
+       "poolSize": 113,
        "metrics": [
         {
          "label": "Accurate passes / 90",
          "value": 36.36,
-         "percentile": 60,
+         "percentile": 59,
          "lowerIsBetter": false
         },
         {
@@ -7393,13 +7393,13 @@
         {
          "label": "Final-third passes / 90",
          "value": 5.12,
-         "percentile": 59,
+         "percentile": 56,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.7,
-         "percentile": 18,
+         "percentile": 16,
          "lowerIsBetter": false
         },
         {
@@ -7411,19 +7411,19 @@
         {
          "label": "Interceptions / 90",
          "value": 1.31,
-         "percentile": 80,
+         "percentile": 81,
          "lowerIsBetter": false
         },
         {
          "label": "Ball recoveries / 90",
          "value": 4.12,
-         "percentile": 48,
+         "percentile": 49,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
          "value": 0.5,
-         "percentile": 82,
+         "percentile": 85,
          "lowerIsBetter": true
         }
        ]
@@ -7560,7 +7560,7 @@
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 18
+       "percentile": 17
       },
       {
        "label": "Chances created / 90",
@@ -7576,7 +7576,7 @@
       },
       {
        "label": "Ball recoveries / 90",
-       "percentile": 24
+       "percentile": 25
       },
       {
        "label": "Dispossessed / 90",
@@ -7601,7 +7601,7 @@
        "minutes": 696,
        "share": 59,
        "score": 73,
-       "poolSize": 110,
+       "poolSize": 113,
        "metrics": [
         {
          "label": "Accurate passes / 90",
@@ -7618,19 +7618,19 @@
         {
          "label": "Final-third passes / 90",
          "value": 8.15,
-         "percentile": 86,
+         "percentile": 87,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 1.68,
-         "percentile": 64,
+         "percentile": 66,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
          "value": 3.75,
-         "percentile": 98,
+         "percentile": 99,
          "lowerIsBetter": false
         },
         {
@@ -7648,7 +7648,7 @@
         {
          "label": "Dispossessed / 90",
          "value": 1.68,
-         "percentile": 19,
+         "percentile": 15,
          "lowerIsBetter": true
         }
        ]
@@ -7825,13 +7825,13 @@
        "league": "Premier League",
        "minutes": 499,
        "share": 43,
-       "score": 69,
-       "poolSize": 110,
+       "score": 70,
+       "poolSize": 113,
        "metrics": [
         {
          "label": "Accurate passes / 90",
          "value": 58.08,
-         "percentile": 91,
+         "percentile": 92,
          "lowerIsBetter": false
         },
         {
@@ -7843,7 +7843,7 @@
         {
          "label": "Final-third passes / 90",
          "value": 5.95,
-         "percentile": 66,
+         "percentile": 65,
          "lowerIsBetter": false
         },
         {
@@ -7855,25 +7855,25 @@
         {
          "label": "Tackles won / 90",
          "value": 3.25,
-         "percentile": 90,
+         "percentile": 92,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
          "value": 1.08,
-         "percentile": 70,
+         "percentile": 69,
          "lowerIsBetter": false
         },
         {
          "label": "Ball recoveries / 90",
          "value": 5.41,
-         "percentile": 77,
+         "percentile": 80,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
          "value": 0.9,
-         "percentile": 56,
+         "percentile": 60,
          "lowerIsBetter": true
         }
        ]
@@ -8026,11 +8026,11 @@
       },
       {
        "label": "Ball recoveries / 90",
-       "percentile": 93
+       "percentile": 94
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 72
+       "percentile": 73
       }
      ]
     },
@@ -8051,12 +8051,12 @@
        "minutes": 471,
        "share": 40,
        "score": 59,
-       "poolSize": 110,
+       "poolSize": 113,
        "metrics": [
         {
          "label": "Accurate passes / 90",
          "value": 46.05,
-         "percentile": 74,
+         "percentile": 73,
          "lowerIsBetter": false
         },
         {
@@ -8068,25 +8068,25 @@
         {
          "label": "Final-third passes / 90",
          "value": 4.59,
-         "percentile": 49,
+         "percentile": 47,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
          "value": 0.38,
-         "percentile": 6,
+         "percentile": 7,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
          "value": 3.44,
-         "percentile": 96,
+         "percentile": 97,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
          "value": 1.15,
-         "percentile": 75,
+         "percentile": 74,
          "lowerIsBetter": false
         },
         {
@@ -8098,7 +8098,7 @@
         {
          "label": "Dispossessed / 90",
          "value": 1.72,
-         "percentile": 15,
+         "percentile": 14,
          "lowerIsBetter": true
         }
        ]
@@ -8334,25 +8334,25 @@
        "league": "Premier League",
        "minutes": 215,
        "share": 18,
-       "score": 58,
-       "poolSize": 110,
+       "score": 57,
+       "poolSize": 113,
        "metrics": [
         {
          "label": "Accurate passes / 90",
          "value": 39.35,
-         "percentile": 64,
+         "percentile": 63,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
          "value": 88.68,
-         "percentile": 83,
+         "percentile": 81,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
          "value": 2.93,
-         "percentile": 29,
+         "percentile": 28,
          "lowerIsBetter": false
         },
         {
@@ -8364,25 +8364,25 @@
         {
          "label": "Tackles won / 90",
          "value": 2.93,
-         "percentile": 89,
+         "percentile": 90,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
          "value": 1.67,
-         "percentile": 92,
+         "percentile": 93,
          "lowerIsBetter": false
         },
         {
          "label": "Ball recoveries / 90",
          "value": 5.44,
-         "percentile": 77,
+         "percentile": 81,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
          "value": 1.67,
-         "percentile": 19,
+         "percentile": 15,
          "lowerIsBetter": true
         }
        ]
@@ -8535,11 +8535,11 @@
       },
       {
        "label": "Ball recoveries / 90",
-       "percentile": 57
+       "percentile": 58
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 51
+       "percentile": 50
       }
      ]
     },
@@ -8559,19 +8559,19 @@
        "league": "Premier League",
        "minutes": 182,
        "share": 16,
-       "score": 26,
-       "poolSize": 110,
+       "score": 27,
+       "poolSize": 113,
        "metrics": [
         {
          "label": "Accurate passes / 90",
          "value": 27.2,
-         "percentile": 38,
+         "percentile": 37,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
          "value": 76.39,
-         "percentile": 15,
+         "percentile": 18,
          "lowerIsBetter": false
         },
         {
@@ -8601,28 +8601,28 @@
         {
          "label": "Ball recoveries / 90",
          "value": 3.46,
-         "percentile": 25,
+         "percentile": 24,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
          "value": 1.48,
-         "percentile": 23,
+         "percentile": 24,
          "lowerIsBetter": true
         }
        ]
       }
      ],
-     "combined": 26,
+     "combined": 27,
      "evidenceMinutes": 182,
      "metricSummary": [
       {
        "label": "Accurate passes / 90",
-       "percentile": 38
+       "percentile": 37
       },
       {
        "label": "Pass accuracy %",
-       "percentile": 15
+       "percentile": 18
       },
       {
        "label": "Final-third passes / 90",
@@ -8642,11 +8642,11 @@
       },
       {
        "label": "Ball recoveries / 90",
-       "percentile": 25
+       "percentile": 24
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 23
+       "percentile": 24
       }
      ]
     }
@@ -8660,8 +8660,8 @@
       "heading": "Most-used this season: Sandro Tonali",
       "paragraphs": [
        "Sandro Tonali (26) has played 1,058 of 1,170 Premier League minutes this season (90%). Across 6,222 minutes since 2024/25 he combines to the 67th percentile for the position.",
-       "Season by season: 2024/25 68 (Newcastle, 2,630 min); 2025/26 69 (Newcastle, 2,534 min); 2026/27 61 (Tottenham, 1,058 min). His level has been steady (68 in 2024/25, 61 in 2026/27).",
-       "Strongest areas: accurate passes / 90 (85th), ball recoveries / 90 (80th) and interceptions / 90 (75th).",
+       "Season by season: 2024/25 68 (Newcastle, 2,630 min); 2025/26 69 (Newcastle, 2,534 min); 2026/27 60 (Tottenham, 1,058 min). His level has been steady (68 in 2024/25, 60 in 2026/27).",
+       "Strongest areas: accurate passes / 90 (85th), ball recoveries / 90 (80th) and final-third passes / 90 (75th).",
        "No stat falls below the 35th percentile."
       ]
      },
@@ -8670,8 +8670,8 @@
       "paragraphs": [
        "Rodrigo Bentancur played 55% of league minutes in 2025/26 and 43% this season.",
        "Rodrigo Bentancur (29) has played 499 of 1,170 Premier League minutes this season (43%). Across 4,027 minutes since 2024/25 he combines to the 70th percentile for the position.",
-       "Season by season: 2024/25 70 (Tottenham, 1,645 min); 2025/26 70 (Tottenham, 1,883 min); 2026/27 69 (Tottenham, 499 min). His level has been steady (70 in 2024/25, 69 in 2026/27).",
-       "Strongest areas: interceptions / 90 (95th), ball recoveries / 90 (93rd) and accurate passes / 90 (86th).",
+       "Season by season: 2024/25 70 (Tottenham, 1,645 min); 2025/26 70 (Tottenham, 1,883 min); 2026/27 70 (Tottenham, 499 min). His level has been steady (70 in 2024/25, 70 in 2026/27).",
+       "Strongest areas: interceptions / 90 (95th), ball recoveries / 90 (94th) and accurate passes / 90 (86th).",
        "Weakest areas: chances created / 90 (7th)."
       ]
      },
@@ -8763,37 +8763,37 @@
        "league": "Premier League",
        "minutes": 896,
        "share": 77,
-       "score": 50,
-       "poolSize": 94,
+       "score": 51,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Tackles won / 90",
          "value": 1.81,
-         "percentile": 61,
+         "percentile": 63,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
          "value": 1.31,
-         "percentile": 64,
+         "percentile": 66,
          "lowerIsBetter": false
         },
         {
          "label": "Ground duels won %",
          "value": 59.02,
-         "percentile": 61,
+         "percentile": 64,
          "lowerIsBetter": false
         },
         {
          "label": "Dribbled past / 90",
          "value": 1,
-         "percentile": 13,
+         "percentile": 11,
          "lowerIsBetter": true
         },
         {
          "label": "Accurate crosses / 90",
          "value": 0,
-         "percentile": 19,
+         "percentile": 18,
          "lowerIsBetter": false
         },
         {
@@ -8811,7 +8811,7 @@
         {
          "label": "xA / 90",
          "value": 0.08,
-         "percentile": 69,
+         "percentile": 71,
          "lowerIsBetter": false
         }
        ]
@@ -8944,7 +8944,7 @@
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 54
+       "percentile": 55
       },
       {
        "label": "Ground duels won %",
@@ -8988,19 +8988,19 @@
        "league": "Premier League",
        "minutes": 469,
        "share": 40,
-       "score": 59,
-       "poolSize": 94,
+       "score": 58,
+       "poolSize": 95,
        "metrics": [
         {
          "label": "Tackles won / 90",
          "value": 1.54,
-         "percentile": 47,
+         "percentile": 46,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
          "value": 0.58,
-         "percentile": 7,
+         "percentile": 5,
          "lowerIsBetter": false
         },
         {
@@ -9036,7 +9036,7 @@
         {
          "label": "xA / 90",
          "value": 0.12,
-         "percentile": 94,
+         "percentile": 95,
          "lowerIsBetter": false
         }
        ]
@@ -9169,7 +9169,7 @@
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 60
+       "percentile": 59
       },
       {
        "label": "Ground duels won %",
@@ -9207,7 +9207,7 @@
       "heading": "Most-used this season: Pedro Porro",
       "paragraphs": [
        "Pedro Porro (27) has played 469 of 1,170 Premier League minutes this season (40%). Across 5,875 minutes since 2024/25 he combines to the 70th percentile for the position.",
-       "Season by season: 2024/25 73 (Tottenham, 2,610 min); 2025/26 70 (Tottenham, 2,796 min); 2026/27 59 (Tottenham, 469 min). His output has dropped: 73 in 2024/25 to 59 in 2026/27.",
+       "Season by season: 2024/25 73 (Tottenham, 2,610 min); 2025/26 70 (Tottenham, 2,796 min); 2026/27 58 (Tottenham, 469 min). His output has dropped: 73 in 2024/25 to 58 in 2026/27.",
        "Strongest areas: accurate crosses / 90 (99th), chances created / 90 (98th) and xA / 90 (94th).",
        "Weakest areas: dribbled past / 90 (9th) and ground duels won % (27th)."
       ]
@@ -9224,7 +9224,7 @@
      {
       "heading": "If Spurs did recruit here",
       "paragraphs": [
-       "Weighted across Pedro Porro, the position group is weakest in dribbled past / 90 (9th), ground duels won % (27th) and interceptions / 90 (60th). By the data, a player strong in those areas would add the most here."
+       "Weighted across Pedro Porro, the position group is weakest in dribbled past / 90 (9th), ground duels won % (27th) and interceptions / 90 (59th). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -9242,7 +9242,7 @@
      {
       "key": "interceptions",
       "label": "Interceptions / 90",
-      "percentile": 60
+      "percentile": 59
      }
     ],
     "caveat": "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low."
