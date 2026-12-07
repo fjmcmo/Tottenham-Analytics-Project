@@ -568,7 +568,7 @@ test("profile slider and exact input update search without overwriting the role;
     assert.equal(reload.element("matching-results").hidden, true);
 });
 
-test("clicking an unchanged slider level without a direction blocks the search rather than guessing", async () => {
+test("a stat's direction is filled in automatically: more goals is better, fewer dispossessions is better", async () => {
     const page = createPage(storage());
     page.element("dataset-file").files = [file("merged.csv", merged)];
     await page.element("dataset-file").trigger("change");
@@ -583,8 +583,16 @@ test("clicking an unchanged slider level without a direction blocks the search r
     const row = { dataset: { metricIndex: "0" }, querySelector: (selector) => elements[selector] };
     await page.element("data-metrics").trigger("click", { target: { dataset: { metricControl: "level" }, value: "2", closest: () => row, setAttribute() {} } });
     assert.equal(page.run("metricSelections[0].level"), 2);
-    assert.match(page.element("data-metric-error").textContent, /Choose whether higher or lower/);
-    assert.equal(page.element("data-count").textContent, "0 records");
+    assert.equal(page.run("metricSelections[0].direction"), "higher", "more goals is better, so the slider works straight away");
+    assert.doesNotMatch(page.element("data-metric-error").textContent, /Choose whether higher or lower/);
+    assert.match(page.element("data-metrics").innerHTML, /Higher values \(better\)/);
+    // A stat where fewer is better gets "lower" and "at most", and the reader can still override it.
+    page.run('metricSelections = [{id:"advanced:merged-dispossessed",operator:">=",threshold:""}]; renderMetricSelections();');
+    assert.equal(page.run("metricSelections[0].direction"), "lower");
+    assert.equal(page.run("metricSelections[0].operator"), "<=");
+    assert.match(page.element("data-metrics").innerHTML, /Lower values \(better\)/);
+    page.run('metricSelections[0].direction = "higher"; renderMetricSelections();');
+    assert.equal(page.run("metricSelections[0].direction"), "higher", "a direction the reader chose is kept");
 });
 
 test("returning to a manual range restores its upper-bound control after a blocked slider", async () => {

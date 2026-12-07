@@ -457,7 +457,7 @@ function renderScatter() {
         chart.innerHTML = "";
         return;
     }
-    const lower = (id) => catalogue.lowerIsBetter.has(id);
+    const lower = (id) => catalogue.betterDirection(id) === "lower";
     note.textContent = `${points.length.toLocaleString()} players with both stats. The top ${Math.min(SCATTER.highlight, points.length)} by your current sort are navy; the lines are the medians of these results.${lower(xStat.id) || lower(yStat.id) ? " For a stat marked “lower is better”, the best players are nearer zero." : ""}`;
 
     const { width, height, left, right, top, bottom } = SCATTER;
@@ -652,7 +652,7 @@ function renderMetricSelections() {
             <div class="profile-metric-controls">
                 <label class="metric-slider">Relative level <span data-percentile-level>${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual / choose a level"}</span><input type="range" min="0" max="5" step="1" value="${level}" data-metric-control="level" aria-label="Relative level for ${escapeHtml(name)}" aria-valuetext="${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual; choose a relative level"}"><span class="slider-ends">${core.percentileLevels.map((entry) => `<span>${escapeHtml(entry.label)}</span>`).join("")}</span></label>
                 <label>Mode<select data-metric-control="mode" aria-label="Mode for ${escapeHtml(name)}"><option value="manual"${!percentile ? " selected" : ""}>Manual threshold</option><option value="percentile"${percentile ? " selected" : ""}>Population percentile</option></select></label>
-                <label>Direction<select data-metric-control="direction"><option value="">Choose direction</option><option value="higher"${selection.direction === "higher" ? " selected" : ""}>Higher values</option><option value="lower"${selection.direction === "lower" ? " selected" : ""}>Lower values</option></select></label>
+                <label>Direction<select data-metric-control="direction">${["higher", "lower"].map((way) => `<option value="${way}"${selection.direction === way ? " selected" : ""}>${way === "higher" ? "Higher values" : "Lower values"}${catalogue.betterDirection(selection.id) === way ? " (better)" : ""}</option>`).join("")}</select></label>
                 <label>Comparison<select data-metric-control="operator" aria-label="Comparison for ${escapeHtml(name)}"${percentile ? " disabled" : ""}>${[[">=", "At least"], [">", "Above"], ["<=", "At most"], ["<", "Below"], ["=", "Equal to"], ["between", "Between (inclusive)"]].map(([value, text]) => `<option value="${escapeHtml(value)}"${selection.operator === value ? " selected" : ""}>${text}</option>`).join("")}</select></label>
                 <label>Exact threshold<input data-metric-control="threshold" type="text" inputmode="decimal" value="${escapeHtml(selection.threshold)}" placeholder="Optional" aria-label="Exact threshold for ${escapeHtml(name)}" aria-invalid="${invalid}" aria-describedby="${escapeHtml(errorId)}"></label>
                 ${selection.operator === "between" ? `<label${percentile ? " hidden" : ""}>Upper bound<input data-metric-control="thresholdMax" type="text" inputmode="decimal" value="${escapeHtml(selection.thresholdMax || "")}" placeholder="Upper bound" aria-label="Upper bound for ${escapeHtml(name)}" aria-invalid="${invalid}" aria-describedby="${escapeHtml(errorId)}"></label>` : ""}
@@ -677,6 +677,12 @@ function metricPopulation(selection) {
 function updateDynamicMetrics() {
     dynamicIssues = [];
     for (const selection of metricSelections) {
+        // Fill in which way is better (e.g. fewer fouls), so nobody has to choose it by hand.
+        // A direction the reader picked themselves is kept.
+        if (!selection.direction) {
+            selection.direction = catalogue.betterDirection(selection.id);
+            if (selection.direction === "lower" && selection.operator === ">=" && !selection.threshold) selection.operator = "<=";
+        }
         if (selection.mode !== "percentile") continue;
         const metric = catalogue.metric(selection.id), population = metricPopulation(selection);
         if (!selection.direction || population.error) {
@@ -1030,7 +1036,7 @@ function fitScores(rows) {
         const metric = catalogue.metric(selection.id);
         const population = metric ? metricPopulation(selection) : { error: true };
         if (!metric || population.error) return null;
-        const lower = selection.direction ? selection.direction === "lower" : catalogue.lowerIsBetter.has(selection.id);
+        const lower = (selection.direction || catalogue.betterDirection(selection.id)) === "lower";
         return { metric, values: population.values, lower };
     }).filter(Boolean);
     if (!stats.length) return scores;
