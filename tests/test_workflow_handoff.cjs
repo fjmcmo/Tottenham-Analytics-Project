@@ -246,3 +246,21 @@ test("a match-notes entry can be added, typed into and saved on an older note wi
     assert.equal(saved.match, "Inter vs Arsenal");
     assert.equal(saved.withBall, "34:10 lay-off ✓");
 });
+
+test("the notes bar lists every shortlisted player, switches between them and saves from the top", async () => {
+    const shared = storage();
+    const first = await savedInvestigation(shared);
+    const otherRow = (await dataCore.prepareDataset(csv.replace("Example Player", "Second Player"))).rows[0];
+    const second = await investigationCore.createStore(shared, locks).save(investigationCore.create(otherRow, randomUUID(), now), null, now);
+    const location = { protocol: "http:", hostname: "127.0.0.1", hash: `#${first.id}`, pathname: "/investigations", href: "" };
+    const ui = page("player-investigation.js", shared, location);
+    const options = ui.element("editor-switch").options.map((option) => option.label);
+    assert.equal(options.length, 2);
+    assert.ok(options.some((label) => label.startsWith("Example Player")) && options.some((label) => label.startsWith("Second Player")));
+    assert.equal(ui.element("editor-switch").value, first.id);
+    await ui.element("editor-switch").trigger("change", { target: { value: second.id } });
+    assert.equal(location.hash, second.id, "choosing a player opens his notes");
+    await ui.element("editor-notes").trigger("input", { target: { value: "Saved from the top bar" } });
+    await ui.element("investigation-save-top").trigger("click");
+    assert.equal(investigationCore.createStore(shared, locks).list().find((doc) => doc.id === first.id).personalNotes, "Saved from the top bar");
+});

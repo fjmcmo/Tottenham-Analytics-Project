@@ -47,6 +47,11 @@
             <div id="investigation-list"></div>
         </details>
         <section id="investigation-editor" hidden>
+            {# Stays on screen while you scroll: switch player or save without going back up or down. #}
+            <div class="notes-bar">
+                <label>Switch player<select id="editor-switch"></select></label>
+                <button class="button button-primary" id="investigation-save-top" type="button">Save notes</button>
+            </div>
             <section class="panel recruitment-section">
                 <div class="section-heading"><div><p class="eyebrow">Player notes</p><h2 id="editor-title" tabindex="-1"></h2></div></div>
                 <p id="editor-context" class="chart-caption"></p>

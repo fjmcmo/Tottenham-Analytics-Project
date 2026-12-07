@@ -217,10 +217,23 @@ function renderEntries() {
         <button class="button button-secondary" data-remove-match type="button">Delete match</button></article>`).join("");
 }
 
+// The "Switch player" dropdown in the notes bar: every shortlisted player, plus the
+// one open now even if he isn't saved yet.
+function renderSwitcher() {
+    const select = $("#editor-switch");
+    const docs = store.list().map((doc) => ({ id: doc.id, label: `${doc.source.name} · ${doc.source.team}, ${doc.source.season}` }));
+    if (current && !docs.some((doc) => doc.id === current.id)) docs.push({ id: current.id, label: `${current.source.name} (not saved yet)` });
+    docs.sort((a, b) => a.label.localeCompare(b.label));
+    select.innerHTML = "";
+    for (const doc of docs) select.add(new Option(doc.label, doc.id));
+    select.value = current ? current.id : "";
+}
+
 function renderEditor() {
     editor.hidden = !current;
     updateHandoffButtons();
     if (!current) return;
+    renderSwitcher();
     $("#investigation-library").open = false;
     $("#assessment-details").open = !!(current.verifiedInformation || current.observations.length || current.tacticalQuestions || current.tacticalInterpretation);
     $("#video-details").open = current.videos.length > 0;
@@ -330,6 +343,7 @@ function changeHash() {
     const next = location.hash.slice(1);
     if (saving || (dirty && !confirm("Discard unsaved investigation changes?"))) {
         history.replaceState(null, "", currentHash ? `#${currentHash}` : location.pathname);
+        if (current) $("#editor-switch").value = current.id; // the reader stayed, so show him again
         return;
     }
     try {
@@ -364,6 +378,7 @@ async function saveInvestigation() {
             message(saveError, `Saved, but the temporary source record could not be cleared: ${error.message}`);
         }
         renderList();
+        renderSwitcher();
     } catch (error) {
         message(saveError, error);
         $("#save-status").textContent = "Not saved. Your edits remain on this page.";
@@ -478,6 +493,9 @@ $("#source-file").addEventListener("change", async (event) => {
     }
 });
 $("#investigation-save").addEventListener("click", saveInvestigation);
+$("#investigation-save-top").addEventListener("click", saveInvestigation);
+// Choosing another player opens his notes; changeHash asks first if there are unsaved edits.
+$("#editor-switch").addEventListener("change", (event) => { location.hash = event.target.value; });
 $("#investigation-case").addEventListener("click", () => {
     if (!current || dirty || saving || expectedRevision === null) return;
     try {

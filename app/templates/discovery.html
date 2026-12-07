@@ -28,6 +28,15 @@
             <h1>Player Discovery</h1>
             <p class="hero-copy">Pick a position and role to load a starting profile, then adjust the requirements and find the players who match.</p>
         </section>
+        {# Stays on screen while you scroll. It drives the same controls as the form below,
+           so you can switch position, role or season without scrolling back up. #}
+        <div class="quick-bar" id="quick-bar" aria-label="Quick search controls">
+            <label>Position<select id="quick-position"></select></label>
+            <label>Role<select id="quick-role"></select></label>
+            <label>Season<select id="quick-season"></select></label>
+            <a class="quick-link" href="#results-heading" id="quick-count">Results</a>
+            <a class="quick-link" href="#data-comparison">Comparison</a>
+        </div>
         <p class="context-note">This season’s Premier League (updated after every gameweek) plus about 5,700 player-seasons from the top five European leagues in 2024/25 and 2025/26. Results are statistical filters, not ratings. <a href="{{ url_for('about') }}">How to read the data</a></p>
         <section class="panel recruitment-section squad-need-panel" id="squad-need-panel" hidden aria-labelledby="squad-need-heading">
             <p class="eyebrow">From the squad review</p>

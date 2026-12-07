@@ -1275,3 +1275,26 @@ Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,3
     assert.match(svg, /\(lower is better\)/, "dispossessions are labelled lower-is-better");
     assert.match(svg, /class="scatter-label"[^>]*>Clinical</, "the top results are named");
 });
+
+test("the quick bar follows the main controls, and switching role only asks when the criteria were edited", async () => {
+    const page = createPage(storage());
+    page.run("globalThis.asked = 0; confirm = () => { globalThis.asked += 1; return true; };");
+    page.element("library-position").value = "striker";
+    await page.element("library-position").trigger("change");
+    page.element("data-role").value = "dz-striker";
+    await page.element("data-role").trigger("change");
+    // The quick bar shows the same choice as the main dropdowns.
+    assert.equal(page.element("quick-role").value, "dz-striker");
+    assert.equal(page.element("quick-position").value, "striker");
+    assert.match(page.element("quick-count").textContent, /records ↓$/);
+    // Browsing roles without touching the criteria never asks.
+    page.element("data-role").value = "false-nine";
+    await page.element("data-role").trigger("change");
+    assert.equal(page.run("globalThis.asked"), 0, "no prompt when nothing was edited");
+    assert.equal(page.element("quick-role").value, "false-nine");
+    // After an edit, switching role asks first, so edits are never lost by accident.
+    page.run('addMetrics(["advanced:merged-npxg"], true);');
+    page.element("data-role").value = "dz-striker";
+    await page.element("data-role").trigger("change");
+    assert.equal(page.run("globalThis.asked"), 1, "asks once the criteria were edited");
+});

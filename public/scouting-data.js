@@ -81,6 +81,21 @@ let resultPreferences = resultsCore.initial(), resultRaw = null, resultStorageRe
 let resultAvailable = [], metricAvailable = [];
 let populationCache = new Map(), dynamicIssues = [];
 let confirmedPairs = [], confirmedProfiles = [], pairRaw = null, pairStorageReady = false;
+// Has the reader changed the current criteria since the role loaded? Only then does
+// switching role ask before replacing them.
+let criteriaChanged = false;
+
+// The quick bar copies the options and current choice of the main Position, Role and
+// Season dropdowns. Changing it changes the main dropdown, so there is only one search.
+const quickPairs = [["#quick-position", "#library-position"], ["#quick-role", "#data-role"], ["#quick-season", "#data-season"]];
+function syncQuickBar() {
+    for (const [quickId, mainId] of quickPairs) {
+        const quick = document.querySelector(quickId), main = document.querySelector(mainId);
+        if (quick.innerHTML !== main.innerHTML) quick.innerHTML = main.innerHTML;
+        quick.value = main.value;
+    }
+    document.querySelector("#quick-count").textContent = `${count.textContent} ↓`;
+}
 const pairStorageKey = "tottenham-discovery-confirmed-pairs-v1";
 
 function escapeHtml(value) {
@@ -601,6 +616,7 @@ function restoreState(override) {
         columnOperator.value = controls.columnOperator;
         columnValue.value = controls.columnValue;
         metricSelections = state.metricSelections;
+        criteriaChanged = metricSelections.length > 0; // a restored search may hold the reader's own edits
         thresholdQuery = state.thresholdQuery;
         columnQuery = state.columnQuery;
         selected.clear();
@@ -725,6 +741,7 @@ function metricQueries() {
 }
 
 function addMetrics(ids, repeat = false) {
+    criteriaChanged = true;
     const present = new Set(metricSelections.map((selection) => selection.id));
     for (const id of ids) {
         if (catalogue.metric(id) && (repeat || !present.has(id))) {
@@ -798,6 +815,7 @@ function refreshRoles(selectedValue = roleInput.value) {
     }
     roleInput.value = selectedValue;
     roleAdd.disabled = !availableRoles.some((role) => role.id === selectedValue);
+    syncQuickBar();
 }
 try {
     if (local) {
@@ -821,7 +839,7 @@ let previousRole = "";
 roleInput.addEventListener("change", () => {
     const role = availableRoles.find((entry) => entry.id === roleInput.value);
     if (!leaveLibraryDraft()) { roleInput.value = previousRole; return; }
-    if (role && metricSelections.length && !confirm("Replace the current metric criteria with this role's template?")) {
+    if (role && metricSelections.length && criteriaChanged && !confirm("Replace the current metric criteria with this role's template?")) {
         roleInput.value = previousRole;
         return;
     }
@@ -832,7 +850,7 @@ roleInput.addEventListener("change", () => {
     roleAdd.disabled = !role;
     renderLibrary();
     if (role) {
-        metricSelections = JSON.parse(JSON.stringify(role.metrics));
+        metricSelections = JSON.parse(JSON.stringify(role.metrics)); criteriaChanged = false;
         if (role.logic) metricLogic.value = role.logic;
         sortInput.value = "fit"; // a role ranks players by how well they fit it
         renderMetricSelections();
@@ -844,7 +862,7 @@ metricInput.addEventListener("change", () => { metricAdd.disabled = !availableMe
 roleAdd.addEventListener("click", () => {
     const role = availableRoles.find((entry) => entry.id === roleInput.value);
     if (role && (!metricSelections.length || confirm("Replace the current metric criteria with this role's template?"))) {
-        metricSelections = JSON.parse(JSON.stringify(role.metrics));
+        metricSelections = JSON.parse(JSON.stringify(role.metrics)); criteriaChanged = false;
         if (role.logic) metricLogic.value = role.logic;
         sortInput.value = "fit"; // a role ranks players by how well they fit it
         renderMetricSelections();
@@ -854,6 +872,14 @@ roleAdd.addEventListener("click", () => {
 });
 metricAdd.addEventListener("click", () => { if (!metricAdd.disabled) addMetrics([metricInput.value], true); });
 metricLogic.addEventListener("change", () => { currentPage = 0; renderResults(); });
+for (const [quickId, mainId] of quickPairs) {
+    document.querySelector(quickId).addEventListener("change", (event) => {
+        const main = document.querySelector(mainId);
+        main.value = event.target.value;
+        main.dispatchEvent(new Event("change"));
+        syncQuickBar();
+    });
+}
 // Changing a scatter axis only redraws the scatter; the search and results stay as they are.
 for (const id of ["#scatter-x", "#scatter-y"]) document.querySelector(id).addEventListener("change", renderScatter);
 document.querySelector("#data-metric-clear").addEventListener("click", () => {
@@ -873,6 +899,7 @@ metricContainer.addEventListener("click", (event) => {
     if (!button) return;
     const index = Number(button.closest("[data-metric-index]").dataset.metricIndex);
     metricSelections.splice(index, 1);
+    criteriaChanged = true;
     renderMetricSelections();
     currentPage = 0;
     renderResults();
@@ -884,6 +911,7 @@ function updateMetricSelection(event) {
     const row = event.target.closest("[data-metric-index]");
     const selection = metricSelections[Number(row.dataset.metricIndex)];
     if (!selection) return;
+    criteriaChanged = true;
     if (["operator", "mode", "direction", "level"].includes(control)) {
         selection[control] = control === "level" ? Number(event.target.value) : event.target.value;
         if (control === "mode" && selection.mode === "percentile" && !Number.isInteger(selection.level)) selection.level = 2;
@@ -1100,6 +1128,7 @@ function renderResults() {
         previous.disabled = true; next.disabled = true;
         saveState();
         renderCharts();
+        syncQuickBar();
         return;
     }
     if (sortInput.value.endsWith("90") && (sourceInput.value !== "Merged player seasons" || !positionInput.value || !leagueInput.value || !seasonInput.value)) {
@@ -1163,13 +1192,16 @@ function renderResults() {
     previous.disabled = currentPage <= 0;
     next.disabled = currentPage >= pages - 1;
     tbody.innerHTML = visible.map((row) => `<tr>
-        <td><strong>${escapeHtml(row.name)}</strong><small>${crest(row.team)}${escapeHtml(row.team)}${row.multiClub ? " · multi-club flag" : ""}</small><small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}</td>
-        <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>
+        <td><strong>${escapeHtml(row.name)}</strong><small>${crest(row.team)}${escapeHtml(row.team)}${row.multiClub ? " · multi-club flag" : ""}</small>${
+            // The site's own data needs no source line (the About page covers it); added files do.
+            row.source !== "Merged player seasons" || row.aggregate ? `<small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>` : ""}${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}</td>
+        <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(core.canonicalLeague(row.league) || row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>
         ${fit.size ? `<td class="fit-column">${fit.has(row.reference) ? `<span class="fit-score">${fit.get(row.reference)}</span>` : "<span class=\"chart-caption\">n/a</span>"}</td>` : ""}
         ${columns.map((id) => `<td${columnClass(id, active)}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}
         <td>${row.aggregate ? `<details><summary>Compare / Investigate / Shortlist records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: ${rowActions(member)}</p>`).join("")}</details>` : rowActions(row)}</td></tr>`).join("");
     saveState();
     renderCharts();
+    syncQuickBar();
 }
 
 function applyThreshold() {
