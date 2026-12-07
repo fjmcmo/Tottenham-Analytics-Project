@@ -568,7 +568,7 @@ test("profile slider and exact input update search without overwriting the role;
     assert.equal(reload.element("matching-results").hidden, true);
 });
 
-test("clicking an unchanged slider level without a direction blocks the search rather than guessing", async () => {
+test("a stat's direction is filled in automatically: more goals is better, fewer dispossessions is better", async () => {
     const page = createPage(storage());
     page.element("dataset-file").files = [file("merged.csv", merged)];
     await page.element("dataset-file").trigger("change");
@@ -583,8 +583,20 @@ test("clicking an unchanged slider level without a direction blocks the search r
     const row = { dataset: { metricIndex: "0" }, querySelector: (selector) => elements[selector] };
     await page.element("data-metrics").trigger("click", { target: { dataset: { metricControl: "level" }, value: "2", closest: () => row, setAttribute() {} } });
     assert.equal(page.run("metricSelections[0].level"), 2);
-    assert.match(page.element("data-metric-error").textContent, /Choose whether higher or lower/);
-    assert.equal(page.element("data-count").textContent, "0 records");
+    assert.equal(page.run("metricSelections[0].direction"), "higher", "more goals is better, so the slider works straight away");
+    assert.doesNotMatch(page.element("data-metric-error").textContent, /Choose whether higher or lower/);
+    assert.match(page.element("data-metrics").innerHTML, /Higher values \(better\)/);
+    // A stat where fewer is better gets "lower" and "at most", and the reader can still override it.
+    page.run('metricSelections = [{id:"advanced:merged-dispossessed",operator:">=",threshold:""}]; renderMetricSelections();');
+    assert.equal(page.run("metricSelections[0].direction"), "lower");
+    assert.equal(page.run("metricSelections[0].operator"), "<=");
+    assert.match(page.element("data-metrics").innerHTML, /Lower values \(better\)/);
+    page.run('metricSelections[0].direction = "higher"; renderMetricSelections();');
+    assert.equal(page.run("metricSelections[0].direction"), "higher", "a direction the reader chose is kept");
+    // The exact-number controls are folded away, but never hide a number the reader typed.
+    assert.match(page.element("data-metrics").innerHTML, /<details class="metric-more">/, "folded when nothing is set");
+    page.run('metricSelections[0].mode = "manual"; metricSelections[0].threshold = "1.5"; renderMetricSelections();');
+    assert.match(page.element("data-metrics").innerHTML, /<details class="metric-more" open>/, "open when a manual threshold is set");
 });
 
 test("returning to a manual range restores its upper-bound control after a blocked slider", async () => {
@@ -1249,4 +1261,17 @@ Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,3
     const html = page.element("data-results").innerHTML;
     assert.match(html, /<span class="fit-score">83<\/span>/, "best in all three stats, with dispossessions flipped");
     assert.match(page.element("fit-note").textContent, /average percentile across the 8 selected stats/);
+    // The scatter plots the same players on two of the role's stats, with the same values.
+    assert.equal(page.element("scatter-panel").hidden, false);
+    const xAxis = page.element("scatter-x").value, yAxis = page.element("scatter-y").value;
+    assert.notEqual(xAxis, yAxis, "two different stats on the axes");
+    page.element("scatter-x").value = "advanced:merged-npxg";
+    page.element("scatter-y").value = "advanced:merged-dispossessed";
+    page.run("renderScatter()");
+    const svg = page.element("scatter-chart").innerHTML;
+    assert.match(svg, /<svg class="scatter"/);
+    assert.equal((svg.match(/class="scatter-dot"/g) || []).length, 3, "one dot per player with both stats");
+    assert.match(svg, /Clinical, A \(2024\/25\)\. Non-penalty xG \/ 90: 0\.90\. Dispossessions \/ 90: 0\.50\. Fit score 83\./);
+    assert.match(svg, /\(lower is better\)/, "dispossessions are labelled lower-is-better");
+    assert.match(svg, /class="scatter-label"[^>]*>Clinical</, "the top results are named");
 });

@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "charts.html" as charts %}
 
 {% block title %}Squad review 2026/27 | Tottenham Analytics{% endblock %}
 {% block styles %}
@@ -22,21 +23,28 @@
         <p class="chart-caption">Premier League data through {{ squad.dataThrough }} ({{ squad.spursMatches }} Spurs matches). Updated with each data refresh. <a href="#method">How it works</a></p>
     </section>
 
+    {# Stays at the top of the screen while scrolling, so any position is one click away. #}
+    <nav class="squad-jump" aria-label="Jump to a position">
+        {% for position in squad.positions %}<a href="#pos-{{ position.key }}"><span class="need-dot need-dot-{{ position.need|lower }}" aria-hidden="true"></span>{{ position.label }}</a>{% endfor %}
+        <a href="#method">How it works</a>
+    </nav>
+
     <section class="panel" aria-labelledby="ranking-heading">
         <h2 id="ranking-heading">Positions ranked by how strongly the data flags them</h2>
         <div class="table-scroll">
-        <table class="squad-table">
+        {# data-label: on phones each row becomes a stacked block, labelled from these. #}
+        <table class="squad-table squad-ranking">
             <thead><tr><th>#</th><th>Position</th><th>Data signal</th><th>Most-used this season</th><th>Best-rated option</th><th>Best backup</th><th>What the rules found</th></tr></thead>
             <tbody>
             {% for position in squad.positions %}
             <tr>
-                <td>{{ position.rank }}</td>
-                <td><a href="#pos-{{ position.key }}">{{ position.label }}</a></td>
-                <td><span class="need need-{{ position.need|lower }}">{{ position.need }}</span></td>
-                <td>{{ position.firstChoice or "None" }} {{ score(position.firstScore) }}</td>
-                <td>{% if position.bestRated and position.bestRated != position.firstChoice %}{{ position.bestRated }} {{ score(position.bestRatedScore) }}{% else %}<span class="chart-caption">Same player</span>{% endif %}</td>
-                <td>{{ position.backup or "None" }} {{ score(position.backupScore) }}</td>
-                <td>{% if position.flags %}<ul class="flag-list">{% for flag in position.flags %}<li>{{ flag.text }}</li>{% endfor %}</ul>{% else %}<span class="chart-caption">No rule triggered.</span>{% endif %}</td>
+                <td data-label="#">{{ position.rank }}</td>
+                <td data-label="Position"><a href="#pos-{{ position.key }}">{{ position.label }}</a></td>
+                <td data-label="Data signal"><span class="need need-{{ position.need|lower }}">{{ position.need }}</span></td>
+                <td data-label="Most-used">{{ position.firstChoice or "None" }} {{ score(position.firstScore) }}</td>
+                <td data-label="Best-rated">{% if position.bestRated and position.bestRated != position.firstChoice %}{{ position.bestRated }} {{ score(position.bestRatedScore) }}{% else %}<span class="chart-caption">Same player</span>{% endif %}</td>
+                <td data-label="Backup">{{ position.backup or "None" }} {{ score(position.backupScore) }}</td>
+                <td data-label="Rules found">{% if position.flags %}<ul class="flag-list">{% for flag in position.flags %}<li>{{ flag.text }}</li>{% endfor %}</ul>{% else %}<span class="chart-caption">No rule triggered.</span>{% endif %}</td>
             </tr>
             {% endfor %}
             </tbody>
@@ -53,20 +61,40 @@
         </div>
         <div class="position-report">
             <p class="report-verdict report-{{ position.need|lower }}">{{ position.report.verdict }}</p>
+        </div>
+        <h3 class="chart-title">Depth chart</h3>
+        <p class="chart-caption">Players ordered by share of this season's minutes. The dot is each player's combined percentile; the line marks a typical player (50).</p>
+        <div class="meter-list depth-chart">
+            {% for player in position.players|sort(attribute="share2627", reverse=True) %}
+            <div class="meter-row">
+                <span class="meter-label">{{ player.name }}{% if player.role == "cover" %} <span class="chart-caption">(cover)</span>{% endif %}<small>{{ player.share2627 }}% of minutes this season</small></span>
+                {{ charts.percentile_dot(player.combined, player.name ~ " combined percentile") }}
+                <span class="meter-value"><strong>{{ player.combined if player.combined is not none else "n/a" }}</strong></span>
+            </div>
+            {% endfor %}
+            <div class="meter-row meter-axis-row"><span></span>{{ charts.percentile_axis() }}<span></span></div>
+        </div>
+        {% if position.report.signingStats %}
+        <p class="position-next">
+            <a class="button button-secondary" href="{{ url_for('cases', need=position.key) }}">Start a research case for this position</a>
+            <a class="text-link" href="{{ url_for('discovery', need=position.key) }}">or go straight to Player discovery →</a>
+        </p>
+        {% endif %}
+        {# The long written report and the evidence table are folded away, so the page shows
+           every position's verdict and depth chart without endless scrolling. #}
+        <details class="position-more">
+        <summary>Read the full report</summary>
+        <div class="position-report">
             {% for section in position.report.sections %}
             <h3>{{ section.heading }}</h3>
             {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
             {% if section.bullets %}<ul>{% for bullet in section.bullets %}<li>{{ bullet }}</li>{% endfor %}</ul>{% endif %}
             {% endfor %}
-            {% if position.report.signingStats %}
-            <p class="position-next">
-                <a class="button button-secondary" href="{{ url_for('cases', need=position.key) }}">Start a research case for this position</a>
-                <a class="text-link" href="{{ url_for('discovery', need=position.key) }}">or go straight to Player discovery →</a>
-            </p>
-            {% endif %}
             {% if position.report.caveat %}<p class="chart-caption">Note: {{ position.report.caveat }}</p>{% endif %}
         </div>
-        <h3>The evidence</h3>
+        </details>
+        <details class="position-more">
+        <summary>The evidence: every player's stats, season by season</summary>
         <p class="chart-caption">Measured on: {{ position.metrics|join(", ") }}. Open a player's name to see every stat, season by season.</p>
         <div class="table-scroll">
         <table class="squad-table">
@@ -105,6 +133,7 @@
             </tbody>
         </table>
         </div>
+        </details>
     </section>
     {% endfor %}
 

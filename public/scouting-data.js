@@ -403,6 +403,94 @@ function renderCharts() {
         const subjects = [...selected.values()].map((item) => byReference.get(item.reference)).filter(Boolean);
         comparison.innerHTML = comparisonChart(subjects, selected.size - subjects.length);
     }
+    renderScatter();
+}
+
+// Scatter of the current results on two of the role's stats. The top results (by the
+// current sort, fit score by default) are navy and the top 5 are named; everyone else is
+// grey context. The results table below has every value, so nothing depends on hovering.
+let lastFit = new Map();
+const SCATTER = { width: 1000, height: 520, left: 64, right: 28, top: 24, bottom: 56, highlight: 10, labelled: 5 };
+
+// Round tick steps (1, 2 or 5 x 10^n) so axis labels are clean numbers.
+function niceTicks(min, max, count = 5) {
+    const raw = (max - min) / count || 1;
+    const power = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 2, 5, 10].map((m) => m * power).find((s) => s >= raw);
+    const ticks = [];
+    for (let t = Math.ceil(min / step) * step; t <= max + step / 1e6; t += step) ticks.push(Number(t.toFixed(10)));
+    return ticks;
+}
+
+function median(values) {
+    const sorted = [...values].sort((a, b) => a - b), mid = sorted.length >> 1;
+    return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function renderScatter() {
+    const xSelect = document.querySelector("#scatter-x"), ySelect = document.querySelector("#scatter-y");
+    const chart = document.querySelector("#scatter-chart"), note = document.querySelector("#scatter-note");
+    const panel = document.querySelector("#scatter-panel");
+    // A search can use the same stat twice (a range); the axes need two different stats.
+    const stats = [...new Set(metricSelections.map((selection) => selection.id))]
+        .map((id) => ({ id, metric: catalogue.metric(id) }))
+        .filter((item) => item.metric);
+    if (seasonInput.value === core.mergedSeasons || stats.length < 2) {
+        panel.hidden = true;
+        chart.innerHTML = "";
+        return;
+    }
+    panel.hidden = false;
+    // Keep the reader's axis choices while they're still in the role; otherwise the first two stats.
+    const keepX = xSelect.value, keepY = ySelect.value;
+    for (const select of [xSelect, ySelect]) {
+        select.innerHTML = "";
+        for (const { id, metric } of stats) select.add(new Option(metric.label, id));
+    }
+    xSelect.value = stats.some((s) => s.id === keepX) ? keepX : stats[0].id;
+    ySelect.value = stats.some((s) => s.id === keepY) && keepY !== xSelect.value ? keepY : stats.find((s) => s.id !== xSelect.value).id;
+    const xStat = stats.find((s) => s.id === xSelect.value), yStat = stats.find((s) => s.id === ySelect.value);
+    const points = filtered.map((row, rank) => ({ row, rank, x: metricValue(row, xStat.metric), y: metricValue(row, yStat.metric) }))
+        .filter((p) => p.x !== null && p.y !== null && Number.isFinite(p.x) && Number.isFinite(p.y));
+    if (points.length < 3) {
+        note.textContent = "Fewer than three results have both stats, so there's nothing to plot. Loosen the filters or pick other stats.";
+        chart.innerHTML = "";
+        return;
+    }
+    const lower = (id) => catalogue.betterDirection(id) === "lower";
+    note.textContent = `${points.length.toLocaleString()} players with both stats. The top ${Math.min(SCATTER.highlight, points.length)} by your current sort are navy; the lines are the medians of these results.${lower(xStat.id) || lower(yStat.id) ? " For a stat marked “lower is better”, the best players are nearer zero." : ""}`;
+
+    const { width, height, left, right, top, bottom } = SCATTER;
+    const span = (values) => {
+        const min = Math.min(...values), max = Math.max(...values), pad = (max - min) * 0.05 || 1;
+        return [Math.max(0, min - pad), max + pad];
+    };
+    const [x0, x1] = span(points.map((p) => p.x)), [y0, y1] = span(points.map((p) => p.y));
+    const sx = (v) => left + (v - x0) / (x1 - x0) * (width - left - right);
+    const sy = (v) => height - bottom - (v - y0) / (y1 - y0) * (height - top - bottom);
+    const fmt = (v) => Math.abs(v) >= 10 ? v.toFixed(0) : Math.abs(v) >= 1 ? v.toFixed(1) : v.toFixed(2);
+    const grid = [
+        ...niceTicks(x0, x1).map((t) => `<line class="scatter-grid" x1="${sx(t)}" x2="${sx(t)}" y1="${top}" y2="${height - bottom}"></line><text class="scatter-tick" x="${sx(t)}" y="${height - bottom + 18}" text-anchor="middle">${fmt(t)}</text>`),
+        ...niceTicks(y0, y1).map((t) => `<line class="scatter-grid" x1="${left}" x2="${width - right}" y1="${sy(t)}" y2="${sy(t)}"></line><text class="scatter-tick" x="${left - 8}" y="${sy(t) + 4}" text-anchor="end">${fmt(t)}</text>`),
+    ].join("");
+    const mx = median(points.map((p) => p.x)), my = median(points.map((p) => p.y));
+    const medians = `<line class="scatter-median" x1="${sx(mx)}" x2="${sx(mx)}" y1="${top}" y2="${height - bottom}"></line><line class="scatter-median" x1="${left}" x2="${width - right}" y1="${sy(my)}" y2="${sy(my)}"></line><text class="scatter-tick" x="${sx(mx) + 4}" y="${top + 12}">median</text><text class="scatter-tick" x="${width - right}" y="${sy(my) - 6}" text-anchor="end">median</text>`;
+    const axisLabel = (stat) => `${stat.metric.label}${lower(stat.id) ? " (lower is better)" : ""}`;
+    const axes = `<text class="scatter-axis" x="${(left + width - right) / 2}" y="${height - 12}" text-anchor="middle">${escapeHtml(axisLabel(xStat))}</text><text class="scatter-axis" transform="translate(16 ${(top + height - bottom) / 2}) rotate(-90)" text-anchor="middle">${escapeHtml(axisLabel(yStat))}</text>`;
+    // Context first, highlighted on top, so navy dots are never hidden behind grey ones.
+    const ordered = [...points].sort((a, b) => b.rank - a.rank);
+    const dot = (p) => {
+        const top10 = p.rank < SCATTER.highlight, fit = lastFit.get(p.row.reference);
+        const title = `${p.row.name}, ${p.row.team} (${p.row.season}). ${xStat.metric.label}: ${fmt(p.x)}. ${yStat.metric.label}: ${fmt(p.y)}.${fit !== undefined ? ` Fit score ${fit}.` : ""}`;
+        // The invisible larger circle is the hover target, so a reader doesn't have to hit an 8px dot.
+        return `<g class="scatter-point${top10 ? " is-top" : ""}"><title>${escapeHtml(title)}</title><circle class="scatter-hit" cx="${sx(p.x)}" cy="${sy(p.y)}" r="12"></circle><circle class="scatter-dot" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${top10 ? 6 : 4.5}"></circle></g>`;
+    };
+    const labels = points.filter((p) => p.rank < SCATTER.labelled).map((p) => {
+        // Names near the right edge go on the left of their dot so they aren't cut off.
+        const nearEdge = sx(p.x) > width - right - 160;
+        return `<text class="scatter-label" x="${sx(p.x) + (nearEdge ? -10 : 10)}" y="${sy(p.y) + 4}" text-anchor="${nearEdge ? "end" : "start"}">${escapeHtml(p.row.name)}</text>`;
+    }).join("");
+    chart.innerHTML = `<svg class="scatter" viewBox="0 0 ${width} ${height}" role="img" aria-label="Scatter of ${points.length} players: ${escapeHtml(xStat.metric.label)} across, ${escapeHtml(yStat.metric.label)} up. Every value is in the results table below.">${grid}${medians}${ordered.map(dot).join("")}${labels}${axes}</svg>`;
 }
 
 // "Compare with anyone": top-five-league players from 2024/25 and 2025/26,
@@ -540,6 +628,10 @@ function renderMetricSelections() {
     const available = availableMetricIds();
     const selected = selectedSourceFilter() || [...new Set(records.map((row) => row.source))];
     const advanced = [];
+    // Remember which "Fine-tune" folds are open, so redrawing the list doesn't snap them shut.
+    const openRows = new Set(metricContainer.querySelectorAll
+        ? [...metricContainer.querySelectorAll("details.metric-more[open]")].map((details) => details.closest("[data-metric-index]").dataset.metricIndex)
+        : []);
     metricContainer.innerHTML = metricSelections.map((selection, index) => {
         const metric = catalogue.metric(selection.id);
         const name = `${metric.label} (${metric.field})`;
@@ -558,19 +650,29 @@ function renderMetricSelections() {
         const populationText = !percentile ? "Manual input." : describePopulation(population);
         advanced.push(`<div class="metric-advanced-row" data-metric-index="${index}">
             <h4>${escapeHtml(name)}</h4><p class="chart-caption">${escapeHtml(metric.sourceFamily)} field family. Definition: ${escapeHtml(definition)} (${escapeHtml(metric.verification.definition)}). Provenance: ${escapeHtml(provenance)} (${escapeHtml(metric.verification.provenance)}). Scope: ${escapeHtml(metric.verification.scope)}. Comparability with other providers not established. ${escapeHtml(applicability)}</p></div>`);
+        // Open the fold when it holds something the reader set or must fix.
+        const showMore = openRows.has(String(index)) || invalid || (!percentile && String(selection.threshold || "").trim() !== "");
+        // Only warn once data has loaded; before that, nothing is "available" yet.
+        const unusable = records.length > 0 && (aggregateUnavailable || !available.has(selection.id));
         return `<div class="data-metric-row" data-metric-index="${index}">
             <div class="metric-heading"><div><strong>${escapeHtml(name)}</strong>${metric.definition && metric.verification.definition === "verified" ? `<p class="metric-definition">${escapeHtml(metric.definition)}</p>` : ""}</div><button class="button button-secondary" data-metric-remove type="button" aria-label="Remove ${escapeHtml(name)}">Remove</button></div>
-            <p class="chart-caption">Source: ${escapeHtml(metric.source)} only${selected.length && selected.every((source) => source === metric.source) ? " (all selected sources)" : `; not applicable to ${escapeHtml(selected.filter((source) => source !== metric.source).join(", ") || "any currently selected source")}`}. ${escapeHtml(type)} · ${escapeHtml(unit)}. ${aggregateUnavailable ? "This condition is unavailable for confirmed merged profiles. Choose a supported confirmed per-90 metric or an individual season." : available.has(selection.id) ? "" : "Unavailable in the selected loaded population; a valid condition cannot match missing or other-source values."}</p>
-            <div class="profile-metric-controls">
+            ${unusable ? `<p class="notice notice-warm">${aggregateUnavailable ? "This condition is unavailable for confirmed merged profiles. Choose a supported confirmed per-90 metric or an individual season." : "Unavailable in the selected loaded population; a valid condition cannot match missing or other-source values."}</p>` : ""}
+            <div class="profile-metric-controls metric-main-controls">
                 <label class="metric-slider">Relative level <span data-percentile-level>${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual / choose a level"}</span><input type="range" min="0" max="5" step="1" value="${level}" data-metric-control="level" aria-label="Relative level for ${escapeHtml(name)}" aria-valuetext="${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual; choose a relative level"}"><span class="slider-ends">${core.percentileLevels.map((entry) => `<span>${escapeHtml(entry.label)}</span>`).join("")}</span></label>
-                <label>Mode<select data-metric-control="mode" aria-label="Mode for ${escapeHtml(name)}"><option value="manual"${!percentile ? " selected" : ""}>Manual threshold</option><option value="percentile"${percentile ? " selected" : ""}>Population percentile</option></select></label>
-                <label>Direction<select data-metric-control="direction"><option value="">Choose direction</option><option value="higher"${selection.direction === "higher" ? " selected" : ""}>Higher values</option><option value="lower"${selection.direction === "lower" ? " selected" : ""}>Lower values</option></select></label>
-                <label>Comparison<select data-metric-control="operator" aria-label="Comparison for ${escapeHtml(name)}"${percentile ? " disabled" : ""}>${[[">=", "At least"], [">", "Above"], ["<=", "At most"], ["<", "Below"], ["=", "Equal to"], ["between", "Between (inclusive)"]].map(([value, text]) => `<option value="${escapeHtml(value)}"${selection.operator === value ? " selected" : ""}>${text}</option>`).join("")}</select></label>
-                <label>Exact threshold<input data-metric-control="threshold" type="text" inputmode="decimal" value="${escapeHtml(selection.threshold)}" placeholder="Optional" aria-label="Exact threshold for ${escapeHtml(name)}" aria-invalid="${invalid}" aria-describedby="${escapeHtml(errorId)}"></label>
-                ${selection.operator === "between" ? `<label${percentile ? " hidden" : ""}>Upper bound<input data-metric-control="thresholdMax" type="text" inputmode="decimal" value="${escapeHtml(selection.thresholdMax || "")}" placeholder="Upper bound" aria-label="Upper bound for ${escapeHtml(name)}" aria-invalid="${invalid}" aria-describedby="${escapeHtml(errorId)}"></label>` : ""}
+                <label>Direction<select data-metric-control="direction">${["higher", "lower"].map((way) => `<option value="${way}"${selection.direction === way ? " selected" : ""}>${way === "higher" ? "Higher values" : "Lower values"}${catalogue.betterDirection(selection.id) === way ? " (better)" : ""}</option>`).join("")}</select></label>
             </div>
             <p class="metric-threshold" data-percentile-threshold>${percentile && !population.error && selection.direction ? escapeHtml(displayPercentileThreshold(selection, population)) : percentile ? "Threshold unavailable" : "Manual threshold"}</p>
-            <p class="chart-caption" data-population-description>${escapeHtml(populationText)} Levels describe statistical standing, not verified quality. Direction and football interpretation are unverified; ties can include more records than the band suggests.</p>
+            <details class="metric-more"${showMore ? " open" : ""}>
+                <summary>Fine-tune: exact number and source</summary>
+                <div class="profile-metric-controls">
+                    <label>Mode<select data-metric-control="mode" aria-label="Mode for ${escapeHtml(name)}"><option value="manual"${!percentile ? " selected" : ""}>Manual threshold</option><option value="percentile"${percentile ? " selected" : ""}>Population percentile</option></select></label>
+                    <label>Comparison<select data-metric-control="operator" aria-label="Comparison for ${escapeHtml(name)}"${percentile ? " disabled" : ""}>${[[">=", "At least"], [">", "Above"], ["<=", "At most"], ["<", "Below"], ["=", "Equal to"], ["between", "Between (inclusive)"]].map(([value, text]) => `<option value="${escapeHtml(value)}"${selection.operator === value ? " selected" : ""}>${text}</option>`).join("")}</select></label>
+                    <label>Exact threshold<input data-metric-control="threshold" type="text" inputmode="decimal" value="${escapeHtml(selection.threshold)}" placeholder="Optional" aria-label="Exact threshold for ${escapeHtml(name)}" aria-invalid="${invalid}" aria-describedby="${escapeHtml(errorId)}"></label>
+                    ${selection.operator === "between" ? `<label${percentile ? " hidden" : ""}>Upper bound<input data-metric-control="thresholdMax" type="text" inputmode="decimal" value="${escapeHtml(selection.thresholdMax || "")}" placeholder="Upper bound" aria-label="Upper bound for ${escapeHtml(name)}" aria-invalid="${invalid}" aria-describedby="${escapeHtml(errorId)}"></label>` : ""}
+                </div>
+                <p class="chart-caption">Source: ${escapeHtml(metric.source)} only${selected.length && selected.every((source) => source === metric.source) ? " (all selected sources)" : `; not applicable to ${escapeHtml(selected.filter((source) => source !== metric.source).join(", ") || "any currently selected source")}`}. ${escapeHtml(type)} · ${escapeHtml(unit)}.</p>
+                <p class="chart-caption" data-population-description>${escapeHtml(populationText)} Levels describe statistical standing, not verified quality. Direction and football interpretation are unverified; ties can include more records than the band suggests.</p>
+            </details>
             <p id="${escapeHtml(errorId)}" data-metric-validation class="notice notice-warm" role="alert"${invalid ? "" : " hidden"}>Enter valid finite bounds in ascending order, or leave the condition blank. This filter is not applied.</p>
         </div>`;
     }).join("");
@@ -589,6 +691,12 @@ function metricPopulation(selection) {
 function updateDynamicMetrics() {
     dynamicIssues = [];
     for (const selection of metricSelections) {
+        // Fill in which way is better (e.g. fewer fouls), so nobody has to choose it by hand.
+        // A direction the reader picked themselves is kept.
+        if (!selection.direction) {
+            selection.direction = catalogue.betterDirection(selection.id);
+            if (selection.direction === "lower" && selection.operator === ">=" && !selection.threshold) selection.operator = "<=";
+        }
         if (selection.mode !== "percentile") continue;
         const metric = catalogue.metric(selection.id), population = metricPopulation(selection);
         if (!selection.direction || population.error) {
@@ -746,6 +854,8 @@ roleAdd.addEventListener("click", () => {
 });
 metricAdd.addEventListener("click", () => { if (!metricAdd.disabled) addMetrics([metricInput.value], true); });
 metricLogic.addEventListener("change", () => { currentPage = 0; renderResults(); });
+// Changing a scatter axis only redraws the scatter; the search and results stay as they are.
+for (const id of ["#scatter-x", "#scatter-y"]) document.querySelector(id).addEventListener("change", renderScatter);
 document.querySelector("#data-metric-clear").addEventListener("click", () => {
     metricSelections = [];
     renderMetricSelections();
@@ -924,6 +1034,15 @@ document.querySelector("#data-role-delete").addEventListener("click", () => {
 // Fit score: a player's average percentile across the selected stats, compared with the
 // current comparison group (position, league, season, minimum minutes). 100 = best in the group.
 // It ranks players instead of throwing out anyone who misses one cut-off.
+// One player's value for one catalogue stat, or null. The fit score and the scatter
+// chart both use this, so the chart always shows the numbers the ranking used.
+function metricValue(row, metric) {
+    if (row.source !== metric.source) return null;
+    const value = metric.derived ? core.thresholdValue(row, { metric: metric.derived })
+        : row.raw.multi_club === "False" ? core.rawNumber(row.raw[metric.field]) : null;
+    return value === undefined ? null : value;
+}
+
 function fitScores(rows) {
     const scores = new Map();
     if (!metricSelections.length || seasonInput.value === core.mergedSeasons || !positionInput.value) return scores;
@@ -931,7 +1050,7 @@ function fitScores(rows) {
         const metric = catalogue.metric(selection.id);
         const population = metric ? metricPopulation(selection) : { error: true };
         if (!metric || population.error) return null;
-        const lower = selection.direction ? selection.direction === "lower" : catalogue.lowerIsBetter.has(selection.id);
+        const lower = (selection.direction || catalogue.betterDirection(selection.id)) === "lower";
         return { metric, values: population.values, lower };
     }).filter(Boolean);
     if (!stats.length) return scores;
@@ -947,10 +1066,8 @@ function fitScores(rows) {
     for (const row of rows) {
         const percentiles = [];
         for (const { metric, values, lower } of stats) {
-            if (row.source !== metric.source) continue;
-            const value = metric.derived ? core.thresholdValue(row, { metric: metric.derived })
-                : row.raw.multi_club === "False" ? core.rawNumber(row.raw[metric.field]) : null;
-            if (value === null || value === undefined) continue;
+            const value = metricValue(row, metric);
+            if (value === null) continue;
             const below = countBelow(values, value, false), equalOrBelow = countBelow(values, value, true);
             const percentile = 100 * (below + (equalOrBelow - below) / 2) / values.length;
             percentiles.push(lower ? 100 - percentile : percentile);
@@ -1004,6 +1121,7 @@ function renderResults() {
     const columns = resultsCore.displayed(resultPreferences, active);
     renderResultControls(active, columns);
     const fit = fitScores(filtered);
+    lastFit = fit;
     document.querySelector("#fit-note").textContent = fit.size
         ? `Fit score: each player's average percentile across the ${metricSelections.length} selected stats, compared with ${positionInput.value} players in this comparison group (100 = best). Sliders with a level set still filter players out.`
         : metricSelections.length && !positionInput.value ? "Choose a broad position to see fit scores." : "";

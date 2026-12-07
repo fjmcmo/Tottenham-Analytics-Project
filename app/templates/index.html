@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "charts.html" as charts %}
 
 {% block title %}Tottenham Analytics: recruitment research workspace{% endblock %}
 {% block body_class %}home-page{% endblock %}
@@ -26,6 +27,19 @@
             <p class="eyebrow">Squad review · data through {{ squad.dataThrough }}</p>
             <h2 id="findings-heading">What the data flags in the squad</h2>
         </div>
+        <h3 class="chart-title">Squad at a glance</h3>
+        <p class="chart-caption">Each bar is the most-used player at that position this season: his combined percentile across 2024/25 to 2026/27, weighted by minutes. The line marks a typical player (50). The label shows how strongly the review's rules flag the position.</p>
+        <div class="meter-list">
+            {% for position in squad.positions %}
+            <a class="meter-row" href="{{ url_for('squad') }}#pos-{{ position.key }}">
+                <span class="meter-label">{{ position.label }}<small>{{ position.firstChoice or "No player" }}</small></span>
+                {{ charts.percentile_bar(position.firstScore, (position.firstChoice or position.label) ~ " combined percentile") }}
+                <span class="meter-value"><strong>{{ position.firstScore if position.firstScore is not none else "n/a" }}</strong><span class="need need-{{ position.need|lower }}">{{ position.need }}</span></span>
+            </a>
+            {% endfor %}
+            <div class="meter-row meter-axis-row"><span></span>{{ charts.percentile_axis() }}<span></span></div>
+        </div>
+        <h3 class="chart-title">The top flags in words</h3>
         {# Generated from the squad review's fixed rules, so it updates with the data. #}
         <ol class="finding-list">
             {% for position in (squad.positions|selectattr("flags")|list)[:3] %}

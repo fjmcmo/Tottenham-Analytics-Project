@@ -12,8 +12,10 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/design-system.css">
     {% endblock %}
-    <link rel="stylesheet" href="/site.css">
     {% block head %}{% endblock %}
+    <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+    {# The design system: loaded last so it wins over the older stylesheets. #}
+    <link rel="stylesheet" href="/theme.css">
 </head>
 <body class="{% block body_class %}{% endblock %}">
     <a class="skip-link" href="#main">Skip to content</a>

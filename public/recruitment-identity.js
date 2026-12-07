@@ -21,7 +21,14 @@
         // Charts are sorted largest first, except where the order means something (age, yes/no).
         function chart(id, items, keepOrder = false) {
             const container = document.getElementById(id);
-            for (const item of keepOrder ? items : [...items].sort((a, b) => b.count - a.count)) {
+            let rows = keepOrder ? items : [...items].sort((a, b) => b.count - a.count);
+            // Long lists (nationality, previous league) show the top 8 and fold the rest into
+            // one "Other" row; every signing is still listed in the table below.
+            if (rows.length > 10) {
+                const tail = rows.slice(8);
+                rows = [...rows.slice(0, 8), { label: `Other (${tail.length} more)`, count: tail.reduce((sum, item) => sum + item.count, 0) }];
+            }
+            for (const item of rows) {
                 const row = document.createElement("div");
                 row.className = "identity-bar";
                 const label = document.createElement("span");
@@ -45,6 +52,35 @@
         chart("position-chart", summary.positions);
         chart("nationality-chart", summary.nationalities);
         chart("experience-chart", summary.experience, true);
+
+        // Column chart of reported fees per season. Heights are set from code, which the
+        // page's security policy allows (it only blocks style="" written in the HTML).
+        const feesChart = document.getElementById("fees-chart");
+        const maxSpend = Math.max(...summary.seasons.map((season) => season.reportedSpend), 1);
+        for (const season of summary.seasons) {
+            const column = document.createElement("div");
+            column.className = "column";
+            column.title = `${season.season}: ${money(season.reportedSpend)} reported across ${season.count} signings (${season.undisclosed} fees undisclosed)`;
+            const value = document.createElement("span");
+            value.className = "column-value";
+            value.textContent = money(season.reportedSpend);
+            const plot = document.createElement("div");
+            plot.className = "column-plot";
+            const bar = document.createElement("div");
+            bar.className = "column-bar";
+            // 140px is the tallest column; every other one is in proportion to it.
+            bar.style.height = `${Math.round(140 * season.reportedSpend / maxSpend)}px`;
+            // The value sits on top of its column (on the cap).
+            plot.append(value, bar);
+            const label = document.createElement("span");
+            label.className = "column-label";
+            label.textContent = season.season;
+            const note = document.createElement("small");
+            note.textContent = `${season.count} signings${season.undisclosed ? ` · ${season.undisclosed} undisclosed` : ""}`;
+            label.append(note);
+            column.append(plot, label);
+            feesChart.append(column);
+        }
 
         const seasons = document.getElementById("identity-seasons");
         for (const season of summary.seasons) {

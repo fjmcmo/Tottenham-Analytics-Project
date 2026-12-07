@@ -50,8 +50,8 @@ function renderList() {
     ).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
     $("#investigation-list").innerHTML = docs.length ? docs.map((doc) =>
         `<article class="investigation-record"><div><strong>${escapeHtml(doc.source.name)}</strong>
-        <p>${crest(doc.source.team)}${escapeHtml(doc.source.team)} · ${escapeHtml(doc.source.league)} · ${escapeHtml(doc.source.season)}</p>
-        <p>${escapeHtml(doc.source.source)} · ${escapeHtml(doc.status)} · Updated ${escapeHtml(doc.updatedAt)}</p></div>
+        <p>${crest(doc.source.team)}${escapeHtml(doc.source.team)} · ${escapeHtml(dataCore.canonicalLeague(doc.source.league) || doc.source.league)} · ${escapeHtml(doc.source.season)} · ${escapeHtml(doc.source.position)}</p>
+        <p>${escapeHtml(doc.status)} · Updated ${escapeHtml(doc.updatedAt.slice(0, 10))}</p></div>
         <div class="investigation-actions"><a class="button button-secondary" href="#${escapeHtml(doc.id)}">Open notes</a>
         <button class="button button-secondary" type="button" data-remove="${escapeHtml(doc.id)}">Remove</button></div></article>`
     ).join("") : "<p class=\"empty-note\">Your shortlist is empty. Click “Investigate + shortlist” on a player in Player Discovery to add him.</p>";

@@ -319,6 +319,21 @@
     for (const [id, label, position, metrics] of deZerbiProfiles) discoveryRoles.push({ id, label, position, metrics });
     // Stats where a lower number is better; the fit score flips their percentile.
     const lowerIsBetter = new Set([a("merged-dribbled-past"), a("merged-dispossessed")]);
+    // Columns where fewer is better, checked against the player_seasons.csv header (Dec 2026).
+    // Things like ss_wasFouled and ss_kilometersCovered are left out: more of those is better.
+    const lowerIsBetterFields = new Set([
+        "fouls_p90", "ss_fouls", "ss_yellowCards", "ss_yellowRedCards", "ss_redCards", "ss_directRedCards",
+        "ss_penaltyConceded", "ss_errorLeadToGoal", "ss_errorLeadToShot", "ss_ownGoals",
+        "ss_dispossessed", "ss_possessionLost", "ss_dribbledPast", "ss_duelLost", "ss_aerialLost",
+        "ss_offsides", "ss_bigChancesMissed",
+        "ss_goalsConceded", "ss_goalsConcededInsideTheBox", "ss_goalsConcededOutsideTheBox",
+    ]);
+    // "higher" or "lower": which way is better for a stat. Used to fill in the direction
+    // automatically in Player discovery, and by the fit score and the scatter chart.
+    function betterDirection(id) {
+        const found = metric(id);
+        return lowerIsBetter.has(id) || (found && lowerIsBetterFields.has(found.field)) ? "lower" : "higher";
+    }
     const discoveryGroups = [
         { label: "Goalkeeper", ids: ["dz-goalkeeper", "goalkeeper", "traditional-keeper", "sweeper-keeper", "ball-playing-keeper"] },
         { label: "Centre back", ids: ["dz-centre-back", "centre-back", "stopper", "covering-centre-back", "ball-playing-centre-back", "progressive-centre-back"] },
@@ -375,7 +390,7 @@
         "half-space-creator": "Creates from spaces between central and wide channels.",
     };
     for (const role of discoveryRoles) role.description = roleDescriptions[role.id] || `A flexible ${role.label.toLowerCase()} research lens; tactical responsibilities depend on context.`;
-    const api = { datasets, roles, discoveryRoles, discoveryGroups, positionGroups, lowerIsBetter, metric, metricGroup, metricGroupOrder };
+    const api = { datasets, roles, discoveryRoles, discoveryGroups, positionGroups, lowerIsBetter, betterDirection, metric, metricGroup, metricGroupOrder };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     else root.ScoutingCatalogue = api;
 })(globalThis);
