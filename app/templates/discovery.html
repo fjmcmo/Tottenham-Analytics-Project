@@ -252,6 +252,15 @@
             <p class="chart-caption">Select a numeric column heading to sort ascending or descending. Missing values always come last. Different sources, clubs and seasons are not necessarily comparable; sorting is not a suitability ranking.</p>
             <p class="chart-caption"><strong>Compare</strong> adds a player to the comparison below, where you can search for anyone else to compare him with. <strong>Investigate + shortlist</strong> saves him and opens your notes. <strong>Shortlist</strong> saves him and keeps you here. <a href="#data-comparison">View comparison</a></p>
             <p id="shortlist-status" class="chart-caption" role="status"></p>
+            <details class="results-scatter" id="scatter-panel" open>
+                <summary>Scatter: compare two stats across these results</summary>
+                <div class="scatter-controls">
+                    <label>Across<select id="scatter-x"></select></label>
+                    <label>Up<select id="scatter-y"></select></label>
+                </div>
+                <p class="chart-caption" id="scatter-note"></p>
+                <div class="scatter-wrap" id="scatter-chart"></div>
+            </details>
             <div id="search-results" class="table-wrap"><table class="evidence-table data-table"><thead><tr id="data-head"></tr></thead><tbody id="data-results"></tbody></table></div>
             <p id="data-empty" class="empty-note">Load the player-season CSV to begin.</p>
             <div class="data-pagination"><button id="data-previous" class="button button-secondary" type="button" disabled>Previous</button><span id="data-page" aria-live="polite">Page 0 of 0</span><button id="data-next" class="button button-secondary" type="button" disabled>Next</button></div>

@@ -1249,4 +1249,17 @@ Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,3
     const html = page.element("data-results").innerHTML;
     assert.match(html, /<span class="fit-score">83<\/span>/, "best in all three stats, with dispossessions flipped");
     assert.match(page.element("fit-note").textContent, /average percentile across the 8 selected stats/);
+    // The scatter plots the same players on two of the role's stats, with the same values.
+    assert.equal(page.element("scatter-panel").hidden, false);
+    const xAxis = page.element("scatter-x").value, yAxis = page.element("scatter-y").value;
+    assert.notEqual(xAxis, yAxis, "two different stats on the axes");
+    page.element("scatter-x").value = "advanced:merged-npxg";
+    page.element("scatter-y").value = "advanced:merged-dispossessed";
+    page.run("renderScatter()");
+    const svg = page.element("scatter-chart").innerHTML;
+    assert.match(svg, /<svg class="scatter"/);
+    assert.equal((svg.match(/class="scatter-dot"/g) || []).length, 3, "one dot per player with both stats");
+    assert.match(svg, /Clinical, A \(2024\/25\)\. Non-penalty xG \/ 90: 0\.90\. Dispossessions \/ 90: 0\.50\. Fit score 83\./);
+    assert.match(svg, /\(lower is better\)/, "dispossessions are labelled lower-is-better");
+    assert.match(svg, /class="scatter-label"[^>]*>Clinical</, "the top results are named");
 });

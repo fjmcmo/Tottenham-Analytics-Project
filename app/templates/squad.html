@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "charts.html" as charts %}
 
 {% block title %}Squad review 2026/27 | Tottenham Analytics{% endblock %}
 {% block styles %}
@@ -54,6 +55,20 @@
         </div>
         <div class="position-report">
             <p class="report-verdict report-{{ position.need|lower }}">{{ position.report.verdict }}</p>
+        </div>
+        <h3 class="chart-title">Depth chart</h3>
+        <p class="chart-caption">Players ordered by share of this season's minutes. The dot is each player's combined percentile; the line marks a typical player (50).</p>
+        <div class="meter-list depth-chart">
+            {% for player in position.players|sort(attribute="share2627", reverse=True) %}
+            <div class="meter-row">
+                <span class="meter-label">{{ player.name }}{% if player.role == "cover" %} <span class="chart-caption">(cover)</span>{% endif %}<small>{{ player.share2627 }}% of minutes this season</small></span>
+                {{ charts.percentile_dot(player.combined, player.name ~ " combined percentile") }}
+                <span class="meter-value"><strong>{{ player.combined if player.combined is not none else "n/a" }}</strong></span>
+            </div>
+            {% endfor %}
+            <div class="meter-row meter-axis-row"><span></span>{{ charts.percentile_axis() }}<span></span></div>
+        </div>
+        <div class="position-report">
             {% for section in position.report.sections %}
             <h3>{{ section.heading }}</h3>
             {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
