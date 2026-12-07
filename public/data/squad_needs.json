@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-12-05",
+ "dataThrough": "2026-12-06",
  "positions": {
   "GK": {
    "label": "Goalkeeper",
@@ -15,7 +15,7 @@
     },
     {
      "label": "Goals prevented / 90",
-     "squadPercentile": 39,
+     "squadPercentile": 42,
      "id": "advanced:merged-goals-prevented",
      "direction": "higher"
     },
@@ -35,19 +35,19 @@
    "stats": [
     {
      "label": "Interceptions / 90",
-     "squadPercentile": 28,
+     "squadPercentile": 27,
      "id": "advanced:merged-interceptions",
      "direction": "higher"
     },
     {
      "label": "Ground duels won %",
-     "squadPercentile": 40,
+     "squadPercentile": 41,
      "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
      "direction": "higher"
     },
     {
      "label": "Dribbled past / 90",
-     "squadPercentile": 43,
+     "squadPercentile": 41,
      "id": "advanced:merged-dribbled-past",
      "direction": "lower"
     }
@@ -57,7 +57,7 @@
    "label": "Attacking midfield",
    "need": "Medium",
    "position": "MF",
-   "verdict": "The data raises one question: the most-used player's output is below a typical player in his position. On its own that's something to look into, not a case for a signing. Better-rated options are in the squad (James Maddison, 78 and Xavi Simons, 70), but James Maddison played 1% of league minutes in 2025/26 and 28% this season and Xavi Simons played 54% of league minutes in 2025/26 and 0% this season and is currently out (Knee injury - Unknown return date). To the data, the gap looks like availability more than quality.",
+   "verdict": "The data raises one question: the most-used player's output is below a typical player in his position. On its own that's something to look into, not a case for a signing. Better-rated options are in the squad (James Maddison, 78 and Xavi Simons, 70), but James Maddison played 1% of league minutes in 2025/26 and 32% this season and Xavi Simons played 54% of league minutes in 2025/26 and 0% this season and is currently out (Knee injury - Unknown return date). To the data, the gap looks like availability more than quality.",
    "stats": [
     {
      "label": "Chances created / 90",
@@ -73,7 +73,7 @@
     },
     {
      "label": "Non-penalty xG / 90",
-     "squadPercentile": 58,
+     "squadPercentile": 59,
      "id": "advanced:merged-npxg",
      "direction": "higher"
     }
@@ -93,14 +93,14 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 38,
+     "squadPercentile": 39,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     },
     {
-     "label": "Chances created / 90",
-     "squadPercentile": 56,
-     "id": "advanced:merged-key-passes",
+     "label": "Non-penalty xG / 90",
+     "squadPercentile": 57,
+     "id": "advanced:merged-npxg",
      "direction": "higher"
     }
    ]
@@ -151,7 +151,7 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 47,
+     "squadPercentile": 48,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     }
@@ -177,7 +177,7 @@
     },
     {
      "label": "Tackles won / 90",
-     "squadPercentile": 61,
+     "squadPercentile": 62,
      "id": "advanced:merged-tackles-won",
      "direction": "higher"
     }
@@ -197,13 +197,13 @@
     },
     {
      "label": "Ground duels won %",
-     "squadPercentile": 27,
+     "squadPercentile": 26,
      "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
      "direction": "higher"
     },
     {
      "label": "Interceptions / 90",
-     "squadPercentile": 59,
+     "squadPercentile": 58,
      "id": "advanced:merged-interceptions",
      "direction": "higher"
     }
