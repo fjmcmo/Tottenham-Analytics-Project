@@ -29,6 +29,34 @@
         <a href="#method">How it works</a>
     </nav>
 
+    {# The squad on a pitch: each reviewed position at its place, with its most-used player.
+       Wingers are one group in the review, so both wings show the same group. #}
+    <section class="panel pitch-panel" aria-labelledby="pitch-heading">
+        <div class="section-heading"><div><p class="eyebrow">The squad on the pitch</p><h2 id="pitch-heading">Where the data flags the squad</h2></div></div>
+        <p class="chart-caption">Each position shows its most-used player this season and his combined percentile. The label and ring show how strongly the review's rules flag the position. This is a layout of the positions reviewed, not a predicted line-up. Select a position to see its evidence.</p>
+        <div class="pitch">
+            <svg class="pitch-lines pitch-wide" viewBox="0 0 105 68" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="104" height="67"></rect><line x1="52.5" x2="52.5" y1="0.5" y2="67.5"></line>
+                <circle cx="52.5" cy="34" r="9.15"></circle>
+                <rect x="0.5" y="13.85" width="16" height="40.3"></rect><rect x="88.5" y="13.85" width="16" height="40.3"></rect>
+                <rect x="0.5" y="24.85" width="5" height="18.3"></rect><rect x="99.5" y="24.85" width="5" height="18.3"></rect>
+            </svg>
+            <svg class="pitch-lines pitch-tall" viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="0.5" y="0.5" width="67" height="104"></rect><line x1="0.5" x2="67.5" y1="52.5" y2="52.5"></line>
+                <circle cx="34" cy="52.5" r="9.15"></circle>
+                <rect x="13.85" y="0.5" width="40.3" height="16"></rect><rect x="13.85" y="88.5" width="40.3" height="16"></rect>
+                <rect x="24.85" y="0.5" width="18.3" height="5"></rect><rect x="24.85" y="99.5" width="18.3" height="5"></rect>
+            </svg>
+            {% for key, spot in [("GK", "gk"), ("LB", "lb"), ("CB", "cb"), ("RB", "rb"), ("CM", "cm"), ("AM", "am"), ("W", "lw"), ("W", "rw"), ("ST", "st")] %}
+            {% set position = by_key[key] %}
+            <a class="pitch-slot slot-{{ spot }} ring-{{ position.need|lower }}" href="#pos-{{ key }}" title="{{ position.report.verdict }}">
+                <span class="slot-head"><span class="slot-pos">{{ position.label }}</span><span class="need need-{{ position.need|lower }}">{{ position.need }}</span></span>
+                <span class="slot-player">{{ position.firstChoice or "No player" }} {{ score(position.firstScore) }}</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
     <section class="panel" aria-labelledby="ranking-heading">
         <h2 id="ranking-heading">Positions ranked by how strongly the data flags them</h2>
         <div class="table-scroll">
@@ -53,6 +81,29 @@
         <p class="chart-caption">Scores are percentiles: 50 means a typical player at that position in that league and season. 60+ is green, under 40 is red.</p>
     </section>
 
+    {# Who covers which position: the review rates some players at more than one position. #}
+    <section class="panel" aria-labelledby="coverage-heading">
+        <div class="section-heading"><div><p class="eyebrow">Squad depth</p><h2 id="coverage-heading">Who covers which position</h2></div></div>
+        <p class="chart-caption">Every player the review rates, with his combined percentile at each position he's listed for. A blank cell means he isn't listed there. Italic numbers are positions where he's listed as cover.</p>
+        <div class="table-scroll">
+        <table class="coverage-matrix">
+            <thead><tr><th scope="col">Player</th>{% for column in coverage.columns %}<th scope="col"><a href="#pos-{{ column.key }}" title="{{ column.label }}">{{ column.key }}</a></th>{% endfor %}</tr></thead>
+            <tbody>
+            {% for row in coverage.rows %}
+            <tr>
+                <th scope="row">{{ row.name }}</th>
+                {% for column in coverage.columns %}
+                {% set cell = row.cells.get(column.key) %}
+                {% if cell %}<td class="cov-cell cov-{{ charts.tone(cell.score) }}{% if cell.cover %} cov-cover{% endif %}" title="{{ row.name }}, {{ column.label }}{% if cell.cover %} (cover){% endif %}: {{ cell.score if cell.score is not none else 'not enough minutes' }}">{{ cell.score if cell.score is not none else "n/a" }}</td>
+                {% else %}<td class="cov-cell cov-empty"></td>{% endif %}
+                {% endfor %}
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </section>
+
     {% for position in squad.positions %}
     <section class="panel squad-position" id="pos-{{ position.key }}" aria-labelledby="heading-{{ position.key }}">
         <div class="squad-position-heading">
@@ -63,16 +114,17 @@
             <p class="report-verdict report-{{ position.need|lower }}">{{ position.report.verdict }}</p>
         </div>
         <h3 class="chart-title">Depth chart</h3>
-        <p class="chart-caption">Players ordered by share of this season's minutes. The dot is each player's combined percentile; the line marks a typical player (50).</p>
+        <p class="chart-caption">Players ordered by share of this season's minutes. The dot is each player's combined percentile; the line marks a typical player (50). On the right, his percentile in each season: a season split between two clubs shows both.</p>
         <div class="meter-list depth-chart">
             {% for player in position.players|sort(attribute="share2627", reverse=True) %}
             <div class="meter-row">
                 <span class="meter-label">{{ player.name }}{% if player.role == "cover" %} <span class="chart-caption">(cover)</span>{% endif %}<small>{{ player.share2627 }}% of minutes this season</small></span>
                 {{ charts.percentile_dot(player.combined, player.name ~ " combined percentile") }}
                 <span class="meter-value"><strong>{{ player.combined if player.combined is not none else "n/a" }}</strong></span>
+                {{ charts.season_trend(player.trend, player.name) }}
             </div>
             {% endfor %}
-            <div class="meter-row meter-axis-row"><span></span>{{ charts.percentile_axis() }}<span></span></div>
+            <div class="meter-row meter-axis-row"><span></span>{{ charts.percentile_axis() }}<span></span><div class="chart-axis trend-axis" aria-hidden="true"><span>24/25</span><span>25/26</span><span>26/27</span></div></div>
         </div>
         {% if position.report.signingStats %}
         <p class="position-next">

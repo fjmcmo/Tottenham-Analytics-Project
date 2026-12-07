@@ -473,7 +473,7 @@ function renderScatter() {
         return;
     }
     const lower = (id) => catalogue.betterDirection(id) === "lower";
-    note.textContent = `${points.length.toLocaleString()} players with both stats. The top ${Math.min(SCATTER.highlight, points.length)} by your current sort are navy; the lines are the medians of these results.${lower(xStat.id) || lower(yStat.id) ? " For a stat marked “lower is better”, the best players are nearer zero." : ""}`;
+    note.textContent = `${points.length.toLocaleString()} players with both stats. The top ${Math.min(SCATTER.highlight, points.length)} by your current sort are navy; the lines are the medians of these results. Select a dot to add that player to the comparison (ringed dots are already in it).${lower(xStat.id) || lower(yStat.id) ? " For a stat marked “lower is better”, the best players are nearer zero." : ""}`;
 
     const { width, height, left, right, top, bottom } = SCATTER;
     const span = (values) => {
@@ -498,7 +498,8 @@ function renderScatter() {
         const top10 = p.rank < SCATTER.highlight, fit = lastFit.get(p.row.reference);
         const title = `${p.row.name}, ${p.row.team} (${p.row.season}). ${xStat.metric.label}: ${fmt(p.x)}. ${yStat.metric.label}: ${fmt(p.y)}.${fit !== undefined ? ` Fit score ${fit}.` : ""}`;
         // The invisible larger circle is the hover target, so a reader doesn't have to hit an 8px dot.
-        return `<g class="scatter-point${top10 ? " is-top" : ""}"><title>${escapeHtml(title)}</title><circle class="scatter-hit" cx="${sx(p.x)}" cy="${sy(p.y)}" r="12"></circle><circle class="scatter-dot" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${top10 ? 6 : 4.5}"></circle></g>`;
+        const compared = selected.has(p.row.reference);
+        return `<g class="scatter-point${top10 ? " is-top" : ""}${compared ? " is-compared" : ""}" data-scatter-row="${p.row.id}"><title>${escapeHtml(title)}${compared ? " In your comparison." : " Select to compare."}</title><circle class="scatter-hit" cx="${sx(p.x)}" cy="${sy(p.y)}" r="12"></circle><circle class="scatter-dot" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${top10 ? 6 : 4.5}"></circle></g>`;
     };
     const labels = points.filter((p) => p.rank < SCATTER.labelled).map((p) => {
         // Names near the right edge go on the left of their dot so they aren't cut off.
@@ -1798,6 +1799,19 @@ tbody.addEventListener("click", (event) => {
     if (search.focus) search.focus();
 });
 document.querySelector("#compare-search").addEventListener("input", renderCompareSearch);
+// Selecting a scatter dot adds that player to the comparison, or takes him out, like the
+// Compare button. It stays on the chart so you can pick several in a row.
+document.querySelector("#scatter-chart").addEventListener("click", (event) => {
+    const point = event.target.closest && event.target.closest("[data-scatter-row]");
+    const row = point && records[Number(point.dataset.scatterRow)];
+    if (!row) return;
+    if (selected.has(row.reference)) {
+        selected.delete(row.reference);
+        renderResults();
+        renderComparison();
+        renderCompareSearch();
+    } else addToComparison(row);
+});
 document.querySelector("#compare-search-results").addEventListener("click", (event) => {
     const button = event.target.closest("button[data-compare-add]");
     const row = button && records[Number(button.dataset.compareAdd)];

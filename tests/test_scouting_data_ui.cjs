@@ -1274,6 +1274,14 @@ Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,3
     assert.match(svg, /Clinical, A \(2024\/25\)\. Non-penalty xG \/ 90: 0\.90\. Dispossessions \/ 90: 0\.50\. Fit score 83\./);
     assert.match(svg, /\(lower is better\)/, "dispossessions are labelled lower-is-better");
     assert.match(svg, /class="scatter-label"[^>]*>Clinical</, "the top results are named");
+    // Selecting a dot adds that player to the comparison and rings him; selecting again removes him.
+    const clinical = page.run('filtered.find((row) => row.name === "Clinical").id');
+    const select = () => page.element("scatter-chart").trigger("click", { target: { closest: () => ({ dataset: { scatterRow: String(clinical) } }) } });
+    await select();
+    assert.equal(page.run("selected.size"), 1);
+    assert.match(page.element("scatter-chart").innerHTML, /scatter-point is-top is-compared/);
+    await select();
+    assert.equal(page.run("selected.size"), 0);
 });
 
 test("the quick bar follows the main controls, and switching role only asks when the criteria were edited", async () => {

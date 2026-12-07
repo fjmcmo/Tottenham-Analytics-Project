@@ -162,7 +162,8 @@
                         const value = get(subject);
                         const pool = groups[i].members.map(get).filter((v) => v !== null);
                         if (value === null || !pool.length) return null;
-                        return { value, percentile: percentile(pool, value, direction), observed: pool.length };
+                        // pool: every value in the comparison group, for distribution charts.
+                        return { value, percentile: percentile(pool, value, direction), observed: pool.length, pool };
                     }),
                 })),
             })),

@@ -23,6 +23,41 @@ def load_squad_review():
     return json.loads(SQUAD_REVIEW_PATH.read_text(encoding="utf-8"))
 
 
+# Positions from back to front, used for the pitch map and the coverage matrix.
+PITCH_ORDER = ["GK", "LB", "CB", "RB", "CM", "AM", "W", "ST"]
+SEASONS = ["2024/25", "2025/26", "2026/27"]
+
+
+def coverage_matrix(squad):
+    """Every player the review rates, with his combined percentile at each position he's listed for."""
+    positions = {position["key"]: position for position in squad["positions"]}
+    rows = {}
+    for key in PITCH_ORDER:
+        for player in positions[key]["players"]:
+            row = rows.setdefault(player["name"], {"name": player["name"], "cells": {}})
+            row["cells"][key] = {"score": player["combined"], "cover": player["role"] == "cover"}
+    return {"columns": [positions[key] for key in PITCH_ORDER], "rows": list(rows.values())}
+
+
+def season_trend(player):
+    """A player's per-season percentiles as points for a small trend chart.
+
+    A season split across two clubs keeps both points rather than being averaged, so the
+    chart never shows a number the review didn't calculate. Lines only join seasons that
+    have exactly one point each.
+    """
+    points, single = [], {}
+    for index, label in enumerate(SEASONS):
+        rows = [season for season in player["seasons"] if season["season"] == label and season["score"] is not None]
+        for season in rows:
+            point = {"x": index, "score": season["score"], "label": f"{label}, {season['club']}: {season['score']} ({season['minutes']} min)"}
+            points.append(point)
+            if len(rows) == 1:
+                single[index] = point
+    segments = [(single[i], single[i + 1]) for i in range(len(SEASONS) - 1) if i in single and i + 1 in single]
+    return {"points": points, "segments": segments}
+
+
 # The site author's own opinion, written by hand and always shown apart from the data.
 MY_TAKE_PATH = Path(__file__).resolve().parent / "data" / "my_take.json"
 
@@ -70,7 +105,17 @@ def home():
 
 @app.route("/squad")
 def squad():
-    return render_template("squad.html", squad=load_squad_review(), my_take=load_my_take())
+    review = load_squad_review()
+    for position in review["positions"]:
+        for player in position["players"]:
+            player["trend"] = season_trend(player)
+    return render_template(
+        "squad.html",
+        squad=review,
+        my_take=load_my_take(),
+        by_key={position["key"]: position for position in review["positions"]},
+        coverage=coverage_matrix(review),
+    )
 
 
 @app.route("/discovery")
