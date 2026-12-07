@@ -583,3 +583,35 @@ a.meter-row:hover .meter-label { color: var(--accent); }
 .scatter-point.is-top .scatter-dot { fill: var(--navy); }
 .scatter-point:hover .scatter-dot { fill: var(--accent); }
 .scatter-label { fill: var(--ink); font-size: 13px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+
+/* Squad: a strip of position links that sticks under the header while scrolling. */
+.squad-jump {
+    position: sticky; top: 60px; z-index: 40;
+    display: flex; gap: var(--space-1) var(--space-4); overflow-x: auto; scrollbar-width: none;
+    margin: 0 0 var(--space-5); padding: var(--space-3) 0;
+    background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+}
+.squad-jump a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.squad-jump a:hover { color: var(--ink); }
+/* The dot repeats the position's data signal; the label on each section spells it out. */
+.need-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line-strong); }
+.need-dot-high { background: var(--poor); }
+.need-dot-medium { background: var(--caution); }
+/* Jumping to a position leaves room for the header and the position strip. */
+.squad-position, #method { scroll-margin-top: 120px; }
+.position-more { border-top: 1px solid var(--line); padding: var(--space-3) 0; }
+.position-more:last-child { padding-bottom: 0; }
+.position-more > summary { font-size: var(--text-md); }
+.position-next { margin: var(--space-3) 0 var(--space-4); }
+
+/* Discovery: each stat shows its slider and direction; the rest folds into "Fine-tune". */
+.metric-main-controls { grid-template-columns: minmax(0, 2fr) minmax(10rem, 1fr); align-items: end; }
+.metric-more { margin-top: var(--space-1); }
+.metric-more > summary { color: var(--muted); font-size: var(--text-sm); font-weight: 500; }
+.metric-more[open] > summary { margin-bottom: var(--space-2); }
+.results-help { margin: var(--space-2) 0; }
+.results-help > summary, .data-columns > summary { font-size: var(--text-md); }
+@media (max-width: 640px) {
+    .metric-main-controls { grid-template-columns: 1fr; }
+}

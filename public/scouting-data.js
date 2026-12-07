@@ -628,6 +628,10 @@ function renderMetricSelections() {
     const available = availableMetricIds();
     const selected = selectedSourceFilter() || [...new Set(records.map((row) => row.source))];
     const advanced = [];
+    // Remember which "Fine-tune" folds are open, so redrawing the list doesn't snap them shut.
+    const openRows = new Set(metricContainer.querySelectorAll
+        ? [...metricContainer.querySelectorAll("details.metric-more[open]")].map((details) => details.closest("[data-metric-index]").dataset.metricIndex)
+        : []);
     metricContainer.innerHTML = metricSelections.map((selection, index) => {
         const metric = catalogue.metric(selection.id);
         const name = `${metric.label} (${metric.field})`;
@@ -646,19 +650,29 @@ function renderMetricSelections() {
         const populationText = !percentile ? "Manual input." : describePopulation(population);
         advanced.push(`<div class="metric-advanced-row" data-metric-index="${index}">
             <h4>${escapeHtml(name)}</h4><p class="chart-caption">${escapeHtml(metric.sourceFamily)} field family. Definition: ${escapeHtml(definition)} (${escapeHtml(metric.verification.definition)}). Provenance: ${escapeHtml(provenance)} (${escapeHtml(metric.verification.provenance)}). Scope: ${escapeHtml(metric.verification.scope)}. Comparability with other providers not established. ${escapeHtml(applicability)}</p></div>`);
+        // Open the fold when it holds something the reader set or must fix.
+        const showMore = openRows.has(String(index)) || invalid || (!percentile && String(selection.threshold || "").trim() !== "");
+        // Only warn once data has loaded; before that, nothing is "available" yet.
+        const unusable = records.length > 0 && (aggregateUnavailable || !available.has(selection.id));
         return `<div class="data-metric-row" data-metric-index="${index}">
             <div class="metric-heading"><div><strong>${escapeHtml(name)}</strong>${metric.definition && metric.verification.definition === "verified" ? `<p class="metric-definition">${escapeHtml(metric.definition)}</p>` : ""}</div><button class="button button-secondary" data-metric-remove type="button" aria-label="Remove ${escapeHtml(name)}">Remove</button></div>
-            <p class="chart-caption">Source: ${escapeHtml(metric.source)} only${selected.length && selected.every((source) => source === metric.source) ? " (all selected sources)" : `; not applicable to ${escapeHtml(selected.filter((source) => source !== metric.source).join(", ") || "any currently selected source")}`}. ${escapeHtml(type)} · ${escapeHtml(unit)}. ${aggregateUnavailable ? "This condition is unavailable for confirmed merged profiles. Choose a supported confirmed per-90 metric or an individual season." : available.has(selection.id) ? "" : "Unavailable in the selected loaded population; a valid condition cannot match missing or other-source values."}</p>
-            <div class="profile-metric-controls">
+            ${unusable ? `<p class="notice notice-warm">${aggregateUnavailable ? "This condition is unavailable for confirmed merged profiles. Choose a supported confirmed per-90 metric or an individual season." : "Unavailable in the selected loaded population; a valid condition cannot match missing or other-source values."}</p>` : ""}
+            <div class="profile-metric-controls metric-main-controls">
                 <label class="metric-slider">Relative level <span data-percentile-level>${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual / choose a level"}</span><input type="range" min="0" max="5" step="1" value="${level}" data-metric-control="level" aria-label="Relative level for ${escapeHtml(name)}" aria-valuetext="${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual; choose a relative level"}"><span class="slider-ends">${core.percentileLevels.map((entry) => `<span>${escapeHtml(entry.label)}</span>`).join("")}</span></label>
-                <label>Mode<select data-metric-control="mode" aria-label="Mode for ${escapeHtml(name)}"><option value="manual"${!percentile ? " selected" : ""}>Manual threshold</option><option value="percentile"${percentile ? " selected" : ""}>Population percentile</option></select></label>
                 <label>Direction<select data-metric-control="direction">${["higher", "lower"].map((way) => `<option value="${way}"${selection.direction === way ? " selected" : ""}>${way === "higher" ? "Higher values" : "Lower values"}${catalogue.betterDirection(selection.id) === way ? " (better)" : ""}</option>`).join("")}</select></label>
-                <label>Comparison<select data-metric-control="operator" aria-label="Comparison for ${escapeHtml(name)}"${percentile ? " disabled" : ""}>${[[">=", "At least"], [">", "Above"], ["<=", "At most"], ["<", "Below"], ["=", "Equal to"], ["between", "Between (inclusive)"]].map(([value, text]) => `<option value="${escapeHtml(value)}"${selection.operator === value ? " selected" : ""}>${text}</option>`).join("")}</select></label>
-                <label>Exact threshold<input data-metric-control="threshold" type="text" inputmode="decimal" value="${escapeHtml(selection.threshold)}" placeholder="Optional" aria-label="Exact threshold for ${escapeHtml(name)}" aria-invalid="${invalid}" aria-describedby="${escapeHtml(errorId)}"></label>
-                ${selection.operator === "between" ? `<label${percentile ? " hidden" : ""}>Upper bound<input data-metric-control="thresholdMax" type="text" inputmode="decimal" value="${escapeHtml(selection.thresholdMax || "")}" placeholder="Upper bound" aria-label="Upper bound for ${escapeHtml(name)}" aria-invalid="${invalid}" aria-describedby="${escapeHtml(errorId)}"></label>` : ""}
             </div>
             <p class="metric-threshold" data-percentile-threshold>${percentile && !population.error && selection.direction ? escapeHtml(displayPercentileThreshold(selection, population)) : percentile ? "Threshold unavailable" : "Manual threshold"}</p>
-            <p class="chart-caption" data-population-description>${escapeHtml(populationText)} Levels describe statistical standing, not verified quality. Direction and football interpretation are unverified; ties can include more records than the band suggests.</p>
+            <details class="metric-more"${showMore ? " open" : ""}>
+                <summary>Fine-tune: exact number and source</summary>
+                <div class="profile-metric-controls">
+                    <label>Mode<select data-metric-control="mode" aria-label="Mode for ${escapeHtml(name)}"><option value="manual"${!percentile ? " selected" : ""}>Manual threshold</option><option value="percentile"${percentile ? " selected" : ""}>Population percentile</option></select></label>
+                    <label>Comparison<select data-metric-control="operator" aria-label="Comparison for ${escapeHtml(name)}"${percentile ? " disabled" : ""}>${[[">=", "At least"], [">", "Above"], ["<=", "At most"], ["<", "Below"], ["=", "Equal to"], ["between", "Between (inclusive)"]].map(([value, text]) => `<option value="${escapeHtml(value)}"${selection.operator === value ? " selected" : ""}>${text}</option>`).join("")}</select></label>
+                    <label>Exact threshold<input data-metric-control="threshold" type="text" inputmode="decimal" value="${escapeHtml(selection.threshold)}" placeholder="Optional" aria-label="Exact threshold for ${escapeHtml(name)}" aria-invalid="${invalid}" aria-describedby="${escapeHtml(errorId)}"></label>
+                    ${selection.operator === "between" ? `<label${percentile ? " hidden" : ""}>Upper bound<input data-metric-control="thresholdMax" type="text" inputmode="decimal" value="${escapeHtml(selection.thresholdMax || "")}" placeholder="Upper bound" aria-label="Upper bound for ${escapeHtml(name)}" aria-invalid="${invalid}" aria-describedby="${escapeHtml(errorId)}"></label>` : ""}
+                </div>
+                <p class="chart-caption">Source: ${escapeHtml(metric.source)} only${selected.length && selected.every((source) => source === metric.source) ? " (all selected sources)" : `; not applicable to ${escapeHtml(selected.filter((source) => source !== metric.source).join(", ") || "any currently selected source")}`}. ${escapeHtml(type)} · ${escapeHtml(unit)}.</p>
+                <p class="chart-caption" data-population-description>${escapeHtml(populationText)} Levels describe statistical standing, not verified quality. Direction and football interpretation are unverified; ties can include more records than the band suggests.</p>
+            </details>
             <p id="${escapeHtml(errorId)}" data-metric-validation class="notice notice-warm" role="alert"${invalid ? "" : " hidden"}>Enter valid finite bounds in ascending order, or leave the condition blank. This filter is not applied.</p>
         </div>`;
     }).join("");

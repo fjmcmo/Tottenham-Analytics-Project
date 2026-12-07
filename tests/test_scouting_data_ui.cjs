@@ -593,6 +593,10 @@ test("a stat's direction is filled in automatically: more goals is better, fewer
     assert.match(page.element("data-metrics").innerHTML, /Lower values \(better\)/);
     page.run('metricSelections[0].direction = "higher"; renderMetricSelections();');
     assert.equal(page.run("metricSelections[0].direction"), "higher", "a direction the reader chose is kept");
+    // The exact-number controls are folded away, but never hide a number the reader typed.
+    assert.match(page.element("data-metrics").innerHTML, /<details class="metric-more">/, "folded when nothing is set");
+    page.run('metricSelections[0].mode = "manual"; metricSelections[0].threshold = "1.5"; renderMetricSelections();');
+    assert.match(page.element("data-metrics").innerHTML, /<details class="metric-more" open>/, "open when a manual threshold is set");
 });
 
 test("returning to a manual range restores its upper-bound control after a blocked slider", async () => {

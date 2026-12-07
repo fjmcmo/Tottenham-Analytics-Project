@@ -233,8 +233,13 @@
                 <label>Sort by<select id="data-sort"><option value="fit">Fit score (best first)</option><option value="name">Name A–Z</option><option value="minutes">Minutes</option><option value="goals90">Goals / 90</option><option value="assists90">Assists / 90</option><option value="shots90">Shots / 90</option></select></label>
             </div>
             <p class="fit-note" id="fit-note" role="status"></p>
-            <p class="chart-caption" id="sort-note">Per-90 estimates are shown only for merged-file rows. Their source and matching scope are not independently verified.</p>
-            <p class="chart-caption">The default minimum is 450 minutes for 2026/27 (the season is still young) and 900 for full past seasons. Lower it to include smaller samples.</p>
+            <details class="results-help">
+                <summary>How these results work</summary>
+                <p class="chart-caption"><strong>Compare</strong> adds a player to the comparison below, where you can search for anyone else to compare him with. <strong>Investigate + shortlist</strong> saves him and opens your notes. <strong>Shortlist</strong> saves him and keeps you here. <a href="#data-comparison">View comparison</a></p>
+                <p class="chart-caption">Select a numeric column heading to sort ascending or descending. Missing values always come last. Different sources, clubs and seasons are not necessarily comparable; sorting is not a suitability ranking.</p>
+                <p class="chart-caption">The default minimum is 450 minutes for 2026/27 (the season is still young) and 900 for full past seasons. Lower it to include smaller samples.</p>
+                <p class="chart-caption" id="sort-note">Per-90 estimates are shown only for merged-file rows. Their source and matching scope are not independently verified.</p>
+            </details>
             <details class="data-columns">
                 <summary>Customize result columns</summary>
                 <p class="chart-caption">Player, club, source, season, league and position always remain visible. Active search metrics are added automatically unless you remove them. Source-specific raw columns are not harmonized.</p>
@@ -249,8 +254,6 @@
             </details>
             <p class="chart-caption" id="result-sort-status" role="status"></p>
             <button class="button button-secondary" type="button" id="result-sort-clear">Use existing Sort by control</button>
-            <p class="chart-caption">Select a numeric column heading to sort ascending or descending. Missing values always come last. Different sources, clubs and seasons are not necessarily comparable; sorting is not a suitability ranking.</p>
-            <p class="chart-caption"><strong>Compare</strong> adds a player to the comparison below, where you can search for anyone else to compare him with. <strong>Investigate + shortlist</strong> saves him and opens your notes. <strong>Shortlist</strong> saves him and keeps you here. <a href="#data-comparison">View comparison</a></p>
             <p id="shortlist-status" class="chart-caption" role="status"></p>
             <details class="results-scatter" id="scatter-panel" open>
                 <summary>Scatter: compare two stats across these results</summary>
