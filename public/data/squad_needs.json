@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-12-06",
+ "dataThrough": "2026-12-12",
  "positions": {
   "GK": {
    "label": "Goalkeeper",
@@ -61,7 +61,7 @@
    "stats": [
     {
      "label": "Chances created / 90",
-     "squadPercentile": 50,
+     "squadPercentile": 49,
      "id": "advanced:merged-key-passes",
      "direction": "higher"
     },
@@ -93,13 +93,13 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 39,
+     "squadPercentile": 38,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     },
     {
      "label": "Non-penalty xG / 90",
-     "squadPercentile": 57,
+     "squadPercentile": 56,
      "id": "advanced:merged-npxg",
      "direction": "higher"
     }
@@ -151,7 +151,7 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 48,
+     "squadPercentile": 47,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     }
