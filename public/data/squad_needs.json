@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-12-12",
+ "dataThrough": "2026-12-13",
  "positions": {
   "GK": {
    "label": "Goalkeeper",
@@ -15,7 +15,7 @@
     },
     {
      "label": "Goals prevented / 90",
-     "squadPercentile": 42,
+     "squadPercentile": 39,
      "id": "advanced:merged-goals-prevented",
      "direction": "higher"
     },
@@ -151,7 +151,7 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 47,
+     "squadPercentile": 48,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     }
@@ -203,7 +203,7 @@
     },
     {
      "label": "Interceptions / 90",
-     "squadPercentile": 58,
+     "squadPercentile": 59,
      "id": "advanced:merged-interceptions",
      "direction": "higher"
     }
