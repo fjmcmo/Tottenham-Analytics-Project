@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-12-13",
+ "dataThrough": "2026-12-14",
  "positions": {
   "GK": {
    "label": "Goalkeeper",
@@ -15,14 +15,14 @@
     },
     {
      "label": "Goals prevented / 90",
-     "squadPercentile": 39,
+     "squadPercentile": 42,
      "id": "advanced:merged-goals-prevented",
      "direction": "higher"
     },
     {
-     "label": "Accurate passes / 90",
-     "squadPercentile": 47,
-     "id": "advanced:merged-passes",
+     "label": "Pass accuracy %",
+     "squadPercentile": 48,
+     "id": "merged-player-seasons:ss_accuratePassesPercentage",
      "direction": "higher"
     }
    ]
@@ -35,47 +35,21 @@
    "stats": [
     {
      "label": "Interceptions / 90",
-     "squadPercentile": 27,
+     "squadPercentile": 26,
      "id": "advanced:merged-interceptions",
      "direction": "higher"
     },
     {
      "label": "Ground duels won %",
-     "squadPercentile": 41,
+     "squadPercentile": 42,
      "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
      "direction": "higher"
     },
     {
      "label": "Dribbled past / 90",
-     "squadPercentile": 41,
+     "squadPercentile": 42,
      "id": "advanced:merged-dribbled-past",
      "direction": "lower"
-    }
-   ]
-  },
-  "AM": {
-   "label": "Attacking midfield",
-   "need": "Medium",
-   "position": "MF",
-   "verdict": "The data raises one question: the most-used player's output is below a typical player in his position. On its own that's something to look into, not a case for a signing. Better-rated options are in the squad (James Maddison, 78 and Xavi Simons, 70), but James Maddison played 1% of league minutes in 2025/26 and 32% this season and Xavi Simons played 54% of league minutes in 2025/26 and 0% this season and is currently out (Knee injury - Unknown return date). To the data, the gap looks like availability more than quality.",
-   "stats": [
-    {
-     "label": "Chances created / 90",
-     "squadPercentile": 49,
-     "id": "advanced:merged-key-passes",
-     "direction": "higher"
-    },
-    {
-     "label": "Shots / 90",
-     "squadPercentile": 55,
-     "id": "advanced:shots",
-     "direction": "higher"
-    },
-    {
-     "label": "Non-penalty xG / 90",
-     "squadPercentile": 59,
-     "id": "advanced:merged-npxg",
-     "direction": "higher"
     }
    ]
   },
@@ -119,7 +93,7 @@
     },
     {
      "label": "Non-penalty xG / 90",
-     "squadPercentile": 58,
+     "squadPercentile": 59,
      "id": "advanced:merged-npxg",
      "direction": "higher"
     },
@@ -127,6 +101,58 @@
      "label": "xA / 90",
      "squadPercentile": 66,
      "id": "advanced:xa",
+     "direction": "higher"
+    }
+   ]
+  },
+  "RB": {
+   "label": "Right-back",
+   "need": "Medium",
+   "position": "DF",
+   "verdict": "The data raises one question: the drop-off to the next option is large. On its own that's something to look into, not a case for a signing.",
+   "stats": [
+    {
+     "label": "Dribbled past / 90",
+     "squadPercentile": 9,
+     "id": "advanced:merged-dribbled-past",
+     "direction": "lower"
+    },
+    {
+     "label": "Ground duels won %",
+     "squadPercentile": 26,
+     "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
+     "direction": "higher"
+    },
+    {
+     "label": "Interceptions / 90",
+     "squadPercentile": 57,
+     "id": "advanced:merged-interceptions",
+     "direction": "higher"
+    }
+   ]
+  },
+  "AM": {
+   "label": "Attacking midfield",
+   "need": "Medium",
+   "position": "MF",
+   "verdict": "The data raises one question: the most-used player hasn't carried a full season's workload recently. On its own that's something to look into, not a case for a signing.",
+   "stats": [
+    {
+     "label": "Chances created / 90",
+     "squadPercentile": 50,
+     "id": "advanced:merged-key-passes",
+     "direction": "higher"
+    },
+    {
+     "label": "Shots / 90",
+     "squadPercentile": 56,
+     "id": "advanced:shots",
+     "direction": "higher"
+    },
+    {
+     "label": "Non-penalty xG / 90",
+     "squadPercentile": 59,
+     "id": "advanced:merged-npxg",
      "direction": "higher"
     }
    ]
@@ -151,7 +177,7 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 48,
+     "squadPercentile": 47,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     }
@@ -177,34 +203,8 @@
     },
     {
      "label": "Tackles won / 90",
-     "squadPercentile": 62,
+     "squadPercentile": 61,
      "id": "advanced:merged-tackles-won",
-     "direction": "higher"
-    }
-   ]
-  },
-  "RB": {
-   "label": "Right-back",
-   "need": "Low",
-   "position": "DF",
-   "verdict": "The data doesn't flag this position. The most-used player performs at or above a typical level for the position, there's a usable backup, and none of the rules triggered.",
-   "stats": [
-    {
-     "label": "Dribbled past / 90",
-     "squadPercentile": 9,
-     "id": "advanced:merged-dribbled-past",
-     "direction": "lower"
-    },
-    {
-     "label": "Ground duels won %",
-     "squadPercentile": 26,
-     "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
-     "direction": "higher"
-    },
-    {
-     "label": "Interceptions / 90",
-     "squadPercentile": 59,
-     "id": "advanced:merged-interceptions",
      "direction": "higher"
     }
    ]
