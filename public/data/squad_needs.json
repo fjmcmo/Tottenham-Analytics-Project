@@ -1,6 +1,32 @@
 {
- "dataThrough": "2026-12-14",
+ "dataThrough": "2026-12-19",
  "positions": {
+  "ST": {
+   "label": "Striker",
+   "need": "High",
+   "position": "FW",
+   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 63), but Omar Marmoush played 20% of league minutes in 2025/26 and 60% this season. To the data, the gap looks like availability more than quality.",
+   "stats": [
+    {
+     "label": "Aerial duels won / 90",
+     "squadPercentile": 32,
+     "id": "advanced:merged-aerials-won",
+     "direction": "higher"
+    },
+    {
+     "label": "Aerial duels won %",
+     "squadPercentile": 40,
+     "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
+     "direction": "higher"
+    },
+    {
+     "label": "Non-penalty xG / 90",
+     "squadPercentile": 57,
+     "id": "advanced:merged-npxg",
+     "direction": "higher"
+    }
+   ]
+  },
   "GK": {
    "label": "Goalkeeper",
    "need": "High",
@@ -9,13 +35,13 @@
    "stats": [
     {
      "label": "Save %",
-     "squadPercentile": 37,
+     "squadPercentile": 38,
      "id": null,
      "direction": "higher"
     },
     {
      "label": "Goals prevented / 90",
-     "squadPercentile": 42,
+     "squadPercentile": 41,
      "id": "advanced:merged-goals-prevented",
      "direction": "higher"
     },
@@ -35,13 +61,13 @@
    "stats": [
     {
      "label": "Interceptions / 90",
-     "squadPercentile": 26,
+     "squadPercentile": 28,
      "id": "advanced:merged-interceptions",
      "direction": "higher"
     },
     {
      "label": "Ground duels won %",
-     "squadPercentile": 42,
+     "squadPercentile": 40,
      "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
      "direction": "higher"
     },
@@ -50,32 +76,6 @@
      "squadPercentile": 42,
      "id": "advanced:merged-dribbled-past",
      "direction": "lower"
-    }
-   ]
-  },
-  "ST": {
-   "label": "Striker",
-   "need": "Medium",
-   "position": "FW",
-   "verdict": "The data raises one question: the most-used player hasn't carried a full season's workload recently. On its own that's something to look into, not a case for a signing.",
-   "stats": [
-    {
-     "label": "Aerial duels won / 90",
-     "squadPercentile": 31,
-     "id": "advanced:merged-aerials-won",
-     "direction": "higher"
-    },
-    {
-     "label": "Aerial duels won %",
-     "squadPercentile": 38,
-     "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
-     "direction": "higher"
-    },
-    {
-     "label": "Non-penalty xG / 90",
-     "squadPercentile": 56,
-     "id": "advanced:merged-npxg",
-     "direction": "higher"
     }
    ]
   },
@@ -93,7 +93,7 @@
     },
     {
      "label": "Non-penalty xG / 90",
-     "squadPercentile": 59,
+     "squadPercentile": 58,
      "id": "advanced:merged-npxg",
      "direction": "higher"
     },
@@ -119,7 +119,7 @@
     },
     {
      "label": "Ground duels won %",
-     "squadPercentile": 26,
+     "squadPercentile": 25,
      "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
      "direction": "higher"
     },
@@ -139,7 +139,7 @@
    "stats": [
     {
      "label": "Chances created / 90",
-     "squadPercentile": 50,
+     "squadPercentile": 51,
      "id": "advanced:merged-key-passes",
      "direction": "higher"
     },
@@ -177,7 +177,7 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 47,
+     "squadPercentile": 48,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     }
@@ -191,7 +191,7 @@
    "stats": [
     {
      "label": "Chances created / 90",
-     "squadPercentile": 28,
+     "squadPercentile": 29,
      "id": "advanced:merged-key-passes",
      "direction": "higher"
     },
