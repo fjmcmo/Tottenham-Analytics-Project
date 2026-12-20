@@ -109,6 +109,12 @@ def squad():
     for position in review["positions"]:
         for player in position["players"]:
             player["trend"] = season_trend(player)
+            # The seasons whose full profile can be opened, newest first; each points at
+            # its exact data row (sourceKey), so no player is ever matched by name.
+            player["profiles"] = [
+                {"label": f"{season['season']} · {season['club']}", "key": season["sourceKey"]}
+                for season in sorted(player["seasons"], key=lambda s: SEASONS.index(s["season"]), reverse=True)
+            ]
     return render_template(
         "squad.html",
         squad=review,

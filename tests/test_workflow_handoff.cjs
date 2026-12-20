@@ -12,6 +12,7 @@ const investigationCore = require("../public/investigation-core.js");
 const casesCore = require("../public/recruitment-cases-core.js");
 const searchState = require("../public/scouting-search-state.js");
 const charts = require("../public/scouting-charts.js");
+const playerProfile = require("../public/player-profile.js");
 
 const locks = { request: async (_name, operation) => operation() };
 const now = "2026-01-01T00:00:00.000Z";
@@ -54,7 +55,7 @@ function page(scriptName, sharedStorage, location, session = storage(), fetch = 
     };
     const context = vm.createContext({
         ScoutingDataCore: dataCore, ScoutingCatalogue: catalogue, InvestigationCore: investigationCore,
-        RecruitmentCasesCore: casesCore, ScoutingSearchState: searchState, ScoutingCharts: charts,
+        RecruitmentCasesCore: casesCore, ScoutingSearchState: searchState, ScoutingCharts: charts, PlayerProfile: playerProfile,
         location, localStorage: sharedStorage, sessionStorage: session, navigator: { locks },
         document: { querySelector: (selector) => element(selector.slice(1)) },
         window: { addEventListener() {} }, history: { replaceState() {} },

@@ -6,6 +6,13 @@
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/design-system.css">
     <link rel="stylesheet" href="/squad.css">
+    <link rel="stylesheet" href="/player-investigation.css">
+{% endblock %}
+{% block head %}
+    <script src="/scouting-data-core.js" defer></script>
+    <script src="/scouting-charts.js" defer></script>
+    <script src="/player-profile.js" defer></script>
+    <script src="/squad-profiles.js" defer></script>
 {% endblock %}
 
 {% macro score(value) -%}
@@ -118,7 +125,7 @@
         <div class="meter-list depth-chart">
             {% for player in position.players|sort(attribute="share2627", reverse=True) %}
             <div class="meter-row">
-                <span class="meter-label">{{ player.name }}{% if player.role == "cover" %} <span class="chart-caption">(cover)</span>{% endif %}<small>{{ player.share2627 }}% of minutes this season</small></span>
+                <span class="meter-label">{% if player.profiles %}<button type="button" class="profile-open" data-panel="profile-{{ position.key }}" data-name="{{ player.name }}" data-seasons='{{ player.profiles|tojson }}' title="Show {{ player.name }}'s full profile">{{ player.name }}</button>{% else %}{{ player.name }}{% endif %}{% if player.role == "cover" %} <span class="chart-caption">(cover)</span>{% endif %}<small>{{ player.share2627 }}% of minutes this season</small></span>
                 {{ charts.percentile_dot(player.combined, player.name ~ " combined percentile") }}
                 <span class="meter-value"><strong>{{ player.combined if player.combined is not none else "n/a" }}</strong></span>
                 {{ charts.season_trend(player.trend, player.name) }}
@@ -126,6 +133,9 @@
             {% endfor %}
             <div class="meter-row meter-axis-row"><span></span>{{ charts.percentile_axis() }}<span></span><div class="chart-axis trend-axis" aria-hidden="true"><span>24/25</span><span>25/26</span><span>26/27</span></div></div>
         </div>
+        <p class="chart-caption">Select a player's name to see his full statistical profile, the same charts as in your Shortlist notes.</p>
+        {# Filled in by squad-profiles.js when a name above is selected. #}
+        <div class="squad-profile" id="profile-{{ position.key }}" hidden></div>
         {% if position.report.signingStats %}
         <p class="position-next">
             <a class="button button-secondary" href="{{ url_for('cases', need=position.key) }}">Start a research case for this position</a>

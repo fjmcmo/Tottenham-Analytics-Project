@@ -1,4 +1,8 @@
+import csv
+import json
 import unittest
+from collections import Counter
+from pathlib import Path
 
 from app import main as web
 
@@ -35,12 +39,31 @@ class SquadChartTests(unittest.TestCase):
                         same_season = [p for p in trend["points"] if p["x"] == point["x"]]
                         self.assertEqual(len(same_season), 1, "no line through a split season")
 
+    def test_every_season_points_at_exactly_one_row_of_the_published_data(self):
+        # The Squad page opens a player's profile by this key, never by matching his name.
+        keys = []
+        for name in ("player_seasons.csv", "player_seasons_2026_27.csv"):
+            path = Path(__file__).resolve().parents[1] / "public" / "data" / name
+            with path.open(encoding="utf-8", newline="") as file:
+                for row in csv.DictReader(file):
+                    # Same form as JSON.stringify in the build script: no spaces, accents kept.
+                    keys.append(json.dumps([row["league"], row["season_label"], row["team"], row["player"]], separators=(",", ":"), ensure_ascii=False))
+        counts = Counter(keys)
+        for position in self.squad["positions"]:
+            for player in position["players"]:
+                for season in player["seasons"]:
+                    self.assertEqual(counts[season["sourceKey"]], 1, f"{player['name']} {season['season']}")
+
     def test_squad_page_shows_the_pitch_matrix_and_trends(self):
         page = web.app.test_client().get("/squad").get_data(as_text=True)
         self.assertEqual(page.count('class="pitch-slot'), 9, "8 positions, wingers on both flanks")
         self.assertIn("not a predicted line-up", page)
         self.assertIn('class="coverage-matrix"', page)
         self.assertGreater(page.count('class="chart-trend"'), 20)
+        # Player names open the same profile charts as the Shortlist notes.
+        self.assertGreater(page.count('class="profile-open"'), 20)
+        self.assertIn('src="/player-profile.js"', page)
+        self.assertIn('src="/squad-profiles.js"', page)
 
 
 if __name__ == "__main__":

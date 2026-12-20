@@ -336,7 +336,10 @@ function build() {
             const { metrics, score, poolSize } = scoreSeason(row, group, season);
             const minutes = Number(row.playing_time_min);
             const available = season === "2026/27" ? spursMinutesAvailable : (LEAGUE_MATCHES[row.league] || 38) * 90;
-            return { season, club: row.team, league: row.league.replace(/^[A-Z]{3}-/, ""), minutes, share: Math.round(100 * minutes / available), score, poolSize, metrics };
+            // sourceKey: the exact data row, in the same form Player discovery uses, so the Squad
+            // page can open this season's full profile without ever matching players by name.
+            const sourceKey = JSON.stringify([row.league, row.season_label, row.team, row.player]);
+            return { season, club: row.team, league: row.league.replace(/^[A-Z]{3}-/, ""), minutes, share: Math.round(100 * minutes / available), score, poolSize, metrics, sourceKey };
         });
         const weighted = seasons.filter((s) => s.score !== null);
         const evidence = weighted.reduce((t, s) => t + s.minutes, 0);
