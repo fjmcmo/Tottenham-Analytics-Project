@@ -128,7 +128,7 @@ function renderSource() {
     const display = (item) => item == null ? "–" : Number.isInteger(item) ? String(item) : item.toFixed(2);
     const overview = `<div class="investigation-stat-grid">${summary.map(([label, item]) =>
         `<div class="investigation-stat"><span>${escapeHtml(label)}</span><strong>${escapeHtml(display(item))}</strong></div>`).join("")}</div>
-        <p class="chart-caption">Goals, assists and shots are season totals.${sourceRow.multiClub ? " He played for more than one club this season, so per-90 figures aren't shown." : ""}</p>`;
+        <p class="chart-caption">Goals, assists and shots are season totals.${sourceRow.multiClub ? " He moved clubs mid-season: goals, assists and shots are for this club only, and other stats appear only where the data matches this spell. The rest are blank, not zero." : ""}</p>`;
     let everything = "";
     if (merged) {
         const fields = catalogue.datasets["merged-player-seasons"].fields.filter((field) => field.classification === "performance-candidate");

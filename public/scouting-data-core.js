@@ -122,6 +122,40 @@
         return result;
     }
 
+    // Mid-season moves. The merged file gives a player who moved one row per club, but its
+    // SofaScore (ss_) and Understat (us_) columns hold only ONE of his spells, copied onto every
+    // row. Each block is kept only on the row whose own minutes it matches (within 10%, or 30
+    // minutes); on his other rows, or when two spells match equally well, it is blanked, so it
+    // reads as unknown instead of another club's numbers. FBref's columns (goals, shots,
+    // minutes) are already split by club and are kept.
+    // Rows are grouped by player name and season, but only within this one file, where the
+    // source itself has split that player-season into these rows.
+    const SPLIT_BLOCKS = [["ss_", "ss_minutesPlayed"], ["us_", "us_minutes"]];
+    function blankUnmatchedSpells(rows) {
+        const spells = new Map();
+        for (const row of rows) {
+            if (row.multi_club !== "True") continue;
+            const key = `${row.season_label}|${row.player}`;
+            if (!spells.has(key)) spells.set(key, []);
+            spells.get(key).push(row);
+        }
+        for (const group of spells.values()) {
+            for (const [prefix, minutesField] of SPLIT_BLOCKS) {
+                const matching = group.filter((row) => {
+                    const blockMinutes = Number(row[minutesField]), clubMinutes = Number(row.playing_time_min);
+                    return (row[minutesField] ?? "").trim() !== "" && clubMinutes > 0 &&
+                        Math.abs(blockMinutes - clubMinutes) <= Math.max(30, 0.1 * clubMinutes);
+                });
+                const owner = matching.length === 1 ? matching[0] : null;
+                for (const row of group) {
+                    if (row === owner) continue;
+                    for (const field of Object.keys(row)) if (field.startsWith(prefix)) row[field] = "";
+                }
+            }
+        }
+        return rows;
+    }
+
     function normalize(text) {
         const parsed = parseCsv(text);
         if (!parsed.length) throw new Error("The CSV contains no player records.");
@@ -133,6 +167,7 @@
         else if (has(["fotmob_player_id", "player_name", "report_filename", "season", "competition", "headline_minutes", "primary_position"])) kind = "FotMob PDF extracts";
         else if (has(["source", "competition", "season", "player_id", "current_team_name_at_retrieval", "first_name", "second_name", "element_type", "minutes"])) kind = "FPL snapshot";
         else throw new Error("Unsupported player-season CSV or missing columns. Select a supported merged, OpenPlay, FotMob PDF or FPL player-season file.");
+        if (kind === "Merged player seasons") blankUnmatchedSpells(parsed);
         const keys = new Set();
         return parsed.map((row, i) => {
             const line = i + 2;
@@ -384,7 +419,10 @@
         const metric = metrics[query.metric];
         if (!metric || row.source !== (metric.source || "Merged player seasons")) return null;
         if (row.aggregate) return Object.hasOwn(row.values, query.metric) ? row.values[query.metric] : null;
-        if (row.source === "Merged player seasons" && row.raw.multi_club !== "False") return null;
+        // A row for a mid-season move is fine here: numbers from another club's spell were
+        // already blanked when the file was read (blankUnmatchedSpells), so they come out unknown.
+        // A row that doesn't say whether the player moved has an uncertain scope, so it's skipped.
+        if (row.source === "Merged player seasons" && !["True", "False"].includes(row.raw.multi_club)) return null;
         if (metric.source === "OpenPlay player seasons" &&
             (!row.reference || JSON.parse(row.reference)[0] !== auditedOpenPlayFingerprint || row.raw.source_provider !== "openplay (Noah Bair)" ||
                 row.raw.source_release !== "data-v0.1.0" || !(row.minutes >= 900))) return null;
@@ -505,7 +543,7 @@
         );
     }
 
-    const api = { sources, topFive, mergedSeasons, aggregateMetrics, canonicalSeason, canonicalLeague, createConfirmedProfile, rawFieldId, parseRawFieldId, parseCsv, normalize, recordReference, prepareDataset, per90, filterRows, reportedProvider, percentileLevels, percentilePopulation, percentileThreshold, percentileSummary, metrics, metricEligible, parseThreshold, thresholdValue, meetsThreshold, rawNumber, parseMetricThreshold, compileMetricQueries, numericColumns, matchesColumn, matchesColumns };
+    const api = { sources, topFive, mergedSeasons, aggregateMetrics, canonicalSeason, canonicalLeague, createConfirmedProfile, rawFieldId, parseRawFieldId, parseCsv, normalize, blankUnmatchedSpells, recordReference, prepareDataset, per90, filterRows, reportedProvider, percentileLevels, percentilePopulation, percentileThreshold, percentileSummary, metrics, metricEligible, parseThreshold, thresholdValue, meetsThreshold, rawNumber, parseMetricThreshold, compileMetricQueries, numericColumns, matchesColumn, matchesColumns };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     else root.ScoutingDataCore = api;
 })(globalThis);

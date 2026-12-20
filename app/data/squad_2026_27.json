@@ -60,9 +60,9 @@
    "firstChoice": "Dominic Solanke",
    "firstScore": 42,
    "backup": "Omar Marmoush",
-   "backupScore": 63,
+   "backupScore": 58,
    "bestRated": "Omar Marmoush",
-   "bestRatedScore": 63,
+   "bestRatedScore": 58,
    "flags": [
     {
      "code": "quality",
@@ -404,19 +404,19 @@
        "league": "Premier League",
        "minutes": 1175,
        "share": 34,
-       "score": 74,
+       "score": null,
        "poolSize": 37,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.55,
-         "percentile": 73,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Non-penalty goals / 90",
-         "value": 0.8,
-         "percentile": 100,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
@@ -427,26 +427,26 @@
         },
         {
          "label": "xA / 90",
-         "value": 0.39,
-         "percentile": 97,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won / 90",
-         "value": 0.43,
-         "percentile": 19,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won %",
-         "value": 33.33,
-         "percentile": 32,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 2.17,
-         "percentile": 97,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         }
        ],
@@ -507,16 +507,16 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Omar Marmoush\"]"
       }
      ],
-     "combined": 63,
-     "evidenceMinutes": 4193,
+     "combined": 58,
+     "evidenceMinutes": 3018,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 60
+       "percentile": 55
       },
       {
        "label": "Non-penalty goals / 90",
-       "percentile": 74
+       "percentile": 64
       },
       {
        "label": "Shots / 90",
@@ -524,19 +524,19 @@
       },
       {
        "label": "xA / 90",
-       "percentile": 87
+       "percentile": 83
       },
       {
        "label": "Aerial duels won / 90",
-       "percentile": 8
+       "percentile": 4
       },
       {
        "label": "Aerial duels won %",
-       "percentile": 28
+       "percentile": 26
       },
       {
        "label": "Chances created / 90",
-       "percentile": 91
+       "percentile": 89
       }
      ]
     },
@@ -610,19 +610,19 @@
        "league": "Bundesliga",
        "minutes": 256,
        "share": 8,
-       "score": 44,
+       "score": null,
        "poolSize": 41,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.2,
-         "percentile": 10,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Non-penalty goals / 90",
-         "value": 0.1,
-         "percentile": 8,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
@@ -633,26 +633,26 @@
         },
         {
          "label": "xA / 90",
-         "value": 0.25,
-         "percentile": 90,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won / 90",
-         "value": 0.39,
-         "percentile": 0,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won %",
-         "value": 36.36,
-         "percentile": 33,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.35,
-         "percentile": 78,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         }
        ],
@@ -768,7 +768,7 @@
       }
      ],
      "combined": 45,
-     "evidenceMinutes": 3087,
+     "evidenceMinutes": 2831,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -776,7 +776,7 @@
       },
       {
        "label": "Non-penalty goals / 90",
-       "percentile": 24
+       "percentile": 26
       },
       {
        "label": "Shots / 90",
@@ -788,7 +788,7 @@
       },
       {
        "label": "Aerial duels won / 90",
-       "percentile": 23
+       "percentile": 25
       },
       {
        "label": "Aerial duels won %",
@@ -796,7 +796,7 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 90
+       "percentile": 91
       }
      ]
     }
@@ -804,7 +804,7 @@
    "rank": 1,
    "need": "High",
    "report": {
-    "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 63), but Omar Marmoush played 20% of league minutes in 2025/26 and 60% this season. To the data, the gap looks like availability more than quality.",
+    "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 58), but Omar Marmoush played 20% of league minutes in 2025/26 and 60% this season. To the data, the gap looks like availability more than quality.",
     "sections": [
      {
       "heading": "Most-used this season: Dominic Solanke",
@@ -819,26 +819,26 @@
       "heading": "Best-rated option: Omar Marmoush",
       "paragraphs": [
        "Omar Marmoush played 20% of league minutes in 2025/26 and 60% this season.",
-       "Omar Marmoush (27) has played 870 of 1,440 Premier League minutes this season (60%). Across 4,193 minutes since 2024/25 he combines to the 63rd percentile for the position.",
-       "Season by season: 2024/25 73 (Frankfurt / Manchester City, 2,623 min); 2025/26 66 (Manchester City, 700 min); 2026/27 29 (Tottenham, 870 min). His output has dropped: 73 in 2024/25 to 29 in 2026/27.",
-       "Strongest areas: chances created / 90 (91st), shots / 90 (89th) and xA / 90 (87th).",
-       "Weakest areas: aerial duels won / 90 (8th) and aerial duels won % (28th)."
+       "Omar Marmoush (27) has played 870 of 1,440 Premier League minutes this season (60%). Across 3,018 minutes since 2024/25 he combines to the 58th percentile for the position.",
+       "Season by season: 2024/25 72 (Frankfurt, 1,448 min); 2025/26 66 (Manchester City, 700 min); 2026/27 29 (Tottenham, 870 min). His output has dropped: 72 in 2024/25 to 29 in 2026/27.",
+       "Strongest areas: shots / 90 (89th), chances created / 90 (89th) and xA / 90 (83rd).",
+       "Weakest areas: aerial duels won / 90 (4th) and aerial duels won % (26th)."
       ]
      },
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Omar Marmoush, actually scores 21 points higher than the most-used player."
+       "The best backup, Omar Marmoush, actually scores 16 points higher than the most-used player."
       ],
       "bullets": [
-       "Omar Marmoush (Striker, 27): 63rd percentile over 4,193 minutes, highest stat chances created / 90 (91st).",
-       "Mathys Tel (cover, listed as Left Winger, 21): 45th percentile over 3,087 minutes, highest stat chances created / 90 (90th)."
+       "Omar Marmoush (Striker, 27): 58th percentile over 3,018 minutes, highest stat shots / 90 (89th).",
+       "Mathys Tel (cover, listed as Left Winger, 21): 45th percentile over 2,831 minutes, highest stat chances created / 90 (91st)."
       ]
      },
      {
       "heading": "Where the data says this group is weakest",
       "paragraphs": [
-       "Weighted across Dominic Solanke and Omar Marmoush, the position group is weakest in aerial duels won / 90 (32nd), aerial duels won % (40th) and non-penalty xG / 90 (57th). By the data, a player strong in those areas would add the most here."
+       "Weighted across Dominic Solanke and Omar Marmoush, the position group is weakest in aerial duels won / 90 (34th), aerial duels won % (42nd) and non-penalty goals / 90 (50th). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -846,17 +846,17 @@
      {
       "key": "aerialsWon",
       "label": "Aerial duels won / 90",
-      "percentile": 32
+      "percentile": 34
      },
      {
       "key": "aerialPct",
       "label": "Aerial duels won %",
-      "percentile": 40
+      "percentile": 42
      },
      {
-      "key": "npxg",
-      "label": "Non-penalty xG / 90",
-      "percentile": 57
+      "key": "npGoals",
+      "label": "Non-penalty goals / 90",
+      "percentile": 50
      }
     ],
     "caveat": null
@@ -2478,10 +2478,10 @@
    ],
    "firstChoice": "Mohammed Kudus",
    "firstScore": 67,
-   "backup": "Savinho",
-   "backupScore": 76,
-   "bestRated": "Savinho",
-   "bestRatedScore": 76,
+   "backup": "Mathys Tel",
+   "backupScore": 70,
+   "bestRated": "Mathys Tel",
+   "bestRatedScore": 70,
    "flags": [
     {
      "code": "minutes",
@@ -2785,43 +2785,43 @@
        "league": "Premier League",
        "minutes": 1175,
        "share": 34,
-       "score": 89,
+       "score": null,
        "poolSize": 173,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.55,
-         "percentile": 93,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.39,
-         "percentile": 98,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 2.17,
-         "percentile": 92,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Successful dribbles / 90",
-         "value": 2.85,
-         "percentile": 99,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Dribble success %",
-         "value": 50,
-         "percentile": 57,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Accurate crosses / 90",
-         "value": 1.36,
-         "percentile": 94,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         }
        ],
@@ -2876,32 +2876,32 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Omar Marmoush\"]"
       }
      ],
-     "combined": 73,
-     "evidenceMinutes": 4193,
+     "combined": 66,
+     "evidenceMinutes": 3018,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 83
+       "percentile": 79
       },
       {
        "label": "xA / 90",
-       "percentile": 81
+       "percentile": 75
       },
       {
        "label": "Chances created / 90",
-       "percentile": 78
+       "percentile": 73
       },
       {
        "label": "Successful dribbles / 90",
-       "percentile": 94
+       "percentile": 91
       },
       {
        "label": "Dribble success %",
-       "percentile": 59
+       "percentile": 61
       },
       {
        "label": "Accurate crosses / 90",
-       "percentile": 60
+       "percentile": 47
       }
      ]
     },
@@ -3337,43 +3337,43 @@
        "league": "Bundesliga",
        "minutes": 256,
        "share": 8,
-       "score": 62,
+       "score": null,
        "poolSize": 161,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.2,
-         "percentile": 57,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.25,
-         "percentile": 82,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.35,
-         "percentile": 66,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Successful dribbles / 90",
-         "value": 1.45,
-         "percentile": 83,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Dribble success %",
-         "value": 32.61,
-         "percentile": 11,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Accurate crosses / 90",
-         "value": 0.67,
-         "percentile": 70,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         }
        ],
@@ -3477,7 +3477,7 @@
       }
      ],
      "combined": 70,
-     "evidenceMinutes": 3087,
+     "evidenceMinutes": 2831,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -3489,19 +3489,19 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 76
+       "percentile": 77
       },
       {
        "label": "Successful dribbles / 90",
-       "percentile": 90
+       "percentile": 91
       },
       {
        "label": "Dribble success %",
-       "percentile": 38
+       "percentile": 41
       },
       {
        "label": "Accurate crosses / 90",
-       "percentile": 82
+       "percentile": 83
       }
      ]
     },
@@ -3569,7 +3569,7 @@
        "league": "Premier League",
        "minutes": 1766,
        "share": 52,
-       "score": 81,
+       "score": null,
        "poolSize": 173,
        "metrics": [
         {
@@ -3617,7 +3617,7 @@
        "league": "Premier League",
        "minutes": 833,
        "share": 24,
-       "score": 62,
+       "score": null,
        "poolSize": 178,
        "metrics": [
         {
@@ -3660,8 +3660,8 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Sávio\"]"
       }
      ],
-     "combined": 76,
-     "evidenceMinutes": 2955,
+     "combined": 83,
+     "evidenceMinutes": 356,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -3937,19 +3937,19 @@
        "league": "Bundesliga",
        "minutes": 90,
        "share": 3,
-       "score": 55,
+       "score": 51,
        "poolSize": 165,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.14,
-         "percentile": 45,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.24,
-         "percentile": 81,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
@@ -3985,7 +3985,7 @@
        "league": "Premier League",
        "minutes": 1755,
        "share": 51,
-       "score": 58,
+       "score": null,
        "poolSize": 178,
        "metrics": [
         {
@@ -4002,34 +4002,34 @@
         },
         {
          "label": "Chances created / 90",
-         "value": 1,
-         "percentile": 45,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Successful dribbles / 90",
-         "value": 2,
-         "percentile": 93,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Dribble success %",
-         "value": 50,
-         "percentile": 68,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Accurate crosses / 90",
-         "value": 0,
-         "percentile": 7,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         }
        ],
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Xavi Simons\"]"
       }
      ],
-     "combined": 64,
-     "evidenceMinutes": 3995,
+     "combined": 68,
+     "evidenceMinutes": 2240,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -4037,23 +4037,23 @@
       },
       {
        "label": "xA / 90",
-       "percentile": 85
+       "percentile": 86
       },
       {
        "label": "Chances created / 90",
-       "percentile": 68
+       "percentile": 86
       },
       {
        "label": "Successful dribbles / 90",
-       "percentile": 87
+       "percentile": 82
       },
       {
        "label": "Dribble success %",
-       "percentile": 41
+       "percentile": 20
       },
       {
        "label": "Accurate crosses / 90",
-       "percentile": 44
+       "percentile": 73
       }
      ]
     },
@@ -4209,36 +4209,35 @@
       ]
      },
      {
-      "heading": "Best-rated option: Savinho",
+      "heading": "Best-rated option: Mathys Tel",
       "paragraphs": [
-       "Savinho played 24% of league minutes in 2025/26 and 25% this season and is currently out (Hamstring injury - Unknown return date).",
-       "Savinho (22) has played 356 of 1,440 Premier League minutes this season (25%). Across 2,955 minutes since 2024/25 he combines to the 76th percentile for the position.",
-       "Season by season: 2024/25 81 (Manchester City, 1,766 min); 2025/26 62 (Manchester City, 833 min); 2026/27 83 (Tottenham, 356 min). There isn't enough playing time across seasons to judge a trend.",
-       "Strongest areas: accurate crosses / 90 (95th), chances created / 90 (94th) and xA / 90 (80th).",
-       "No stat falls below the 35th percentile.",
-       "Current status: Hamstring injury - Unknown return date."
+       "Mathys Tel played 39% of league minutes in 2025/26 and 40% this season.",
+       "Mathys Tel (21) has played 571 of 1,440 Premier League minutes this season (40%). Across 2,831 minutes since 2024/25 he combines to the 70th percentile for the position.",
+       "Season by season: 2024/25 59 (Tottenham, 911 min); 2025/26 83 (Tottenham, 1,349 min); 2026/27 59 (Tottenham, 571 min). His level has been steady (59 in 2024/25, 59 in 2026/27).",
+       "Strongest areas: successful dribbles / 90 (91st), accurate crosses / 90 (83rd) and xA / 90 (79th).",
+       "No stat falls below the 35th percentile."
       ]
      },
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Savinho, actually scores 9 points higher than the most-used player."
+       "The best backup, Mathys Tel, actually scores 3 points higher than the most-used player."
       ],
       "bullets": [
-       "Omar Marmoush (cover, listed as Striker, 27): 73rd percentile over 4,193 minutes, highest stat successful dribbles / 90 (94th).",
+       "Omar Marmoush (cover, listed as Striker, 27): 66th percentile over 3,018 minutes, highest stat successful dribbles / 90 (91st).",
        "Mateus Fernandes (cover, listed as Central Midfielder, 22): 56th percentile over 6,711 minutes, highest stat dribble success % (74th).",
        "Pedro Porro (cover, listed as Right-Back, 27): 56th percentile over 6,144 minutes, highest stat accurate crosses / 90 (97th).",
-       "Mathys Tel (Left Winger, 21): 70th percentile over 3,087 minutes, highest stat successful dribbles / 90 (90th).",
-       "Savinho (Right Winger, 22): 76th percentile over 2,955 minutes, highest stat accurate crosses / 90 (95th). Hamstring injury - Unknown return date.",
+       "Mathys Tel (Left Winger, 21): 70th percentile over 2,831 minutes, highest stat successful dribbles / 90 (91st).",
+       "Savinho (Right Winger): only 356 minutes of evidence, too few to judge.",
        "Lucas Bergvall (cover, listed as Central Midfielder, 20): 46th percentile over 2,412 minutes, highest stat successful dribbles / 90 (84th).",
-       "Xavi Simons (cover, listed as Attacking Midfielder, 23): 64th percentile over 3,995 minutes, highest stat successful dribbles / 90 (87th). Knee injury - Unknown return date.",
+       "Xavi Simons (cover, listed as Attacking Midfielder, 23): 68th percentile over 2,240 minutes, highest stat xA / 90 (86th). Knee injury - Unknown return date.",
        "Wilson Odobert (Right Winger, 21): 63rd percentile over 1,835 minutes, highest stat successful dribbles / 90 (83rd). Knee injury - Unknown return date."
       ]
      },
      {
       "heading": "Where the data says this group is weakest",
       "paragraphs": [
-       "Weighted across Mohammed Kudus, Mathys Tel, Savinho and Wilson Odobert, the position group is weakest in dribble success % (52nd), non-penalty xG / 90 (58th) and xA / 90 (66th). By the data, a player strong in those areas would add the most here."
+       "Weighted across Mohammed Kudus, Mathys Tel, Savinho and Wilson Odobert, the position group is weakest in dribble success % (54th), non-penalty xG / 90 (56th) and xA / 90 (62nd). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -4246,17 +4245,17 @@
      {
       "key": "dribblePct",
       "label": "Dribble success %",
-      "percentile": 52
+      "percentile": 54
      },
      {
       "key": "npxg",
       "label": "Non-penalty xG / 90",
-      "percentile": 58
+      "percentile": 56
      },
      {
       "key": "xa",
       "label": "xA / 90",
-      "percentile": 66
+      "percentile": 62
      }
     ],
     "caveat": "Wingers are compared with all midfielders and forwards, because the league data has no separate winger position."
@@ -4827,7 +4826,7 @@
    "firstChoice": "James Maddison",
    "firstScore": 81,
    "backup": "Omar Marmoush",
-   "backupScore": 78,
+   "backupScore": 74,
    "bestRated": "James Maddison",
    "bestRatedScore": 81,
    "flags": [
@@ -4949,37 +4948,37 @@
        "league": "Premier League",
        "minutes": 1175,
        "share": 34,
-       "score": 89,
+       "score": null,
        "poolSize": 173,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.55,
-         "percentile": 93,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.39,
-         "percentile": 98,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 2.17,
-         "percentile": 92,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Successful dribbles / 90",
-         "value": 2.85,
-         "percentile": 99,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 9.72,
-         "percentile": 51,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
@@ -5040,28 +5039,28 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Omar Marmoush\"]"
       }
      ],
-     "combined": 78,
-     "evidenceMinutes": 4193,
+     "combined": 74,
+     "evidenceMinutes": 3018,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 83
+       "percentile": 79
       },
       {
        "label": "xA / 90",
-       "percentile": 81
+       "percentile": 75
       },
       {
        "label": "Chances created / 90",
-       "percentile": 78
+       "percentile": 73
       },
       {
        "label": "Successful dribbles / 90",
-       "percentile": 94
+       "percentile": 91
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 47
+       "percentile": 46
       },
       {
        "label": "Shots / 90",
@@ -5733,19 +5732,19 @@
        "league": "La Liga",
        "minutes": 679,
        "share": 20,
-       "score": 38,
+       "score": 41,
        "poolSize": 189,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.11,
-         "percentile": 43,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.06,
-         "percentile": 23,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
@@ -5781,7 +5780,7 @@
        "league": "Premier League",
        "minutes": 1184,
        "share": 35,
-       "score": 29,
+       "score": 23,
        "poolSize": 178,
        "metrics": [
         {
@@ -5798,20 +5797,20 @@
         },
         {
          "label": "Chances created / 90",
-         "value": 0.54,
-         "percentile": 14,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Successful dribbles / 90",
-         "value": 0.41,
-         "percentile": 18,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 12.32,
-         "percentile": 74,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
@@ -5824,28 +5823,28 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Conor Gallagher\"]"
       }
      ],
-     "combined": 38,
+     "combined": 37,
      "evidenceMinutes": 3967,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 50
+       "percentile": 52
       },
       {
        "label": "xA / 90",
-       "percentile": 24
+       "percentile": 25
       },
       {
        "label": "Chances created / 90",
-       "percentile": 18
+       "percentile": 20
       },
       {
        "label": "Successful dribbles / 90",
-       "percentile": 38
+       "percentile": 48
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 63
+       "percentile": 58
       },
       {
        "label": "Shots / 90",
@@ -6189,19 +6188,19 @@
        "league": "Bundesliga",
        "minutes": 90,
        "share": 3,
-       "score": 45,
+       "score": 36,
        "poolSize": 165,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.14,
-         "percentile": 45,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.24,
-         "percentile": 81,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
@@ -6237,7 +6236,7 @@
        "league": "Premier League",
        "minutes": 1755,
        "share": 51,
-       "score": 60,
+       "score": 69,
        "poolSize": 178,
        "metrics": [
         {
@@ -6254,20 +6253,20 @@
         },
         {
          "label": "Chances created / 90",
-         "value": 1,
-         "percentile": 45,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Successful dribbles / 90",
-         "value": 2,
-         "percentile": 93,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 5,
-         "percentile": 15,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
@@ -6280,7 +6279,7 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Xavi Simons\"]"
       }
      ],
-     "combined": 70,
+     "combined": 74,
      "evidenceMinutes": 3995,
      "metricSummary": [
       {
@@ -6289,19 +6288,19 @@
       },
       {
        "label": "xA / 90",
-       "percentile": 85
+       "percentile": 86
       },
       {
        "label": "Chances created / 90",
-       "percentile": 68
+       "percentile": 86
       },
       {
        "label": "Successful dribbles / 90",
-       "percentile": 87
+       "percentile": 82
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 54
+       "percentile": 85
       },
       {
        "label": "Shots / 90",
@@ -6463,41 +6462,41 @@
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Omar Marmoush, is 3 points below the most-used player."
+       "The best backup, Omar Marmoush, is 7 points below the most-used player."
       ],
       "bullets": [
-       "Omar Marmoush (cover, listed as Striker, 27): 78th percentile over 4,193 minutes, highest stat shots / 90 (95th).",
+       "Omar Marmoush (cover, listed as Striker, 27): 74th percentile over 3,018 minutes, highest stat shots / 90 (95th).",
        "Mateus Fernandes (cover, listed as Central Midfielder, 22): 47th percentile over 6,711 minutes, highest stat successful dribbles / 90 (70th).",
        "Rodrigo Bentancur (cover, listed as Defensive Midfielder, 29): 26th percentile over 4,207 minutes, highest stat final-third passes / 90 (60th).",
-       "Conor Gallagher (Attacking Midfielder, 26): 38th percentile over 3,967 minutes, highest stat final-third passes / 90 (63rd).",
+       "Conor Gallagher (Attacking Midfielder, 26): 37th percentile over 3,967 minutes, highest stat final-third passes / 90 (58th).",
        "Luca Williams-Barnett (Attacking Midfielder): only 343 minutes of evidence, too few to judge.",
        "Lucas Bergvall (cover, listed as Central Midfielder, 20): 38th percentile over 2,412 minutes, highest stat successful dribbles / 90 (84th).",
-       "Xavi Simons (Attacking Midfielder, 23): 70th percentile over 3,995 minutes, highest stat successful dribbles / 90 (87th). Knee injury - Unknown return date.",
+       "Xavi Simons (Attacking Midfielder, 23): 74th percentile over 3,995 minutes, highest stat xA / 90 (86th). Knee injury - Unknown return date.",
        "Wilson Odobert (cover, listed as Right Winger, 21): 62nd percentile over 1,835 minutes, highest stat successful dribbles / 90 (83rd). Knee injury - Unknown return date."
       ]
      },
      {
       "heading": "Where the data says this group is weakest",
       "paragraphs": [
-       "Weighted across James Maddison, Conor Gallagher, Luca Williams-Barnett and Xavi Simons, the position group is weakest in chances created / 90 (51st), shots / 90 (56th) and non-penalty xG / 90 (59th). By the data, a player strong in those areas would add the most here."
+       "Weighted across James Maddison, Conor Gallagher, Luca Williams-Barnett and Xavi Simons, the position group is weakest in shots / 90 (56th), chances created / 90 (58th) and non-penalty xG / 90 (60th). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
     "signingStats": [
-     {
-      "key": "keyPasses",
-      "label": "Chances created / 90",
-      "percentile": 51
-     },
      {
       "key": "shots",
       "label": "Shots / 90",
       "percentile": 56
      },
      {
+      "key": "keyPasses",
+      "label": "Chances created / 90",
+      "percentile": 58
+     },
+     {
       "key": "npxg",
       "label": "Non-penalty xG / 90",
-      "percentile": 59
+      "percentile": 60
      }
     ],
     "caveat": "Attacking midfielders are compared with all midfielders and forwards, because the league data has no separate No. 10 position."
@@ -8878,95 +8877,95 @@
        "league": "Premier League",
        "minutes": 1184,
        "share": 35,
-       "score": 68,
+       "score": null,
        "poolSize": 138,
        "metrics": [
         {
          "label": "Accurate passes / 90",
-         "value": 43.85,
-         "percentile": 80,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
-         "value": 90.25,
-         "percentile": 97,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 12.32,
-         "percentile": 69,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.54,
-         "percentile": 12,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
-         "value": 1.62,
-         "percentile": 86,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 1.49,
-         "percentile": 95,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Ball recoveries / 90",
-         "value": 4.74,
-         "percentile": 65,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
-         "value": 1.22,
-         "percentile": 36,
+         "value": null,
+         "percentile": null,
          "lowerIsBetter": true
         }
        ],
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Conor Gallagher\"]"
       }
      ],
-     "combined": 65,
-     "evidenceMinutes": 3967,
+     "combined": 63,
+     "evidenceMinutes": 2783,
      "metricSummary": [
       {
        "label": "Accurate passes / 90",
-       "percentile": 73
+       "percentile": 71
       },
       {
        "label": "Pass accuracy %",
-       "percentile": 84
+       "percentile": 79
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 57
+       "percentile": 51
       },
       {
        "label": "Chances created / 90",
-       "percentile": 17
+       "percentile": 19
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 92
+       "percentile": 94
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 85
+       "percentile": 80
       },
       {
        "label": "Ball recoveries / 90",
-       "percentile": 78
+       "percentile": 84
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 30
+       "percentile": 28
       }
      ]
     },
@@ -9340,7 +9339,7 @@
        "Archie Gray (Defensive Midfielder, 20): 44th percentile over 4,206 minutes, highest stat pass accuracy % (77th).",
        "Mateus Fernandes (Central Midfielder, 22): 66th percentile over 6,711 minutes, highest stat tackles won / 90 (86th).",
        "Rodrigo Bentancur (Defensive Midfielder, 29): 70th percentile over 4,207 minutes, highest stat ball recoveries / 90 (94th).",
-       "Conor Gallagher (cover, listed as Attacking Midfielder, 26): 65th percentile over 3,967 minutes, highest stat tackles won / 90 (92nd).",
+       "Conor Gallagher (cover, listed as Attacking Midfielder, 26): 63rd percentile over 2,783 minutes, highest stat tackles won / 90 (94th).",
        "Luca Williams-Barnett (cover, listed as Attacking Midfielder): only 343 minutes of evidence, too few to judge.",
        "Lucas Bergvall (Central Midfielder, 20): 54th percentile over 2,412 minutes, highest stat tackles won / 90 (69th)."
       ]

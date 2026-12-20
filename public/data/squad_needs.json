@@ -5,24 +5,24 @@
    "label": "Striker",
    "need": "High",
    "position": "FW",
-   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 63), but Omar Marmoush played 20% of league minutes in 2025/26 and 60% this season. To the data, the gap looks like availability more than quality.",
+   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 58), but Omar Marmoush played 20% of league minutes in 2025/26 and 60% this season. To the data, the gap looks like availability more than quality.",
    "stats": [
     {
      "label": "Aerial duels won / 90",
-     "squadPercentile": 32,
+     "squadPercentile": 34,
      "id": "advanced:merged-aerials-won",
      "direction": "higher"
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 40,
+     "squadPercentile": 42,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     },
     {
-     "label": "Non-penalty xG / 90",
-     "squadPercentile": 57,
-     "id": "advanced:merged-npxg",
+     "label": "Non-penalty goals / 90",
+     "squadPercentile": 50,
+     "id": "advanced:merged-np-goals",
      "direction": "higher"
     }
    ]
@@ -87,19 +87,19 @@
    "stats": [
     {
      "label": "Dribble success %",
-     "squadPercentile": 52,
+     "squadPercentile": 54,
      "id": "merged-player-seasons:ss_successfulDribblesPercentage",
      "direction": "higher"
     },
     {
      "label": "Non-penalty xG / 90",
-     "squadPercentile": 58,
+     "squadPercentile": 56,
      "id": "advanced:merged-npxg",
      "direction": "higher"
     },
     {
      "label": "xA / 90",
-     "squadPercentile": 66,
+     "squadPercentile": 62,
      "id": "advanced:xa",
      "direction": "higher"
     }
@@ -138,20 +138,20 @@
    "verdict": "The data raises one question: the most-used player hasn't carried a full season's workload recently. On its own that's something to look into, not a case for a signing.",
    "stats": [
     {
-     "label": "Chances created / 90",
-     "squadPercentile": 51,
-     "id": "advanced:merged-key-passes",
-     "direction": "higher"
-    },
-    {
      "label": "Shots / 90",
      "squadPercentile": 56,
      "id": "advanced:shots",
      "direction": "higher"
     },
     {
+     "label": "Chances created / 90",
+     "squadPercentile": 58,
+     "id": "advanced:merged-key-passes",
+     "direction": "higher"
+    },
+    {
      "label": "Non-penalty xG / 90",
-     "squadPercentile": 59,
+     "squadPercentile": 60,
      "id": "advanced:merged-npxg",
      "direction": "higher"
     }

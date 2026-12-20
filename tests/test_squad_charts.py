@@ -54,6 +54,23 @@ class SquadChartTests(unittest.TestCase):
                 for season in player["seasons"]:
                     self.assertEqual(counts[season["sourceKey"]], 1, f"{player['name']} {season['season']}")
 
+    def test_seasons_are_scored_only_on_their_own_numbers(self):
+        for position in self.squad["positions"]:
+            for player in position["players"]:
+                for season in player["seasons"]:
+                    if season["score"] is None:
+                        continue
+                    known = [metric for metric in season["metrics"] if metric["percentile"] is not None]
+                    self.assertGreaterEqual(len(known), len(season["metrics"]) / 2, f"{player['name']} {season['season']} {season['club']}")
+        # Marmoush moved from Frankfurt to City in 2024/25. The file's detailed stats are his
+        # Frankfurt spell, so his City spell must not reuse them.
+        wingers = next(position for position in self.squad["positions"] if position["key"] == "W")
+        marmoush = next(player for player in wingers["players"] if player["name"] == "Omar Marmoush")
+        city = next(season for season in marmoush["seasons"] if season["season"] == "2024/25" and season["club"] == "Manchester City")
+        frankfurt = next(season for season in marmoush["seasons"] if season["season"] == "2024/25" and season["club"] == "Frankfurt")
+        self.assertIsNone(city["score"])
+        self.assertIsNotNone(frankfurt["score"])
+
     def test_squad_page_shows_the_pitch_matrix_and_trends(self):
         page = web.app.test_client().get("/squad").get_data(as_text=True)
         self.assertEqual(page.count('class="pitch-slot'), 9, "8 positions, wingers on both flanks")

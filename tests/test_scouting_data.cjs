@@ -325,9 +325,39 @@ test("thresholds use source-matched minutes, exclude uncertain rows, and preserv
     assert.equal(core.meetsThreshold({ ...row, expectedGoals: 1.01 }, query), true);
     assert.equal(core.meetsThreshold({ ...row, expectedAssists: null }, query), false);
     assert.equal(core.meetsThreshold({ ...row, expectedMinutes: 0 }, query), false);
-    assert.equal(core.meetsThreshold({ ...row, raw: { multi_club: "True" }, expectedGoals: 9 }, query), false);
-    assert.equal(core.meetsThreshold({ ...row, raw: {}, expectedGoals: 9 }, query), false);
+    // A mid-season move counts: another club's numbers are blanked when the file is read
+    // (see the next test), so whatever is left belongs to this row's spell.
+    assert.equal(core.meetsThreshold({ ...row, raw: { multi_club: "True" }, expectedGoals: 9 }, query), true);
+    assert.equal(core.meetsThreshold({ ...row, raw: {}, expectedGoals: 9 }, query), false, "unknown club scope is skipped");
     assert.equal(core.meetsThreshold({ ...row, source: "FPL snapshot", expectedGoals: 9 }, query), false);
+});
+
+test("a mid-season move keeps each provider's numbers only on the club spell they belong to", () => {
+    const columns = `${header},ss_minutesPlayed,ss_keyPasses,us_minutes,us_np_xg`;
+    const csv = [
+        columns,
+        // Endrick 2025/26: SofaScore holds his 11 Real Madrid minutes, Understat his Lyon spell.
+        "Endrick,Real Madrid,ESP-La Liga,2025/26,FW,19,True,12,3,0,0,0,0,0,11,0,1248,5.7",
+        "Endrick,Lyon,FRA-Ligue 1,2025/26,FW,19,True,1215,16,13,5,1,50,20,11,0,1248,5.7",
+        // Two spells with almost the same minutes: the numbers can't be told apart, so neither keeps them.
+        "Twin Spells,Brighton,ENG-Premier League,2025/26,MF,21,True,719,10,8,1,0,9,3,755,12,760,2.1",
+        "Twin Spells,RB Leipzig,GER-Bundesliga,2025/26,MF,21,True,753,10,8,3,1,15,6,755,12,760,2.1",
+        // A player who didn't move keeps everything.
+        "Stayed Put,Lyon,FRA-Ligue 1,2025/26,FW,25,False,900,10,10,4,2,30,12,890,20,905,3.0",
+    ].join("\n");
+    const rows = core.normalize(csv);
+    const byTeam = (name, team) => rows.find((r) => r.name === name && r.team === team).raw;
+    assert.equal(byTeam("Endrick", "Real Madrid").ss_keyPasses, "0", "SofaScore's 11 minutes are his Real Madrid spell");
+    assert.equal(byTeam("Endrick", "Real Madrid").us_np_xg, "", "Understat isn't his Real Madrid spell");
+    assert.equal(byTeam("Endrick", "Lyon").ss_keyPasses, "", "SofaScore isn't his Lyon spell");
+    assert.equal(byTeam("Endrick", "Lyon").us_np_xg, "5.7", "Understat is his Lyon spell");
+    assert.equal(byTeam("Endrick", "Lyon").fb_gls, "5", "FBref is already split by club, so it's kept");
+    assert.equal(byTeam("Twin Spells", "Brighton").ss_keyPasses, "");
+    assert.equal(byTeam("Twin Spells", "RB Leipzig").us_np_xg, "");
+    assert.equal(byTeam("Stayed Put", "Lyon").ss_keyPasses, "20");
+    // And the per-90 that Discovery shows for his Lyon spell uses his Lyon numbers.
+    const lyon = rows.find((r) => r.name === "Endrick" && r.team === "Lyon");
+    assert.equal(core.thresholdValue(lyon, { metric: "goals" }).toFixed(2), "0.37");
 });
 
 test("numeric column filters discover mixed columns, retain raw precision, and exclude missing or nonnumeric observations", () => {

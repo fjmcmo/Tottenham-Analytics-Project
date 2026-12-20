@@ -1067,8 +1067,10 @@ document.querySelector("#data-role-delete").addEventListener("click", () => {
 // chart both use this, so the chart always shows the numbers the ranking used.
 function metricValue(row, metric) {
     if (row.source !== metric.source) return null;
+    // Rows for a mid-season move have another club's numbers blanked when the file is read,
+    // so a raw value here always belongs to this row's club spell (or is blank).
     const value = metric.derived ? core.thresholdValue(row, { metric: metric.derived })
-        : row.raw.multi_club === "False" ? core.rawNumber(row.raw[metric.field]) : null;
+        : core.rawNumber(row.raw[metric.field]);
     return value === undefined ? null : value;
 }
 
@@ -1193,7 +1195,7 @@ function renderResults() {
     previous.disabled = currentPage <= 0;
     next.disabled = currentPage >= pages - 1;
     tbody.innerHTML = visible.map((row) => `<tr>
-        <td><strong>${escapeHtml(row.name)}</strong><small>${crest(row.team)}${escapeHtml(row.team)}${row.multiClub ? " · multi-club flag" : ""}</small>${
+        <td><strong>${escapeHtml(row.name)}</strong><small>${crest(row.team)}${escapeHtml(row.team)}${row.multiClub ? ' · <span title="He moved clubs this season. Goals, assists and shots are for this club. Other stats are shown only where the data matches this spell; the rest are blank.">moved clubs mid-season</span>' : ""}</small>${
             // The site's own data needs no source line (the About page covers it); added files do.
             row.source !== "Merged player seasons" || row.aggregate ? `<small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>` : ""}${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}</td>
         <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(core.canonicalLeague(row.league) || row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>

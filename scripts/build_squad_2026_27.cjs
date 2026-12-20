@@ -13,6 +13,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const { parseCsv } = require("./refresh_2026_27.cjs");
+const { blankUnmatchedSpells } = require("../public/scouting-data-core.js");
 
 const ROOT = path.join(__dirname, "..");
 const RAW = path.join(ROOT, "data", "raw", "fpl_core_insights", "2026-27");
@@ -262,7 +263,10 @@ function discoveryNeeds(result) {
 
 function build() {
     const current = read(path.join(ROOT, "public", "data", "player_seasons_2026_27.csv"));
-    const past = read(path.join(ROOT, "public", "data", "player_seasons.csv"));
+    // A player who moved mid-season has one row per club, but the file's SofaScore and Understat
+    // numbers belong to only one of those spells. Blank them on the other rows (the same rule the
+    // site uses), so no season is scored with another club's stats.
+    const past = blankUnmatchedSpells(read(path.join(ROOT, "public", "data", "player_seasons.csv")));
     // Positions and ages from the FotMob reports, saved in a small committed file so this
     // build also runs on GitHub, where the local-only report files are not available.
     const reportProfiles = JSON.parse(fs.readFileSync(path.join(__dirname, "squad_report_positions.json"), "utf8")).players;
@@ -309,7 +313,10 @@ function build() {
             return { label: metric.label, value: value === null ? null : Math.round(value * 100) / 100, percentile: percentile(values, value, metric.lowerIsBetter), lowerIsBetter: !!metric.lowerIsBetter };
         });
         const scored = metrics.filter((m) => m.percentile !== null);
-        return { metrics, score: scored.length ? Math.round(scored.reduce((t, m) => t + m.percentile, 0) / scored.length) : null, poolSize: pool.length };
+        // Needs at least half the position's stats, like Discovery's fit score, so a season with
+        // only one or two numbers (e.g. goals alone for a mid-season move) isn't scored on those.
+        const enough = scored.length > 0 && scored.length >= metrics.length / 2;
+        return { metrics, score: enough ? Math.round(scored.reduce((t, m) => t + m.percentile, 0) / scored.length) : null, poolSize: pool.length };
     }
 
     const players = SQUAD.map((entry) => {

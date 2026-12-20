@@ -200,7 +200,7 @@
                     <button id="data-query-clear" class="button button-secondary" type="button">Clear filter</button>
                 </div>
                 <p id="data-query-help" class="chart-caption">Supported: goals, assists, shots, xG, xA, or xG + xA per 90. Try “goals per 90 >= 0.4” or “above 0.5 xG + xA per 90”. This is a fixed-format filter, not an AI chat.</p>
-                <p class="chart-caption">The ambiguous abbreviation xGA can mean expected goals against; write xG + xA for attacking involvement. Filters use merged-file records only and exclude multi-club records, records without a multi-club flag, and missing values. Expected metrics use <code>us_</code> counts and minutes, not club minutes; the minimum-minutes filter applies to both. Identity, source and scope remain unverified; results are exploratory.</p>
+                <p class="chart-caption">The ambiguous abbreviation xGA can mean expected goals against; write xG + xA for attacking involvement. Filters use merged-file records only and skip records without a multi-club flag and missing values. For a player who moved mid-season, only numbers that belong to that club spell are used. Expected metrics use <code>us_</code> counts and minutes, not club minutes; the minimum-minutes filter applies to both. Identity, source and scope remain unverified; results are exploratory.</p>
                 <p id="data-query-status" class="chart-caption" role="status">No statistic filter applied.</p>
                 <p id="data-query-error" class="notice notice-warm" role="alert" hidden></p>
             </div>
