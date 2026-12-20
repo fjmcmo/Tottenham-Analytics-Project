@@ -89,3 +89,17 @@ test("the published 2026/27 file uses the same columns as past seasons so Discov
     const [first] = fs.readFileSync(file, "utf8").split(/\r?\n/, 1);
     assert.deepEqual(first.split(","), header);
 });
+
+test("a stat the source never records stays blank (unknown), but a missing match still counts as 0", () => {
+    const stats = [
+        // successful_dribbles is blank in every match of the season: the source doesn't record it.
+        game({ player_id: "10", match_id: "m1", successful_dribbles: "", successful_dribbles_percent: "", dispossessed: "2" }),
+        game({ player_id: "10", match_id: "m2", successful_dribbles: "", successful_dribbles_percent: "" }), // dispossessed left out
+        game({ player_id: "20", match_id: "m1", successful_dribbles: "", successful_dribbles_percent: "", dispossessed: "" }),
+    ];
+    const [moved, striker] = build(stats); // rows are sorted by name
+    assert.equal(striker.ss_successfulDribbles, "", "never recorded, so unknown rather than 0");
+    assert.equal(striker.ss_successfulDribblesPercentage, "");
+    assert.equal(striker.ss_dispossessed, "2", "recorded this season, so a missing match counts as 0");
+    assert.equal(moved.ss_dispossessed, "0", "a player who was never dispossessed gets a real 0");
+});

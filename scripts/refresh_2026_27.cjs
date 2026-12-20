@@ -93,11 +93,21 @@ function buildPlayerSeasons({ players, teams, matches, stats, shots, header }) {
         byPlayer.get(pid).push({ ...row, ...keeperPassing, penalty_xg: penaltyXg.get(key) || 0 });
     }
 
+    // A stat the source leaves blank in every match of the season (e.g. successful dribbles
+    // in 2026/27) isn't recorded at all, so it must stay blank (unknown), not add up to 0.
+    // A blank in only some matches still counts as 0, because the source leaves out zeros.
+    const allGames = [...byPlayer.values()].flat();
+    const recordedCache = new Map();
+    const recorded = (field) => {
+        if (!recordedCache.has(field)) recordedCache.set(field, allGames.some((g) => num(g[field]) !== null));
+        return recordedCache.get(field);
+    };
+
     const out = [];
     for (const [pid, games] of byPlayer) {
         const player = playerById.get(pid);
         if (!player) continue;
-        const sum = (field) => games.reduce((total, g) => total + (num(g[field]) || 0), 0);
+        const sum = (field) => recorded(field) ? games.reduce((total, g) => total + (num(g[field]) || 0), 0) : null;
         // Total "won" always counts every match. Attempts (and so the %) only use matches
         // where attempts can be worked out; `fallback` can recover them another way.
         const rated = (wonField, pctField, fallback = () => null) => {
