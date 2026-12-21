@@ -70,7 +70,7 @@ def load_my_take():
 def navigation():
     """One list of nav links for every page, so the menu can't drift between pages."""
     # In the order a recruitment department works: playing model, squad audit,
-    # brief, search, shortlist.
+    # brief, search, shortlist, and finally the written-up report.
     links = [
         ("home", "Home"),
         ("identity", "Tottenham identity"),
@@ -78,6 +78,7 @@ def navigation():
         ("cases", "Research cases"),
         ("discovery", "Player discovery"),
         ("investigations", "Shortlist"),
+        ("reports", "Reports"),
         ("about", "About"),
     ]
     return {
@@ -137,6 +138,11 @@ def investigations():
 @app.route("/cases")
 def cases():
     return render_template("cases.html")
+
+
+@app.route("/reports")
+def reports():
+    return render_template("reports.html")
 
 
 # How De Zerbi likes to play, written by hand from the project's research notes.

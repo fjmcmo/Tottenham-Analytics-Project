@@ -124,6 +124,7 @@ function renderCandidates() {
             <button class="button button-secondary" type="button" data-remove-candidate>Remove from case</button>
             ${investigation ? `<a class="button button-secondary" href="/investigations#${escapeHtml(candidate.investigationId)}" target="_blank" rel="noopener noreferrer">Open his notes ↗</a>` : ""}</div></article>`;
     }).join("") : "<p class=\"empty-note\">No players added yet. Choose one from your shortlist above.</p>";
+    renderReport(); // the recommendation list follows the case's players
 }
 
 function renderIncoming() {
@@ -146,6 +147,39 @@ function renderIncoming() {
     } catch (error) { message($("#incoming-error"), error); }
 }
 
+// The one-line summaries shown on the folded step 1 and step 2, so you can see what's in
+// them without opening them.
+function renderStepSummaries() {
+    $("#step-details-summary").textContent = [current.position || "Position not set",
+        `Urgency: ${current.priority || "not set"}`, CASE_STATUS_LABELS[current.status] || current.status].join(" · ");
+    $("#step-search-summary").textContent = current.searchCriteria
+        ? `Search attached${current.unsupportedCriteria.trim() ? " · extra notes" : ""}` : "No search attached yet";
+}
+
+// Step 4: the written-up findings. The recommendation is one of this case's players, or none.
+const REPORT_INPUTS = [["#report-summary", "summary"], ["#report-recommendation", "recommendation"],
+    ["#report-why", "why"], ["#report-risks", "risks"], ["#report-next", "nextSteps"]];
+
+function renderReport() {
+    const report = current.report || casesCore.emptyReport();
+    const select = $("#report-recommendation");
+    select.innerHTML = "";
+    select.add(new Option("Not decided yet", ""));
+    select.add(new Option("No signing for now", "none"));
+    for (const { candidate, investigation } of casesCore.shortlist(current.candidates, investigations() || [])) {
+        select.add(new Option(investigation ? `Sign ${playerLabel(investigation.source)}` : "Sign a player no longer on your shortlist", candidate.investigationId));
+    }
+    if (report.recommendation && ![...select.options].some((option) => option.value === report.recommendation)) {
+        select.add(new Option("A player no longer in this case", report.recommendation));
+    }
+    for (const [selector, key] of REPORT_INPUTS) $(selector).value = report[key];
+    const filed = !!report.completedAt;
+    $("#report-complete").textContent = filed ? "Update filed report" : "Complete case and file report";
+    $("#report-reopen").hidden = !filed;
+    $("#report-status").innerHTML = filed
+        ? `Filed ${escapeHtml(report.completedAt.slice(0, 10))}. <a href="/reports#${escapeHtml(current.id)}">See it in Reports</a>` : "";
+}
+
 function renderEditor() {
     $("#case-editor").hidden = !current;
     renderIncoming();
@@ -165,6 +199,7 @@ function renderEditor() {
     renderAssessment();
     renderCaseSearch();
     renderCandidates();
+    renderStepSummaries();
 }
 
 function openCase(doc) {
@@ -174,6 +209,9 @@ function openCase(doc) {
     generation = 0;
     $("#save-error").hidden = true;
     $("#save-status").textContent = dirty ? "New case; not saved yet." : doc ? `Saved ${doc.updatedAt}.` : "";
+    // A new case opens on steps 1 and 2; a saved one opens with them folded, on its players.
+    $("#step-details").open = dirty;
+    $("#step-search").open = dirty;
     renderEditor();
 }
 
@@ -216,6 +254,13 @@ if (local) {
         for (const role of catalogue.roles) $("#case-role").add(new Option(role.label, role.id));
         renderList();
         renderIncoming();
+        // A link from the Reports page (/cases?open=<case id>) opens that case straight away.
+        const openId = new URLSearchParams(location.search).get("open");
+        const linked = openId && store.list().find((doc) => doc.id === openId);
+        if (linked) {
+            openCase(linked);
+            if ($("#case-editor").scrollIntoView) $("#case-editor").scrollIntoView({ block: "start" });
+        }
     } catch (error) {
         message($("#library-error"), error);
         $("#case-new").disabled = true;
@@ -270,6 +315,8 @@ $("#case-list").addEventListener("click", (event) => {
         const doc = store.list().find((entry) => entry.id === button.dataset.openCase);
         if (!doc) throw new Error("This case is no longer available.");
         openCase(doc);
+        // Jump to the case itself, past the introduction and the list of cases.
+        if ($("#case-editor").scrollIntoView) $("#case-editor").scrollIntoView({ block: "start" });
     } catch (error) { message($("#library-error"), error); }
 });
 for (const [selector, key] of [
@@ -282,14 +329,49 @@ for (const [selector, key] of [
         current[key] = event.target.value;
         if (key === "title") $("#editor-heading").textContent = current.title || "New case";
         markDirty();
+        renderStepSummaries();
     });
 }
+for (const [selector, key] of REPORT_INPUTS) {
+    $(selector).addEventListener($(selector).tagName === "SELECT" ? "change" : "input", (event) => {
+        if (!current) return;
+        current.report = current.report || casesCore.emptyReport();
+        current.report[key] = event.target.value;
+        markDirty();
+    });
+}
+$("#report-complete").addEventListener("click", async () => {
+    if (!current || saving) return;
+    const report = current.report = current.report || casesCore.emptyReport();
+    if (!report.summary.trim()) {
+        message($("#save-error"), "Write a summary of findings before filing the report.");
+        return;
+    }
+    // Keep the date it was first filed; updating a filed report doesn't change it.
+    report.completedAt = report.completedAt || new Date().toISOString();
+    current.status = "Closed";
+    $("#case-status").value = "Closed";
+    markDirty();
+    await saveCase();
+    renderReport();
+    renderStepSummaries();
+});
+$("#report-reopen").addEventListener("click", () => {
+    if (!current || !current.report) return;
+    current.report.completedAt = "";
+    current.status = "Research";
+    $("#case-status").value = "Research";
+    markDirty();
+    renderReport();
+    renderStepSummaries();
+});
 $("#case-close").addEventListener("click", () => { if (canLeave()) openCase(null); });
 $("#case-save").addEventListener("click", saveCase);
 $("#case-unsupported").addEventListener("input", (event) => {
     if (!current) return;
     current.unsupportedCriteria = event.target.value;
     markDirty();
+    renderStepSummaries();
 });
 $("#case-search-capture").addEventListener("click", () => {
     if (!current) return;
@@ -301,6 +383,7 @@ $("#case-search-capture").addEventListener("click", () => {
         current.searchCriteria = criteria;
         markDirty();
         renderCaseSearch();
+        renderStepSummaries();
         $("#case-search-error").hidden = true;
     } catch (error) { message($("#case-search-error"), error); }
 });

@@ -10,6 +10,10 @@
     const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     const isId = (value) => typeof value === "string" && idPattern.test(value);
     const isText = (value) => typeof value === "string";
+    // A case's report: recommendation is "" (not decided), "none" (no signing for now) or the
+    // id of one of the case's players. completedAt is "" until the report is filed.
+    const reportFields = ["summary", "recommendation", "why", "risks", "nextSteps", "completedAt"];
+    const emptyReport = () => Object.fromEntries(reportFields.map((key) => [key, ""]));
 
     function validate(doc) {
         if (!doc || doc.version !== 1 || !isId(doc.id) || !Number.isInteger(doc.revision) || doc.revision < 0 ||
@@ -30,6 +34,15 @@
             if (doc.searchCriteria.selected.length) throw new Error("Case search criteria cannot contain comparison selections.");
         }
         if (doc.unsupportedCriteria !== undefined && !isText(doc.unsupportedCriteria)) throw new Error("Invalid descriptive search notes.");
+        // The written-up findings (step 4). Cases saved before reports existed have none.
+        if (doc.report !== undefined && doc.report !== null) {
+            const report = doc.report;
+            if (!report || !reportFields.every((key) => isText(report[key])) ||
+                !(report.recommendation === "" || report.recommendation === "none" || isId(report.recommendation)) ||
+                (report.completedAt && !report.summary.trim())) {
+                throw new Error("Invalid case report: a filed report needs a summary of findings.");
+            }
+        }
         if (doc.candidates.some((entry) => !entry || !isId(entry.investigationId) ||
             !candidateStatuses.includes(entry.status) || !isText(entry.notes)) ||
             new Set(doc.candidates.map((entry) => entry.investigationId)).size !== doc.candidates.length) {
@@ -44,7 +57,7 @@
             version: 1, id, revision: 0, token: "", createdAt: now, updatedAt: now,
             title: "", position: "", role: "", description: "", priority: "", status: "Research",
             conditions: "", uncertainties: "", questions: "", assessment: null, candidates: [],
-            searchCriteria: null, unsupportedCriteria: "",
+            searchCriteria: null, unsupportedCriteria: "", report: emptyReport(),
         };
     }
 
@@ -121,7 +134,7 @@
             }),
         };
     }
-    const api = { storageKey, caseStatuses, priorities, candidateStatuses, create, validate, parse, shortlist, createStore };
+    const api = { storageKey, caseStatuses, priorities, candidateStatuses, reportFields, emptyReport, create, validate, parse, shortlist, createStore };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     else root.RecruitmentCasesCore = api;
 })(globalThis);

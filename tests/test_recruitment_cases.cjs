@@ -187,3 +187,14 @@ test("invalid evidence, duplicate references and storage failures are explicit",
     const failing = core.createStore({ getItem: () => null, setItem: () => { throw new Error("Quota exceeded"); } }, locks, randomUUID);
     await assert.rejects(() => failing.save(caseDoc("x"), null, now), /Quota exceeded/);
 });
+
+test("a case's report is optional, needs a summary once filed, and recommends a case player or no one", () => {
+    const doc = { ...core.create(randomUUID(), now), title: "Left-back" };
+    assert.doesNotThrow(() => core.validate({ ...doc, report: undefined }), "cases saved before reports existed still load");
+    assert.doesNotThrow(() => core.validate(doc), "a new case starts with an empty report");
+    const filed = { ...core.emptyReport(), summary: "One clear fit.", completedAt: now };
+    assert.doesNotThrow(() => core.validate({ ...doc, report: { ...filed, recommendation: "none" } }));
+    assert.doesNotThrow(() => core.validate({ ...doc, report: { ...filed, recommendation: randomUUID() } }));
+    assert.throws(() => core.validate({ ...doc, report: { ...filed, summary: "  " } }), /needs a summary/);
+    assert.throws(() => core.validate({ ...doc, report: { ...filed, recommendation: "Sign Davies" } }), /Invalid case report/);
+});

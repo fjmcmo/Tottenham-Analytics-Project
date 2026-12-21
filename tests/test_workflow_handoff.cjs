@@ -271,3 +271,37 @@ test("the notes bar lists every shortlisted player, switches between them and sa
     await ui.element("investigation-save-top").trigger("click");
     assert.equal(investigationCore.createStore(shared, locks).list().find((doc) => doc.id === first.id).personalNotes, "Saved from the top bar");
 });
+
+test("a finished case is filed as a report, folds its first steps, and appears on the Reports page", async () => {
+    const shared = storage();
+    const player = await savedInvestigation(shared);
+    const ui = page("recruitment-intelligence.js", shared, { protocol: "http:", hostname: "127.0.0.1", search: "", href: "http://127.0.0.1/cases" });
+    await ui.element("case-new").trigger("click");
+    assert.equal(ui.element("step-details").open, true, "a new case opens on step 1");
+    await ui.element("case-title").trigger("input", { target: { value: "Left-back after Robertson" } });
+    ui.element("candidate-choice").value = player.id;
+    await ui.element("candidate-add").trigger("click");
+    // Filing without a summary is refused.
+    await ui.element("report-complete").trigger("click");
+    assert.match(ui.element("save-error").textContent, /summary of findings/);
+    await ui.element("report-summary").trigger("input", { target: { value: "One clear fit." } });
+    await ui.element("report-recommendation").trigger("input", { target: { value: player.id } });
+    await ui.element("report-complete").trigger("click");
+    const saved = casesCore.createStore(shared, locks, randomUUID).list()[0];
+    assert.equal(saved.status, "Closed", "filing marks the case Decision made");
+    assert.ok(saved.report.completedAt);
+    assert.equal(saved.report.recommendation, player.id);
+    // Opening the saved case folds steps 1 and 2, with summaries on the folded headings.
+    ui.run("openCase(store.list()[0])");
+    assert.equal(ui.element("step-details").open, false);
+    assert.equal(ui.element("step-search").open, false);
+    assert.match(ui.element("step-details-summary").textContent, /Decision made/);
+    assert.match(ui.element("step-search-summary").textContent, /No search attached yet/);
+    // The Reports page lists it as a write-up, recommending the case's player by name.
+    const reports = page("reports.js", shared, { protocol: "http:", hostname: "127.0.0.1", search: "", href: "http://127.0.0.1/reports" });
+    const html = reports.element("report-list").innerHTML;
+    assert.match(html, /Left-back after Robertson/);
+    assert.match(html, /Sign Example Player/);
+    assert.match(html, /<p>One clear fit\.<\/p>/);
+    assert.ok(html.includes(`/cases?open=${saved.id}`), "links back to its case");
+});

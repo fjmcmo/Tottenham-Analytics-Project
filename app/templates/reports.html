@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Reports | Tottenham Analytics{% endblock %}
+{% block body_class %}recruitment-page reports-page{% endblock %}
+{% block csp %}default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'{% endblock %}
+{% block styles %}
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/design-system.css">
+{% endblock %}
+{% block head %}
+    <script src="/scouting-search-state.js" defer></script>
+    <script src="/investigation-core.js" defer></script>
+    <script src="/recruitment-cases-core.js" defer></script>
+    <script src="/reports.js" defer></script>
+{% endblock %}
+
+{% block content %}
+    <main class="page-shell reports">
+        <section class="page-heading">
+            <p class="eyebrow">The end of the process</p>
+            <h1>Reports</h1>
+            <p class="hero-copy">The findings from every research case you've finished: the question, the players you looked at, and your recommendation. File a report from step 4 of a <a href="{{ url_for('cases') }}">research case</a>.</p>
+        </section>
+        <p class="context-note">Reports are saved in this browser with your cases; back them up with the export button on the Research cases page. Use “Print or save as PDF” to keep or share one.</p>
+        <p id="reports-error" class="notice notice-warm" role="alert" hidden></p>
+        <div id="report-list"></div>
+    </main>
+{% endblock %}

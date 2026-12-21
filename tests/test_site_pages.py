@@ -79,7 +79,7 @@ class SitePageTests(unittest.TestCase):
     def test_nav_follows_the_recruitment_process_and_each_page_points_to_the_next(self):
         home = self.client.get("/").get_data(as_text=True)
         order = ["/identity\">Tottenham identity", "/squad\">Squad", "/cases\">Research cases",
-                 "/discovery\">Player discovery", "/investigations\">Shortlist", "/about\">About"]
+                 "/discovery\">Player discovery", "/investigations\">Shortlist", "/reports\">Reports", "/about\">About"]
         positions = [home.index(label) for label in order]
         self.assertEqual(positions, sorted(positions))
         for page, target in [("/", "/identity"), ("/identity", "/squad"), ("/squad", "/cases"),
@@ -113,6 +113,23 @@ class SitePageTests(unittest.TestCase):
         response = self.client.get("/no-such-page")
         self.assertEqual(response.status_code, 404)
         self.assertIn(b"That page doesn't exist", response.data)
+
+
+
+
+class ReportsPageTests(unittest.TestCase):
+    def test_reports_page_loads_its_scripts_and_explains_how_to_file_one(self):
+        page = web.app.test_client().get("/reports").get_data(as_text=True)
+        self.assertIn("<h1>Reports</h1>", page)
+        for script in ["recruitment-cases-core.js", "investigation-core.js", "reports.js"]:
+            self.assertIn(f'src="/{script}"', page)
+        self.assertIn('aria-current="page">Reports', page.replace("\n", ""))
+
+    def test_case_page_has_the_write_up_step_and_folding_steps(self):
+        page = web.app.test_client().get("/cases").get_data(as_text=True)
+        self.assertIn('<details class="panel recruitment-section case-step" id="step-details">', page)
+        self.assertIn('<details class="panel recruitment-section case-step" id="step-search">', page)
+        self.assertIn('id="report-complete"', page)
 
 
 if __name__ == "__main__":

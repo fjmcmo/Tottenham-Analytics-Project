@@ -76,9 +76,9 @@
         </section>
 
         <section id="case-editor" hidden>
-            <section class="panel recruitment-section">
-                <p class="eyebrow">Case step 1</p>
-                <h2 id="editor-heading">Case details</h2>
+            {# Steps 1 and 2 fold away once a case exists, so its players are right there. #}
+            <details class="panel recruitment-section case-step" id="step-details">
+                <summary><span class="case-step-label">Step 1 · Case details</span><span class="case-step-name" id="editor-heading">Case details</span><span class="case-step-summary" id="step-details-summary"></span></summary>
                 <p class="chart-caption">Write the question in your own words. Only the title is required.</p>
                 <div class="investigation-grid">
                     <label>Title<input id="case-title" maxlength="200" placeholder="e.g. Left-back to take over from Robertson"></label>
@@ -91,15 +91,14 @@
                 <label class="investigation-field">Must-haves<textarea id="case-conditions" rows="2" placeholder="e.g. Strong 1v1 defender, wins ground duels, used to a high line."></textarea></label>
                 <label class="investigation-field">What you're unsure about<textarea id="case-uncertainties" rows="2" placeholder="e.g. Whether Udogie's fitness improves this season."></textarea></label>
                 <label class="investigation-field">Questions to answer<textarea id="case-questions" rows="3" placeholder="e.g. How do the candidates look on video against a high press?"></textarea></label>
-            </section>
+            </details>
             <section class="panel recruitment-section" id="legacy-assessment" hidden>
                 <h2>Previously saved squad evidence</h2>
                 <p class="chart-caption">Saved from an older version of the squad page, kept so nothing is lost.</p>
                 <div id="assessment-saved"></div>
             </section>
-            <section class="panel recruitment-section">
-                <p class="eyebrow">Case step 2</p>
-                <h2>The search for this case</h2>
+            <details class="panel recruitment-section case-step" id="step-search">
+                <summary><span class="case-step-label">Step 2 · The search for this case</span><span class="case-step-summary" id="step-search-summary"></span></summary>
                 <ol class="case-steps case-steps-small">
                     <li>Click “Set up the search in Player discovery”. It opens in a new tab.</li>
                     <li>Choose the position, role and sliders there until the results look right.</li>
@@ -109,7 +108,7 @@
                 <p id="case-search-error" class="notice notice-warm" role="alert" hidden></p>
                 <div id="case-search-preview"></div>
                 <label class="investigation-field">Anything the search can't filter on<textarea id="case-unsupported" rows="3" placeholder="e.g. Comfortable in a back three, under 26, contract ending soon"></textarea></label>
-            </section>
+            </details>
             <section class="panel recruitment-section">
                 <p class="eyebrow">Case step 3</p>
                 <h2>Players you're considering</h2>
@@ -117,6 +116,23 @@
                 <div class="investigation-actions"><label>Player from your shortlist<select id="candidate-choice"></select></label><button class="button button-secondary" id="candidate-add" type="button">Add to this case</button><a class="button button-secondary" href="{{ url_for('investigations') }}" target="_blank" rel="noopener noreferrer">Open your shortlist ↗</a></div>
                 <p id="candidate-error" class="notice notice-warm" role="alert" hidden></p>
                 <div id="candidate-list"></div>
+            </section>
+            <section class="panel recruitment-section">
+                <p class="eyebrow">Case step 4</p>
+                <h2>Write up your findings</h2>
+                <p class="chart-caption">When you've finished the case, summarise what you found. This is your judgement, written by you; the site doesn't generate it. Filing the report marks the case “Decision made” and adds it to <a href="{{ url_for('reports') }}">Reports</a>.</p>
+                <label class="investigation-field">Summary of findings<textarea id="report-summary" rows="4" placeholder="e.g. The data and video both point to a ball-playing left-back being the priority; three candidates fit, one clearly."></textarea></label>
+                <div class="investigation-grid">
+                    <label>Recommendation<select id="report-recommendation"></select></label>
+                </div>
+                <label class="investigation-field">Why<textarea id="report-why" rows="3" placeholder="e.g. Best 1v1 defending of the three, already plays in a high line, and is 24."></textarea></label>
+                <label class="investigation-field">Risks and what's still unknown<textarea id="report-risks" rows="3" placeholder="e.g. Only one season in a top-five league; fee not known."></textarea></label>
+                <label class="investigation-field">Next steps<textarea id="report-next" rows="2" placeholder="e.g. Watch two more full matches; check contract length."></textarea></label>
+                <div class="investigation-actions">
+                    <button class="button button-primary" id="report-complete" type="button">Complete case and file report</button>
+                    <button class="button button-secondary" id="report-reopen" type="button" hidden>Reopen case</button>
+                </div>
+                <p id="report-status" class="chart-caption" role="status"></p>
             </section>
             <section class="panel recruitment-section case-save-bar">
                 <div class="investigation-actions"><button class="button button-primary" id="case-save" type="button">Save case</button><button class="button button-secondary" id="case-delete" type="button">Delete case</button><button class="button button-secondary" id="case-close" type="button">Close case</button></div>
