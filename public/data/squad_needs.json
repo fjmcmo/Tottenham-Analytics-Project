@@ -1,11 +1,11 @@
 {
- "dataThrough": "2026-12-19",
+ "dataThrough": "2026-12-20",
  "positions": {
   "ST": {
    "label": "Striker",
    "need": "High",
    "position": "FW",
-   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 58), but Omar Marmoush played 20% of league minutes in 2025/26 and 60% this season. To the data, the gap looks like availability more than quality.",
+   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 59), but Omar Marmoush played 20% of league minutes in 2025/26 and 60% this season. To the data, the gap looks like availability more than quality.",
    "stats": [
     {
      "label": "Aerial duels won / 90",
@@ -15,7 +15,7 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 42,
+     "squadPercentile": 41,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     },
@@ -46,9 +46,9 @@
      "direction": "higher"
     },
     {
-     "label": "Pass accuracy %",
-     "squadPercentile": 48,
-     "id": "merged-player-seasons:ss_accuratePassesPercentage",
+     "label": "High claims / 90",
+     "squadPercentile": 47,
+     "id": "advanced:merged-high-claims",
      "direction": "higher"
     }
    ]
@@ -101,32 +101,6 @@
      "label": "xA / 90",
      "squadPercentile": 62,
      "id": "advanced:xa",
-     "direction": "higher"
-    }
-   ]
-  },
-  "RB": {
-   "label": "Right-back",
-   "need": "Medium",
-   "position": "DF",
-   "verdict": "The data raises one question: the drop-off to the next option is large. On its own that's something to look into, not a case for a signing.",
-   "stats": [
-    {
-     "label": "Dribbled past / 90",
-     "squadPercentile": 9,
-     "id": "advanced:merged-dribbled-past",
-     "direction": "lower"
-    },
-    {
-     "label": "Ground duels won %",
-     "squadPercentile": 25,
-     "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
-     "direction": "higher"
-    },
-    {
-     "label": "Interceptions / 90",
-     "squadPercentile": 57,
-     "id": "advanced:merged-interceptions",
      "direction": "higher"
     }
    ]
@@ -205,6 +179,32 @@
      "label": "Tackles won / 90",
      "squadPercentile": 61,
      "id": "advanced:merged-tackles-won",
+     "direction": "higher"
+    }
+   ]
+  },
+  "RB": {
+   "label": "Right-back",
+   "need": "Low",
+   "position": "DF",
+   "verdict": "The data doesn't flag this position. The most-used player performs at or above a typical level for the position, there's a usable backup, and none of the rules triggered.",
+   "stats": [
+    {
+     "label": "Dribbled past / 90",
+     "squadPercentile": 9,
+     "id": "advanced:merged-dribbled-past",
+     "direction": "lower"
+    },
+    {
+     "label": "Ground duels won %",
+     "squadPercentile": 25,
+     "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
+     "direction": "higher"
+    },
+    {
+     "label": "Interceptions / 90",
+     "squadPercentile": 57,
+     "id": "advanced:merged-interceptions",
      "direction": "higher"
     }
    ]
