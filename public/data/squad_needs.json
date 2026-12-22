@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-12-20",
+ "dataThrough": "2026-12-21",
  "positions": {
   "ST": {
    "label": "Striker",
@@ -105,6 +105,32 @@
     }
    ]
   },
+  "RB": {
+   "label": "Right-back",
+   "need": "Medium",
+   "position": "DF",
+   "verdict": "The data raises one question: the drop-off to the next option is large. On its own that's something to look into, not a case for a signing.",
+   "stats": [
+    {
+     "label": "Dribbled past / 90",
+     "squadPercentile": 9,
+     "id": "advanced:merged-dribbled-past",
+     "direction": "lower"
+    },
+    {
+     "label": "Ground duels won %",
+     "squadPercentile": 25,
+     "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
+     "direction": "higher"
+    },
+    {
+     "label": "Interceptions / 90",
+     "squadPercentile": 57,
+     "id": "advanced:merged-interceptions",
+     "direction": "higher"
+    }
+   ]
+  },
   "AM": {
    "label": "Attacking midfield",
    "need": "Medium",
@@ -179,32 +205,6 @@
      "label": "Tackles won / 90",
      "squadPercentile": 61,
      "id": "advanced:merged-tackles-won",
-     "direction": "higher"
-    }
-   ]
-  },
-  "RB": {
-   "label": "Right-back",
-   "need": "Low",
-   "position": "DF",
-   "verdict": "The data doesn't flag this position. The most-used player performs at or above a typical level for the position, there's a usable backup, and none of the rules triggered.",
-   "stats": [
-    {
-     "label": "Dribbled past / 90",
-     "squadPercentile": 9,
-     "id": "advanced:merged-dribbled-past",
-     "direction": "lower"
-    },
-    {
-     "label": "Ground duels won %",
-     "squadPercentile": 25,
-     "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
-     "direction": "higher"
-    },
-    {
-     "label": "Interceptions / 90",
-     "squadPercentile": 57,
-     "id": "advanced:merged-interceptions",
      "direction": "higher"
     }
    ]
