@@ -5867,8 +5867,8 @@
      "primary": "Attacking Midfielder",
      "role": "primary",
      "age": 18,
-     "status": "i",
-     "news": "Fatigue - Expected back 26 Dec",
+     "status": "a",
+     "news": "",
      "minutes2627": 343,
      "share2627": 24,
      "seasons": [
@@ -7233,7 +7233,7 @@
      "role": "primary",
      "age": 29,
      "status": "i",
-     "news": "Calf injury - Unknown return date",
+     "news": "Calf injury - Expected back 6 Jan",
      "minutes2627": 121,
      "share2627": 8,
      "seasons": [
@@ -7701,12 +7701,12 @@
      {
       "heading": "Best-rated option: Tosin Adarabioyo",
       "paragraphs": [
-       "Tosin Adarabioyo played 23% of league minutes in 2025/26 and 8% this season and is currently out (Calf injury - Unknown return date).",
+       "Tosin Adarabioyo played 23% of league minutes in 2025/26 and 8% this season and is currently out (Calf injury - Expected back 6 Jan).",
        "Tosin Adarabioyo (29) has played 121 of 1,440 Premier League minutes this season (8%). Across 2,325 minutes since 2024/25 he combines to the 71st percentile for the position.",
        "Season by season: 2024/25 66 (Chelsea, 1,409 min); 2025/26 79 (Chelsea, 795 min); 2026/27 71 (Tottenham, 121 min). There isn't enough playing time across seasons to judge a trend.",
        "Strongest areas: aerial duels won / 90 (90th), pass accuracy % (89th) and dribbled past / 90 (89th).",
        "Weakest areas: interceptions / 90 (28th).",
-       "Current status: Calf injury - Unknown return date."
+       "Current status: Calf injury - Expected back 6 Jan."
       ]
      },
      {
@@ -7717,7 +7717,7 @@
       "bullets": [
        "Micky van de Ven (Center-Back, 25): 45th percentile over 5,242 minutes, highest stat pass accuracy % (91st).",
        "Marcos Senesi (Center-Back, 29): 57th percentile over 4,753 minutes, highest stat accurate long balls / 90 (98th).",
-       "Tosin Adarabioyo (Center-Back, 29): 71st percentile over 2,325 minutes, highest stat aerial duels won / 90 (90th). Calf injury - Unknown return date.",
+       "Tosin Adarabioyo (Center-Back, 29): 71st percentile over 2,325 minutes, highest stat aerial duels won / 90 (90th). Calf injury - Expected back 6 Jan.",
        "Ben Davies (Center-Back, 33): 57th percentile over 1,490 minutes, highest stat aerial duels won / 90 (95th)."
       ]
      },
@@ -8984,8 +8984,8 @@
      "primary": "Attacking Midfielder",
      "role": "cover",
      "age": 18,
-     "status": "i",
-     "news": "Fatigue - Expected back 26 Dec",
+     "status": "a",
+     "news": "",
      "minutes2627": 343,
      "share2627": 24,
      "seasons": [
