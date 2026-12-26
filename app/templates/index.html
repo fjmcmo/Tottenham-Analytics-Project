@@ -15,11 +15,21 @@
             <a class="button button-secondary" href="{{ url_for('discovery') }}">Go straight to Player discovery</a>
         </div>    </section>
 
+    {# Live numbers from the squad review, so this updates with every data refresh. #}
+    {% set high = squad.positions|selectattr("need", "equalto", "High")|list %}
+    {% set medium = squad.positions|selectattr("need", "equalto", "Medium")|list %}
+    {% set low = squad.positions|selectattr("need", "equalto", "Low")|list %}
     <section class="fact-strip" aria-label="What's in the data">
-        <div><strong>3 seasons</strong><span>2024/25, 2025/26 and this season</span></div>
-        <div><strong>Top 5 leagues</strong><span>Premier League, La Liga, Serie A, Bundesliga, Ligue 1</span></div>
-        <div><strong>Every gameweek</strong><span>This season's Premier League data refreshes</span></div>
-        <div><strong>8 positions</strong><span>Reviewed in the Spurs squad, one rulebook</span></div>
+        <div>
+            <span class="fact-label">Positions the data flags</span>
+            <strong>{{ high|length }} high · {{ medium|length }} medium</strong>
+            {# One block per position, ordered by how strongly it's flagged; hover for its name. #}
+            <span class="need-blocks" role="img" aria-label="{{ high|length }} positions flagged high, {{ medium|length }} medium, {{ low|length }} low">{% for position in high + medium + low %}<span class="need-block need-block-{{ position.need|lower }}" title="{{ position.label }}: {{ position.need }}"></span>{% endfor %}</span>
+            <span>{{ (high + medium)|map(attribute="label")|join(", ") or "No position flagged" }}</span>
+        </div>
+        <div><span class="fact-label">This season</span><strong>{{ squad.spursMatches }} Spurs matches</strong><span>Premier League data through {{ squad.dataThrough }}, refreshed every morning</span></div>
+        <div><span class="fact-label">To search</span><strong>5,700+ player-seasons</strong><span>Europe's top five leagues in 2024/25 and 2025/26, plus this season's Premier League</span></div>
+        <div><span class="fact-label">The method</span><strong>One rulebook</strong><span>Every position judged by the same fixed rules, set before seeing the results</span></div>
     </section>
 
     <section class="home-findings" aria-labelledby="findings-heading">

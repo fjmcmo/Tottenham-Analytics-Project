@@ -23,6 +23,18 @@ const PLAYER_STATUS_LABELS = {
 };
 const playerLabel = (source) => `${source.name} · ${source.team} · ${source.season}`;
 
+// A case's progress at a glance: one block per player, in status order, grey while he's
+// still being looked at, green once recommended, red once ruled out.
+function statusStrip(candidates) {
+    if (!candidates.length) return "";
+    const order = casesCore.candidateStatuses;
+    const sorted = [...candidates].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status));
+    const counts = order.map((status) => [status, candidates.filter((entry) => entry.status === status).length]).filter(([, n]) => n);
+    const tone = (status) => status === "Recommended" ? "good" : status === "Ruled out" ? "poor" : "open";
+    return `<span class="status-strip" role="img" aria-label="${escapeHtml(counts.map(([status, n]) => `${n} ${PLAYER_STATUS_LABELS[status] || status}`).join(", "))}">${sorted.map((entry) =>
+        `<span class="status-block status-${tone(entry.status)}" title="${escapeHtml(PLAYER_STATUS_LABELS[entry.status] || entry.status)}"></span>`).join("")}</span>`;
+}
+
 function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g, (character) => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -72,7 +84,8 @@ function renderList() {
     $("#case-tools").hidden = totalCases === 0;
     $("#case-list").innerHTML = entries.length ? entries.map((doc) => `<article class="investigation-record">
         <div><strong>${escapeHtml(doc.title)}</strong><p>${escapeHtml(doc.position || "Position not set")} · ${escapeHtml(CASE_STATUS_LABELS[doc.status] || doc.status)} · Urgency: ${escapeHtml(doc.priority || "not set")}</p>
-        <p>${doc.candidates.length} ${doc.candidates.length === 1 ? "player" : "players"} · ${doc.searchCriteria ? "search attached" : "no search yet"} · Last edited ${escapeHtml(doc.updatedAt.slice(0, 10))}</p></div>
+        <p>${doc.candidates.length} ${doc.candidates.length === 1 ? "player" : "players"} · ${doc.searchCriteria ? "search attached" : "no search yet"} · Last edited ${escapeHtml(doc.updatedAt.slice(0, 10))}${doc.report && doc.report.completedAt ? ` · <a href="/reports#${escapeHtml(doc.id)}">Report filed</a>` : ""}</p>
+        ${statusStrip(doc.candidates)}</div>
         <button class="button button-secondary" type="button" data-open-case="${escapeHtml(doc.id)}">Open case</button></article>`).join("") :
         totalCases ? "<p class=\"empty-note\">No cases match these filters.</p>"
             : "<p class=\"empty-note\">You don't have any cases yet. Click “Start a new case” above, or start one from a gap in the squad review.</p>";

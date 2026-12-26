@@ -291,6 +291,9 @@ test("a finished case is filed as a report, folds its first steps, and appears o
     assert.equal(saved.status, "Closed", "filing marks the case Decision made");
     assert.ok(saved.report.completedAt);
     assert.equal(saved.report.recommendation, player.id);
+    // The case list shows its progress: a block per player, and a link to the report.
+    assert.match(ui.element("case-list").innerHTML, /class="status-block status-open"/);
+    assert.match(ui.element("case-list").innerHTML, /Report filed/);
     // Opening the saved case folds steps 1 and 2, with summaries on the folded headings.
     ui.run("openCase(store.list()[0])");
     assert.equal(ui.element("step-details").open, false);

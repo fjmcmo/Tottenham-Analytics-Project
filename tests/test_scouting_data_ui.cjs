@@ -594,9 +594,9 @@ test("a stat's direction is filled in automatically: more goals is better, fewer
     page.run('metricSelections[0].direction = "higher"; renderMetricSelections();');
     assert.equal(page.run("metricSelections[0].direction"), "higher", "a direction the reader chose is kept");
     // The exact-number controls are folded away, but never hide a number the reader typed.
-    assert.match(page.element("data-metrics").innerHTML, /<details class="metric-more">/, "folded when nothing is set");
+    assert.match(page.element("data-metrics").innerHTML, /<details class="metric-more[^"]*">/, "folded when nothing is set");
     page.run('metricSelections[0].mode = "manual"; metricSelections[0].threshold = "1.5"; renderMetricSelections();');
-    assert.match(page.element("data-metrics").innerHTML, /<details class="metric-more" open>/, "open when a manual threshold is set");
+    assert.match(page.element("data-metrics").innerHTML, /<details class="metric-more[^"]*" open>/, "open when a manual threshold is set");
 });
 
 test("returning to a manual range restores its upper-bound control after a blocked slider", async () => {
@@ -1260,6 +1260,10 @@ Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,3
     assert.equal(page.run("JSON.stringify(filtered.map((row) => row.name))"), JSON.stringify(["Clinical", "Average", "Wasteful"]));
     const html = page.element("data-results").innerHTML;
     assert.match(html, /<span class="fit-score">83<\/span>/, "best in all three stats, with dispossessions flipped");
+    // The fit breakdown: one small bar per stat in the role, labelled with his percentile.
+    assert.match(html, /class="fit-parts"/);
+    assert.match(html, /Non-penalty xG \/ 90: 83rd percentile/, "Clinical has the best xG of the three");
+    assert.equal((html.match(/class="fit-part /g) || []).length, 9, "three stats for each of the three players");
     assert.match(page.element("fit-note").textContent, /average percentile across the 8 selected stats/);
     // The scatter plots the same players on two of the role's stats, with the same values.
     assert.equal(page.element("scatter-panel").hidden, false);

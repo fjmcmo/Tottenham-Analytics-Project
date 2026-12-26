@@ -671,16 +671,17 @@ function renderMetricSelections() {
         const showMore = openRows.has(String(index)) || invalid || (!percentile && String(selection.threshold || "").trim() !== "");
         // Only warn once data has loaded; before that, nothing is "available" yet.
         const unusable = records.length > 0 && (aggregateUnavailable || !available.has(selection.id));
-        return `<div class="data-metric-row" data-metric-index="${index}">
-            <div class="metric-heading"><div><strong>${escapeHtml(name)}</strong>${metric.definition && metric.verification.definition === "verified" ? `<p class="metric-definition">${escapeHtml(metric.definition)}</p>` : ""}</div><button class="button button-secondary" data-metric-remove type="button" aria-label="Remove ${escapeHtml(name)}">Remove</button></div>
-            ${unusable ? `<p class="notice notice-warm">${aggregateUnavailable ? "This condition is unavailable for confirmed merged profiles. Choose a supported confirmed per-90 metric or an individual season." : "Unavailable in the selected loaded population; a valid condition cannot match missing or other-source values."}</p>` : ""}
-            <div class="profile-metric-controls metric-main-controls">
-                <label class="metric-slider">Relative level <span data-percentile-level>${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual / choose a level"}</span><input type="range" min="0" max="5" step="1" value="${level}" data-metric-control="level" aria-label="Relative level for ${escapeHtml(name)}" aria-valuetext="${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual; choose a relative level"}"><span class="slider-ends">${core.percentileLevels.map((entry) => `<span>${escapeHtml(entry.label)}</span>`).join("")}</span></label>
-                <label>Direction<select data-metric-control="direction">${["higher", "lower"].map((way) => `<option value="${way}"${selection.direction === way ? " selected" : ""}>${way === "higher" ? "Higher values" : "Lower values"}${catalogue.betterDirection(selection.id) === way ? " (better)" : ""}</option>`).join("")}</select></label>
-            </div>
-            <p class="metric-threshold" data-percentile-threshold>${percentile && !population.error && selection.direction ? escapeHtml(displayPercentileThreshold(selection, population)) : percentile ? "Threshold unavailable" : "Manual threshold"}</p>
-            <details class="metric-more"${showMore ? " open" : ""}>
-                <summary>Fine-tune: exact number and source</summary>
+        // One compact line per stat (name, slider, direction, remove); the exact-number controls
+        // and source notes fold away under "Fine-tune", so a whole role fits on one screen.
+        return `<div class="data-metric-row compact-metric" data-metric-index="${index}">
+            <div class="metric-name"><strong title="${escapeHtml(metric.field)}">${escapeHtml(metric.label)}</strong></div>
+            <label class="metric-slider"><span class="visually-hidden">Relative level for ${escapeHtml(name)}: </span><span data-percentile-level>${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual / choose a level"}</span><input type="range" min="0" max="5" step="1" value="${level}" data-metric-control="level" aria-label="Relative level for ${escapeHtml(name)}" aria-valuetext="${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual; choose a relative level"}"><span class="slider-ends">${core.percentileLevels.map((entry) => `<span>${escapeHtml(entry.label)}</span>`).join("")}</span></label>
+            <label class="metric-direction"><span class="visually-hidden">Direction</span><select data-metric-control="direction" aria-label="Direction for ${escapeHtml(name)}">${["higher", "lower"].map((way) => `<option value="${way}"${selection.direction === way ? " selected" : ""}>${way === "higher" ? "Higher values" : "Lower values"}${catalogue.betterDirection(selection.id) === way ? " (better)" : ""}</option>`).join("")}</select></label>
+            <button class="metric-remove" data-metric-remove type="button" aria-label="Remove ${escapeHtml(name)}" title="Remove this stat">×</button>
+            ${unusable ? `<p class="notice notice-warm metric-wide">${aggregateUnavailable ? "This condition is unavailable for confirmed merged profiles. Choose a supported confirmed per-90 metric or an individual season." : "Unavailable in the selected loaded population; a valid condition cannot match missing or other-source values."}</p>` : ""}
+            <details class="metric-more metric-wide"${showMore ? " open" : ""}>
+                <summary><span class="metric-threshold" data-percentile-threshold>${percentile && !population.error && selection.direction ? escapeHtml(displayPercentileThreshold(selection, population)) : percentile ? "Threshold unavailable" : "Ranks players, doesn't filter them"}</span><span class="fine-tune-label">Fine-tune</span></summary>
+                ${metric.definition && metric.verification.definition === "verified" ? `<p class="metric-definition">${escapeHtml(metric.definition)}</p>` : ""}
                 <div class="profile-metric-controls">
                     <label>Mode<select data-metric-control="mode" aria-label="Mode for ${escapeHtml(name)}"><option value="manual"${!percentile ? " selected" : ""}>Manual threshold</option><option value="percentile"${percentile ? " selected" : ""}>Population percentile</option></select></label>
                     <label>Comparison<select data-metric-control="operator" aria-label="Comparison for ${escapeHtml(name)}"${percentile ? " disabled" : ""}>${[[">=", "At least"], [">", "Above"], ["<=", "At most"], ["<", "Below"], ["=", "Equal to"], ["between", "Between (inclusive)"]].map(([value, text]) => `<option value="${escapeHtml(value)}"${selection.operator === value ? " selected" : ""}>${text}</option>`).join("")}</select></label>
@@ -690,7 +691,7 @@ function renderMetricSelections() {
                 <p class="chart-caption">Source: ${escapeHtml(metric.source)} only${selected.length && selected.every((source) => source === metric.source) ? " (all selected sources)" : `; not applicable to ${escapeHtml(selected.filter((source) => source !== metric.source).join(", ") || "any currently selected source")}`}. ${escapeHtml(type)} · ${escapeHtml(unit)}.</p>
                 <p class="chart-caption" data-population-description>${escapeHtml(populationText)} Levels describe statistical standing, not verified quality. Direction and football interpretation are unverified; ties can include more records than the band suggests.</p>
             </details>
-            <p id="${escapeHtml(errorId)}" data-metric-validation class="notice notice-warm" role="alert"${invalid ? "" : " hidden"}>Enter valid finite bounds in ascending order, or leave the condition blank. This filter is not applied.</p>
+            <p id="${escapeHtml(errorId)}" data-metric-validation class="notice notice-warm metric-wide" role="alert"${invalid ? "" : " hidden"}>Enter valid finite bounds in ascending order, or leave the condition blank. This filter is not applied.</p>
         </div>`;
     }).join("");
     metricAdvanced.innerHTML = advanced.join("");
@@ -1074,8 +1075,27 @@ function metricValue(row, metric) {
     return value === undefined ? null : value;
 }
 
+// The fit score cell: the number, a bar for it, and underneath a fit breakdown, one small
+// bar per stat in the role (green 60+, grey 40-59, red under 40), so you can see why a
+// player ranks where he does. SVG with percentage sizes, because the page's security
+// policy blocks style="" attributes.
+function fitCell(score, parts) {
+    const tone = (p) => p >= 60 ? "good" : p < 40 ? "poor" : "mid";
+    const slot = 100 / Math.max(parts.length, 1);
+    const bars = parts.map((p, i) => p === null
+        ? `<rect class="fit-part-missing" x="${(i * slot + slot * 0.15).toFixed(2)}%" y="12" width="${(slot * 0.7).toFixed(2)}%" height="2" rx="1"><title>${escapeHtml(fitLabels[i])}: not in his data</title></rect>`
+        : `<rect class="fit-part chart-${tone(p)}" x="${(i * slot + slot * 0.15).toFixed(2)}%" y="${(14 - Math.max(p, 4) * 0.14).toFixed(1)}" width="${(slot * 0.7).toFixed(2)}%" height="${(Math.max(p, 4) * 0.14).toFixed(1)}" rx="1"><title>${escapeHtml(fitLabels[i])}: ${ordinal(p)} percentile</title></rect>`).join("");
+    return `<span class="fit-score">${score}</span><svg class="fit-bar" width="100%" height="6" aria-hidden="true"><rect class="fit-bar-bg" width="100%" height="6" rx="3"></rect><rect class="fit-bar-fill chart-${tone(score)}" width="${Math.max(score, 2)}%" height="6" rx="3"></rect></svg><svg class="fit-parts" width="100%" height="14" role="img" aria-label="Percentile for each stat: ${parts.map((p, i) => `${escapeHtml(fitLabels[i])} ${p === null ? "not in his data" : p}`).join("; ")}">${bars}</svg>`;
+}
+
+// Each player's percentile for every stat in the role, kept for the fit breakdown chart in
+// the results (one small bar per stat, null where his data doesn't have that stat).
+let fitParts = new Map(), fitLabels = [];
+
 function fitScores(rows) {
     const scores = new Map();
+    fitParts = new Map();
+    fitLabels = [];
     if (!metricSelections.length || seasonInput.value === core.mergedSeasons || !positionInput.value) return scores;
     const stats = metricSelections.map((selection) => {
         const metric = catalogue.metric(selection.id);
@@ -1085,6 +1105,7 @@ function fitScores(rows) {
         return { metric, values: population.values, lower };
     }).filter(Boolean);
     if (!stats.length) return scores;
+    fitLabels = stats.map(({ metric, lower }) => metric.label + (lower ? " (lower is better)" : ""));
     // values are sorted, so binary search finds how many are below / equal to a value.
     const countBelow = (values, value, orEqual) => {
         let low = 0, high = values.length;
@@ -1095,17 +1116,19 @@ function fitScores(rows) {
         return low;
     };
     for (const row of rows) {
-        const percentiles = [];
+        const percentiles = [], parts = [];
         for (const { metric, values, lower } of stats) {
             const value = metricValue(row, metric);
-            if (value === null) continue;
+            if (value === null) { parts.push(null); continue; }
             const below = countBelow(values, value, false), equalOrBelow = countBelow(values, value, true);
             const percentile = 100 * (below + (equalOrBelow - below) / 2) / values.length;
             percentiles.push(lower ? 100 - percentile : percentile);
+            parts.push(Math.round(lower ? 100 - percentile : percentile));
         }
         // Needs at least half the stats, so nobody is ranked on one or two numbers.
         if (percentiles.length && percentiles.length >= stats.length / 2) {
             scores.set(row.reference, Math.round(percentiles.reduce((total, p) => total + p, 0) / percentiles.length));
+            fitParts.set(row.reference, parts);
         }
     }
     return scores;
@@ -1166,6 +1189,9 @@ function renderResults() {
     document.querySelector("#result-sort-status").textContent = resultPreferences.sort
         ? `Sorted by ${resultsCore.describe(resultPreferences.sort.id).label}, ${resultPreferences.sort.direction === "asc" ? "ascending" : "descending"}${columns.includes(resultPreferences.sort.id) ? "" : " (column hidden)"}.`
         : `Using existing Sort by control: ${sortInput.value}.`;
+    // Only worth showing once a column heading has been clicked to sort.
+    document.querySelector("#result-sort-status").hidden = !resultPreferences.sort;
+    document.querySelector("#result-sort-clear").hidden = !resultPreferences.sort;
     const rateFields = { goals90: "goals", assists90: "assists", shots90: "shots" };
     filtered.sort((a, b) => {
         if (resultPreferences.sort) return resultsCore.compare(a, b, resultPreferences.sort);
@@ -1199,7 +1225,7 @@ function renderResults() {
             // The site's own data needs no source line (the About page covers it); added files do.
             row.source !== "Merged player seasons" || row.aggregate ? `<small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>` : ""}${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}</td>
         <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(core.canonicalLeague(row.league) || row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>
-        ${fit.size ? `<td class="fit-column">${fit.has(row.reference) ? `<span class="fit-score">${fit.get(row.reference)}</span>` : "<span class=\"chart-caption\">n/a</span>"}</td>` : ""}
+        ${fit.size ? `<td class="fit-column">${fit.has(row.reference) ? fitCell(fit.get(row.reference), fitParts.get(row.reference)) : "<span class=\"chart-caption\">n/a</span>"}</td>` : ""}
         ${columns.map((id) => `<td${columnClass(id, active)}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}
         <td>${row.aggregate ? `<details><summary>Compare / Investigate / Shortlist records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: ${rowActions(member)}</p>`).join("")}</details>` : rowActions(row)}</td></tr>`).join("");
     saveState();

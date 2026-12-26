@@ -45,6 +45,14 @@ class SitePageTests(unittest.TestCase):
         self.assertNotIn(b"November snapshot review", squad.data)
         self.assertEqual(snapshot.status_code, 404)
 
+    def test_home_facts_are_live_numbers_from_the_squad_review(self):
+        home = self.client.get("/").get_data(as_text=True)
+        squad = web.load_squad_review()
+        high = sum(position["need"] == "High" for position in squad["positions"])
+        self.assertIn(f"{high} high", home)
+        self.assertEqual(home.count('class="need-block need-block-'), len(squad["positions"]))
+        self.assertIn(f"{squad['spursMatches']} Spurs matches", home)
+
     def test_home_page_findings_come_from_the_squad_review(self):
         review = web.load_squad_review()
         flagged = [position for position in review["positions"] if position["flags"]][:3]
