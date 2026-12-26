@@ -234,6 +234,11 @@
         <div id="matching-results" hidden>
         <section class="panel recruitment-search" aria-labelledby="results-heading">
             <div class="section-heading"><div><p class="eyebrow">03 / Results</p><h2 id="results-heading" tabindex="-1">Matching player records</h2></div><a class="button button-secondary" href="{{ url_for('investigations') }}">Your shortlist</a><span class="quiet-label" id="data-count" aria-live="polite">0 records</span></div>
+            <div class="case-target" id="case-target-label" hidden>
+                <label for="case-target">Add shortlisted players to a research case</label>
+                <select id="case-target"></select>
+                <span class="chart-caption" id="case-target-note"></span>
+            </div>
             <div class="recruitment-filters data-filters result-filters">
                 <label>Player or club<input id="data-search" type="search" placeholder="Search name or club"></label>
                 <label>Club<select id="data-club"><option value="">All clubs</option></select></label>
@@ -242,7 +247,8 @@
             <p class="fit-note" id="fit-note" role="status"></p>
             <details class="results-help">
                 <summary>How these results work</summary>
-                <p class="chart-caption"><strong>Compare</strong> adds a player to the comparison below, where you can search for anyone else to compare him with. <strong>Investigate + shortlist</strong> saves him and opens your notes. <strong>Shortlist</strong> saves him and keeps you here. <a href="#data-comparison">View comparison</a></p>
+                <p class="chart-caption"><strong>Compare</strong> adds a player to the comparison below, where you can search for anyone else to compare him with. <strong>Shortlist + notes</strong> saves him and opens your notes. <strong>Shortlist</strong> saves him and keeps you here (and adds him to the research case picked above, if any). <a href="#data-comparison">View comparison</a></p>
+                <p class="chart-caption">With a role chosen, each of its stats has a column: the number is his actual stat, and the colour is how good it is compared with the other players at his position here (green = top 40%, grey = middle, red = bottom 40%; hover for the exact percentile).</p>
                 <p class="chart-caption">Select a numeric column heading to sort ascending or descending. Missing values always come last. Different sources, clubs and seasons are not necessarily comparable; sorting is not a suitability ranking.</p>
                 <p class="chart-caption">The default minimum is 450 minutes for 2026/27 (the season is still young) and 900 for full past seasons. Lower it to include smaller samples.</p>
                 <p class="chart-caption" id="sort-note">Per-90 estimates are shown only for merged-file rows. Their source and matching scope are not independently verified.</p>
@@ -261,13 +267,7 @@
             </details>
             <p class="chart-caption" id="result-sort-status" role="status"></p>
             <button class="button button-secondary" type="button" id="result-sort-clear">Use existing Sort by control</button>
-            <label class="case-target" id="case-target-label" hidden>Shortlisted players also go into the case<select id="case-target"></select></label>
             <p id="shortlist-status" class="chart-caption" role="status"></p>
-            <details class="results-heatmap" id="heatmap-panel" open>
-                <summary>Top players at a glance: every stat in the role</summary>
-                <p class="chart-caption" id="heatmap-note"></p>
-                <div class="heatmap-wrap" id="heatmap-chart"></div>
-            </details>
             <div id="search-results" class="table-wrap"><table class="evidence-table data-table"><thead><tr id="data-head"></tr></thead><tbody id="data-results"></tbody></table></div>
             <p id="data-empty" class="empty-note">Load the player-season CSV to begin.</p>
             <div class="data-pagination"><button id="data-previous" class="button button-secondary" type="button" disabled>Previous</button><span id="data-page" aria-live="polite">Page 0 of 0</span><button id="data-next" class="button button-secondary" type="button" disabled>Next</button></div>

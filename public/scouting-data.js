@@ -411,39 +411,6 @@ function renderCharts() {
         const subjects = [...selected.values()].map((item) => byReference.get(item.reference)).filter(Boolean);
         comparison.innerHTML = comparisonChart(subjects, selected.size - subjects.length);
     }
-    renderHeatmap();
-}
-
-// Heatmap of the top results: one row per player (in the current sort order, fit score by
-// default), one column per stat in the role, each cell his percentile coloured green 60+,
-// grey 40-59, red under 40. It uses the same percentiles as the fit score, so you can see
-// at a glance how the leading candidates differ. Selecting a name adds him to the comparison.
-let lastFit = new Map();
-const HEATMAP_ROWS = 15;
-
-function renderHeatmap() {
-    const panel = document.querySelector("#heatmap-panel");
-    const chart = document.querySelector("#heatmap-chart"), note = document.querySelector("#heatmap-note");
-    const rows = filtered.filter((row) => fitParts.has(row.reference)).slice(0, HEATMAP_ROWS);
-    if (!fitLabels.length || !rows.length) {
-        panel.hidden = true;
-        chart.innerHTML = "";
-        return;
-    }
-    panel.hidden = false;
-    note.textContent = `The top ${rows.length} by your current sort. Each cell is his percentile for that stat in this comparison group (100 = best); stats where less is better are flipped. Select a name to add him to the comparison.`;
-    const tone = (p) => p >= 60 ? "good" : p < 40 ? "poor" : "mid";
-    // Column headings: the stat name without " / 90" (every stat here is per 90 or a %).
-    const head = fitLabels.map((label) => `<th scope="col"><span>${escapeHtml(label.replace(" / 90", ""))}</span></th>`).join("");
-    const body = rows.map((row) => {
-        const parts = fitParts.get(row.reference);
-        const compared = selected.has(row.reference);
-        const cells = parts.map((p, i) => p === null
-            ? `<td class="heat-cell heat-none" title="${escapeHtml(fitLabels[i])}: not in his data">–</td>`
-            : `<td class="heat-cell heat-${tone(p)}" title="${escapeHtml(fitLabels[i])}: ${ordinal(p)} percentile">${p}</td>`).join("");
-        return `<tr${compared ? ' class="is-compared"' : ""}><th scope="row"><button type="button" class="heat-name" data-heat-row="${row.id}" aria-pressed="${compared}" title="${compared ? "In your comparison: select to remove" : "Add to the comparison"}">${escapeHtml(row.name)}</button><small>${crest(row.team)}${escapeHtml(row.team)}</small></th><td class="heat-fit">${lastFit.get(row.reference)}</td>${cells}</tr>`;
-    }).join("");
-    chart.innerHTML = `<table class="heatmap"><thead><tr><th scope="col">Player</th><th scope="col">Fit</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
 }
 
 // "Compare with anyone": top-five-league players from 2024/25 and 2025/26,
@@ -993,7 +960,7 @@ document.querySelector("#data-role-delete").addEventListener("click", () => {
 // Fit score: a player's average percentile across the selected stats, compared with the
 // current comparison group (position, league, season, minimum minutes). 100 = best in the group.
 // It ranks players instead of throwing out anyone who misses one cut-off.
-// One player's value for one catalogue stat, or null. The fit score and the heatmap
+// One player's value for one catalogue stat, or null. The fit score and the heat columns
 // chart both use this, so the chart always shows the numbers the ranking used.
 function metricValue(row, metric) {
     if (row.source !== metric.source) return null;
@@ -1004,27 +971,22 @@ function metricValue(row, metric) {
     return value === undefined ? null : value;
 }
 
-// The fit score cell: the number, a bar for it, and underneath a fit breakdown, one small
-// bar per stat in the role (green 60+, grey 40-59, red under 40), so you can see why a
-// player ranks where he does. SVG with percentage sizes, because the page's security
-// policy blocks style="" attributes.
-function fitCell(score, parts) {
-    const tone = (p) => p >= 60 ? "good" : p < 40 ? "poor" : "mid";
-    const slot = 100 / Math.max(parts.length, 1);
-    const bars = parts.map((p, i) => p === null
-        ? `<rect class="fit-part-missing" x="${(i * slot + slot * 0.15).toFixed(2)}%" y="12" width="${(slot * 0.7).toFixed(2)}%" height="2" rx="1"><title>${escapeHtml(fitLabels[i])}: not in his data</title></rect>`
-        : `<rect class="fit-part chart-${tone(p)}" x="${(i * slot + slot * 0.15).toFixed(2)}%" y="${(14 - Math.max(p, 4) * 0.14).toFixed(1)}" width="${(slot * 0.7).toFixed(2)}%" height="${(Math.max(p, 4) * 0.14).toFixed(1)}" rx="1"><title>${escapeHtml(fitLabels[i])}: ${ordinal(p)} percentile</title></rect>`).join("");
-    return `<span class="fit-score">${score}</span><svg class="fit-bar" width="100%" height="6" aria-hidden="true"><rect class="fit-bar-bg" width="100%" height="6" rx="3"></rect><rect class="fit-bar-fill chart-${tone(score)}" width="${Math.max(score, 2)}%" height="6" rx="3"></rect></svg><svg class="fit-parts" width="100%" height="14" role="img" aria-label="Percentile for each stat: ${parts.map((p, i) => `${escapeHtml(fitLabels[i])} ${p === null ? "not in his data" : p}`).join("; ")}">${bars}</svg>`;
+// The fit score cell: the number and a bar for it. SVG with a percentage width, because the
+// page's security policy blocks style="" attributes.
+const tone = (p) => p >= 60 ? "good" : p < 40 ? "poor" : "mid";
+function fitCell(score) {
+    return `<span class="fit-score">${score}</span><svg class="fit-bar" width="100%" height="6" aria-hidden="true"><rect class="fit-bar-bg" width="100%" height="6" rx="3"></rect><rect class="fit-bar-fill chart-${tone(score)}" width="${Math.max(score, 2)}%" height="6" rx="3"></rect></svg>`;
 }
 
-// Each player's percentile for every stat in the role, kept for the fit breakdown chart in
-// the results (one small bar per stat, null where his data doesn't have that stat).
-let fitParts = new Map(), fitLabels = [];
+// Each player's percentile for every stat in the role (null where his data doesn't have that
+// stat), the stats' labels, and their results-column ids, for the heat columns in the results.
+let fitParts = new Map(), fitLabels = [], fitColumns = [];
 
 function fitScores(rows) {
     const scores = new Map();
     fitParts = new Map();
     fitLabels = [];
+    fitColumns = [];
     if (!metricSelections.length || seasonInput.value === core.mergedSeasons || !positionInput.value) return scores;
     const stats = metricSelections.map((selection) => {
         const metric = catalogue.metric(selection.id);
@@ -1035,6 +997,8 @@ function fitScores(rows) {
     }).filter(Boolean);
     if (!stats.length) return scores;
     fitLabels = stats.map(({ metric, lower }) => metric.label + (lower ? " (lower is better)" : ""));
+    // The same column id the results table uses for this stat, so its value and sorting match.
+    fitColumns = stats.map(({ metric }) => metric.derived ? `advanced:${metric.derived}` : resultsCore.rawId(metric.source, metric.field));
     // values are sorted, so binary search finds how many are below / equal to a value.
     const countBelow = (values, value, orEqual) => {
         let low = 0, high = values.length;
@@ -1061,6 +1025,23 @@ function fitScores(rows) {
         }
     }
     return scores;
+}
+
+// One heat cell per stat in the role: his actual number, coloured by his percentile
+// (green 60+, grey 40-59, red under 40; flipped for stats where less is better).
+function heatCells(row) {
+    const parts = fitParts.get(row.reference);
+    return fitColumns.map((id, i) => {
+        let text = resultsCore.display(row, id);
+        // Raw columns come straight from the CSV (e.g. 76.9231); round them for reading.
+        const number = Number(text);
+        if (text !== "" && Number.isFinite(number) && !Number.isInteger(number)) text = number.toFixed(Math.abs(number) >= 10 ? 1 : 2);
+        if (text === "Not reported") return `<td class="heat-cell heat-none" title="${escapeHtml(fitLabels[i])}: not in his data">–</td>`;
+        const p = parts ? parts[i] : null;
+        return p === null
+            ? `<td class="heat-cell heat-none">${escapeHtml(text)}</td>`
+            : `<td class="heat-cell heat-${tone(p)}" title="${escapeHtml(fitLabels[i])}: ${escapeHtml(text)}, ${ordinal(p)} percentile">${escapeHtml(text)}</td>`;
+    }).join("");
 }
 
 function renderResults() {
@@ -1105,18 +1086,27 @@ function renderResults() {
     const columns = resultsCore.displayed(resultPreferences, active);
     renderResultControls(active, columns);
     const fit = fitScores(filtered);
-    lastFit = fit;
     document.querySelector("#fit-note").textContent = fit.size
         ? `Fit score: each player's average percentile across the ${metricSelections.length} selected stats, compared with ${positionInput.value} players in this comparison group (100 = best). Sliders with a level set still filter players out.`
         : metricSelections.length && !positionInput.value ? "Choose a broad position to see fit scores." : "";
-    resultsHead.innerHTML = `<th>Player / club / source</th><th>Season / league</th><th>Position</th>${fit.size ? "<th class=\"fit-column\">Fit score</th>" : ""}${columns.map((id) => {
+    // Heat view: once a role or stats are chosen, each stat gets a column showing his actual
+    // number, coloured by his percentile in the comparison group. The everyday columns
+    // (appearances, goals...) step aside, except minutes and any column you added yourself.
+    const heat = fit.size > 0;
+    const defaults = resultsCore.initial().columns;
+    const shown = heat ? columns.filter((id) => !fitColumns.includes(id) && (id === "common:minutes" || !defaults.includes(id))) : columns;
+    const heatHead = fitColumns.map((id, i) => {
+        const direction = resultPreferences.sort?.id === id ? resultPreferences.sort.direction : null;
+        return `<th class="heat-head"${direction ? ` aria-sort="${direction === "asc" ? "ascending" : "descending"}"` : ""}><button type="button" class="result-sort-button" data-result-sort="${escapeHtml(id)}" title="Sort by this stat">${squadNeedColumns.has(id) ? "★ " : ""}${escapeHtml(fitLabels[i])}${direction ? direction === "asc" ? " ↑" : " ↓" : ""}</button></th>`;
+    }).join("");
+    resultsHead.innerHTML = `<th>Player / club / source</th><th>Season / league</th><th>Position</th>${heat ? `<th class="fit-column">Fit score</th>${heatHead}` : ""}${shown.map((id) => {
         const info = resultsCore.describe(id), applied = active.includes(id);
         const direction = resultPreferences.sort?.id === id ? resultPreferences.sort.direction : null;
         const need = squadNeedColumns.has(id);
         return `<th${direction ? ` aria-sort="${direction === "asc" ? "ascending" : "descending"}"` : ""}${columnClass(id, active)}><button type="button" class="result-sort-button" data-result-sort="${escapeHtml(id)}" title="${escapeHtml(need ? `Spurs squad weakness. ${info.note}` : info.note)}">${need ? "★ " : ""}${escapeHtml(info.label)}${applied ? " · filter" : ""}${direction ? direction === "asc" ? " ↑" : " ↓" : ""}</button></th>`;
     }).join("")}`;
     document.querySelector("#result-sort-status").textContent = resultPreferences.sort
-        ? `Sorted by ${resultsCore.describe(resultPreferences.sort.id).label}, ${resultPreferences.sort.direction === "asc" ? "ascending" : "descending"}${columns.includes(resultPreferences.sort.id) ? "" : " (column hidden)"}.`
+        ? `Sorted by ${resultsCore.describe(resultPreferences.sort.id).label}, ${resultPreferences.sort.direction === "asc" ? "ascending" : "descending"}${columns.includes(resultPreferences.sort.id) || fitColumns.includes(resultPreferences.sort.id) ? "" : " (column hidden)"}.`
         : `Using existing Sort by control: ${sortInput.value}.`;
     // Only worth showing once a column heading has been clicked to sort.
     document.querySelector("#result-sort-status").hidden = !resultPreferences.sort;
@@ -1155,8 +1145,8 @@ function renderResults() {
             row.source !== "Merged player seasons" || row.aggregate ? `<small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>` : ""}${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}
         <div class="row-actions">${row.aggregate ? `<details><summary>Compare / Investigate / Shortlist records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: ${rowActions(member)}</p>`).join("")}</details>` : rowActions(row)}</div></td>
         <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(core.canonicalLeague(row.league) || row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>
-        ${fit.size ? `<td class="fit-column">${fit.has(row.reference) ? fitCell(fit.get(row.reference), fitParts.get(row.reference)) : "<span class=\"chart-caption\">n/a</span>"}</td>` : ""}
-        ${columns.map((id) => `<td${columnClass(id, active)}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}
+        ${heat ? `<td class="fit-column">${fit.has(row.reference) ? fitCell(fit.get(row.reference)) : "<span class=\"chart-caption\">n/a</span>"}</td>${heatCells(row)}` : ""}
+        ${shown.map((id) => `<td${columnClass(id, active)}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}
         </tr>`).join("");
     saveState();
     renderCharts();
@@ -1730,7 +1720,11 @@ function refreshCaseTarget() {
     let chosen = "";
     try { chosen = localStorage.getItem(activeCaseKey) || ""; } catch {} // storage blocked: no case link
     activeCase = open.find((doc) => doc.id === chosen) || null;
-    document.querySelector("#case-target-label").hidden = !open.length;
+    // Always shown when the browser can save, so people find it even before their first case.
+    document.querySelector("#case-target-label").hidden = !caseStore;
+    document.querySelector("#case-target-note").innerHTML = !open.length
+        ? 'No open cases yet. <a href="/cases">Start a research case</a>, then pick it here.'
+        : activeCase ? "Shortlist now also adds the player to this case." : "Pick a case and every player you shortlist goes straight into it.";
     select.innerHTML = "";
     select.add(new Option("No case: shortlist only", ""));
     for (const doc of open) select.add(new Option(doc.title, doc.id));
@@ -1807,19 +1801,6 @@ tbody.addEventListener("click", (event) => {
     if (search.focus) search.focus();
 });
 document.querySelector("#compare-search").addEventListener("input", renderCompareSearch);
-// Selecting a name in the heatmap adds that player to the comparison, or takes him out, like the
-// Compare button. It stays on the chart so you can pick several in a row.
-document.querySelector("#heatmap-chart").addEventListener("click", (event) => {
-    const point = event.target.closest && event.target.closest("[data-heat-row]");
-    const row = point && records[Number(point.dataset.heatRow)];
-    if (!row) return;
-    if (selected.has(row.reference)) {
-        selected.delete(row.reference);
-        renderResults();
-        renderComparison();
-        renderCompareSearch();
-    } else addToComparison(row);
-});
 document.querySelector("#compare-search-results").addEventListener("click", (event) => {
     const button = event.target.closest("button[data-compare-add]");
     const row = button && records[Number(button.dataset.compareAdd)];

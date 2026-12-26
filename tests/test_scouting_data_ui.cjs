@@ -1261,26 +1261,18 @@ Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,3
     assert.equal(page.run("JSON.stringify(filtered.map((row) => row.name))"), JSON.stringify(["Clinical", "Average", "Wasteful"]));
     const html = page.element("data-results").innerHTML;
     assert.match(html, /<span class="fit-score">83<\/span>/, "best in all three stats, with dispossessions flipped");
-    // The fit breakdown: one small bar per stat in the role, labelled with his percentile.
-    assert.match(html, /class="fit-parts"/);
-    assert.match(html, /Non-penalty xG \/ 90: 83rd percentile/, "Clinical has the best xG of the three");
-    assert.equal((html.match(/class="fit-part /g) || []).length, 9, "three stats for each of the three players");
+    // Heat columns: one per stat in the role, showing his actual number, coloured by his percentile.
+    assert.equal((html.match(/class="heat-cell /g) || []).length, 9, "three stats for each of the three players");
+    assert.match(html, /title="Non-penalty xG \/ 90: 0\.90, 83rd percentile">0\.90</, "the real stat, with the percentile on hover");
+    assert.match(html, /heat-good[^>]*>0\.90</, "Clinical's best-in-group xG is green");
+    assert.match(html, /heat-poor[^>]*>0\.10</, "Wasteful's xG is red");
+    assert.match(html, /Dispossessions \/ 90 \(lower is better\): 0\.50, 83rd percentile">0\.50</, "fewest dispossessions is the best");
+    const head = page.element("data-head").innerHTML;
+    assert.match(head, /class="heat-head"/);
+    assert.match(head, /data-result-sort="advanced:merged-npxg"/, "a heat column sorts like any other column");
+    assert.match(head, /Minutes/, "minutes stay for context");
+    assert.doesNotMatch(head, /Appearances/, "the everyday columns step aside in the heat view");
     assert.match(page.element("fit-note").textContent, /average percentile across the 8 selected stats/);
-// The heatmap shows the same players, one cell per stat in the role, with the same percentiles.
-    assert.equal(page.element("heatmap-panel").hidden, false);
-    const table = page.element("heatmap-chart").innerHTML;
-    assert.match(table, /<table class="heatmap"/);
-    assert.equal((table.match(/data-heat-row=/g) || []).length, 3, "one row per player");
-    assert.match(table, /<td class="heat-fit">83<\/td>/, "the fit column matches the results table");
-    assert.match(table, /Non-penalty xG \/ 90: 83rd percentile">83</, "Clinical has the best xG of the three");
-    // Selecting a name adds that player to the comparison; selecting again removes him.
-    const clinical = page.run('filtered.find((row) => row.name === "Clinical").id');
-    const select = () => page.element("heatmap-chart").trigger("click", { target: { closest: () => ({ dataset: { heatRow: String(clinical) } }) } });
-    await select();
-    assert.equal(page.run("selected.size"), 1);
-    assert.match(page.element("heatmap-chart").innerHTML, /class="is-compared"/);
-    await select();
-    assert.equal(page.run("selected.size"), 0);
 });
 
 test("with a case chosen, Shortlist also adds the player to that case", async () => {
