@@ -85,15 +85,8 @@ let confirmedPairs = [], confirmedProfiles = [], pairRaw = null, pairStorageRead
 // switching role ask before replacing them.
 let criteriaChanged = false;
 
-// The quick bar copies the options and current choice of the main Position, Role and
-// Season dropdowns. Changing it changes the main dropdown, so there is only one search.
-const quickPairs = [["#quick-position", "#library-position"], ["#quick-role", "#data-role"], ["#quick-season", "#data-season"]];
+// The search bar's "N records ↓" link, which jumps to the results.
 function syncQuickBar() {
-    for (const [quickId, mainId] of quickPairs) {
-        const quick = document.querySelector(quickId), main = document.querySelector(mainId);
-        if (quick.innerHTML !== main.innerHTML) quick.innerHTML = main.innerHTML;
-        quick.value = main.value;
-    }
     document.querySelector("#quick-count").textContent = `${count.textContent} ↓`;
 }
 const pairStorageKey = "tottenham-discovery-confirmed-pairs-v1";
@@ -673,9 +666,9 @@ function renderMetricSelections() {
         const unusable = records.length > 0 && (aggregateUnavailable || !available.has(selection.id));
         // One compact line per stat (name, slider, direction, remove); the exact-number controls
         // and source notes fold away under "Fine-tune", so a whole role fits on one screen.
-        return `<div class="data-metric-row compact-metric" data-metric-index="${index}">
+        return `<div class="data-metric-row compact-metric${percentile ? "" : " metric-unset"}" data-metric-index="${index}">
             <div class="metric-name"><strong title="${escapeHtml(metric.field)}">${escapeHtml(metric.label)}</strong></div>
-            <label class="metric-slider"><span class="visually-hidden">Relative level for ${escapeHtml(name)}: </span><span data-percentile-level>${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual / choose a level"}</span><input type="range" min="0" max="5" step="1" value="${level}" data-metric-control="level" aria-label="Relative level for ${escapeHtml(name)}" aria-valuetext="${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual; choose a relative level"}"><span class="slider-ends">${core.percentileLevels.map((entry) => `<span>${escapeHtml(entry.label)}</span>`).join("")}</span></label>
+            <label class="metric-slider"><span class="visually-hidden">Relative level for ${escapeHtml(name)}: </span><span data-percentile-level>${percentile ? escapeHtml(core.percentileLevels[level].label) : "Not set"}</span><input type="range" min="0" max="5" step="1" value="${level}" data-metric-control="level" aria-label="Relative level for ${escapeHtml(name)}" aria-valuetext="${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual; choose a relative level"}"><span class="slider-ends">${core.percentileLevels.map((entry) => `<span>${escapeHtml(entry.label)}</span>`).join("")}</span></label>
             <label class="metric-direction"><span class="visually-hidden">Direction</span><select data-metric-control="direction" aria-label="Direction for ${escapeHtml(name)}">${["higher", "lower"].map((way) => `<option value="${way}"${selection.direction === way ? " selected" : ""}>${way === "higher" ? "Higher values" : "Lower values"}${catalogue.betterDirection(selection.id) === way ? " (better)" : ""}</option>`).join("")}</select></label>
             <button class="metric-remove" data-metric-remove type="button" aria-label="Remove ${escapeHtml(name)}" title="Remove this stat">×</button>
             ${unusable ? `<p class="notice notice-warm metric-wide">${aggregateUnavailable ? "This condition is unavailable for confirmed merged profiles. Choose a supported confirmed per-90 metric or an individual season." : "Unavailable in the selected loaded population; a valid condition cannot match missing or other-source values."}</p>` : ""}
@@ -874,14 +867,6 @@ roleAdd.addEventListener("click", () => {
 });
 metricAdd.addEventListener("click", () => { if (!metricAdd.disabled) addMetrics([metricInput.value], true); });
 metricLogic.addEventListener("change", () => { currentPage = 0; renderResults(); });
-for (const [quickId, mainId] of quickPairs) {
-    document.querySelector(quickId).addEventListener("change", (event) => {
-        const main = document.querySelector(mainId);
-        main.value = event.target.value;
-        main.dispatchEvent(new Event("change"));
-        syncQuickBar();
-    });
-}
 // Changing a scatter axis only redraws the scatter; the search and results stay as they are.
 for (const id of ["#scatter-x", "#scatter-y"]) document.querySelector(id).addEventListener("change", renderScatter);
 document.querySelector("#data-metric-clear").addEventListener("click", () => {
@@ -918,6 +903,7 @@ function updateMetricSelection(event) {
         selection[control] = control === "level" ? Number(event.target.value) : event.target.value;
         if (control === "mode" && selection.mode === "percentile" && !Number.isInteger(selection.level)) selection.level = 2;
         if (control === "level") {
+            row.classList?.remove("metric-unset"); // a level is set now, so colour the slider
             selection.mode = "percentile";
             updateDynamicMetrics();
             const population = metricPopulation(selection);
@@ -942,8 +928,9 @@ function updateMetricSelection(event) {
     }
     else {
         if (control === "threshold") {
+            row.classList?.add("metric-unset"); // a typed number replaces the slider level
             selection.mode = "manual";
-            row.querySelector("[data-percentile-level]").textContent = "Manual / choose a level";
+            row.querySelector("[data-percentile-level]").textContent = "Not set";
             row.querySelector('[data-metric-control="level"]').setAttribute("aria-valuetext", "Manual; choose a relative level");
             row.querySelector("[data-percentile-threshold]").textContent = "Manual threshold";
             row.querySelector("[data-population-description]").textContent = "Manual input. Levels describe statistical standing, not verified quality.";

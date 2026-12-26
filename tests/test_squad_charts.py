@@ -8,7 +8,7 @@ from app import main as web
 
 
 class SquadChartTests(unittest.TestCase):
-    """The pitch map, coverage matrix and season trends only re-arrange numbers the review
+    """The pitch map, coverage matrix and season chips only re-arrange numbers the review
     already calculated; these tests check they never invent or average anything."""
 
     def setUp(self):
@@ -26,18 +26,14 @@ class SquadChartTests(unittest.TestCase):
                 self.assertEqual(cell["score"], player["combined"])
                 self.assertEqual(cell["cover"], player["role"] == "cover")
 
-    def test_season_trend_keeps_both_points_when_a_season_was_split_between_clubs(self):
+    def test_season_chips_show_every_season_and_keep_split_seasons_apart(self):
         for position in self.squad["positions"]:
             for player in position["players"]:
-                trend = web.season_trend(player)
-                scored = [season for season in player["seasons"] if season["score"] is not None]
-                self.assertEqual(len(trend["points"]), len(scored), player["name"])
-                self.assertEqual(sorted(p["score"] for p in trend["points"]), sorted(s["score"] for s in scored))
-                for a, b in trend["segments"]:
-                    self.assertEqual(b["x"], a["x"] + 1, "lines only join neighbouring seasons")
-                    for point in (a, b):
-                        same_season = [p for p in trend["points"] if p["x"] == point["x"]]
-                        self.assertEqual(len(same_season), 1, "no line through a split season")
+                chips = web.season_chips(player)
+                # One chip per season row, never averaged, oldest season first.
+                self.assertEqual(len(chips), len(player["seasons"]), player["name"])
+                self.assertEqual(sorted(c["score"] or 0 for c in chips), sorted(s["score"] or 0 for s in player["seasons"]))
+                self.assertEqual([c["short"] for c in chips], sorted(c["short"] for c in chips))
 
     def test_every_season_points_at_exactly_one_row_of_the_published_data(self):
         # The Squad page opens a player's profile by this key, never by matching his name.
@@ -71,12 +67,12 @@ class SquadChartTests(unittest.TestCase):
         self.assertIsNone(city["score"])
         self.assertIsNotNone(frankfurt["score"])
 
-    def test_squad_page_shows_the_pitch_matrix_and_trends(self):
+    def test_squad_page_shows_the_pitch_matrix_and_depth_tables(self):
         page = web.app.test_client().get("/squad").get_data(as_text=True)
         self.assertEqual(page.count('class="pitch-slot'), 9, "8 positions, wingers on both flanks")
         self.assertIn("not a predicted line-up", page)
         self.assertIn('class="coverage-matrix"', page)
-        self.assertGreater(page.count('class="chart-trend"'), 20)
+        self.assertGreater(page.count('class="season-chip'), 20)
         # Player names open the same profile charts as the Shortlist notes.
         self.assertGreater(page.count('class="profile-open"'), 20)
         self.assertIn('src="/player-profile.js"', page)

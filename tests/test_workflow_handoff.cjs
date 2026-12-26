@@ -224,12 +224,13 @@ test("a saved player's notes find him again after a data refresh and show what t
     assert.match(profile, /Below average for[\s\S]*Non-penalty xG \/ 90/, "and has the lowest xG");
     assert.doesNotMatch(profile, /style=/, "no inline styles: the page's security policy blocks them");
     assert.match(ui.element("film-checks").innerHTML, /Watch long balls and crosses aimed at him/);
-    // Distribution strips: one tick per player in the comparison group for each stat.
-    assert.match(profile, /where he sits in the group/);
-    const aerialStrip = profile.split('aria-label="Aerial duels won / 90:')[1].split("</svg>")[0];
-    assert.equal((aerialStrip.match(/class="dist-tick"/g) || []).length, 12, "all 12 forwards in the group");
-    // Per 90 he's 1.09, just behind Striker 2's 1.10 (11 in 900 minutes); the group runs 0.10 to 1.10.
-    assert.match(aerialStrip, /class="dist-dot high" cx="99\.09%"/, "his dot sits where his per-90 value is in the group's range");
+    // The percentile pizza: one background slice per stat in the forward profile, a coloured
+    // slice for each stat he has, and his percentile printed on it.
+    const forwardStats = charts.PROFILES.FW.flatMap(([, stats]) => stats).length;
+    assert.equal((profile.match(/class="pizza-bg"/g) || []).length, forwardStats);
+    assert.match(profile, /<path class="pizza-slice high"[^>]*><title>Aerial duels won \/ 90: 1\.09, 88th percentile<\/title>/, "Striker 1 is second for aerials, a long green slice");
+    assert.match(profile, /<path class="pizza-slice low"[^>]*><title>Non-penalty xG \/ 90: 0\.00, 4th percentile<\/title>/, "and the lowest xG, a short red one");
+    assert.match(profile, /\(n\/a\)/, "stats missing from the file are labelled n/a, not drawn as zero");
 });
 
 test("a match-notes entry can be added, typed into and saved on an older note without match notes", async () => {

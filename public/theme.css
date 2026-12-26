@@ -933,3 +933,143 @@ body { background: var(--canvas); }
 .status-block { flex: 1; max-width: 2.5rem; height: 8px; border-radius: 2px; background: #c3cad6; }
 .status-good { background: var(--good); }
 .status-poor { background: var(--poor); }
+
+/* =============================================================================
+   22. Discovery, cleaned up: a sticky search bar, one stats card, one "More options".
+   ============================================================================= */
+.search-bar {
+    position: sticky; top: 68px; z-index: 40;
+    display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3) var(--space-4);
+    margin: calc(-1 * var(--space-6) - 22px) 0 var(--space-5); padding: var(--space-3) var(--space-4);
+    border: 1px solid #e3e7ee; border-radius: var(--radius-card); background: #fff; box-shadow: var(--card-shadow-hover);
+}
+.search-bar label { display: grid; gap: 3px; margin: 0; color: var(--muted); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.search-bar select, .search-bar input { min-height: 36px; min-width: 9rem; max-width: 15rem; padding: 4px var(--space-2); font-size: var(--text-md); text-transform: none; letter-spacing: 0; }
+.search-bar-role select { min-width: 15rem; max-width: 20rem; }
+.search-bar-minutes input { min-width: 0; width: 6rem; }
+.search-bar-count { margin-left: auto; align-self: center; padding: 8px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: var(--text-sm); font-weight: 650; text-decoration: none; white-space: nowrap; }
+.search-bar-count:hover { background: var(--accent); color: #fff; }
+/* Leave room under the page title for the bar, which overlaps the navy band. */
+.discovery-page .page-heading { padding-bottom: calc(var(--space-6) + 30px); }
+
+/* The stats card: one column, no side panels. */
+.discovery-page #player-search { display: block; padding: var(--space-5) var(--space-6); }
+.stats-card-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-6); margin-bottom: var(--space-3); }
+.stats-card-head h2 { margin: 0; }
+.stats-card .role-overview { flex: 1 1 24rem; max-width: 62ch; margin: 0; color: var(--muted); font-size: var(--text-sm); line-height: 1.5; }
+.stats-card .data-query { margin: 0; }
+.add-stat { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2) var(--space-3); margin: var(--space-3) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--line); }
+.add-stat label { display: grid; flex: 1 1 18rem; gap: 3px; margin: 0; }
+.add-stat select { width: 100%; min-height: 36px; }
+.find-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-top: var(--space-4); }
+.find-actions .chart-caption { margin: 0; }
+.find-button { min-height: 42px; padding: 0 var(--space-5); font-size: var(--text-base); }
+
+/* More options: one quiet folded card. */
+.more-options { padding: var(--space-4) var(--space-6); }
+.more-options > summary { font-size: var(--text-base); }
+.more-options > summary .chart-caption { font-weight: 400; margin-left: var(--space-2); }
+.more-options[open] > summary { margin-bottom: var(--space-3); }
+.more-options h3 { margin: var(--space-5) 0 var(--space-2); font-size: var(--text-md); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.more-options details { margin: var(--space-2) 0; padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+.more-options .data-metric-actions { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-2) var(--space-3); margin: var(--space-2) 0; }
+
+@media (max-width: 760px) {
+    .search-bar { position: static; margin-top: 0; }
+    .search-bar label, .search-bar-role select { flex: 1 1 100%; max-width: none; }
+    .search-bar select, .search-bar input { max-width: none; width: 100%; }
+    .discovery-page .page-heading { padding-bottom: var(--space-6); }
+    .discovery-page #player-search, .more-options { padding: var(--space-4); }
+}
+/* Title band: the old Discovery rule removed its top padding. */
+.discovery-page .page-heading { padding-top: var(--space-6); margin-bottom: var(--space-6); }
+/* Search bar on one line at desktop width. */
+.search-bar { flex-wrap: nowrap; }
+.search-bar label { flex: 0 1 auto; }
+.search-bar select, .search-bar input { min-width: 0; max-width: none; }
+#library-position { width: 10.5rem; }
+#data-role { width: 17rem; }
+#data-league { width: 10rem; }
+#data-season { width: 13.5rem; }
+#data-minutes { width: 5.5rem; }
+@media (max-width: 1100px) { .search-bar { flex-wrap: wrap; } }
+
+/* One line per stat: "Fine-tune" sits in the row next to the ×; the threshold
+   line only shows once the stat is opened. */
+.discovery-page .data-metric-row.compact-metric { position: relative; grid-template-columns: minmax(9rem, 13rem) minmax(10rem, 1fr) 11.5rem 4.5rem 2rem; padding: 10px 0; }
+.compact-metric .metric-remove { grid-column: 5; grid-row: 1; }
+.compact-metric .metric-more:not([open]) > summary { position: absolute; top: 50%; right: 2.75rem; transform: translateY(-50%); }
+.compact-metric .metric-more:not([open]) > summary::before { display: none; }
+.compact-metric .metric-more:not([open]) .metric-threshold { display: none; }
+.compact-metric .metric-more:not([open]) { grid-column: 4; grid-row: 1; }
+.compact-metric .metric-more[open] { grid-column: 1 / -1; }
+.compact-metric .metric-slider > span[data-percentile-level] { color: var(--subtle); font-weight: 500; }
+@media (max-width: 760px) {
+    .discovery-page .data-metric-row.compact-metric { grid-template-columns: 1fr auto 2rem; }
+    .compact-metric .metric-more:not([open]) { grid-column: 2; }
+    .compact-metric .metric-remove { grid-column: 3; }
+    .compact-metric .metric-more:not([open]) > summary { position: static; transform: none; }
+}
+/* A stat with no level set: grey slider, so it doesn't look like a level was chosen. */
+.compact-metric.metric-unset .metric-slider input { accent-color: #b9c1cd; opacity: 0.7; }
+.compact-metric.metric-unset .metric-slider input:hover, .compact-metric.metric-unset .metric-slider input:focus { opacity: 1; }
+.compact-metric:not(.metric-unset) .metric-slider > span[data-percentile-level] { color: var(--accent); font-weight: 600; }
+
+/* =============================================================================
+   23. Squad depth table: playing time, rating and each season as a chip.
+   ============================================================================= */
+.depth-table { display: grid; margin: var(--space-3) 0 var(--space-4); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.depth-row { display: grid; grid-template-columns: minmax(11rem, 1.3fr) minmax(9rem, 1fr) minmax(10rem, 1.1fr) minmax(12rem, 1.2fr); align-items: center; gap: var(--space-4); padding: 10px var(--space-4); border-top: 1px solid var(--line); }
+.depth-row:hover:not(.depth-head) { background: #f7f9fc; }
+.depth-head { border-top: 0; background: #f7f9fc; color: var(--muted); font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.depth-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px var(--space-2); }
+.depth-name small { padding: 0 6px; border-radius: 3px; background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 600; }
+.depth-minutes, .depth-rating { display: flex; align-items: center; gap: var(--space-2); }
+.depth-minutes .chart-track, .depth-rating .chart-track { flex: 1; min-width: 4rem; }
+.depth-minutes > span { min-width: 2.6rem; color: var(--text); font-size: var(--text-sm); font-variant-numeric: tabular-nums; text-align: right; }
+.share-fill { fill: var(--navy); }
+.depth-seasons { display: flex; flex-wrap: wrap; gap: 4px; }
+.season-chip { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border-radius: 999px; font-size: var(--text-sm); font-weight: 650; font-variant-numeric: tabular-nums; }
+.season-chip small { font-size: 10px; font-weight: 500; opacity: 0.75; }
+.chip-good { background: var(--good-soft); color: var(--good); }
+.chip-mid { background: #eef1f5; color: var(--text); }
+.chip-poor { background: var(--poor-soft); color: var(--poor); }
+.chip-none { background: #f3f4f6; color: var(--subtle); }
+@media (max-width: 760px) {
+    .depth-head { display: none; }
+    .depth-row { grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+    .depth-name, .depth-seasons { grid-column: 1 / -1; }
+}
+
+/* =============================================================================
+   24. Player profile: the percentile pizza, game-at-a-glance chips, stat table.
+   ============================================================================= */
+.profile-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(16rem, 1fr); align-items: start; gap: var(--space-5) var(--space-6); margin: var(--space-3) 0; }
+.pizza-wrap { margin: 0; }
+.pizza { display: block; width: 100%; max-width: 620px; height: auto; font-family: var(--font); }
+.pizza-bg { fill: #f1f3f7; }
+.pizza-slice { stroke: #fff; stroke-width: 1; transition: opacity 0.15s; }
+.pizza-slice.high { fill: var(--good); }
+.pizza-slice.mid { fill: #8592a8; }
+.pizza-slice.low { fill: var(--poor); }
+.pizza-slice:hover { opacity: 0.82; }
+.pizza-grid { fill: none; stroke: #fff; stroke-width: 1.5; stroke-opacity: 0.9; }
+.pizza-sep { stroke: var(--line-strong); stroke-width: 1.5; }
+.pizza-core { fill: #fff; }
+.pizza-core-text { fill: var(--subtle); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.pizza-num { fill: var(--ink); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pizza-num.is-inside { fill: #fff; }
+.pizza-label { fill: var(--text); font-size: 12px; font-weight: 500; }
+.pizza-label.is-missing { fill: var(--subtle); }
+.pizza-wrap figcaption { margin-top: var(--space-2); }
+.profile-side h3 { margin-top: 0; }
+.glance-chips { display: grid; gap: 6px; margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+.glance-chip { display: flex; justify-content: space-between; gap: var(--space-3); padding: 8px 12px; border-radius: var(--radius-sm); border-left: 3px solid; font-size: var(--text-md); }
+.glance-chip span { color: var(--ink); font-weight: 500; }
+.glance-chip.high { background: var(--good-soft); border-left-color: var(--good); }
+.glance-chip.high strong { color: var(--good); }
+.glance-chip.mid { background: #f1f3f7; border-left-color: #8592a8; }
+.glance-chip.low { background: var(--poor-soft); border-left-color: var(--poor); }
+.glance-chip.low strong { color: var(--poor); }
+.profile-side .type-lists { grid-template-columns: 1fr; gap: var(--space-3); }
+@media (max-width: 900px) { .profile-layout { grid-template-columns: 1fr; } }

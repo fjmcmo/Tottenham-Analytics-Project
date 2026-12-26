@@ -28,16 +28,16 @@
             <h1>Player Discovery</h1>
             <p class="hero-copy">Pick a position and role to load a starting profile, then adjust the requirements and find the players who match.</p>
         </section>
-        {# Stays on screen while you scroll. It drives the same controls as the form below,
-           so you can switch position, role or season without scrolling back up. #}
-        <div class="quick-bar" id="quick-bar" aria-label="Quick search controls">
-            <label>Position<select id="quick-position"></select></label>
-            <label>Role<select id="quick-role"></select></label>
-            <label>Season<select id="quick-season"></select></label>
-            <a class="quick-link" href="#results-heading" id="quick-count">Results</a>
-            <a class="quick-link" href="#data-comparison">Comparison</a>
+        {# The search bar: the real search controls, kept on screen while you scroll, so you can
+           change position, role or season from anywhere on the page. #}
+        <div class="search-bar" id="search-bar" aria-label="Search">
+            <label>Position<select id="library-position"><option value="">Choose a position</option></select></label>
+            <label class="search-bar-role">Role<select id="data-role"><option value="">Choose a role</option></select></label>
+            <label>League<select id="data-league"><option value="__top_five__">Five major leagues</option><option value="Premier League">Premier League</option><option value="La Liga">La Liga</option><option value="Bundesliga">Bundesliga</option><option value="Serie A">Serie A</option><option value="Ligue 1">Ligue 1</option></select></label>
+            <label>Season<select id="data-season"><option value="2024/25">2024/25</option><option value="2025/26">2025/26</option><option value="__merged_average__" selected>Merged Average (2024/25 + 2025/26)</option></select></label>
+            <label class="search-bar-minutes">Min. minutes<input id="data-minutes" type="number" min="0" step="1" value="450"></label>
+            <a class="search-bar-count" href="#results-heading" id="quick-count">Results</a>
         </div>
-        <p class="context-note">This season’s Premier League (updated after every gameweek) plus about 5,700 player-seasons from the top five European leagues in 2024/25 and 2025/26. Results are statistical filters, not ratings. <a href="{{ url_for('about') }}">How to read the data</a></p>
         <section class="panel recruitment-section squad-need-panel" id="squad-need-panel" hidden aria-labelledby="squad-need-heading">
             <p class="eyebrow">From the squad review</p>
             <h2 id="squad-need-heading"></h2>
@@ -66,19 +66,86 @@
             <p id="case-search-message" class="chart-caption" role="status"></p>
             <p id="case-search-error" class="notice notice-warm" role="alert" hidden></p>
         </section>
-        <div class="discovery-workflow">
-        <section class="panel recruitment-section" id="role-library" aria-labelledby="library-heading">
-            <div class="discovery-section-heading"><span class="discovery-step">01</span><div><p class="eyebrow">Start with the role</p><h2 id="library-heading">Build your player profile</h2></div></div>
-            <div class="recruitment-filters data-filters">
-                <label>Position<select id="library-position"><option value="">Choose a position</option></select></label>
-                <div>
-                    <label>Role<select id="data-role"><option value="">Choose a role</option></select></label>
-                </div>
+
+        {# The stats that define the player you're looking for. #}
+        <section class="panel recruitment-search stats-card" id="player-search">
+            <div class="stats-card-head">
+                <div><p class="eyebrow">The profile</p><h2 id="role-heading">Stats in this role</h2></div>
+                <p id="role-overview" class="role-overview" aria-live="polite">Choose a position and role to load a starting profile.</p>
             </div>
-            <p id="role-overview" class="role-overview" aria-live="polite">Choose a position and role to load a starting profile.</p>
-            <p class="chart-caption">Roles compare players within their broad position (GK, DF, MF or FW).</p>
-            <details>
+            <p id="file-error" class="notice notice-warm" role="alert" hidden></p>
+            <section class="data-query" aria-labelledby="role-heading">
+                <div id="data-metrics"></div>
+                <p id="data-metric-error" class="notice notice-warm" role="alert" hidden></p>
+                <div class="data-metric-actions add-stat">
+                    <label>Add a stat<select id="data-metric-add"><option value="">Choose a stat</option></select></label>
+                    <button id="data-metric-add-button" class="button button-secondary" type="button">Add</button>
+                </div>
+                <div class="find-actions">
+                    <button class="button button-primary find-button" id="find-matching" type="button">Find matching players <span aria-hidden="true">→</span></button>
+                    <button type="button" class="button button-secondary" id="data-reset">Clear search</button>
+                    <p id="data-metric-status" class="chart-caption" role="status">No metric thresholds active.</p>
+                </div>
+            </section>
+        </section>
+
+        {# Everything most searches never need, in one place. #}
+        <details class="panel more-options" id="role-advanced-settings">
+            <summary>More options <span class="chart-caption">sources, two-season records, saving and managing roles, extra filters, your own data</span></summary>
+            <p id="file-status" class="chart-caption" role="status">Loading player data...</p>
+            <p id="data-sources-status" class="chart-caption" role="status">No sources loaded.</p>
+            <p id="population-status" class="chart-caption" role="status"></p>
+            <p id="storage-error" class="notice notice-warm" role="alert" hidden></p>
+
+            <h3>Comparison group</h3>
+            <p class="chart-caption">Sliders set a level relative to these players. The broad position follows the position you pick in the search bar.</p>
+            <div class="recruitment-filters data-filters">
+                <label>Source<select id="data-source"><option value="">All sources</option></select></label>
+                <label>Broad position<select id="data-position"><option value="">All positions</option><option value="GK">Goalkeeper (GK)</option><option value="DF">Defender (DF)</option><option value="MF">Midfielder (MF)</option><option value="FW">Forward (FW)</option></select></label>
+                <label>Combine stat conditions<select id="data-metric-logic"><option value="and">AND — all must match</option><option value="or">OR — any may match</option></select></label>
+            </div>
+            <fieldset id="data-source-multiple" hidden><legend>Sources to search</legend><div id="data-source-options"></div><p class="chart-caption">No sources selected means no records. Searches retain separate source rows; they never combine statistics.</p></fieldset>
+            <details class="data-provider-filter"><summary>Filter source-reported provider labels</summary><p class="chart-caption">Select any labels to restrict results to those exact labels. No labels selected includes all records, including unreported providers. Label filtering excludes records without a reported label and does not verify provenance.</p><div id="data-provider-options"></div></details>
+            <p id="pair-status" class="chart-caption" role="status"></p>
+            <p id="pair-error" class="notice notice-warm" role="alert" hidden></p>
+            <details id="pair-management">
+                <summary>Confirm two-season records</summary>
+                <p class="chart-caption">Merged Average includes only pairs you explicitly confirm. Search separately for each season and verify the original records before linking; no names or identities are automatically matched. Only single-club records from the same merged dataset are supported. Confirmations are stored locally and are not included in existing backups or recruitment cases.</p>
+                <label>Find 2024/25 record<input id="pair-search-first" type="search" placeholder="Player or club"></label>
+                <label>2024/25 record<select id="pair-first"><option value="">Search to choose a record</option></select></label>
+                <label>Find 2025/26 record<input id="pair-search-second" type="search" placeholder="Player or club"></label>
+                <label>2025/26 record<select id="pair-second"><option value="">Search to choose a record</option></select></label>
+                <fieldset><legend>Metrics whose underlying totals and minutes you have verified</legend>
+                    <label><input id="pair-goals" type="checkbox"> Goals / 90</label>
+                    <label><input id="pair-assists" type="checkbox"> Assists / 90</label>
+                    <label><input id="pair-shots" type="checkbox"> Shots / 90</label>
+                    <label><input id="pair-xg" type="checkbox"> xG / 90</label>
+                    <label><input id="pair-xa" type="checkbox"> xA / 90</label>
+                </fieldset>
+                <label><input id="pair-confirm" type="checkbox"> I verified these records describe the same player and that each selected metric's totals and minutes are non-overlapping, consistent and comparable across both seasons and competitions. This is my confirmation, not independent verification by the application.</label>
+                <button id="pair-save" class="button button-secondary" type="button">Save confirmed pair</button>
+                <div id="pair-list"></div>
+            </details>
+
+            <h3>Save these stats as a role</h3>
+            <div class="data-metric-actions">
+                <label>New role name<input id="data-role-name" type="text" maxlength="120" placeholder="Name a custom role"></label>
+                <button id="data-role-create" class="button button-secondary" type="button">Create role from criteria</button>
+                <button id="data-role-save" class="button button-secondary" type="button">Save criteria to selected role</button>
+            </div>
+            <div class="data-metric-actions">
+                <button id="data-role-add" class="button button-secondary" type="button">Reload selected template</button>
+                <button id="data-metric-clear" class="button button-secondary" type="button">Remove all stats</button>
+                <button id="data-role-reset" class="button button-secondary" type="button">Reset selected default</button>
+                <button id="data-role-delete" class="button button-secondary" type="button">Delete custom role</button>
+            </div>
+            <p id="data-role-status" class="chart-caption" role="status"></p>
+            <p id="data-role-error" class="notice notice-warm" role="alert" hidden></p>
+            <p id="storage-status" class="chart-caption" role="status">Search and comparison are saved in this browser on this local origin. Manually selected files must be selected again after reload.</p>
+
+            <details id="role-library">
             <summary>Manage roles and positions</summary>
+            <p class="chart-caption">Roles compare players within their broad position (GK, DF, MF or FW).</p>
             <div class="recruitment-filters data-filters">
                 <label>New position name<input id="library-position-name" maxlength="120"></label>
                 <label>Broad source code<select id="library-position-code"><option value="GK">Goalkeeper (GK)</option><option value="DF">Defender (DF)</option><option value="MF">Midfielder (MF)</option><option value="FW">Forward (FW)</option></select></label>
@@ -114,84 +181,18 @@
             </div>
             <p id="library-status" class="chart-caption" role="status"></p><p id="library-error" class="notice notice-warm" role="alert" hidden></p>
             </details>
-        </section>
-        <section class="panel recruitment-search" id="player-search">
-            <div class="discovery-section-heading"><span class="discovery-step">02</span><div><p class="eyebrow">Set the requirements</p><h2 id="role-heading">Define the player</h2></div></div>
-            <p class="profile-intro">Sliders set a level relative to the comparison group on the left. Type a number for an exact cutoff.</p>
-            <p id="file-error" class="notice notice-warm" role="alert" hidden></p>
-            <div class="reference-panel">
-            <div class="reference-heading"><h3>Reference population</h3><span>Used to calculate relative levels</span></div>
-            <div class="recruitment-filters data-filters reference-filters">
-                <label>Source<select id="data-source"><option value="">All sources</option></select></label>
-                <label>Broad position<select id="data-position"><option value="">All positions</option><option value="GK">Goalkeeper (GK)</option><option value="DF">Defender (DF)</option><option value="MF">Midfielder (MF)</option><option value="FW">Forward (FW)</option></select></label>
-                <label>League<select id="data-league"><option value="__top_five__">Five major leagues</option><option value="Premier League">Premier League</option><option value="La Liga">La Liga</option><option value="Bundesliga">Bundesliga</option><option value="Serie A">Serie A</option><option value="Ligue 1">Ligue 1</option></select></label>
-                <label>Season<select id="data-season"><option value="2024/25">2024/25</option><option value="2025/26">2025/26</option><option value="__merged_average__" selected>Merged Average (2024/25 + 2025/26)</option></select></label>
-                <label>Minimum minutes<input id="data-minutes" type="number" min="0" step="1" value="450"></label>
-            </div>
-            <p id="file-status" class="chart-caption" role="status">Loading player data...</p>
-            <p id="data-sources-status" class="chart-caption" role="status">No sources loaded.</p>
-            <p id="pair-status" class="chart-caption" role="status"></p>
-            <p id="pair-error" class="notice notice-warm" role="alert" hidden></p>
-            <details id="pair-management">
-                <summary>Confirm two-season records</summary>
-                <p class="chart-caption">Merged Average includes only pairs you explicitly confirm. Search separately for each season and verify the original records before linking; no names or identities are automatically matched. Only single-club records from the same merged dataset are supported. Confirmations are stored locally and are not included in existing backups or recruitment cases.</p>
-                <label>Find 2024/25 record<input id="pair-search-first" type="search" placeholder="Player or club"></label>
-                <label>2024/25 record<select id="pair-first"><option value="">Search to choose a record</option></select></label>
-                <label>Find 2025/26 record<input id="pair-search-second" type="search" placeholder="Player or club"></label>
-                <label>2025/26 record<select id="pair-second"><option value="">Search to choose a record</option></select></label>
-                <fieldset><legend>Metrics whose underlying totals and minutes you have verified</legend>
-                    <label><input id="pair-goals" type="checkbox"> Goals / 90</label>
-                    <label><input id="pair-assists" type="checkbox"> Assists / 90</label>
-                    <label><input id="pair-shots" type="checkbox"> Shots / 90</label>
-                    <label><input id="pair-xg" type="checkbox"> xG / 90</label>
-                    <label><input id="pair-xa" type="checkbox"> xA / 90</label>
-                </fieldset>
-                <label><input id="pair-confirm" type="checkbox"> I verified these records describe the same player and that each selected metric's totals and minutes are non-overlapping, consistent and comparable across both seasons and competitions. This is my confirmation, not independent verification by the application.</label>
-                <button id="pair-save" class="button button-secondary" type="button">Save confirmed pair</button>
-                <div id="pair-list"></div>
+
+            <details class="role-advanced">
+                <summary>How the sliders and stat definitions work</summary>
+                <p class="chart-caption">Percentile sliders use the 0th, 10th, 35th, 65th, 80th and 95th performance percentiles as minimum levels (raw percentiles are reversed when lower is chosen). Percentile conditions exclude merged rows with unverified club scope; names and identities are not automatically joined. Each condition uses only its named source; strict AND requires every condition to match the same record, OR requires any one. Missing values never match. Definitions, units and cross-provider comparability are unverified unless stated.</p>
+                <div id="data-metrics-advanced"></div>
             </details>
-            <fieldset id="data-source-multiple" hidden><legend>Sources to search</legend><div id="data-source-options"></div><p class="chart-caption">No sources selected means no records. Searches retain separate source rows; they never combine statistics.</p></fieldset>
-            <details class="data-provider-filter"><summary>Filter source-reported provider labels</summary><p class="chart-caption">Select any labels to restrict results to those exact labels. No labels selected includes all records, including unreported providers. Label filtering excludes records without a reported label and does not verify provenance.</p><div id="data-provider-options"></div></details>
-            <p id="storage-error" class="notice notice-warm" role="alert" hidden></p>
-            </div>
-            <section class="data-query" aria-labelledby="role-heading">
-                <div class="profile-title"><h3>Statistical profile</h3></div>
-                <div id="data-metrics"></div>
-                <p id="data-metric-status" class="chart-caption" role="status">No metric thresholds active.</p>
-                <p id="data-metric-error" class="notice notice-warm" role="alert" hidden></p>
-                <div class="data-metric-actions">
-                    <label>Add a metric<select id="data-metric-add"><option value="">Choose a metric</option></select></label>
-                    <button id="data-metric-add-button" class="button button-secondary" type="button">Add metric</button>
-                </div>
-                <div class="data-metric-actions">
-                    <label>New role name<input id="data-role-name" type="text" maxlength="120" placeholder="Name a custom role"></label>
-                    <button id="data-role-create" class="button button-secondary" type="button">Create role from criteria</button>
-                    <button id="data-role-save" class="button button-secondary" type="button">Save criteria to selected role</button>
-                </div>
-                <p id="data-role-status" class="chart-caption" role="status"></p>
-                <p id="data-role-error" class="notice notice-warm" role="alert" hidden></p>
-                <details class="role-advanced">
+            <details class="role-advanced">
                 <summary>Screen underlying performance against production</summary>
                 <p class="chart-caption">For an individual season, add OpenPlay xG and goals per 90, or xA and assists per 90, using the same source. Set both conditions to AND and choose your own relative levels: higher/lower screens strong underlying performance with weaker production; higher/higher, lower/higher and lower/lower screen the other combinations. These are statistical filters, not player classifications. Calculations use only the audited local OpenPlay snapshot: other files cannot be checked for missing match observations. OpenPlay has limited club-season coverage, source-specific definitions and expanded minutes; its xG model differs from other providers. At least 900 expanded minutes are required. Some event xG is missing; xG per shot is unavailable because its shot denominator cannot be verified against observed xG. Broad source positions and player identities are not verified. OpenPlay comparisons cannot be used in Merged Average.</p>
-                </details>
-                <details class="role-advanced" id="role-advanced-settings">
-                <summary>Advanced Role Settings</summary>
-                <p class="chart-caption">Combine conditions, reload or manage role templates, and review metric definitions.</p>
-                <p id="storage-status" class="chart-caption" role="status">Search and comparison are saved in this browser on this local origin. Manually selected files must be selected again after reload.</p>
-                <div class="recruitment-filters data-filters">
-                    <label>Combine metric conditions<select id="data-metric-logic"><option value="and">AND — all must match</option><option value="or">OR — any may match</option></select></label>
-                </div>
-                <div class="data-metric-actions">
-                    <button id="data-role-add" class="button button-secondary" type="button">Reload selected template</button>
-                    <button id="data-metric-clear" class="button button-secondary" type="button">Remove all metrics</button>
-                    <button id="data-role-reset" class="button button-secondary" type="button">Reset selected default</button>
-                    <button id="data-role-delete" class="button button-secondary" type="button">Delete custom role</button>
-                </div>
-                <p class="chart-caption">Percentile sliders use the 0th, 10th, 35th, 65th, 80th and 95th performance percentiles as minimum levels (raw percentiles are reversed when lower is chosen). Select a direction: it is not assumed. Percentile conditions exclude merged rows with multi-club or unverified club scope; names and identities are not automatically joined. Each condition uses only its named source; strict AND requires every condition to match the same record, OR requires any one. Missing values never match. Definitions, units and cross-provider comparability are unverified unless stated.</p>
-                <div id="data-metrics-advanced"></div>
-                </details>
+            </details>
             <details class="data-advanced">
-                <summary>Existing statistical and raw-column filters</summary>
+                <summary>Filter by a statistic or any CSV column</summary>
             <div class="data-query">
                 <label for="data-query">Filter by a statistic</label>
                 <div class="data-query-controls">
@@ -218,21 +219,17 @@
                 <p id="data-column-error" class="notice notice-warm" role="alert" hidden></p>
             </div>
             </details>
-                <div class="find-actions"><button class="button button-primary find-button" id="find-matching" type="button">Find Matching Players <span aria-hidden="true">→</span></button><button type="button" class="button button-secondary" id="data-reset">Clear search / reset</button></div>
-            </section>
-        </section>
-        </div>
-        <section class="discovery-data-status">
-            <details><summary>Advanced: add your own data</summary>
-            <p class="chart-caption">The built-in player data loads automatically. You can add more player-season CSV files here. They're read in your browser and never uploaded.</p>
-            <label class="dataset-file">Add player-season CSV files
-                <input type="file" id="dataset-file" accept=".csv,text/csv" multiple>
-            </label>
-            <p class="chart-caption">Supported formats: the OpenPlay, FotMob PDF and FPL player-season exports in the repository's <code>data/derived</code> folder. Each file adds to the current search.</p>
-            <button type="button" class="button button-secondary" id="clear-files">Remove added files</button>
+            <details class="discovery-data-status">
+                <summary>Add your own data</summary>
+                <p class="chart-caption">The built-in player data loads automatically. You can add more player-season CSV files here. They're read in your browser and never uploaded.</p>
+                <label class="dataset-file">Add player-season CSV files
+                    <input type="file" id="dataset-file" accept=".csv,text/csv" multiple>
+                </label>
+                <p class="chart-caption">Supported formats: the OpenPlay, FotMob PDF and FPL player-season exports in the repository's <code>data/derived</code> folder. Each file adds to the current search.</p>
+                <button type="button" class="button button-secondary" id="clear-files">Remove added files</button>
             </details>
-            <p id="population-status" class="chart-caption" role="status"></p>
-        </section>
+            <p class="chart-caption">This season's Premier League (updated after every gameweek) plus about 5,700 player-seasons from the top five European leagues in 2024/25 and 2025/26. Results are statistical filters, not ratings. <a href="{{ url_for('about') }}">How to read the data</a></p>
+        </details>
         <div id="matching-results" hidden>
         <section class="panel recruitment-search" aria-labelledby="results-heading">
             <div class="section-heading"><div><p class="eyebrow">03 / Results</p><h2 id="results-heading" tabindex="-1">Matching player records</h2></div><a class="button button-secondary" href="{{ url_for('investigations') }}">Your shortlist</a><span class="quiet-label" id="data-count" aria-live="polite">0 records</span></div>

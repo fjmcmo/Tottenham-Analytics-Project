@@ -121,19 +121,18 @@
             <p class="report-verdict report-{{ position.need|lower }}">{{ position.report.verdict }}</p>
         </div>
         <h3 class="chart-title">Depth chart</h3>
-        <p class="chart-caption">Players ordered by share of this season's minutes. The dot is each player's combined percentile; the line marks a typical player (50). On the right, his percentile in each season: a season split between two clubs shows both.</p>
-        <div class="meter-list depth-chart">
+        <p class="chart-caption">Players ordered by how much they've played this season. Rating is his combined percentile across the three seasons (50 is a typical player at this position); the chips show each season on its own. Select a name for his full profile.</p>
+        <div class="depth-table" role="table" aria-label="{{ position.label }} depth chart">
+            <div class="depth-row depth-head" role="row"><span role="columnheader">Player</span><span role="columnheader">Playing time this season</span><span role="columnheader">Rating</span><span role="columnheader">By season</span></div>
             {% for player in position.players|sort(attribute="share2627", reverse=True) %}
-            <div class="meter-row">
-                <span class="meter-label">{% if player.profiles %}<button type="button" class="profile-open" data-panel="profile-{{ position.key }}" data-name="{{ player.name }}" data-seasons='{{ player.profiles|tojson }}' title="Show {{ player.name }}'s full profile">{{ player.name }}</button>{% else %}{{ player.name }}{% endif %}{% if player.role == "cover" %} <span class="chart-caption">(cover)</span>{% endif %}<small>{{ player.share2627 }}% of minutes this season</small></span>
-                {{ charts.percentile_dot(player.combined, player.name ~ " combined percentile") }}
-                <span class="meter-value"><strong>{{ player.combined if player.combined is not none else "n/a" }}</strong></span>
-                {{ charts.season_trend(player.trend, player.name) }}
+            <div class="depth-row" role="row">
+                <span class="depth-name" role="cell">{% if player.profiles %}<button type="button" class="profile-open" data-panel="profile-{{ position.key }}" data-name="{{ player.name }}" data-seasons='{{ player.profiles|tojson }}' title="Show {{ player.name }}'s full profile">{{ player.name }}</button>{% else %}{{ player.name }}{% endif %}{% if player.role == "cover" %}<small>Cover</small>{% endif %}</span>
+                <span class="depth-minutes" role="cell">{{ charts.share_bar(player.share2627, player.name ~ " share of minutes this season") }}<span>{{ player.share2627 }}%</span></span>
+                <span class="depth-rating" role="cell">{{ score(player.combined) }}{{ charts.percentile_bar(player.combined, player.name ~ " combined percentile") }}</span>
+                <span class="depth-seasons" role="cell">{% for chip in player.chips %}<span class="season-chip chip-{{ charts.tone(chip.score) }}" title="{{ chip.title }}"><small>{{ chip.short }}</small>{{ chip.score if chip.score is not none else "–" }}</span>{% else %}<span class="chart-caption">No league minutes</span>{% endfor %}</span>
             </div>
             {% endfor %}
-            <div class="meter-row meter-axis-row"><span></span>{{ charts.percentile_axis() }}<span></span><div class="chart-axis trend-axis" aria-hidden="true"><span>24/25</span><span>25/26</span><span>26/27</span></div></div>
         </div>
-        <p class="chart-caption">Select a player's name to see his full statistical profile, the same charts as in your Shortlist notes.</p>
         {# Filled in by squad-profiles.js when a name above is selected. #}
         <div class="squad-profile" id="profile-{{ position.key }}" hidden></div>
         {% if position.report.signingStats %}

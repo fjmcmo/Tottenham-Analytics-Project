@@ -39,23 +39,23 @@ def coverage_matrix(squad):
     return {"columns": [positions[key] for key in PITCH_ORDER], "rows": list(rows.values())}
 
 
-def season_trend(player):
-    """A player's per-season percentiles as points for a small trend chart.
+def season_chips(player):
+    """One small chip per season for the depth table: the season, the score and a hover note.
 
-    A season split across two clubs keeps both points rather than being averaged, so the
-    chart never shows a number the review didn't calculate. Lines only join seasons that
-    have exactly one point each.
+    Seasons go oldest to newest. A season split across two clubs keeps a chip for each club
+    rather than being averaged, so the table never shows a number the review didn't calculate.
     """
-    points, single = [], {}
-    for index, label in enumerate(SEASONS):
-        rows = [season for season in player["seasons"] if season["season"] == label and season["score"] is not None]
-        for season in rows:
-            point = {"x": index, "score": season["score"], "label": f"{label}, {season['club']}: {season['score']} ({season['minutes']} min)"}
-            points.append(point)
-            if len(rows) == 1:
-                single[index] = point
-    segments = [(single[i], single[i + 1]) for i in range(len(SEASONS) - 1) if i in single and i + 1 in single]
-    return {"points": points, "segments": segments}
+    chips = []
+    for label in SEASONS:
+        for season in player["seasons"]:
+            if season["season"] == label:
+                score = season["score"]
+                chips.append({
+                    "short": label[2:],  # "24/25"
+                    "score": score,
+                    "title": f"{label}, {season['club']}: {score if score is not None else 'not enough data'} ({season['minutes']} min)",
+                })
+    return chips
 
 
 # The site author's own opinion, written by hand and always shown apart from the data.
@@ -109,7 +109,7 @@ def squad():
     review = load_squad_review()
     for position in review["positions"]:
         for player in position["players"]:
-            player["trend"] = season_trend(player)
+            player["chips"] = season_chips(player)
             # The seasons whose full profile can be opened, newest first; each points at
             # its exact data row (sourceKey), so no player is ever matched by name.
             player["profiles"] = [
