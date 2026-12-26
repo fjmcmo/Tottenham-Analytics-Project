@@ -13,6 +13,7 @@ const roleCore = require("../public/scouting-roles.js");
 const resultsCore = require("../public/scouting-results-core.js");
 const charts = require("../public/scouting-charts.js");
 const investigationCore = require("../public/investigation-core.js");
+const casesCore = require("../public/recruitment-cases-core.js");
 // OpenPlay data is git-ignored (local only), so tests that need it skip on GitHub.
 const hasOpenPlay = fs.existsSync(path.join(__dirname, "..", "data", "derived", "openplay", "player_season_stats.csv"));
 
@@ -58,7 +59,7 @@ class Element {
 function createPage(store, session = storage(), fetchData = () => new Promise(() => {}), freshDefaults = false, search = "") {
     let hasSaved = false;
     try { hasSaved = store.getItem(searchState.storageKey) !== null; } catch {}
-    const selects = new Set(["data-source", "data-position", "data-league", "data-season", "data-club", "data-sort", "data-column", "data-column-operator", "data-role", "data-metric-add", "data-metric-logic", "result-column-choice", "library-position", "library-position-code", "library-role-position", "library-logic", "library-metric", "pair-first", "pair-second"]);
+    const selects = new Set(["data-source", "data-position", "data-league", "data-season", "data-club", "data-sort", "data-column", "data-column-operator", "data-role", "data-metric-add", "data-metric-logic", "result-column-choice", "library-position", "library-position-code", "library-role-position", "library-logic", "library-metric", "case-target", "pair-first", "pair-second"]);
     const elements = new Map();
     const element = (id) => {
         if (!elements.has(id)) elements.set(id, new Element(id, selects.has(id)));
@@ -78,7 +79,7 @@ function createPage(store, session = storage(), fetchData = () => new Promise(()
     element("data-minutes").value = "900";
     element("matching-results").hidden = true;
     const context = vm.createContext({
-        ScoutingDataCore: core, ScoutingCatalogue: catalogue, ScoutingSearchState: searchState, ScoutingRoles: roleCore, ScoutingResultsCore: resultsCore, ScoutingCharts: charts, InvestigationCore: investigationCore, URLSearchParams,
+        ScoutingDataCore: core, ScoutingCatalogue: catalogue, ScoutingSearchState: searchState, ScoutingRoles: roleCore, ScoutingResultsCore: resultsCore, ScoutingCharts: charts, InvestigationCore: investigationCore, RecruitmentCasesCore: casesCore, URLSearchParams,
         location: { protocol: "http:", hostname: "127.0.0.1", search },
         localStorage: store,
         sessionStorage: session,
@@ -851,7 +852,7 @@ test("Investigate and Shortlist keep exact source references and same-name playe
     await page.element("dataset-file").trigger("change");
     const reference = page.run("records[0].reference");
     assert.notEqual(reference, page.run("records[1].reference"));
-    assert.match(page.element("data-results").innerHTML, /Compare.*Investigate \+ shortlist.*Shortlist/);
+    assert.match(page.element("data-results").innerHTML, /Shortlist.*Shortlist \+ notes.*Compare/);
     assert.equal(page.run(`resultsCore.display(records[0], "common:goals")`), "0");
     assert.equal(page.run(`resultsCore.display(records[0], "common:assists")`), "Not reported");
 
@@ -1265,27 +1266,47 @@ Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,3
     assert.match(html, /Non-penalty xG \/ 90: 83rd percentile/, "Clinical has the best xG of the three");
     assert.equal((html.match(/class="fit-part /g) || []).length, 9, "three stats for each of the three players");
     assert.match(page.element("fit-note").textContent, /average percentile across the 8 selected stats/);
-    // The scatter plots the same players on two of the role's stats, with the same values.
-    assert.equal(page.element("scatter-panel").hidden, false);
-    const xAxis = page.element("scatter-x").value, yAxis = page.element("scatter-y").value;
-    assert.notEqual(xAxis, yAxis, "two different stats on the axes");
-    page.element("scatter-x").value = "advanced:merged-npxg";
-    page.element("scatter-y").value = "advanced:merged-dispossessed";
-    page.run("renderScatter()");
-    const svg = page.element("scatter-chart").innerHTML;
-    assert.match(svg, /<svg class="scatter"/);
-    assert.equal((svg.match(/class="scatter-dot"/g) || []).length, 3, "one dot per player with both stats");
-    assert.match(svg, /Clinical, A \(2024\/25\)\. Non-penalty xG \/ 90: 0\.90\. Dispossessions \/ 90: 0\.50\. Fit score 83\./);
-    assert.match(svg, /\(lower is better\)/, "dispossessions are labelled lower-is-better");
-    assert.match(svg, /class="scatter-label"[^>]*>Clinical</, "the top results are named");
-    // Selecting a dot adds that player to the comparison and rings him; selecting again removes him.
+// The heatmap shows the same players, one cell per stat in the role, with the same percentiles.
+    assert.equal(page.element("heatmap-panel").hidden, false);
+    const table = page.element("heatmap-chart").innerHTML;
+    assert.match(table, /<table class="heatmap"/);
+    assert.equal((table.match(/data-heat-row=/g) || []).length, 3, "one row per player");
+    assert.match(table, /<td class="heat-fit">83<\/td>/, "the fit column matches the results table");
+    assert.match(table, /Non-penalty xG \/ 90: 83rd percentile">83</, "Clinical has the best xG of the three");
+    // Selecting a name adds that player to the comparison; selecting again removes him.
     const clinical = page.run('filtered.find((row) => row.name === "Clinical").id');
-    const select = () => page.element("scatter-chart").trigger("click", { target: { closest: () => ({ dataset: { scatterRow: String(clinical) } }) } });
+    const select = () => page.element("heatmap-chart").trigger("click", { target: { closest: () => ({ dataset: { heatRow: String(clinical) } }) } });
     await select();
     assert.equal(page.run("selected.size"), 1);
-    assert.match(page.element("scatter-chart").innerHTML, /scatter-point is-top is-compared/);
+    assert.match(page.element("heatmap-chart").innerHTML, /class="is-compared"/);
     await select();
     assert.equal(page.run("selected.size"), 0);
+});
+
+test("with a case chosen, Shortlist also adds the player to that case", async () => {
+    const store = storage();
+    // An open case saved on the Research cases page.
+    const cases = casesCore.createStore(store, { request: async (_name, operation) => operation() }, () => webcrypto.randomUUID());
+    const doc = { ...casesCore.create(webcrypto.randomUUID(), "2026-12-26T00:00:00Z"), title: "Left back" };
+    await cases.save(doc, null, "2026-12-26T00:00:00Z");
+    const page = createPage(store);
+    assert.equal(page.element("case-target-label").hidden, false, "the picker shows once a case exists");
+    page.element("case-target").value = doc.id;
+    await page.element("case-target").trigger("change", { target: page.element("case-target") });
+    const csv = `${header}\nFullback,Club A,League,2024/25,DF,22,False,900,10,10,0,1,2,1\n`;
+    page.element("dataset-file").files = [file("fb.csv", csv)];
+    await page.element("dataset-file").trigger("change");
+    assert.match(page.element("data-results").innerHTML, /Shortlist \+ add to case/);
+    await page.element("data-results").trigger("click", clickData({ shortlist: "0" }));
+    const investigation = JSON.parse(store.getItem(investigationCore.storageKey)).investigations[0];
+    const saved = cases.list()[0];
+    assert.deepEqual(saved.candidates, [{ investigationId: investigation.id, status: "Identified", notes: "" }]);
+    assert.match(page.element("shortlist-status").textContent, /in the case “Left back”/);
+    assert.match(page.element("data-results").innerHTML, /In case ✓/);
+    // Switching back to "shortlist only" leaves cases alone.
+    page.element("case-target").value = "";
+    await page.element("case-target").trigger("change", { target: page.element("case-target") });
+    assert.equal(store.getItem("tottenham-active-case"), null);
 });
 
 test("the search bar shows the result count, and switching role only asks when the criteria were edited", async () => {

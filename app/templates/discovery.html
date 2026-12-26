@@ -18,6 +18,7 @@
     <script src="/scouting-charts.js" defer></script>
     <script src="/investigation-core.js" defer></script>
     <script src="/club-crests.js" defer></script>
+    <script src="/recruitment-cases-core.js" defer></script>
     <script src="/scouting-data.js" defer></script>
 {% endblock %}
 
@@ -260,15 +261,12 @@
             </details>
             <p class="chart-caption" id="result-sort-status" role="status"></p>
             <button class="button button-secondary" type="button" id="result-sort-clear">Use existing Sort by control</button>
+            <label class="case-target" id="case-target-label" hidden>Shortlisted players also go into the case<select id="case-target"></select></label>
             <p id="shortlist-status" class="chart-caption" role="status"></p>
-            <details class="results-scatter" id="scatter-panel" open>
-                <summary>Scatter: compare two stats across these results</summary>
-                <div class="scatter-controls">
-                    <label>Across<select id="scatter-x"></select></label>
-                    <label>Up<select id="scatter-y"></select></label>
-                </div>
-                <p class="chart-caption" id="scatter-note"></p>
-                <div class="scatter-wrap" id="scatter-chart"></div>
+            <details class="results-heatmap" id="heatmap-panel" open>
+                <summary>Top players at a glance: every stat in the role</summary>
+                <p class="chart-caption" id="heatmap-note"></p>
+                <div class="heatmap-wrap" id="heatmap-chart"></div>
             </details>
             <div id="search-results" class="table-wrap"><table class="evidence-table data-table"><thead><tr id="data-head"></tr></thead><tbody id="data-results"></tbody></table></div>
             <p id="data-empty" class="empty-note">Load the player-season CSV to begin.</p>

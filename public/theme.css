@@ -568,21 +568,6 @@ a.meter-row:hover .meter-label { color: var(--accent); }
 /* Identity bar charts: fixed count column so every bar starts and ends at the same place. */
 .identity-bar { grid-template-columns: minmax(110px, 13rem) minmax(60px, 1fr) 6rem; }
 
-/* Discovery scatter: grey context dots, navy for the top results, hairline grid. */
-.results-scatter { margin: var(--space-4) 0; padding: var(--space-3) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.scatter-controls { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: var(--space-3) 0 var(--space-2); }
-.scatter-controls label { display: grid; gap: var(--space-1); min-width: 14rem; }
-.scatter-wrap { overflow-x: auto; }
-.scatter { display: block; width: 100%; min-width: 640px; height: auto; font-family: var(--font); }
-.scatter-grid { stroke: #edf0f4; stroke-width: 1; }
-.scatter-median { stroke: var(--ink); stroke-width: 1; opacity: 0.35; }
-.scatter-tick { fill: var(--subtle); font-size: 12px; font-variant-numeric: tabular-nums; }
-.scatter-axis { fill: var(--muted); font-size: 13px; font-weight: 600; }
-.scatter-hit { fill: transparent; }
-.scatter-dot { fill: #b6bfcc; stroke: #fff; stroke-width: 2; }
-.scatter-point.is-top .scatter-dot { fill: var(--navy); }
-.scatter-point:hover .scatter-dot { fill: var(--accent); }
-.scatter-label { fill: var(--ink); font-size: 13px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
 
 /* Squad: a strip of position links that sticks under the header while scrolling. */
 .squad-jump {
@@ -744,9 +729,6 @@ a.meter-row:hover .meter-label { color: var(--accent); }
 .dist-dot.high { fill: var(--good); }
 .dist-dot.mid { fill: var(--navy); }
 .dist-dot.low { fill: var(--poor); }
-/* Scatter selection: dots are clickable; players in the comparison get an outer ring. */
-.scatter-point { cursor: pointer; }
-.scatter-point.is-compared .scatter-dot { fill: var(--accent); stroke: var(--ink); stroke-width: 2.5; }
 @media (max-width: 760px) {
     /* On phones the position name gets its own line instead of being cut short. */
     .slot-head { flex-wrap: wrap; row-gap: 2px; }
@@ -1073,3 +1055,45 @@ body { background: var(--canvas); }
 .glance-chip.low strong { color: var(--poor); }
 .profile-side .type-lists { grid-template-columns: 1fr; gap: var(--space-3); }
 @media (max-width: 900px) { .profile-layout { grid-template-columns: 1fr; } }
+
+/* =============================================================================
+   25. Discovery results: actions under each name, and the top-players heatmap.
+   ============================================================================= */
+.data-table td:first-child { min-width: 14rem; }
+.row-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.row-action {
+    min-height: 26px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 999px;
+    background: #fff; color: var(--ink); font: 600 var(--text-xs) var(--font); cursor: pointer; white-space: nowrap;
+}
+.row-action:hover:not(:disabled) { border-color: var(--navy); background: var(--navy); color: #fff; }
+.row-action:disabled { border-color: var(--good-soft); background: var(--good-soft); color: var(--good); cursor: default; }
+.row-action[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+.results-heatmap { margin: var(--space-4) 0; padding: var(--space-3) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.heatmap-wrap { overflow-x: auto; }
+.heatmap { width: 100%; border-collapse: separate; border-spacing: 2px; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.heatmap thead th { padding: 4px; color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.2; text-align: center; vertical-align: bottom; }
+.heatmap thead th:first-child { text-align: left; }
+.heatmap thead th span { display: block; max-width: 6.5rem; margin: 0 auto; }
+.heatmap tbody th { padding: 4px 10px 4px 0; text-align: left; font-weight: 500; white-space: nowrap; }
+.heatmap tbody th small { display: block; color: var(--muted); font-size: 11px; }
+.heat-name { padding: 0; border: 0; background: none; color: var(--ink); font: 600 var(--text-sm) var(--font); text-align: left; cursor: pointer; }
+.heat-name:hover { color: var(--accent); text-decoration: underline; }
+.heatmap tr.is-compared th .heat-name { color: var(--accent); }
+.heatmap tr.is-compared th .heat-name::after { content: " ✓"; }
+.heat-fit { min-width: 2.6rem; padding: 6px; border-radius: 4px; background: var(--navy); color: #fff; font-weight: 700; text-align: center; }
+.heat-cell { min-width: 3rem; padding: 6px 4px; border-radius: 4px; text-align: center; font-weight: 650; }
+.heat-good { background: #d8eee2; color: #155c3a; }
+.heat-mid { background: #edf0f4; color: var(--text); }
+.heat-poor { background: #f8dcd9; color: #8f1f18; }
+.heat-none { background: #f6f7f9; color: var(--subtle); font-weight: 400; }
+.case-target {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-3) 0 0;
+    padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+    border-radius: var(--radius); background: #fff; font-size: var(--text-sm); font-weight: 600;
+}
+.case-target select { width: auto; min-width: 14rem; }
+/* A display rule would otherwise beat the hidden attribute. */
+.case-target[hidden], #result-sort-clear[hidden] { display: none; }
+.heatmap { width: auto; }
+.heat-cell { min-width: 4.5rem; }

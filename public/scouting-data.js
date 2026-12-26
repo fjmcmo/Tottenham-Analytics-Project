@@ -411,95 +411,39 @@ function renderCharts() {
         const subjects = [...selected.values()].map((item) => byReference.get(item.reference)).filter(Boolean);
         comparison.innerHTML = comparisonChart(subjects, selected.size - subjects.length);
     }
-    renderScatter();
+    renderHeatmap();
 }
 
-// Scatter of the current results on two of the role's stats. The top results (by the
-// current sort, fit score by default) are navy and the top 5 are named; everyone else is
-// grey context. The results table below has every value, so nothing depends on hovering.
+// Heatmap of the top results: one row per player (in the current sort order, fit score by
+// default), one column per stat in the role, each cell his percentile coloured green 60+,
+// grey 40-59, red under 40. It uses the same percentiles as the fit score, so you can see
+// at a glance how the leading candidates differ. Selecting a name adds him to the comparison.
 let lastFit = new Map();
-const SCATTER = { width: 1000, height: 520, left: 64, right: 28, top: 24, bottom: 56, highlight: 10, labelled: 5 };
+const HEATMAP_ROWS = 15;
 
-// Round tick steps (1, 2 or 5 x 10^n) so axis labels are clean numbers.
-function niceTicks(min, max, count = 5) {
-    const raw = (max - min) / count || 1;
-    const power = 10 ** Math.floor(Math.log10(raw));
-    const step = [1, 2, 5, 10].map((m) => m * power).find((s) => s >= raw);
-    const ticks = [];
-    for (let t = Math.ceil(min / step) * step; t <= max + step / 1e6; t += step) ticks.push(Number(t.toFixed(10)));
-    return ticks;
-}
-
-function median(values) {
-    const sorted = [...values].sort((a, b) => a - b), mid = sorted.length >> 1;
-    return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-}
-
-function renderScatter() {
-    const xSelect = document.querySelector("#scatter-x"), ySelect = document.querySelector("#scatter-y");
-    const chart = document.querySelector("#scatter-chart"), note = document.querySelector("#scatter-note");
-    const panel = document.querySelector("#scatter-panel");
-    // A search can use the same stat twice (a range); the axes need two different stats.
-    const stats = [...new Set(metricSelections.map((selection) => selection.id))]
-        .map((id) => ({ id, metric: catalogue.metric(id) }))
-        .filter((item) => item.metric);
-    if (seasonInput.value === core.mergedSeasons || stats.length < 2) {
+function renderHeatmap() {
+    const panel = document.querySelector("#heatmap-panel");
+    const chart = document.querySelector("#heatmap-chart"), note = document.querySelector("#heatmap-note");
+    const rows = filtered.filter((row) => fitParts.has(row.reference)).slice(0, HEATMAP_ROWS);
+    if (!fitLabels.length || !rows.length) {
         panel.hidden = true;
         chart.innerHTML = "";
         return;
     }
     panel.hidden = false;
-    // Keep the reader's axis choices while they're still in the role; otherwise the first two stats.
-    const keepX = xSelect.value, keepY = ySelect.value;
-    for (const select of [xSelect, ySelect]) {
-        select.innerHTML = "";
-        for (const { id, metric } of stats) select.add(new Option(metric.label, id));
-    }
-    xSelect.value = stats.some((s) => s.id === keepX) ? keepX : stats[0].id;
-    ySelect.value = stats.some((s) => s.id === keepY) && keepY !== xSelect.value ? keepY : stats.find((s) => s.id !== xSelect.value).id;
-    const xStat = stats.find((s) => s.id === xSelect.value), yStat = stats.find((s) => s.id === ySelect.value);
-    const points = filtered.map((row, rank) => ({ row, rank, x: metricValue(row, xStat.metric), y: metricValue(row, yStat.metric) }))
-        .filter((p) => p.x !== null && p.y !== null && Number.isFinite(p.x) && Number.isFinite(p.y));
-    if (points.length < 3) {
-        note.textContent = "Fewer than three results have both stats, so there's nothing to plot. Loosen the filters or pick other stats.";
-        chart.innerHTML = "";
-        return;
-    }
-    const lower = (id) => catalogue.betterDirection(id) === "lower";
-    note.textContent = `${points.length.toLocaleString()} players with both stats. The top ${Math.min(SCATTER.highlight, points.length)} by your current sort are navy; the lines are the medians of these results. Select a dot to add that player to the comparison (ringed dots are already in it).${lower(xStat.id) || lower(yStat.id) ? " For a stat marked “lower is better”, the best players are nearer zero." : ""}`;
-
-    const { width, height, left, right, top, bottom } = SCATTER;
-    const span = (values) => {
-        const min = Math.min(...values), max = Math.max(...values), pad = (max - min) * 0.05 || 1;
-        return [Math.max(0, min - pad), max + pad];
-    };
-    const [x0, x1] = span(points.map((p) => p.x)), [y0, y1] = span(points.map((p) => p.y));
-    const sx = (v) => left + (v - x0) / (x1 - x0) * (width - left - right);
-    const sy = (v) => height - bottom - (v - y0) / (y1 - y0) * (height - top - bottom);
-    const fmt = (v) => Math.abs(v) >= 10 ? v.toFixed(0) : Math.abs(v) >= 1 ? v.toFixed(1) : v.toFixed(2);
-    const grid = [
-        ...niceTicks(x0, x1).map((t) => `<line class="scatter-grid" x1="${sx(t)}" x2="${sx(t)}" y1="${top}" y2="${height - bottom}"></line><text class="scatter-tick" x="${sx(t)}" y="${height - bottom + 18}" text-anchor="middle">${fmt(t)}</text>`),
-        ...niceTicks(y0, y1).map((t) => `<line class="scatter-grid" x1="${left}" x2="${width - right}" y1="${sy(t)}" y2="${sy(t)}"></line><text class="scatter-tick" x="${left - 8}" y="${sy(t) + 4}" text-anchor="end">${fmt(t)}</text>`),
-    ].join("");
-    const mx = median(points.map((p) => p.x)), my = median(points.map((p) => p.y));
-    const medians = `<line class="scatter-median" x1="${sx(mx)}" x2="${sx(mx)}" y1="${top}" y2="${height - bottom}"></line><line class="scatter-median" x1="${left}" x2="${width - right}" y1="${sy(my)}" y2="${sy(my)}"></line><text class="scatter-tick" x="${sx(mx) + 4}" y="${top + 12}">median</text><text class="scatter-tick" x="${width - right}" y="${sy(my) - 6}" text-anchor="end">median</text>`;
-    const axisLabel = (stat) => `${stat.metric.label}${lower(stat.id) ? " (lower is better)" : ""}`;
-    const axes = `<text class="scatter-axis" x="${(left + width - right) / 2}" y="${height - 12}" text-anchor="middle">${escapeHtml(axisLabel(xStat))}</text><text class="scatter-axis" transform="translate(16 ${(top + height - bottom) / 2}) rotate(-90)" text-anchor="middle">${escapeHtml(axisLabel(yStat))}</text>`;
-    // Context first, highlighted on top, so navy dots are never hidden behind grey ones.
-    const ordered = [...points].sort((a, b) => b.rank - a.rank);
-    const dot = (p) => {
-        const top10 = p.rank < SCATTER.highlight, fit = lastFit.get(p.row.reference);
-        const title = `${p.row.name}, ${p.row.team} (${p.row.season}). ${xStat.metric.label}: ${fmt(p.x)}. ${yStat.metric.label}: ${fmt(p.y)}.${fit !== undefined ? ` Fit score ${fit}.` : ""}`;
-        // The invisible larger circle is the hover target, so a reader doesn't have to hit an 8px dot.
-        const compared = selected.has(p.row.reference);
-        return `<g class="scatter-point${top10 ? " is-top" : ""}${compared ? " is-compared" : ""}" data-scatter-row="${p.row.id}"><title>${escapeHtml(title)}${compared ? " In your comparison." : " Select to compare."}</title><circle class="scatter-hit" cx="${sx(p.x)}" cy="${sy(p.y)}" r="12"></circle><circle class="scatter-dot" cx="${sx(p.x)}" cy="${sy(p.y)}" r="${top10 ? 6 : 4.5}"></circle></g>`;
-    };
-    const labels = points.filter((p) => p.rank < SCATTER.labelled).map((p) => {
-        // Names near the right edge go on the left of their dot so they aren't cut off.
-        const nearEdge = sx(p.x) > width - right - 160;
-        return `<text class="scatter-label" x="${sx(p.x) + (nearEdge ? -10 : 10)}" y="${sy(p.y) + 4}" text-anchor="${nearEdge ? "end" : "start"}">${escapeHtml(p.row.name)}</text>`;
+    note.textContent = `The top ${rows.length} by your current sort. Each cell is his percentile for that stat in this comparison group (100 = best); stats where less is better are flipped. Select a name to add him to the comparison.`;
+    const tone = (p) => p >= 60 ? "good" : p < 40 ? "poor" : "mid";
+    // Column headings: the stat name without " / 90" (every stat here is per 90 or a %).
+    const head = fitLabels.map((label) => `<th scope="col"><span>${escapeHtml(label.replace(" / 90", ""))}</span></th>`).join("");
+    const body = rows.map((row) => {
+        const parts = fitParts.get(row.reference);
+        const compared = selected.has(row.reference);
+        const cells = parts.map((p, i) => p === null
+            ? `<td class="heat-cell heat-none" title="${escapeHtml(fitLabels[i])}: not in his data">–</td>`
+            : `<td class="heat-cell heat-${tone(p)}" title="${escapeHtml(fitLabels[i])}: ${ordinal(p)} percentile">${p}</td>`).join("");
+        return `<tr${compared ? ' class="is-compared"' : ""}><th scope="row"><button type="button" class="heat-name" data-heat-row="${row.id}" aria-pressed="${compared}" title="${compared ? "In your comparison: select to remove" : "Add to the comparison"}">${escapeHtml(row.name)}</button><small>${crest(row.team)}${escapeHtml(row.team)}</small></th><td class="heat-fit">${lastFit.get(row.reference)}</td>${cells}</tr>`;
     }).join("");
-    chart.innerHTML = `<svg class="scatter" viewBox="0 0 ${width} ${height}" role="img" aria-label="Scatter of ${points.length} players: ${escapeHtml(xStat.metric.label)} across, ${escapeHtml(yStat.metric.label)} up. Every value is in the results table below.">${grid}${medians}${ordered.map(dot).join("")}${labels}${axes}</svg>`;
+    chart.innerHTML = `<table class="heatmap"><thead><tr><th scope="col">Player</th><th scope="col">Fit</th>${head}</tr></thead><tbody>${body}</tbody></table>`;
 }
 
 // "Compare with anyone": top-five-league players from 2024/25 and 2025/26,
@@ -867,8 +811,6 @@ roleAdd.addEventListener("click", () => {
 });
 metricAdd.addEventListener("click", () => { if (!metricAdd.disabled) addMetrics([metricInput.value], true); });
 metricLogic.addEventListener("change", () => { currentPage = 0; renderResults(); });
-// Changing a scatter axis only redraws the scatter; the search and results stay as they are.
-for (const id of ["#scatter-x", "#scatter-y"]) document.querySelector(id).addEventListener("change", renderScatter);
 document.querySelector("#data-metric-clear").addEventListener("click", () => {
     metricSelections = [];
     renderMetricSelections();
@@ -1051,7 +993,7 @@ document.querySelector("#data-role-delete").addEventListener("click", () => {
 // Fit score: a player's average percentile across the selected stats, compared with the
 // current comparison group (position, league, season, minimum minutes). 100 = best in the group.
 // It ranks players instead of throwing out anyone who misses one cut-off.
-// One player's value for one catalogue stat, or null. The fit score and the scatter
+// One player's value for one catalogue stat, or null. The fit score and the heatmap
 // chart both use this, so the chart always shows the numbers the ranking used.
 function metricValue(row, metric) {
     if (row.source !== metric.source) return null;
@@ -1172,7 +1114,7 @@ function renderResults() {
         const direction = resultPreferences.sort?.id === id ? resultPreferences.sort.direction : null;
         const need = squadNeedColumns.has(id);
         return `<th${direction ? ` aria-sort="${direction === "asc" ? "ascending" : "descending"}"` : ""}${columnClass(id, active)}><button type="button" class="result-sort-button" data-result-sort="${escapeHtml(id)}" title="${escapeHtml(need ? `Spurs squad weakness. ${info.note}` : info.note)}">${need ? "★ " : ""}${escapeHtml(info.label)}${applied ? " · filter" : ""}${direction ? direction === "asc" ? " ↑" : " ↓" : ""}</button></th>`;
-    }).join("")}<th>Actions</th>`;
+    }).join("")}`;
     document.querySelector("#result-sort-status").textContent = resultPreferences.sort
         ? `Sorted by ${resultsCore.describe(resultPreferences.sort.id).label}, ${resultPreferences.sort.direction === "asc" ? "ascending" : "descending"}${columns.includes(resultPreferences.sort.id) ? "" : " (column hidden)"}.`
         : `Using existing Sort by control: ${sortInput.value}.`;
@@ -1210,11 +1152,12 @@ function renderResults() {
     tbody.innerHTML = visible.map((row) => `<tr>
         <td><strong>${escapeHtml(row.name)}</strong><small>${crest(row.team)}${escapeHtml(row.team)}${row.multiClub ? ' · <span title="He moved clubs this season. Goals, assists and shots are for this club. Other stats are shown only where the data matches this spell; the rest are blank.">moved clubs mid-season</span>' : ""}</small>${
             // The site's own data needs no source line (the About page covers it); added files do.
-            row.source !== "Merged player seasons" || row.aggregate ? `<small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>` : ""}${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}</td>
+            row.source !== "Merged player seasons" || row.aggregate ? `<small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>` : ""}${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}
+        <div class="row-actions">${row.aggregate ? `<details><summary>Compare / Investigate / Shortlist records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: ${rowActions(member)}</p>`).join("")}</details>` : rowActions(row)}</div></td>
         <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(core.canonicalLeague(row.league) || row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>
         ${fit.size ? `<td class="fit-column">${fit.has(row.reference) ? fitCell(fit.get(row.reference), fitParts.get(row.reference)) : "<span class=\"chart-caption\">n/a</span>"}</td>` : ""}
         ${columns.map((id) => `<td${columnClass(id, active)}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}
-        <td>${row.aggregate ? `<details><summary>Compare / Investigate / Shortlist records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: ${rowActions(member)}</p>`).join("")}</details>` : rowActions(row)}</td></tr>`).join("");
+        </tr>`).join("");
     saveState();
     renderCharts();
     syncQuickBar();
@@ -1402,6 +1345,8 @@ document.querySelector("#case-search-apply").addEventListener("click", () => {
         if (!restoreState(active)) throw new Error("Could not load the case criteria.");
         pendingHandoff = null;
         sessionStorage.removeItem(searchState.handoffKey);
+        // Players shortlisted while working on a case's search go into that case.
+        if (session.caseId) { localStorage.setItem(activeCaseKey, session.caseId); refreshCaseTarget(); }
         currentPage = 0;
         renderComparison();
         renderResults();
@@ -1745,15 +1690,18 @@ function shortlistEntry(row) {
     try { return shortlistStore ? shortlistStore.list().find((doc) => doc.source.reference === row.reference) || null : null; }
     catch { return null; }
 }
-// Each result gets Compare, Investigate + shortlist (opens notes) and Shortlist (stays here).
+// Each result gets Shortlist (stays here), Shortlist + notes (opens his notes) and Compare,
+// shown right under his name so they're never off the side of the table.
 function rowActions(row) {
-    const button = (data, label, extra = "") => `<button class="button button-secondary data-compare-button" type="button" ${data}="${row.id}"${extra}>${label}</button>`;
+    const button = (data, label, extra = "") => `<button class="row-action" type="button" ${data}="${row.id}"${extra}>${label}</button>`;
     const listed = shortlistEntry(row);
     return [
-        button("data-row", selected.has(row.reference) ? "Remove" : "Compare", ` aria-pressed="${selected.has(row.reference)}"`),
-        button("data-investigate", listed ? "Open notes" : "Investigate + shortlist"),
-        listed ? button("data-shortlist", "On shortlist ✓", " disabled") : button("data-shortlist", "Shortlist"),
-    ].join(" ");
+        !listed ? button("data-shortlist", activeCase ? "☆ Shortlist + add to case" : "☆ Shortlist")
+            : activeCase && !inActiveCase(listed.id) ? button("data-shortlist", "＋ Add to case")
+            : button("data-shortlist", activeCase ? "In case ✓" : "On shortlist ✓", " disabled"),
+        button("data-investigate", listed ? "Open notes" : "Shortlist + notes"),
+        button("data-row", selected.has(row.reference) ? "Remove from compare" : "Compare", ` aria-pressed="${selected.has(row.reference)}"`),
+    ].join("");
 }
 // Saves the player to the shortlist (once) and returns his shortlist ID.
 async function saveToShortlist(row) {
@@ -1766,9 +1714,52 @@ async function saveToShortlist(row) {
     }
     return id;
 }
+// Linking the shortlist to Research cases: pick a case in "Shortlisted players also go into"
+// and every player you shortlist is added to it as "Identified", so you don't have to add him
+// again on the case page. The choice is remembered in this browser.
+const caseCore = globalThis.RecruitmentCasesCore;
+const caseStore = caseCore && local ? caseCore.createStore(localStorage, navigator.locks, () => crypto.randomUUID()) : null;
+const activeCaseKey = "tottenham-active-case";
+let activeCase = null;
+function readCases() {
+    try { return caseStore ? caseStore.list() : []; } catch { return []; }
+}
+function refreshCaseTarget() {
+    const select = document.querySelector("#case-target");
+    const open = readCases().filter((doc) => !["Closed", "Archived"].includes(doc.status));
+    let chosen = "";
+    try { chosen = localStorage.getItem(activeCaseKey) || ""; } catch {} // storage blocked: no case link
+    activeCase = open.find((doc) => doc.id === chosen) || null;
+    document.querySelector("#case-target-label").hidden = !open.length;
+    select.innerHTML = "";
+    select.add(new Option("No case: shortlist only", ""));
+    for (const doc of open) select.add(new Option(doc.title, doc.id));
+    select.value = activeCase ? activeCase.id : "";
+}
+document.querySelector("#case-target").addEventListener("change", (event) => {
+    if (event.target.value) localStorage.setItem(activeCaseKey, event.target.value);
+    else localStorage.removeItem(activeCaseKey);
+    refreshCaseTarget();
+    renderResults();
+});
+const inActiveCase = (id) => !!activeCase && activeCase.candidates.some((entry) => entry.investigationId === id);
+// Returns the case's title when the player was added (or was already there), "" when no case is chosen.
+async function addToActiveCase(id) {
+    refreshCaseTarget(); // re-read, in case the case was edited in another tab
+    if (!activeCase) return "";
+    if (!inActiveCase(id)) {
+        const updated = { ...activeCase, candidates: [...activeCase.candidates, { investigationId: id, status: "Identified", notes: "" }] };
+        await caseStore.save(updated, activeCase.token, new Date().toISOString());
+        refreshCaseTarget();
+    }
+    return activeCase ? activeCase.title : "";
+}
+refreshCaseTarget();
+
 async function openInvestigation(row) {
     try {
         const id = await saveToShortlist(row);
+        await addToActiveCase(id);
         sessionStorage.setItem(`tottenham-investigation-handoff:${id}`, JSON.stringify({ ...row, possibleDuplicateCount: possibleDuplicates(row) }));
         location.href = `/investigations#${id}`;
     } catch (error) {
@@ -1777,8 +1768,10 @@ async function openInvestigation(row) {
 }
 async function shortlistOnly(row) {
     try {
-        await saveToShortlist(row);
-        document.querySelector("#shortlist-status").textContent = `${row.name} (${row.team}, ${row.season}) added to your shortlist.`;
+        const caseTitle = await addToActiveCase(await saveToShortlist(row));
+        document.querySelector("#shortlist-status").textContent = caseTitle
+            ? `${row.name} (${row.team}, ${row.season}) is on your shortlist and in the case “${caseTitle}”.`
+            : `${row.name} (${row.team}, ${row.season}) added to your shortlist.`;
         renderResults();
     } catch (error) {
         showStorageError(`Could not add the player to your shortlist: ${error.message}`);
@@ -1814,11 +1807,11 @@ tbody.addEventListener("click", (event) => {
     if (search.focus) search.focus();
 });
 document.querySelector("#compare-search").addEventListener("input", renderCompareSearch);
-// Selecting a scatter dot adds that player to the comparison, or takes him out, like the
+// Selecting a name in the heatmap adds that player to the comparison, or takes him out, like the
 // Compare button. It stays on the chart so you can pick several in a row.
-document.querySelector("#scatter-chart").addEventListener("click", (event) => {
-    const point = event.target.closest && event.target.closest("[data-scatter-row]");
-    const row = point && records[Number(point.dataset.scatterRow)];
+document.querySelector("#heatmap-chart").addEventListener("click", (event) => {
+    const point = event.target.closest && event.target.closest("[data-heat-row]");
+    const row = point && records[Number(point.dataset.heatRow)];
     if (!row) return;
     if (selected.has(row.reference)) {
         selected.delete(row.reference);
