@@ -1105,3 +1105,20 @@ body { background: var(--canvas); }
 .data-table tbody tr:hover > td.heat-poor { background: #f3c4bf; }
 .data-table.heat-view th.fit-column, .data-table.heat-view td.fit-column { width: 1%; min-width: 4.5rem; }
 .data-table.heat-view .dup-note { color: var(--warning, #a15c00); font-size: 12px; }
+
+/* =============================================================================
+   26. Metric sliders: a labelled tick under each of the six stops.
+   ============================================================================= */
+.compact-metric .slider-ends { display: block; position: relative; height: 14px; margin-top: 1px; }
+.compact-metric .slider-ends span {
+    position: absolute; top: 0; transform: translateX(-50%);
+    color: var(--subtle); font-size: 10px; line-height: 14px; white-space: nowrap;
+}
+/* Each label sits under its stop: the thumb's centre runs from 8px to (100% - 8px). */
+.compact-metric .slider-ends span:nth-child(1) { left: 0; transform: none; }
+.compact-metric .slider-ends span:nth-child(2) { left: calc(8px + (100% - 16px) * 0.2); }
+.compact-metric .slider-ends span:nth-child(3) { left: calc(8px + (100% - 16px) * 0.4); }
+.compact-metric .slider-ends span:nth-child(4) { left: calc(8px + (100% - 16px) * 0.6); }
+.compact-metric .slider-ends span:nth-child(5) { left: calc(8px + (100% - 16px) * 0.8); }
+.compact-metric .slider-ends span:nth-child(6) { left: auto; right: 0; transform: none; }
+.compact-metric .slider-ends span.is-current { color: var(--navy); font-weight: 700; }

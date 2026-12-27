@@ -100,10 +100,24 @@ function escapeHtml(value) {
 function show(value, decimals = 0) {
     return value == null ? "Not reported" : value.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
 }
+// The line under a slider: the actual cut-off and how many players pass it.
 function displayPercentileThreshold(selection, population) {
     const summary = core.percentileSummary(population.values, selection.level, selection.direction);
-    const rawPercentile = selection.direction === "higher" ? summary.percentile : 100 - summary.percentile;
-    return `${core.percentileLevels[selection.level].label} · top ${summary.topPercent}% target · ${summary.matching} of ${population.observed} observed source records meet this condition · ${summary.percentile}th performance percentile (${rawPercentile}th raw percentile) · ${selection.direction === "higher" ? "≥" : "≤"} ${summary.threshold.toLocaleString(undefined, { maximumSignificantDigits: 6 })} (full precision in exact threshold)`;
+    if (selection.level === 0) return `No filter · all ${population.observed} players pass`;
+    return `${selection.direction === "higher" ? "≥" : "≤"} ${summary.threshold.toLocaleString(undefined, { maximumSignificantDigits: 3 })} · ${summary.matching} of ${population.observed} players pass`;
+}
+
+// Every stat you add (or a role loads) starts at "Average": he must be at least around the
+// 35th percentile for it. Sliding to "Poor" stops that stat filtering anyone out.
+function startAtAverage(selection) {
+    if (selection.mode === "percentile" || String(selection.threshold ?? "").trim() !== "") return selection;
+    return { ...selection, mode: "percentile", level: 2 };
+}
+// The words above a slider, e.g. "Average or better · top 65%".
+const shortLevels = ["Poor", "Below avg", "Average", "Good", "Excellent", "Elite"];
+function levelText(level) {
+    if (level === 0) return "Any level · no filter";
+    return `${core.percentileLevels[level].label} or better · top ${100 - Math.round(core.percentileLevels[level].quantile * 100)}%`;
 }
 
 function describePopulation(population) {
@@ -579,12 +593,12 @@ function renderMetricSelections() {
         // and source notes fold away under "Fine-tune", so a whole role fits on one screen.
         return `<div class="data-metric-row compact-metric${percentile ? "" : " metric-unset"}" data-metric-index="${index}">
             <div class="metric-name"><strong title="${escapeHtml(metric.field)}">${escapeHtml(metric.label)}</strong></div>
-            <label class="metric-slider"><span class="visually-hidden">Relative level for ${escapeHtml(name)}: </span><span data-percentile-level>${percentile ? escapeHtml(core.percentileLevels[level].label) : "Not set"}</span><input type="range" min="0" max="5" step="1" value="${level}" data-metric-control="level" aria-label="Relative level for ${escapeHtml(name)}" aria-valuetext="${percentile ? escapeHtml(core.percentileLevels[level].label) : "Manual; choose a relative level"}"><span class="slider-ends">${core.percentileLevels.map((entry) => `<span>${escapeHtml(entry.label)}</span>`).join("")}</span></label>
+            <label class="metric-slider"><span class="visually-hidden">Relative level for ${escapeHtml(name)}: </span><span data-percentile-level>${percentile ? escapeHtml(levelText(level)) : "Exact number set (Fine-tune)"}</span><input type="range" min="0" max="5" step="1" value="${level}" data-metric-control="level" aria-label="Relative level for ${escapeHtml(name)}" aria-valuetext="${percentile ? escapeHtml(levelText(level)) : "Manual; choose a relative level"}"><span class="slider-ends" aria-hidden="true">${shortLevels.map((label, i) => `<span data-level-tick="${i}"${percentile && i === level ? ' class="is-current"' : ""}>${label}</span>`).join("")}</span></label>
             <label class="metric-direction"><span class="visually-hidden">Direction</span><select data-metric-control="direction" aria-label="Direction for ${escapeHtml(name)}">${["higher", "lower"].map((way) => `<option value="${way}"${selection.direction === way ? " selected" : ""}>${way === "higher" ? "Higher values" : "Lower values"}${catalogue.betterDirection(selection.id) === way ? " (better)" : ""}</option>`).join("")}</select></label>
             <button class="metric-remove" data-metric-remove type="button" aria-label="Remove ${escapeHtml(name)}" title="Remove this stat">×</button>
             ${unusable ? `<p class="notice notice-warm metric-wide">${aggregateUnavailable ? "This condition is unavailable for confirmed merged profiles. Choose a supported confirmed per-90 metric or an individual season." : "Unavailable in the selected loaded population; a valid condition cannot match missing or other-source values."}</p>` : ""}
             <details class="metric-more metric-wide"${showMore ? " open" : ""}>
-                <summary><span class="metric-threshold" data-percentile-threshold>${percentile && !population.error && selection.direction ? escapeHtml(displayPercentileThreshold(selection, population)) : percentile ? "Threshold unavailable" : "Ranks players, doesn't filter them"}</span><span class="fine-tune-label">Fine-tune</span></summary>
+                <summary><span class="metric-threshold" data-percentile-threshold>${percentile && !population.error && selection.direction ? escapeHtml(displayPercentileThreshold(selection, population)) : percentile && population.error === noDataError ? "Not in this data · not applied" : percentile ? "Threshold unavailable" : "Ranks players, doesn't filter them"}</span><span class="fine-tune-label">Fine-tune</span></summary>
                 ${metric.definition && metric.verification.definition === "verified" ? `<p class="metric-definition">${escapeHtml(metric.definition)}</p>` : ""}
                 <div class="profile-metric-controls">
                     <label>Mode<select data-metric-control="mode" aria-label="Mode for ${escapeHtml(name)}"><option value="manual"${!percentile ? " selected" : ""}>Manual threshold</option><option value="percentile"${percentile ? " selected" : ""}>Population percentile</option></select></label>
@@ -610,6 +624,7 @@ function metricPopulation(selection) {
     if (!populationCache.has(key)) populationCache.set(key, core.percentilePopulation(seasonInput.value === core.mergedSeasons ? confirmedProfiles : records, options));
     return populationCache.get(key);
 }
+const noDataError = "No numeric observations for this field in the reference population.";
 function updateDynamicMetrics() {
     dynamicIssues = [];
     for (const selection of metricSelections) {
@@ -623,6 +638,9 @@ function updateDynamicMetrics() {
         const metric = catalogue.metric(selection.id), population = metricPopulation(selection);
         if (!selection.direction || population.error) {
             selection.threshold = "";
+            // A stat this season's data simply doesn't have is skipped (its row says so) rather
+            // than blocking the whole search, since every role stat now starts at "Average".
+            if (population.error === noDataError) continue;
             dynamicIssues.push(`${metric.label}: ${population.error || "Choose whether higher or lower values are desired."}`);
             continue;
         }
@@ -651,7 +669,7 @@ function addMetrics(ids, repeat = false) {
     const present = new Set(metricSelections.map((selection) => selection.id));
     for (const id of ids) {
         if (catalogue.metric(id) && (repeat || !present.has(id))) {
-            metricSelections.push({ id, operator: ">=", threshold: "" });
+            metricSelections.push(startAtAverage({ id, operator: ">=", threshold: "" }));
             present.add(id);
         }
     }
@@ -756,7 +774,7 @@ roleInput.addEventListener("change", () => {
     roleAdd.disabled = !role;
     renderLibrary();
     if (role) {
-        metricSelections = JSON.parse(JSON.stringify(role.metrics)); criteriaChanged = false;
+        metricSelections = JSON.parse(JSON.stringify(role.metrics)).map(startAtAverage); criteriaChanged = false;
         if (role.logic) metricLogic.value = role.logic;
         sortInput.value = "fit"; // a role ranks players by how well they fit it
         renderMetricSelections();
@@ -768,7 +786,7 @@ metricInput.addEventListener("change", () => { metricAdd.disabled = !availableMe
 roleAdd.addEventListener("click", () => {
     const role = availableRoles.find((entry) => entry.id === roleInput.value);
     if (role && (!metricSelections.length || confirm("Replace the current metric criteria with this role's template?"))) {
-        metricSelections = JSON.parse(JSON.stringify(role.metrics)); criteriaChanged = false;
+        metricSelections = JSON.parse(JSON.stringify(role.metrics)).map(startAtAverage); criteriaChanged = false;
         if (role.logic) metricLogic.value = role.logic;
         sortInput.value = "fit"; // a role ranks players by how well they fit it
         renderMetricSelections();
@@ -816,10 +834,11 @@ function updateMetricSelection(event) {
             selection.mode = "percentile";
             updateDynamicMetrics();
             const population = metricPopulation(selection);
-            row.querySelector("[data-percentile-level]").textContent = core.percentileLevels[selection.level].label;
-            event.target.setAttribute("aria-valuetext", core.percentileLevels[selection.level].label);
+            row.querySelector("[data-percentile-level]").textContent = levelText(selection.level);
+            event.target.setAttribute("aria-valuetext", levelText(selection.level));
+            row.querySelectorAll?.("[data-level-tick]").forEach((tick) => tick.classList.toggle("is-current", Number(tick.dataset.levelTick) === selection.level));
             row.querySelector("[data-percentile-threshold]").textContent = selection.direction && !population.error
-                ? displayPercentileThreshold(selection, population) : "Threshold unavailable";
+                ? displayPercentileThreshold(selection, population) : population.error === noDataError ? "Not in this data · not applied" : "Threshold unavailable";
             row.querySelector('[data-metric-control="threshold"]').value = selection.direction && !population.error ? selection.threshold : "";
             row.querySelector("[data-population-description]").textContent = describePopulation(population);
             const mode = row.querySelector('[data-metric-control="mode"]');
@@ -839,7 +858,8 @@ function updateMetricSelection(event) {
         if (control === "threshold") {
             row.classList?.add("metric-unset"); // a typed number replaces the slider level
             selection.mode = "manual";
-            row.querySelector("[data-percentile-level]").textContent = "Not set";
+            row.querySelector("[data-percentile-level]").textContent = "Exact number set (Fine-tune)";
+            row.querySelectorAll?.("[data-level-tick]").forEach((tick) => tick.classList.remove("is-current"));
             row.querySelector('[data-metric-control="level"]').setAttribute("aria-valuetext", "Manual; choose a relative level");
             row.querySelector("[data-percentile-threshold]").textContent = "Manual threshold";
             row.querySelector("[data-population-description]").textContent = "Manual input. Levels describe statistical standing, not verified quality.";

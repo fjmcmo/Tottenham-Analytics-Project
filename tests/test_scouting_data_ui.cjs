@@ -509,8 +509,9 @@ test("percentile summary and matching records refresh together while manual cond
     await page.element("data-season").trigger("change");
     page.run('metricSelections = [{id:"advanced:goals",operator:">=",threshold:"",mode:"percentile",direction:"higher",level:3},{id:"merged-player-seasons:fb_sh",operator:">=",threshold:"10"}]; renderMetricSelections(); renderResults();');
     assert.equal(page.run("metricSelections[0].threshold"), "0.62");
-    assert.match(page.element("data-metrics").innerHTML, /Good · top 35% target · 1 of 2 observed source records/);
-    assert.match(page.element("data-metrics").innerHTML, /65th performance percentile/);
+    assert.match(page.element("data-metrics").innerHTML, /Good or better · top 35%/, "the level in plain words");
+    assert.match(page.element("data-metrics").innerHTML, /≥ 0\.62 · 1 of 2 players pass/, "the actual cut-off and how many pass");
+    assert.match(page.element("data-metrics").innerHTML, /data-level-tick="3" class="is-current">Good</, "the current stop is highlighted under the slider");
     assert.match(page.element("data-metrics").innerHTML, /1 merged rows with multi-club/);
     assert.match(page.element("data-metrics").innerHTML, /insufficient for reliable percentile interpretation/);
     assert.equal(page.element("data-count").textContent, "1 records");
@@ -518,7 +519,7 @@ test("percentile summary and matching records refresh together while manual cond
     await page.element("data-minutes").trigger("input");
     assert.equal(page.run("metricSelections[0].threshold"), "0.9");
     assert.equal(page.run("metricSelections[1].threshold"), "10");
-    assert.match(page.element("data-metrics").innerHTML, /1 of 1 observed source records/);
+    assert.match(page.element("data-metrics").innerHTML, /1 of 1 players pass/);
     page.element("data-season").value = "2025/26";
     await page.element("data-season").trigger("change");
     assert.equal(page.run("metricSelections[0].threshold"), "");
@@ -552,7 +553,7 @@ test("profile slider and exact input update search without overwriting the role;
     await page.element("data-metrics").trigger("input", { type: "input", target });
     assert.equal(page.run("metricSelections[0].mode"), "percentile");
     assert.equal(page.run("metricSelections[0].threshold"), "0.86");
-    assert.equal(elements["[data-percentile-level]"].textContent, "Elite");
+    assert.equal(elements["[data-percentile-level]"].textContent, "Elite or better · top 5%");
     assert.equal(page.element("data-count").textContent, "1 records");
     assert.equal(page.element("matching-results").hidden, true);
     target.dataset.metricControl = "threshold"; target.value = "0.1";
@@ -638,7 +639,8 @@ test("multiple added metrics and individual modes can be saved as a reusable rol
         dataset: { metricControl: "mode" }, value: "percentile", closest: () => row,
     } });
     assert.equal(page.run(`metricSelections[${initial}].mode`), "percentile");
-    assert.equal(page.run(`metricSelections[${initial + 1}].mode`), undefined);
+    assert.equal(page.run(`metricSelections[${initial + 1}].mode`), "percentile", "added stats start at Average");
+    assert.equal(page.run(`metricSelections[${initial + 1}].level`), 2);
     page.element("data-role-name").value = "My six additions";
     await page.element("data-role-create").trigger("click");
     const reload = createPage(store);
@@ -1123,7 +1125,7 @@ test("position filters role choices, loads distinct templates and persists custo
     page.element("data-role").value = "false-nine";
     await page.element("data-role").trigger("change");
     assert.ok(page.run('metricSelections.some(x => x.id === "advanced:assists")'), "false nine uses assists per 90");
-    page.run('metricSelections[0].threshold = "7"; renderResults()');
+    page.run('metricSelections[0].mode = "manual"; metricSelections[0].threshold = "7"; renderResults()');
     page.element("data-role-name").value = "My forward";
     await page.element("data-role-create").trigger("click");
     const roles = JSON.parse(store.getItem(roleCore.storageKey)).roles;
@@ -1148,6 +1150,7 @@ test("repeated metrics, ranges, and OR survive reload and case capture", async (
     page.element("dataset-file").files = [file("merged.csv", merged)];
     await page.element("dataset-file").trigger("change");
     page.run(`addMetrics(["merged-player-seasons:fb_gls"], true); addMetrics(["merged-player-seasons:fb_gls"], true);
+        metricSelections[0].mode = "manual"; metricSelections[1].mode = "manual";
         metricSelections[0].operator = "between"; metricSelections[0].threshold = "4"; metricSelections[0].thresholdMax = "6";
         metricSelections[1].operator = ">"; metricSelections[1].threshold = "20"; metricLogic.value = "or"; renderResults();`);
     assert.equal(page.run("filtered.length"), 1);
@@ -1257,7 +1260,12 @@ Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,3
     page.element("data-role").value = "dz-striker";
     await page.element("data-role").trigger("change");
     assert.equal(page.element("data-sort").value, "fit", "loading a role ranks by fit");
-    assert.equal(page.element("data-count").textContent, "3 records", "blank sliders don't filter anyone out");
+    // Every slider starts at Average, so the player weakest in everything drops out...
+    assert.equal(page.element("data-count").textContent, "2 records");
+    assert.equal(page.run("metricSelections.every((s) => s.mode === 'percentile' && s.level === 2)"), true);
+    // ...and sliding to Poor stops a stat filtering, so all three are ranked by fit.
+    page.run("metricSelections.forEach((s) => { s.level = 0; }); renderResults();");
+    assert.equal(page.element("data-count").textContent, "3 records", "Poor sliders don't filter anyone out");
     assert.equal(page.run("JSON.stringify(filtered.map((row) => row.name))"), JSON.stringify(["Clinical", "Average", "Wasteful"]));
     const html = page.element("data-results").innerHTML;
     assert.match(html, /<span class="fit-score">83<\/span>/, "best in all three stats, with dispossessions flipped");
