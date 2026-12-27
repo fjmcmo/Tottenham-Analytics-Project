@@ -107,11 +107,12 @@ function displayPercentileThreshold(selection, population) {
     return `${selection.direction === "higher" ? "≥" : "≤"} ${summary.threshold.toLocaleString(undefined, { maximumSignificantDigits: 3 })} · ${summary.matching} of ${population.observed} players pass`;
 }
 
-// Every stat you add (or a role loads) starts at "Average": he must be at least around the
-// 35th percentile for it. Sliding to "Poor" stops that stat filtering anyone out.
-function startAtAverage(selection) {
+// Every stat you add (or a role loads) starts at "Below avg": it drops only the bottom 10%
+// in that stat, so a role keeps most players and the fit score does the ranking.
+// Sliding to "Poor" stops that stat filtering anyone out.
+function startLevel(selection) {
     if (selection.mode === "percentile" || String(selection.threshold ?? "").trim() !== "") return selection;
-    return { ...selection, mode: "percentile", level: 2 };
+    return { ...selection, mode: "percentile", level: 1 };
 }
 // The words above a slider, e.g. "Average or better · top 65%".
 const shortLevels = ["Poor", "Below avg", "Average", "Good", "Excellent", "Elite"];
@@ -639,7 +640,7 @@ function updateDynamicMetrics() {
         if (!selection.direction || population.error) {
             selection.threshold = "";
             // A stat this season's data simply doesn't have is skipped (its row says so) rather
-            // than blocking the whole search, since every role stat now starts at "Average".
+            // than blocking the whole search, since every role stat now starts with a level set.
             if (population.error === noDataError) continue;
             dynamicIssues.push(`${metric.label}: ${population.error || "Choose whether higher or lower values are desired."}`);
             continue;
@@ -669,7 +670,7 @@ function addMetrics(ids, repeat = false) {
     const present = new Set(metricSelections.map((selection) => selection.id));
     for (const id of ids) {
         if (catalogue.metric(id) && (repeat || !present.has(id))) {
-            metricSelections.push(startAtAverage({ id, operator: ">=", threshold: "" }));
+            metricSelections.push(startLevel({ id, operator: ">=", threshold: "" }));
             present.add(id);
         }
     }
@@ -774,7 +775,7 @@ roleInput.addEventListener("change", () => {
     roleAdd.disabled = !role;
     renderLibrary();
     if (role) {
-        metricSelections = JSON.parse(JSON.stringify(role.metrics)).map(startAtAverage); criteriaChanged = false;
+        metricSelections = JSON.parse(JSON.stringify(role.metrics)).map(startLevel); criteriaChanged = false;
         if (role.logic) metricLogic.value = role.logic;
         sortInput.value = "fit"; // a role ranks players by how well they fit it
         renderMetricSelections();
@@ -786,7 +787,7 @@ metricInput.addEventListener("change", () => { metricAdd.disabled = !availableMe
 roleAdd.addEventListener("click", () => {
     const role = availableRoles.find((entry) => entry.id === roleInput.value);
     if (role && (!metricSelections.length || confirm("Replace the current metric criteria with this role's template?"))) {
-        metricSelections = JSON.parse(JSON.stringify(role.metrics)).map(startAtAverage); criteriaChanged = false;
+        metricSelections = JSON.parse(JSON.stringify(role.metrics)).map(startLevel); criteriaChanged = false;
         if (role.logic) metricLogic.value = role.logic;
         sortInput.value = "fit"; // a role ranks players by how well they fit it
         renderMetricSelections();

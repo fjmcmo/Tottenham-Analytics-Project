@@ -639,8 +639,8 @@ test("multiple added metrics and individual modes can be saved as a reusable rol
         dataset: { metricControl: "mode" }, value: "percentile", closest: () => row,
     } });
     assert.equal(page.run(`metricSelections[${initial}].mode`), "percentile");
-    assert.equal(page.run(`metricSelections[${initial + 1}].mode`), "percentile", "added stats start at Average");
-    assert.equal(page.run(`metricSelections[${initial + 1}].level`), 2);
+    assert.equal(page.run(`metricSelections[${initial + 1}].mode`), "percentile", "added stats start at Below avg");
+    assert.equal(page.run(`metricSelections[${initial + 1}].level`), 1);
     page.element("data-role-name").value = "My six additions";
     await page.element("data-role-create").trigger("click");
     const reload = createPage(store);
@@ -1261,9 +1261,9 @@ Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,3
     page.element("data-role").value = "dz-striker";
     await page.element("data-role").trigger("change");
     assert.equal(page.element("data-sort").value, "fit", "loading a role ranks by fit");
-    // Every slider starts at Average, so the player weakest in everything drops out...
+    // Every slider starts at Below avg, so the player weakest in everything drops out...
     assert.equal(page.element("data-count").textContent, "2 records");
-    assert.equal(page.run("metricSelections.every((s) => s.mode === 'percentile' && s.level === 2)"), true);
+    assert.equal(page.run("metricSelections.every((s) => s.mode === 'percentile' && s.level === 1)"), true);
     // ...and sliding to Poor stops a stat filtering, so all three are ranked by fit.
     page.run("metricSelections.forEach((s) => { s.level = 0; }); renderResults();");
     assert.equal(page.element("data-count").textContent, "3 records", "Poor sliders don't filter anyone out");
