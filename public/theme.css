@@ -1098,13 +1098,11 @@ body { background: var(--canvas); }
 .data-table.heat-view .row-action { min-height: 22px; padding: 0 7px; font-size: 11px; }
 .data-table.heat-view .row-actions { margin-top: 4px; }
 .data-table.heat-view small { font-size: 11px; }
-.dup-note { cursor: help; }
 /* Hovering a player keeps his colours, a shade stronger, instead of greying the row. */
 .data-table tbody tr:hover > td.heat-good { background: #bfe3cf; }
 .data-table tbody tr:hover > td.heat-mid { background: #e1e6ec; }
 .data-table tbody tr:hover > td.heat-poor { background: #f3c4bf; }
 .data-table.heat-view th.fit-column, .data-table.heat-view td.fit-column { width: 1%; min-width: 4.5rem; }
-.data-table.heat-view .dup-note { color: var(--warning, #a15c00); font-size: 12px; }
 
 /* =============================================================================
    26. Metric sliders: a labelled tick under each of the six stops.

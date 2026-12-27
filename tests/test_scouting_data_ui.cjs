@@ -754,7 +754,8 @@ test("same-name records warn without merging and comparison separates unverified
     const session = storage(), page = createPage(storage(), session);
     page.element("dataset-file").files = [file("merged.csv", merged), file("open.csv", openplay)];
     await page.element("dataset-file").trigger("change");
-    assert.match(page.element("data-results").innerHTML, /Possible duplicate-looking name/);
+    // No warning in the results: a shared name is almost always the same player in another season or source.
+    assert.doesNotMatch(page.element("data-results").innerHTML, /duplicate|⚠/);
     page.run(`selected.set(records[0].reference, {reference:records[0].reference,label:"one"}); selected.set(records[1].reference, {reference:records[1].reference,label:"two"}); renderComparison();`);
     assert.match(page.element("data-comparison-status").textContent, /2 of 3 players in the comparison. Players with the same name are kept separate/);
     assert.match(page.element("data-comparison-table").innerHTML, /OpenPlay player seasons/);
