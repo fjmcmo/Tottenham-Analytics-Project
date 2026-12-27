@@ -1272,6 +1272,8 @@ Wasteful,C,ENG-Premier League,2024/25,FW,24,False,900,10,10,1,1,10,5,900,1,900,3
     assert.match(head, /data-result-sort="advanced:merged-npxg"/, "a heat column sorts like any other column");
     assert.match(head, /Minutes/, "minutes stay for context");
     assert.doesNotMatch(head, /Appearances/, "the everyday columns step aside in the heat view");
+    assert.doesNotMatch(head, /Season \/ league|Position/, "season and position move under the name, so the stats fit on screen");
+    assert.match(html, /A · 2024\/25 · /, "club, season and league on one line");
     assert.match(page.element("fit-note").textContent, /average percentile across the 8 selected stats/);
 });
 

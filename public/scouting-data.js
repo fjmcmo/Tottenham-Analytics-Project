@@ -1099,7 +1099,9 @@ function renderResults() {
         const direction = resultPreferences.sort?.id === id ? resultPreferences.sort.direction : null;
         return `<th class="heat-head"${direction ? ` aria-sort="${direction === "asc" ? "ascending" : "descending"}"` : ""}><button type="button" class="result-sort-button" data-result-sort="${escapeHtml(id)}" title="Sort by this stat">${squadNeedColumns.has(id) ? "★ " : ""}${escapeHtml(fitLabels[i])}${direction ? direction === "asc" ? " ↑" : " ↓" : ""}</button></th>`;
     }).join("");
-    resultsHead.innerHTML = `<th>Player / club / source</th><th>Season / league</th><th>Position</th>${heat ? `<th class="fit-column">Fit score</th>${heatHead}` : ""}${shown.map((id) => {
+    // In the heat view the season and league move under the name, so every stat fits on screen.
+    document.querySelector("#data-table").classList?.toggle("heat-view", heat);
+    resultsHead.innerHTML = `${heat ? "<th>Player</th>" : "<th>Player / club / source</th><th>Season / league</th><th>Position</th>"}${heat ? `<th class="fit-column">Fit score</th>${heatHead}` : ""}${shown.map((id) => {
         const info = resultsCore.describe(id), applied = active.includes(id);
         const direction = resultPreferences.sort?.id === id ? resultPreferences.sort.direction : null;
         const need = squadNeedColumns.has(id);
@@ -1140,11 +1142,11 @@ function renderResults() {
     previous.disabled = currentPage <= 0;
     next.disabled = currentPage >= pages - 1;
     tbody.innerHTML = visible.map((row) => `<tr>
-        <td><strong>${escapeHtml(row.name)}</strong><small>${crest(row.team)}${escapeHtml(row.team)}${row.multiClub ? ' · <span title="He moved clubs this season. Goals, assists and shots are for this club. Other stats are shown only where the data matches this spell; the rest are blank.">moved clubs mid-season</span>' : ""}</small>${
+        <td><strong>${escapeHtml(row.name)}</strong>${heat && !row.aggregate && possibleDuplicates(row) ? ` <span class="dup-note" title="Possible duplicate-looking name: ${possibleDuplicates(row)} other records share it; identity unverified">⚠</span>` : ""}<small>${crest(row.team)}${escapeHtml(row.team)}${heat ? ` · ${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)} · ${escapeHtml(core.canonicalLeague(row.league) || row.league)}` : ""}${row.multiClub ? ' · <span title="He moved clubs this season. Goals, assists and shots are for this club. Other stats are shown only where the data matches this spell; the rest are blank.">moved clubs mid-season</span>' : ""}</small>${
             // The site's own data needs no source line (the About page covers it); added files do.
-            row.source !== "Merged player seasons" || row.aggregate ? `<small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>` : ""}${!row.aggregate && possibleDuplicates(row) ? `<small>Possible duplicate-looking name (${possibleDuplicates(row)} other records); identity unverified</small>` : ""}
+            row.source !== "Merged player seasons" || row.aggregate ? `<small>${escapeHtml(row.source)}${reportedProvider(row) ? ` · ${escapeHtml(reportedProvider(row))} (source-reported)` : ""}${row.aggregate ? " · user-confirmed pair" : ""}</small>` : ""}${!heat && !row.aggregate && possibleDuplicates(row) ? `<small class="dup-note" title="${possibleDuplicates(row)} other records share this name; identity unverified">⚠ Possible duplicate-looking name</small>` : ""}
         <div class="row-actions">${row.aggregate ? `<details><summary>Compare / Investigate / Shortlist records</summary>${row.members.map((member) => `<p>${escapeHtml(member.season)}: ${rowActions(member)}</p>`).join("")}</details>` : rowActions(row)}</div></td>
-        <td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(core.canonicalLeague(row.league) || row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>
+        ${heat ? "" : `<td>${row.aggregate ? "2024/25 + 2025/26" : escapeHtml(row.season)}<small>${escapeHtml(core.canonicalLeague(row.league) || row.league)}</small></td><td>${escapeHtml(row.position || "Not reported")}</td>`}
         ${heat ? `<td class="fit-column">${fit.has(row.reference) ? fitCell(fit.get(row.reference)) : "<span class=\"chart-caption\">n/a</span>"}</td>${heatCells(row)}` : ""}
         ${shown.map((id) => `<td${columnClass(id, active)}>${escapeHtml(resultsCore.display(row, id))}${id.startsWith("advanced:") && core.metrics[id.slice(9)].expected ? `<small>${show(row.expectedMinutes)} us_ minutes</small>` : ""}</td>`).join("")}
         </tr>`).join("");

@@ -1089,3 +1089,19 @@ body { background: var(--canvas); }
 .data-table td.heat-none { color: var(--subtle); font-weight: 400; }
 .case-target { margin: 0 0 var(--space-3); }
 .case-target label { font-weight: 600; }
+/* Heat view: everything fits on screen, short rows. */
+.data-table.heat-view { min-width: 0; }
+.data-table.heat-view td, .data-table.heat-view th { padding: 5px 8px; }
+.data-table.heat-view td:first-child { min-width: 15.5rem; }
+.data-table.heat-view .fit-column { width: 5rem; }
+.data-table.heat-view th.heat-head { min-width: 0; max-width: 6.5rem; font-size: 11px; letter-spacing: 0; text-transform: none; }
+.data-table.heat-view .row-action { min-height: 22px; padding: 0 7px; font-size: 11px; }
+.data-table.heat-view .row-actions { margin-top: 4px; }
+.data-table.heat-view small { font-size: 11px; }
+.dup-note { cursor: help; }
+/* Hovering a player keeps his colours, a shade stronger, instead of greying the row. */
+.data-table tbody tr:hover > td.heat-good { background: #bfe3cf; }
+.data-table tbody tr:hover > td.heat-mid { background: #e1e6ec; }
+.data-table tbody tr:hover > td.heat-poor { background: #f3c4bf; }
+.data-table.heat-view th.fit-column, .data-table.heat-view td.fit-column { width: 1%; min-width: 4.5rem; }
+.data-table.heat-view .dup-note { color: var(--warning, #a15c00); font-size: 12px; }
