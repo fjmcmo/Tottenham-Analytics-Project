@@ -1111,8 +1111,8 @@
      "primary": "Keeper",
      "role": "primary",
      "age": 37,
-     "status": "a",
-     "news": "",
+     "status": "i",
+     "news": "Knee injury - Expected back 3 Jan",
      "minutes2627": 0,
      "share2627": 0,
      "seasons": [
@@ -1420,7 +1420,7 @@
        "The best backup, Martin Dúbravka, is 3 points below the most-used player."
       ],
       "bullets": [
-       "Martin Dúbravka (Keeper, 37): 46th percentile over 4,050 minutes, highest stat accurate long balls / 90 (68th).",
+       "Martin Dúbravka (Keeper, 37): 46th percentile over 4,050 minutes, highest stat accurate long balls / 90 (68th). Knee injury - Expected back 3 Jan.",
        "Brandon Austin (Keeper): only 90 minutes of evidence, too few to judge.",
        "Luca Gunter (Keeper): no top-five-league minutes in the data."
       ]
