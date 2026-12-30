@@ -1,11 +1,11 @@
 {
- "dataThrough": "2026-12-27",
+ "dataThrough": "2026-12-29",
  "positions": {
   "ST": {
    "label": "Striker",
    "need": "High",
    "position": "FW",
-   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 59), but Omar Marmoush played 20% of league minutes in 2025/26 and 57% this season. To the data, the gap looks like availability more than quality.",
+   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 59), but Omar Marmoush played 20% of league minutes in 2025/26 and 58% this season and is currently out (Ineligible to face parent club - Expected back 6 Jan). To the data, the gap looks like availability more than quality.",
    "stats": [
     {
      "label": "Aerial duels won / 90",
@@ -21,34 +21,8 @@
     },
     {
      "label": "Non-penalty goals / 90",
-     "squadPercentile": 49,
+     "squadPercentile": 51,
      "id": "advanced:merged-np-goals",
-     "direction": "higher"
-    }
-   ]
-  },
-  "GK": {
-   "label": "Goalkeeper",
-   "need": "High",
-   "position": "GK",
-   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently.",
-   "stats": [
-    {
-     "label": "Save %",
-     "squadPercentile": 40,
-     "id": null,
-     "direction": "higher"
-    },
-    {
-     "label": "Goals prevented / 90",
-     "squadPercentile": 43,
-     "id": "advanced:merged-goals-prevented",
-     "direction": "higher"
-    },
-    {
-     "label": "High claims / 90",
-     "squadPercentile": 46,
-     "id": "advanced:merged-high-claims",
      "direction": "higher"
     }
    ]
@@ -67,15 +41,41 @@
     },
     {
      "label": "Ground duels won %",
-     "squadPercentile": 41,
+     "squadPercentile": 42,
      "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
      "direction": "higher"
     },
     {
      "label": "Dribbled past / 90",
-     "squadPercentile": 42,
+     "squadPercentile": 43,
      "id": "advanced:merged-dribbled-past",
      "direction": "lower"
+    }
+   ]
+  },
+  "GK": {
+   "label": "Goalkeeper",
+   "need": "Medium",
+   "position": "GK",
+   "verdict": "The data raises one question: the most-used player hasn't carried a full season's workload recently. On its own that's something to look into, not a case for a signing.",
+   "stats": [
+    {
+     "label": "Save %",
+     "squadPercentile": 41,
+     "id": null,
+     "direction": "higher"
+    },
+    {
+     "label": "Goals prevented / 90",
+     "squadPercentile": 43,
+     "id": "advanced:merged-goals-prevented",
+     "direction": "higher"
+    },
+    {
+     "label": "High claims / 90",
+     "squadPercentile": 46,
+     "id": "advanced:merged-high-claims",
+     "direction": "higher"
     }
    ]
   },
@@ -99,7 +99,7 @@
     },
     {
      "label": "xA / 90",
-     "squadPercentile": 62,
+     "squadPercentile": 61,
      "id": "advanced:xa",
      "direction": "higher"
     }
@@ -113,7 +113,7 @@
    "stats": [
     {
      "label": "Shots / 90",
-     "squadPercentile": 56,
+     "squadPercentile": 55,
      "id": "advanced:shots",
      "direction": "higher"
     },
@@ -151,7 +151,7 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 48,
+     "squadPercentile": 49,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     }
@@ -165,7 +165,7 @@
    "stats": [
     {
      "label": "Chances created / 90",
-     "squadPercentile": 29,
+     "squadPercentile": 28,
      "id": "advanced:merged-key-passes",
      "direction": "higher"
     },
@@ -197,13 +197,13 @@
     },
     {
      "label": "Ground duels won %",
-     "squadPercentile": 25,
+     "squadPercentile": 24,
      "id": "merged-player-seasons:ss_groundDuelsWonPercentage",
      "direction": "higher"
     },
     {
      "label": "Interceptions / 90",
-     "squadPercentile": 57,
+     "squadPercentile": 56,
      "id": "advanced:merged-interceptions",
      "direction": "higher"
     }

@@ -1,6 +1,6 @@
 {
- "dataThrough": "2026-12-27",
- "spursMatches": 17,
+ "dataThrough": "2026-12-29",
+ "spursMatches": 18,
  "rules": {
   "qualityBelow": 50,
   "backupBelow": 40,
@@ -81,58 +81,58 @@
      "age": 29,
      "status": "a",
      "news": "",
-     "minutes2627": 1003,
-     "share2627": 66,
+     "minutes2627": 1021,
+     "share2627": 63,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 1003,
-       "share": 66,
-       "score": 49,
-       "poolSize": 29,
+       "minutes": 1021,
+       "share": 63,
+       "score": 48,
+       "poolSize": 30,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.41,
-         "percentile": 57,
+         "value": 0.42,
+         "percentile": 58,
          "lowerIsBetter": false
         },
         {
          "label": "Non-penalty goals / 90",
          "value": 0.18,
-         "percentile": 16,
+         "percentile": 15,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
-         "value": 2.69,
-         "percentile": 57,
+         "value": 2.73,
+         "percentile": 52,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.04,
-         "percentile": 43,
+         "percentile": 42,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won / 90",
-         "value": 1.79,
-         "percentile": 33,
+         "value": 1.76,
+         "percentile": 35,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won %",
          "value": 42.55,
-         "percentile": 53,
+         "percentile": 55,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.08,
-         "percentile": 81,
+         "value": 1.06,
+         "percentile": 78,
          "lowerIsBetter": false
         }
        ],
@@ -248,7 +248,7 @@
       }
      ],
      "combined": 43,
-     "evidenceMinutes": 4205,
+     "evidenceMinutes": 4223,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -256,11 +256,11 @@
       },
       {
        "label": "Non-penalty goals / 90",
-       "percentile": 39
+       "percentile": 38
       },
       {
        "label": "Shots / 90",
-       "percentile": 42
+       "percentile": 41
       },
       {
        "label": "xA / 90",
@@ -276,7 +276,7 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 28
+       "percentile": 27
       }
      ]
     },
@@ -285,60 +285,60 @@
      "primary": "Striker",
      "role": "primary",
      "age": 27,
-     "status": "a",
-     "news": "",
-     "minutes2627": 870,
-     "share2627": 57,
+     "status": "n",
+     "news": "Ineligible to face parent club - Expected back 6 Jan",
+     "minutes2627": 942,
+     "share2627": 58,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 870,
-       "share": 57,
-       "score": 30,
-       "poolSize": 29,
+       "minutes": 942,
+       "share": 58,
+       "score": 34,
+       "poolSize": 30,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.13,
-         "percentile": 9,
+         "value": 0.2,
+         "percentile": 8,
          "lowerIsBetter": false
         },
         {
          "label": "Non-penalty goals / 90",
-         "value": 0.1,
-         "percentile": 5,
+         "value": 0.19,
+         "percentile": 22,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
-         "value": 2.69,
-         "percentile": 53,
+         "value": 2.77,
+         "percentile": 58,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.05,
-         "percentile": 47,
+         "value": 0.04,
+         "percentile": 45,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won / 90",
-         "value": 0.52,
+         "value": 0.57,
          "percentile": 5,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won %",
-         "value": 31.25,
-         "percentile": 22,
+         "value": 33.33,
+         "percentile": 28,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.03,
-         "percentile": 71,
+         "value": 1.05,
+         "percentile": 75,
          "lowerIsBetter": false
         }
        ],
@@ -508,23 +508,23 @@
       }
      ],
      "combined": 59,
-     "evidenceMinutes": 3018,
+     "evidenceMinutes": 3090,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 56
+       "percentile": 54
       },
       {
        "label": "Non-penalty goals / 90",
-       "percentile": 64
+       "percentile": 68
       },
       {
        "label": "Shots / 90",
-       "percentile": 89
+       "percentile": 90
       },
       {
        "label": "xA / 90",
-       "percentile": 84
+       "percentile": 82
       },
       {
        "label": "Aerial duels won / 90",
@@ -532,11 +532,11 @@
       },
       {
        "label": "Aerial duels won %",
-       "percentile": 27
+       "percentile": 28
       },
       {
        "label": "Chances created / 90",
-       "percentile": 89
+       "percentile": 90
       }
      ]
     },
@@ -547,57 +547,57 @@
      "age": 21,
      "status": "a",
      "news": "",
-     "minutes2627": 587,
-     "share2627": 38,
+     "minutes2627": 660,
+     "share2627": 41,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 587,
-       "share": 38,
-       "score": 52,
-       "poolSize": 29,
+       "minutes": 660,
+       "share": 41,
+       "score": 47,
+       "poolSize": 30,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.13,
+         "value": 0.12,
          "percentile": 7,
          "lowerIsBetter": false
         },
         {
          "label": "Non-penalty goals / 90",
-         "value": 0.15,
-         "percentile": 14,
+         "value": 0.14,
+         "percentile": 13,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
-         "value": 2.91,
-         "percentile": 76,
+         "value": 2.73,
+         "percentile": 50,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.09,
-         "percentile": 90,
+         "value": 0.08,
+         "percentile": 87,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won / 90",
-         "value": 1.07,
-         "percentile": 14,
+         "value": 1.23,
+         "percentile": 23,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won %",
-         "value": 43.75,
-         "percentile": 66,
+         "value": 40.91,
+         "percentile": 50,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.53,
+         "value": 1.5,
          "percentile": 100,
          "lowerIsBetter": false
         }
@@ -767,36 +767,36 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Mathys Tel\"]"
       }
      ],
-     "combined": 46,
-     "evidenceMinutes": 2847,
+     "combined": 45,
+     "evidenceMinutes": 2920,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 10
+       "percentile": 9
       },
       {
        "label": "Non-penalty goals / 90",
-       "percentile": 26
-      },
-      {
-       "label": "Shots / 90",
-       "percentile": 48
-      },
-      {
-       "label": "xA / 90",
-       "percentile": 90
-      },
-      {
-       "label": "Aerial duels won / 90",
        "percentile": 25
       },
       {
+       "label": "Shots / 90",
+       "percentile": 44
+      },
+      {
+       "label": "xA / 90",
+       "percentile": 89
+      },
+      {
+       "label": "Aerial duels won / 90",
+       "percentile": 26
+      },
+      {
        "label": "Aerial duels won %",
-       "percentile": 37
+       "percentile": 34
       },
       {
        "label": "Chances created / 90",
-       "percentile": 91
+       "percentile": 92
       }
      ]
     }
@@ -804,25 +804,26 @@
    "rank": 1,
    "need": "High",
    "report": {
-    "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 59), but Omar Marmoush played 20% of league minutes in 2025/26 and 57% this season. To the data, the gap looks like availability more than quality.",
+    "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 59), but Omar Marmoush played 20% of league minutes in 2025/26 and 58% this season and is currently out (Ineligible to face parent club - Expected back 6 Jan). To the data, the gap looks like availability more than quality.",
     "sections": [
      {
       "heading": "Most-used this season: Dominic Solanke",
       "paragraphs": [
-       "Dominic Solanke (29) has played 1,003 of 1,530 Premier League minutes this season (66%). Across 4,205 minutes since 2024/25 he combines to the 43rd percentile for the position.",
-       "Season by season: 2024/25 46 (Tottenham, 2,201 min); 2025/26 31 (Tottenham, 1,001 min); 2026/27 49 (Tottenham, 1,003 min). His level has been steady (46 in 2024/25, 49 in 2026/27).",
+       "Dominic Solanke (29) has played 1,021 of 1,620 Premier League minutes this season (63%). Across 4,223 minutes since 2024/25 he combines to the 43rd percentile for the position.",
+       "Season by season: 2024/25 46 (Tottenham, 2,201 min); 2025/26 31 (Tottenham, 1,001 min); 2026/27 48 (Tottenham, 1,021 min). His level has been steady (46 in 2024/25, 48 in 2026/27).",
        "No stat stands out at the 65th percentile or above.",
-       "Weakest areas: chances created / 90 (28th) and xA / 90 (32nd)."
+       "Weakest areas: chances created / 90 (27th) and xA / 90 (32nd)."
       ]
      },
      {
       "heading": "Best-rated option: Omar Marmoush",
       "paragraphs": [
-       "Omar Marmoush played 20% of league minutes in 2025/26 and 57% this season.",
-       "Omar Marmoush (27) has played 870 of 1,530 Premier League minutes this season (57%). Across 3,018 minutes since 2024/25 he combines to the 59th percentile for the position.",
-       "Season by season: 2024/25 72 (Frankfurt, 1,448 min); 2025/26 66 (Manchester City, 700 min); 2026/27 30 (Tottenham, 870 min). His output has dropped: 72 in 2024/25 to 30 in 2026/27.",
-       "Strongest areas: shots / 90 (89th), chances created / 90 (89th) and xA / 90 (84th).",
-       "Weakest areas: aerial duels won / 90 (4th) and aerial duels won % (27th)."
+       "Omar Marmoush played 20% of league minutes in 2025/26 and 58% this season and is currently out (Ineligible to face parent club - Expected back 6 Jan).",
+       "Omar Marmoush (27) has played 942 of 1,620 Premier League minutes this season (58%). Across 3,090 minutes since 2024/25 he combines to the 59th percentile for the position.",
+       "Season by season: 2024/25 72 (Frankfurt, 1,448 min); 2025/26 66 (Manchester City, 700 min); 2026/27 34 (Tottenham, 942 min). His output has dropped: 72 in 2024/25 to 34 in 2026/27.",
+       "Strongest areas: shots / 90 (90th), chances created / 90 (90th) and xA / 90 (82nd).",
+       "Weakest areas: aerial duels won / 90 (4th) and aerial duels won % (28th).",
+       "Current status: Ineligible to face parent club - Expected back 6 Jan."
       ]
      },
      {
@@ -831,14 +832,14 @@
        "The best backup, Omar Marmoush, actually scores 16 points higher than the most-used player."
       ],
       "bullets": [
-       "Omar Marmoush (Striker, 27): 59th percentile over 3,018 minutes, highest stat shots / 90 (89th).",
-       "Mathys Tel (cover, listed as Left Winger, 21): 46th percentile over 2,847 minutes, highest stat chances created / 90 (91st)."
+       "Omar Marmoush (Striker, 27): 59th percentile over 3,090 minutes, highest stat shots / 90 (90th). Ineligible to face parent club - Expected back 6 Jan.",
+       "Mathys Tel (cover, listed as Left Winger, 21): 45th percentile over 2,920 minutes, highest stat chances created / 90 (92nd)."
       ]
      },
      {
       "heading": "Where the data says this group is weakest",
       "paragraphs": [
-       "Weighted across Dominic Solanke and Omar Marmoush, the position group is weakest in aerial duels won / 90 (34th), aerial duels won % (42nd) and non-penalty goals / 90 (49th). By the data, a player strong in those areas would add the most here."
+       "Weighted across Dominic Solanke and Omar Marmoush, the position group is weakest in aerial duels won / 90 (34th), aerial duels won % (42nd) and non-penalty goals / 90 (51st). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -856,600 +857,10 @@
      {
       "key": "npGoals",
       "label": "Non-penalty goals / 90",
-      "percentile": 49
+      "percentile": 51
      }
     ],
     "caveat": null
-   }
-  },
-  {
-   "key": "GK",
-   "label": "Goalkeeper",
-   "metrics": [
-    "Goals prevented / 90",
-    "Save %",
-    "Pass accuracy %",
-    "Long-ball accuracy %",
-    "Accurate passes / 90",
-    "Accurate long balls / 90",
-    "High claims / 90"
-   ],
-   "metricKeys": [
-    "goalsPrevented",
-    "savePct",
-    "passPct",
-    "longBallPct",
-    "passes",
-    "longBalls",
-    "highClaims"
-   ],
-   "firstChoice": "Antonín Kinský",
-   "firstScore": 49,
-   "backup": "Martin Dúbravka",
-   "backupScore": 46,
-   "bestRated": "Antonín Kinský",
-   "bestRatedScore": 49,
-   "flags": [
-    {
-     "code": "quality",
-     "text": "Most-used player Antonín Kinský combines to the 49th percentile for the position (below 50)."
-    },
-    {
-     "code": "minutes",
-     "text": "Most-used player Antonín Kinský played 18% of league minutes in 2025/26 (injury and selection both count)."
-    }
-   ],
-   "players": [
-    {
-     "name": "Antonín Kinský",
-     "primary": "Keeper",
-     "role": "primary",
-     "age": 23,
-     "status": "a",
-     "news": "",
-     "minutes2627": 1530,
-     "share2627": 100,
-     "seasons": [
-      {
-       "season": "2026/27",
-       "club": "Tottenham",
-       "league": "Premier League",
-       "minutes": 1530,
-       "share": 100,
-       "score": 52,
-       "poolSize": 21,
-       "metrics": [
-        {
-         "label": "Goals prevented / 90",
-         "value": 0.03,
-         "percentile": 45,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Save %",
-         "value": 72.58,
-         "percentile": 74,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Pass accuracy %",
-         "value": null,
-         "percentile": null,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Long-ball accuracy %",
-         "value": null,
-         "percentile": null,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate passes / 90",
-         "value": 24.12,
-         "percentile": 74,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate long balls / 90",
-         "value": 5.53,
-         "percentile": 31,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "High claims / 90",
-         "value": 0.53,
-         "percentile": 36,
-         "lowerIsBetter": false
-        }
-       ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Antonín Kinský\"]"
-      },
-      {
-       "season": "2024/25",
-       "club": "Tottenham",
-       "league": "Premier League",
-       "minutes": 540,
-       "share": 16,
-       "score": 54,
-       "poolSize": 26,
-       "metrics": [
-        {
-         "label": "Goals prevented / 90",
-         "value": -0.08,
-         "percentile": 20,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Save %",
-         "value": 68.57,
-         "percentile": 52,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Pass accuracy %",
-         "value": 72.63,
-         "percentile": 72,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Long-ball accuracy %",
-         "value": 36.62,
-         "percentile": 56,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate passes / 90",
-         "value": 21.67,
-         "percentile": 52,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate long balls / 90",
-         "value": 4.33,
-         "percentile": 28,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "High claims / 90",
-         "value": 1.67,
-         "percentile": 96,
-         "lowerIsBetter": false
-        }
-       ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Antonín Kinský\"]"
-      },
-      {
-       "season": "2025/26",
-       "club": "Tottenham",
-       "league": "Premier League",
-       "minutes": 630,
-       "share": 18,
-       "score": 37,
-       "poolSize": 24,
-       "metrics": [
-        {
-         "label": "Goals prevented / 90",
-         "value": -0.08,
-         "percentile": 42,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Save %",
-         "value": 58.82,
-         "percentile": 4,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Pass accuracy %",
-         "value": 62.84,
-         "percentile": 50,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Long-ball accuracy %",
-         "value": 33.61,
-         "percentile": 50,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate passes / 90",
-         "value": 19.57,
-         "percentile": 42,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate long balls / 90",
-         "value": 5.86,
-         "percentile": 63,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "High claims / 90",
-         "value": 0.43,
-         "percentile": 8,
-         "lowerIsBetter": false
-        }
-       ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Antonín Kinský\"]"
-      }
-     ],
-     "combined": 49,
-     "evidenceMinutes": 2700,
-     "metricSummary": [
-      {
-       "label": "Goals prevented / 90",
-       "percentile": 39
-      },
-      {
-       "label": "Save %",
-       "percentile": 53
-      },
-      {
-       "label": "Pass accuracy %",
-       "percentile": 60
-      },
-      {
-       "label": "Long-ball accuracy %",
-       "percentile": 53
-      },
-      {
-       "label": "Accurate passes / 90",
-       "percentile": 62
-      },
-      {
-       "label": "Accurate long balls / 90",
-       "percentile": 38
-      },
-      {
-       "label": "High claims / 90",
-       "percentile": 41
-      }
-     ]
-    },
-    {
-     "name": "Martin Dúbravka",
-     "primary": "Keeper",
-     "role": "primary",
-     "age": 37,
-     "status": "i",
-     "news": "Knee injury - Expected back 3 Jan",
-     "minutes2627": 0,
-     "share2627": 0,
-     "seasons": [
-      {
-       "season": "2024/25",
-       "club": "Newcastle",
-       "league": "Premier League",
-       "minutes": 900,
-       "share": 26,
-       "score": 49,
-       "poolSize": 26,
-       "metrics": [
-        {
-         "label": "Goals prevented / 90",
-         "value": 0.07,
-         "percentile": 78,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Save %",
-         "value": 70.73,
-         "percentile": 66,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Pass accuracy %",
-         "value": 75.9,
-         "percentile": 78,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Long-ball accuracy %",
-         "value": 30.21,
-         "percentile": 26,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate passes / 90",
-         "value": 21.1,
-         "percentile": 38,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate long balls / 90",
-         "value": 2.9,
-         "percentile": 10,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "High claims / 90",
-         "value": 0.7,
-         "percentile": 46,
-         "lowerIsBetter": false
-        }
-       ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Newcastle\",\"Martin Dúbravka\"]"
-      },
-      {
-       "season": "2025/26",
-       "club": "Burnley",
-       "league": "Premier League",
-       "minutes": 3150,
-       "share": 92,
-       "score": 45,
-       "poolSize": 24,
-       "metrics": [
-        {
-         "label": "Goals prevented / 90",
-         "value": -0.09,
-         "percentile": 35,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Save %",
-         "value": 64.14,
-         "percentile": 23,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Pass accuracy %",
-         "value": 58.22,
-         "percentile": 31,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Long-ball accuracy %",
-         "value": 33.78,
-         "percentile": 52,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate passes / 90",
-         "value": 20.03,
-         "percentile": 44,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate long balls / 90",
-         "value": 7.2,
-         "percentile": 85,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "High claims / 90",
-         "value": 0.69,
-         "percentile": 48,
-         "lowerIsBetter": false
-        }
-       ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Burnley\",\"Martin Dúbravka\"]"
-      }
-     ],
-     "combined": 46,
-     "evidenceMinutes": 4050,
-     "metricSummary": [
-      {
-       "label": "Goals prevented / 90",
-       "percentile": 45
-      },
-      {
-       "label": "Save %",
-       "percentile": 33
-      },
-      {
-       "label": "Pass accuracy %",
-       "percentile": 41
-      },
-      {
-       "label": "Long-ball accuracy %",
-       "percentile": 46
-      },
-      {
-       "label": "Accurate passes / 90",
-       "percentile": 43
-      },
-      {
-       "label": "Accurate long balls / 90",
-       "percentile": 68
-      },
-      {
-       "label": "High claims / 90",
-       "percentile": 48
-      }
-     ]
-    },
-    {
-     "name": "Brandon Austin",
-     "primary": "Keeper",
-     "role": "primary",
-     "age": 27,
-     "status": "a",
-     "news": "",
-     "minutes2627": 0,
-     "share2627": 0,
-     "seasons": [
-      {
-       "season": "2024/25",
-       "club": "Tottenham",
-       "league": "Premier League",
-       "minutes": 90,
-       "share": 3,
-       "score": 45,
-       "poolSize": 26,
-       "metrics": [
-        {
-         "label": "Goals prevented / 90",
-         "value": 0.2,
-         "percentile": 100,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Save %",
-         "value": 50,
-         "percentile": 0,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Pass accuracy %",
-         "value": 66.67,
-         "percentile": 48,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Long-ball accuracy %",
-         "value": 30.77,
-         "percentile": 32,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate passes / 90",
-         "value": 18,
-         "percentile": 16,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Accurate long balls / 90",
-         "value": 4,
-         "percentile": 20,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "High claims / 90",
-         "value": 4,
-         "percentile": 100,
-         "lowerIsBetter": false
-        }
-       ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Brandon Austin\"]"
-      }
-     ],
-     "combined": 45,
-     "evidenceMinutes": 90,
-     "metricSummary": [
-      {
-       "label": "Goals prevented / 90",
-       "percentile": 100
-      },
-      {
-       "label": "Save %",
-       "percentile": 0
-      },
-      {
-       "label": "Pass accuracy %",
-       "percentile": 48
-      },
-      {
-       "label": "Long-ball accuracy %",
-       "percentile": 32
-      },
-      {
-       "label": "Accurate passes / 90",
-       "percentile": 16
-      },
-      {
-       "label": "Accurate long balls / 90",
-       "percentile": 20
-      },
-      {
-       "label": "High claims / 90",
-       "percentile": 100
-      }
-     ]
-    },
-    {
-     "name": "Luca Gunter",
-     "primary": "Keeper",
-     "role": "primary",
-     "age": null,
-     "status": "a",
-     "news": "",
-     "minutes2627": 0,
-     "share2627": 0,
-     "seasons": [],
-     "combined": null,
-     "evidenceMinutes": 0,
-     "metricSummary": [
-      {
-       "label": "Goals prevented / 90",
-       "percentile": null
-      },
-      {
-       "label": "Save %",
-       "percentile": null
-      },
-      {
-       "label": "Pass accuracy %",
-       "percentile": null
-      },
-      {
-       "label": "Long-ball accuracy %",
-       "percentile": null
-      },
-      {
-       "label": "Accurate passes / 90",
-       "percentile": null
-      },
-      {
-       "label": "Accurate long balls / 90",
-       "percentile": null
-      },
-      {
-       "label": "High claims / 90",
-       "percentile": null
-      }
-     ]
-    }
-   ],
-   "rank": 2,
-   "need": "High",
-   "report": {
-    "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently.",
-    "sections": [
-     {
-      "heading": "Most-used this season: Antonín Kinský",
-      "paragraphs": [
-       "Antonín Kinský (23) has played 1,530 of 1,530 Premier League minutes this season (100%). Across 2,700 minutes since 2024/25 he combines to the 49th percentile for the position.",
-       "Season by season: 2024/25 54 (Tottenham, 540 min); 2025/26 37 (Tottenham, 630 min); 2026/27 52 (Tottenham, 1,530 min). There isn't enough playing time across seasons to judge a trend.",
-       "No stat stands out at the 65th percentile or above.",
-       "No stat falls below the 35th percentile."
-      ]
-     },
-     {
-      "heading": "Depth",
-      "paragraphs": [
-       "The best backup, Martin Dúbravka, is 3 points below the most-used player."
-      ],
-      "bullets": [
-       "Martin Dúbravka (Keeper, 37): 46th percentile over 4,050 minutes, highest stat accurate long balls / 90 (68th). Knee injury - Expected back 3 Jan.",
-       "Brandon Austin (Keeper): only 90 minutes of evidence, too few to judge.",
-       "Luca Gunter (Keeper): no top-five-league minutes in the data."
-      ]
-     },
-     {
-      "heading": "Where the data says this group is weakest",
-      "paragraphs": [
-       "Weighted across Antonín Kinský, Martin Dúbravka and Brandon Austin, the position group is weakest in save % (40th), goals prevented / 90 (43rd) and high claims / 90 (46th). By the data, a player strong in those areas would add the most here."
-      ]
-     }
-    ],
-    "signingStats": [
-     {
-      "key": "savePct",
-      "label": "Save %",
-      "percentile": 40
-     },
-     {
-      "key": "goalsPrevented",
-      "label": "Goals prevented / 90",
-      "percentile": 43
-     },
-     {
-      "key": "highClaims",
-      "label": "High claims / 90",
-      "percentile": 46
-     }
-    ],
-    "caveat": "For 2026/27, FotMob only reports keepers' completed passes, not attempts, so this season's passing is measured by volume (accurate passes and long balls per 90), not accuracy. Volume also reflects how much a team builds from the back."
    }
   },
   {
@@ -1499,39 +910,39 @@
      "age": 25,
      "status": "a",
      "news": "",
-     "minutes2627": 1276,
-     "share2627": 83,
+     "minutes2627": 1366,
+     "share2627": 84,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 1276,
-       "share": 83,
-       "score": 49,
+       "minutes": 1366,
+       "share": 84,
+       "score": 50,
        "poolSize": 105,
        "metrics": [
         {
          "label": "Tackles won / 90",
-         "value": 0.99,
-         "percentile": 24,
+         "value": 1.12,
+         "percentile": 29,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 0.63,
+         "value": 0.66,
          "percentile": 8,
          "lowerIsBetter": false
         },
         {
          "label": "Ground duels won %",
-         "value": 67.35,
-         "percentile": 91,
+         "value": 71.93,
+         "percentile": 95,
          "lowerIsBetter": false
         },
         {
          "label": "Dribbled past / 90",
-         "value": 0.21,
+         "value": 0.2,
          "percentile": 91,
          "lowerIsBetter": true
         },
@@ -1543,20 +954,20 @@
         },
         {
          "label": "Chances created / 90",
-         "value": 0.49,
-         "percentile": 48,
+         "value": 0.46,
+         "percentile": 45,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 7.9,
-         "percentile": 86,
+         "value": 8.3,
+         "percentile": 90,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.02,
-         "percentile": 27,
+         "percentile": 26,
          "lowerIsBetter": false
         }
        ],
@@ -1684,11 +1095,11 @@
       }
      ],
      "combined": 35,
-     "evidenceMinutes": 5332,
+     "evidenceMinutes": 5422,
      "metricSummary": [
       {
        "label": "Tackles won / 90",
-       "percentile": 12
+       "percentile": 14
       },
       {
        "label": "Interceptions / 90",
@@ -1696,7 +1107,7 @@
       },
       {
        "label": "Ground duels won %",
-       "percentile": 64
+       "percentile": 65
       },
       {
        "label": "Dribbled past / 90",
@@ -1704,7 +1115,7 @@
       },
       {
        "label": "Accurate crosses / 90",
-       "percentile": 12
+       "percentile": 13
       },
       {
        "label": "Chances created / 90",
@@ -1712,11 +1123,11 @@
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 35
+       "percentile": 37
       },
       {
        "label": "xA / 90",
-       "percentile": 43
+       "percentile": 42
       }
      ]
     },
@@ -1727,63 +1138,63 @@
      "age": 32,
      "status": "a",
      "news": "",
-     "minutes2627": 1017,
-     "share2627": 66,
+     "minutes2627": 1096,
+     "share2627": 68,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 1017,
-       "share": 66,
+       "minutes": 1096,
+       "share": 68,
        "score": 68,
        "poolSize": 105,
        "metrics": [
         {
          "label": "Tackles won / 90",
          "value": 1.15,
-         "percentile": 32,
+         "percentile": 31,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 0.8,
-         "percentile": 21,
+         "value": 0.74,
+         "percentile": 17,
          "lowerIsBetter": false
         },
         {
          "label": "Ground duels won %",
-         "value": 53.13,
-         "percentile": 41,
+         "value": 54.29,
+         "percentile": 45,
          "lowerIsBetter": false
         },
         {
          "label": "Dribbled past / 90",
-         "value": 0.44,
-         "percentile": 62,
+         "value": 0.41,
+         "percentile": 69,
          "lowerIsBetter": true
         },
         {
          "label": "Accurate crosses / 90",
-         "value": 1.42,
-         "percentile": 98,
+         "value": 1.31,
+         "percentile": 97,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.95,
+         "value": 1.81,
          "percentile": 99,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 8.41,
+         "value": 8.38,
          "percentile": 91,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.22,
+         "value": 0.2,
          "percentile": 98,
          "lowerIsBetter": false
         }
@@ -1912,7 +1323,7 @@
       }
      ],
      "combined": 63,
-     "evidenceMinutes": 4675,
+     "evidenceMinutes": 4754,
      "metricSummary": [
       {
        "label": "Tackles won / 90",
@@ -1920,15 +1331,15 @@
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 21
+       "percentile": 20
       },
       {
        "label": "Ground duels won %",
-       "percentile": 32
+       "percentile": 33
       },
       {
        "label": "Dribbled past / 90",
-       "percentile": 49
+       "percentile": 51
       },
       {
        "label": "Accurate crosses / 90",
@@ -1956,14 +1367,14 @@
      "status": "a",
      "news": "",
      "minutes2627": 455,
-     "share2627": 30,
+     "share2627": 28,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
        "minutes": 455,
-       "share": 30,
+       "share": 28,
        "score": 63,
        "poolSize": 105,
        "metrics": [
@@ -1982,13 +1393,13 @@
         {
          "label": "Ground duels won %",
          "value": 55.56,
-         "percentile": 48,
+         "percentile": 50,
          "lowerIsBetter": false
         },
         {
          "label": "Dribbled past / 90",
          "value": 0.4,
-         "percentile": 72,
+         "percentile": 71,
          "lowerIsBetter": true
         },
         {
@@ -2006,13 +1417,13 @@
         {
          "label": "Final-third passes / 90",
          "value": 7.91,
-         "percentile": 87,
+         "percentile": 86,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.17,
-         "percentile": 97,
+         "percentile": 96,
          "lowerIsBetter": false
         }
        ],
@@ -2172,7 +1583,7 @@
       },
       {
        "label": "xA / 90",
-       "percentile": 97
+       "percentile": 96
       }
      ]
     },
@@ -2405,7 +1816,7 @@
      ]
     }
    ],
-   "rank": 3,
+   "rank": 2,
    "need": "High",
    "report": {
     "verdict": "The data flags this position on 2 rules: the most-used player is at the age where decline and succession become a concern and the most-used player hasn't carried a full season's workload recently.",
@@ -2413,10 +1824,10 @@
      {
       "heading": "Most-used this season: Andrew Robertson",
       "paragraphs": [
-       "Andrew Robertson (32) has played 1,017 of 1,530 Premier League minutes this season (66%). Across 4,675 minutes since 2024/25 he combines to the 63rd percentile for the position.",
-       "Season by season: 2024/25 59 (Liverpool, 2,482 min); 2025/26 67 (Liverpool, 1,176 min); 2026/27 68 (Tottenham, 1,017 min). His level has been steady (59 in 2024/25, 68 in 2026/27).",
+       "Andrew Robertson (32) has played 1,096 of 1,620 Premier League minutes this season (68%). Across 4,754 minutes since 2024/25 he combines to the 63rd percentile for the position.",
+       "Season by season: 2024/25 59 (Liverpool, 2,482 min); 2025/26 67 (Liverpool, 1,176 min); 2026/27 68 (Tottenham, 1,096 min). His level has been steady (59 in 2024/25, 68 in 2026/27).",
        "Strongest areas: chances created / 90 (96th), accurate crosses / 90 (94th) and final-third passes / 90 (93rd).",
-       "Weakest areas: interceptions / 90 (21st), tackles won / 90 (27th) and ground duels won % (32nd)."
+       "Weakest areas: interceptions / 90 (20th), tackles won / 90 (27th) and ground duels won % (33rd)."
       ]
      },
      {
@@ -2425,15 +1836,15 @@
        "The best backup, Destiny Udogie, is 1 points below the most-used player."
       ],
       "bullets": [
-       "Micky van de Ven (cover, listed as Center-Back, 25): 35th percentile over 5,332 minutes, highest stat dribbled past / 90 (71st).",
-       "Destiny Udogie (Left-Back, 23): 62nd percentile over 3,717 minutes, highest stat xA / 90 (97th).",
+       "Micky van de Ven (cover, listed as Center-Back, 25): 35th percentile over 5,422 minutes, highest stat dribbled past / 90 (71st).",
+       "Destiny Udogie (Left-Back, 23): 62nd percentile over 3,717 minutes, highest stat xA / 90 (96th).",
        "Ben Davies (cover, listed as Center-Back, 33): 30th percentile over 1,490 minutes, highest stat dribbled past / 90 (50th)."
       ]
      },
      {
       "heading": "Where the data says this group is weakest",
       "paragraphs": [
-       "Weighted across Andrew Robertson and Destiny Udogie, the position group is weakest in interceptions / 90 (26th), ground duels won % (41st) and dribbled past / 90 (42nd). By the data, a player strong in those areas would add the most here."
+       "Weighted across Andrew Robertson and Destiny Udogie, the position group is weakest in interceptions / 90 (26th), ground duels won % (42nd) and dribbled past / 90 (43rd). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -2446,15 +1857,601 @@
      {
       "key": "groundPct",
       "label": "Ground duels won %",
-      "percentile": 41
+      "percentile": 42
      },
      {
       "key": "dribbledPast",
       "label": "Dribbled past / 90",
-      "percentile": 42
+      "percentile": 43
      }
     ],
     "caveat": "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low."
+   }
+  },
+  {
+   "key": "GK",
+   "label": "Goalkeeper",
+   "metrics": [
+    "Goals prevented / 90",
+    "Save %",
+    "Pass accuracy %",
+    "Long-ball accuracy %",
+    "Accurate passes / 90",
+    "Accurate long balls / 90",
+    "High claims / 90"
+   ],
+   "metricKeys": [
+    "goalsPrevented",
+    "savePct",
+    "passPct",
+    "longBallPct",
+    "passes",
+    "longBalls",
+    "highClaims"
+   ],
+   "firstChoice": "Antonín Kinský",
+   "firstScore": 51,
+   "backup": "Martin Dúbravka",
+   "backupScore": 46,
+   "bestRated": "Antonín Kinský",
+   "bestRatedScore": 51,
+   "flags": [
+    {
+     "code": "minutes",
+     "text": "Most-used player Antonín Kinský played 18% of league minutes in 2025/26 (injury and selection both count)."
+    }
+   ],
+   "players": [
+    {
+     "name": "Antonín Kinský",
+     "primary": "Keeper",
+     "role": "primary",
+     "age": 23,
+     "status": "a",
+     "news": "",
+     "minutes2627": 1620,
+     "share2627": 100,
+     "seasons": [
+      {
+       "season": "2026/27",
+       "club": "Tottenham",
+       "league": "Premier League",
+       "minutes": 1620,
+       "share": 100,
+       "score": 55,
+       "poolSize": 21,
+       "metrics": [
+        {
+         "label": "Goals prevented / 90",
+         "value": 0.04,
+         "percentile": 45,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Save %",
+         "value": 73.13,
+         "percentile": 74,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Pass accuracy %",
+         "value": null,
+         "percentile": null,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Long-ball accuracy %",
+         "value": null,
+         "percentile": null,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate passes / 90",
+         "value": 24.72,
+         "percentile": 79,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 5.94,
+         "percentile": 40,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "High claims / 90",
+         "value": 0.56,
+         "percentile": 38,
+         "lowerIsBetter": false
+        }
+       ],
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Antonín Kinský\"]"
+      },
+      {
+       "season": "2024/25",
+       "club": "Tottenham",
+       "league": "Premier League",
+       "minutes": 540,
+       "share": 16,
+       "score": 54,
+       "poolSize": 26,
+       "metrics": [
+        {
+         "label": "Goals prevented / 90",
+         "value": -0.08,
+         "percentile": 20,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Save %",
+         "value": 68.57,
+         "percentile": 52,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Pass accuracy %",
+         "value": 72.63,
+         "percentile": 72,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Long-ball accuracy %",
+         "value": 36.62,
+         "percentile": 56,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate passes / 90",
+         "value": 21.67,
+         "percentile": 52,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 4.33,
+         "percentile": 28,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "High claims / 90",
+         "value": 1.67,
+         "percentile": 96,
+         "lowerIsBetter": false
+        }
+       ],
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Antonín Kinský\"]"
+      },
+      {
+       "season": "2025/26",
+       "club": "Tottenham",
+       "league": "Premier League",
+       "minutes": 630,
+       "share": 18,
+       "score": 37,
+       "poolSize": 24,
+       "metrics": [
+        {
+         "label": "Goals prevented / 90",
+         "value": -0.08,
+         "percentile": 42,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Save %",
+         "value": 58.82,
+         "percentile": 4,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Pass accuracy %",
+         "value": 62.84,
+         "percentile": 50,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Long-ball accuracy %",
+         "value": 33.61,
+         "percentile": 50,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate passes / 90",
+         "value": 19.57,
+         "percentile": 42,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 5.86,
+         "percentile": 63,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "High claims / 90",
+         "value": 0.43,
+         "percentile": 8,
+         "lowerIsBetter": false
+        }
+       ],
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Antonín Kinský\"]"
+      }
+     ],
+     "combined": 51,
+     "evidenceMinutes": 2790,
+     "metricSummary": [
+      {
+       "label": "Goals prevented / 90",
+       "percentile": 39
+      },
+      {
+       "label": "Save %",
+       "percentile": 54
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 60
+      },
+      {
+       "label": "Long-ball accuracy %",
+       "percentile": 53
+      },
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 65
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 43
+      },
+      {
+       "label": "High claims / 90",
+       "percentile": 42
+      }
+     ]
+    },
+    {
+     "name": "Martin Dúbravka",
+     "primary": "Keeper",
+     "role": "primary",
+     "age": 37,
+     "status": "i",
+     "news": "Knee injury - Expected back 3 Jan",
+     "minutes2627": 0,
+     "share2627": 0,
+     "seasons": [
+      {
+       "season": "2024/25",
+       "club": "Newcastle",
+       "league": "Premier League",
+       "minutes": 900,
+       "share": 26,
+       "score": 49,
+       "poolSize": 26,
+       "metrics": [
+        {
+         "label": "Goals prevented / 90",
+         "value": 0.07,
+         "percentile": 78,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Save %",
+         "value": 70.73,
+         "percentile": 66,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Pass accuracy %",
+         "value": 75.9,
+         "percentile": 78,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Long-ball accuracy %",
+         "value": 30.21,
+         "percentile": 26,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate passes / 90",
+         "value": 21.1,
+         "percentile": 38,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 2.9,
+         "percentile": 10,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "High claims / 90",
+         "value": 0.7,
+         "percentile": 46,
+         "lowerIsBetter": false
+        }
+       ],
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Newcastle\",\"Martin Dúbravka\"]"
+      },
+      {
+       "season": "2025/26",
+       "club": "Burnley",
+       "league": "Premier League",
+       "minutes": 3150,
+       "share": 92,
+       "score": 45,
+       "poolSize": 24,
+       "metrics": [
+        {
+         "label": "Goals prevented / 90",
+         "value": -0.09,
+         "percentile": 35,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Save %",
+         "value": 64.14,
+         "percentile": 23,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Pass accuracy %",
+         "value": 58.22,
+         "percentile": 31,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Long-ball accuracy %",
+         "value": 33.78,
+         "percentile": 52,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate passes / 90",
+         "value": 20.03,
+         "percentile": 44,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 7.2,
+         "percentile": 85,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "High claims / 90",
+         "value": 0.69,
+         "percentile": 48,
+         "lowerIsBetter": false
+        }
+       ],
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Burnley\",\"Martin Dúbravka\"]"
+      }
+     ],
+     "combined": 46,
+     "evidenceMinutes": 4050,
+     "metricSummary": [
+      {
+       "label": "Goals prevented / 90",
+       "percentile": 45
+      },
+      {
+       "label": "Save %",
+       "percentile": 33
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 41
+      },
+      {
+       "label": "Long-ball accuracy %",
+       "percentile": 46
+      },
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 43
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 68
+      },
+      {
+       "label": "High claims / 90",
+       "percentile": 48
+      }
+     ]
+    },
+    {
+     "name": "Brandon Austin",
+     "primary": "Keeper",
+     "role": "primary",
+     "age": 27,
+     "status": "i",
+     "news": "Calf injury - Unknown return date",
+     "minutes2627": 0,
+     "share2627": 0,
+     "seasons": [
+      {
+       "season": "2024/25",
+       "club": "Tottenham",
+       "league": "Premier League",
+       "minutes": 90,
+       "share": 3,
+       "score": 45,
+       "poolSize": 26,
+       "metrics": [
+        {
+         "label": "Goals prevented / 90",
+         "value": 0.2,
+         "percentile": 100,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Save %",
+         "value": 50,
+         "percentile": 0,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Pass accuracy %",
+         "value": 66.67,
+         "percentile": 48,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Long-ball accuracy %",
+         "value": 30.77,
+         "percentile": 32,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate passes / 90",
+         "value": 18,
+         "percentile": 16,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "Accurate long balls / 90",
+         "value": 4,
+         "percentile": 20,
+         "lowerIsBetter": false
+        },
+        {
+         "label": "High claims / 90",
+         "value": 4,
+         "percentile": 100,
+         "lowerIsBetter": false
+        }
+       ],
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Brandon Austin\"]"
+      }
+     ],
+     "combined": 45,
+     "evidenceMinutes": 90,
+     "metricSummary": [
+      {
+       "label": "Goals prevented / 90",
+       "percentile": 100
+      },
+      {
+       "label": "Save %",
+       "percentile": 0
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": 48
+      },
+      {
+       "label": "Long-ball accuracy %",
+       "percentile": 32
+      },
+      {
+       "label": "Accurate passes / 90",
+       "percentile": 16
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": 20
+      },
+      {
+       "label": "High claims / 90",
+       "percentile": 100
+      }
+     ]
+    },
+    {
+     "name": "Luca Gunter",
+     "primary": "Keeper",
+     "role": "primary",
+     "age": null,
+     "status": "a",
+     "news": "",
+     "minutes2627": 0,
+     "share2627": 0,
+     "seasons": [],
+     "combined": null,
+     "evidenceMinutes": 0,
+     "metricSummary": [
+      {
+       "label": "Goals prevented / 90",
+       "percentile": null
+      },
+      {
+       "label": "Save %",
+       "percentile": null
+      },
+      {
+       "label": "Pass accuracy %",
+       "percentile": null
+      },
+      {
+       "label": "Long-ball accuracy %",
+       "percentile": null
+      },
+      {
+       "label": "Accurate passes / 90",
+       "percentile": null
+      },
+      {
+       "label": "Accurate long balls / 90",
+       "percentile": null
+      },
+      {
+       "label": "High claims / 90",
+       "percentile": null
+      }
+     ]
+    }
+   ],
+   "rank": 3,
+   "need": "Medium",
+   "report": {
+    "verdict": "The data raises one question: the most-used player hasn't carried a full season's workload recently. On its own that's something to look into, not a case for a signing.",
+    "sections": [
+     {
+      "heading": "Most-used this season: Antonín Kinský",
+      "paragraphs": [
+       "Antonín Kinský (23) has played 1,620 of 1,620 Premier League minutes this season (100%). Across 2,790 minutes since 2024/25 he combines to the 51st percentile for the position.",
+       "Season by season: 2024/25 54 (Tottenham, 540 min); 2025/26 37 (Tottenham, 630 min); 2026/27 55 (Tottenham, 1,620 min). There isn't enough playing time across seasons to judge a trend.",
+       "Strongest areas: accurate passes / 90 (65th).",
+       "No stat falls below the 35th percentile."
+      ]
+     },
+     {
+      "heading": "Depth",
+      "paragraphs": [
+       "The best backup, Martin Dúbravka, is 5 points below the most-used player."
+      ],
+      "bullets": [
+       "Martin Dúbravka (Keeper, 37): 46th percentile over 4,050 minutes, highest stat accurate long balls / 90 (68th). Knee injury - Expected back 3 Jan.",
+       "Brandon Austin (Keeper): only 90 minutes of evidence, too few to judge.",
+       "Luca Gunter (Keeper): no top-five-league minutes in the data."
+      ]
+     },
+     {
+      "heading": "Where the data says this group is weakest",
+      "paragraphs": [
+       "Weighted across Antonín Kinský, Martin Dúbravka and Brandon Austin, the position group is weakest in save % (41st), goals prevented / 90 (43rd) and high claims / 90 (46th). By the data, a player strong in those areas would add the most here."
+      ]
+     }
+    ],
+    "signingStats": [
+     {
+      "key": "savePct",
+      "label": "Save %",
+      "percentile": 41
+     },
+     {
+      "key": "goalsPrevented",
+      "label": "Goals prevented / 90",
+      "percentile": 43
+     },
+     {
+      "key": "highClaims",
+      "label": "High claims / 90",
+      "percentile": 46
+     }
+    ],
+    "caveat": "For 2026/27, FotMob only reports keepers' completed passes, not attempts, so this season's passing is measured by volume (accurate passes and long balls per 90), not accuracy. Volume also reflects how much a team builds from the back."
    }
   },
   {
@@ -2479,9 +2476,9 @@
    "firstChoice": "Mohammed Kudus",
    "firstScore": 67,
    "backup": "Mathys Tel",
-   "backupScore": 70,
+   "backupScore": 69,
    "bestRated": "Mathys Tel",
-   "bestRatedScore": 70,
+   "bestRatedScore": 69,
    "flags": [
     {
      "code": "minutes",
@@ -2494,24 +2491,24 @@
      "primary": "Right Winger",
      "role": "primary",
      "age": 26,
-     "status": "a",
-     "news": "",
+     "status": "d",
+     "news": "Knee injury - 75% chance of playing",
      "minutes2627": 1099,
-     "share2627": 72,
+     "share2627": 68,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
        "minutes": 1099,
-       "share": 72,
+       "share": 68,
        "score": 67,
-       "poolSize": 168,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.15,
-         "percentile": 48,
+         "percentile": 47,
          "lowerIsBetter": false
         },
         {
@@ -2523,7 +2520,7 @@
         {
          "label": "Chances created / 90",
          "value": 1.47,
-         "percentile": 67,
+         "percentile": 68,
          "lowerIsBetter": false
         },
         {
@@ -2680,34 +2677,34 @@
      "age": 22,
      "status": "a",
      "news": "",
-     "minutes2627": 876,
-     "share2627": 57,
+     "minutes2627": 966,
+     "share2627": 60,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 876,
-       "share": 57,
-       "score": 55,
-       "poolSize": 168,
+       "minutes": 966,
+       "share": 60,
+       "score": 53,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.04,
-         "percentile": 12,
+         "percentile": 10,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.12,
-         "percentile": 59,
+         "value": 0.11,
+         "percentile": 58,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.44,
-         "percentile": 65,
+         "value": 1.3,
+         "percentile": 62,
          "lowerIsBetter": false
         },
         {
@@ -2724,8 +2721,8 @@
         },
         {
          "label": "Accurate crosses / 90",
-         "value": 1.03,
-         "percentile": 85,
+         "value": 0.93,
+         "percentile": 82,
          "lowerIsBetter": false
         }
        ],
@@ -2829,7 +2826,7 @@
       }
      ],
      "combined": 55,
-     "evidenceMinutes": 6801,
+     "evidenceMinutes": 6891,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -2862,36 +2859,36 @@
      "primary": "Striker",
      "role": "cover",
      "age": 27,
-     "status": "a",
-     "news": "",
-     "minutes2627": 870,
-     "share2627": 57,
+     "status": "n",
+     "news": "Ineligible to face parent club - Expected back 6 Jan",
+     "minutes2627": 942,
+     "share2627": 58,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 870,
-       "share": 57,
-       "score": 31,
-       "poolSize": 168,
+       "minutes": 942,
+       "share": 58,
+       "score": 34,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.13,
-         "percentile": 44,
+         "value": 0.2,
+         "percentile": 57,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.05,
-         "percentile": 20,
+         "value": 0.04,
+         "percentile": 19,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.03,
-         "percentile": 46,
+         "value": 1.05,
+         "percentile": 47,
          "lowerIsBetter": false
         },
         {
@@ -3061,15 +3058,15 @@
       }
      ],
      "combined": 67,
-     "evidenceMinutes": 3018,
+     "evidenceMinutes": 3090,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 79
+       "percentile": 82
       },
       {
        "label": "xA / 90",
-       "percentile": 75
+       "percentile": 73
       },
       {
        "label": "Chances created / 90",
@@ -3085,7 +3082,7 @@
       },
       {
        "label": "Accurate crosses / 90",
-       "percentile": 47
+       "percentile": 46
       }
      ]
     },
@@ -3096,34 +3093,34 @@
      "age": 27,
      "status": "a",
      "news": "",
-     "minutes2627": 827,
-     "share2627": 54,
+     "minutes2627": 917,
+     "share2627": 57,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 827,
-       "share": 54,
-       "score": 69,
-       "poolSize": 168,
+       "minutes": 917,
+       "share": 57,
+       "score": 70,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.15,
-         "percentile": 49,
+         "value": 0.16,
+         "percentile": 48,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.16,
-         "percentile": 74,
+         "value": 0.18,
+         "percentile": 79,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.52,
-         "percentile": 69,
+         "value": 1.57,
+         "percentile": 72,
          "lowerIsBetter": false
         },
         {
@@ -3140,8 +3137,8 @@
         },
         {
          "label": "Accurate crosses / 90",
-         "value": 0.98,
-         "percentile": 83,
+         "value": 0.88,
+         "percentile": 81,
          "lowerIsBetter": false
         }
        ],
@@ -3245,15 +3242,15 @@
       }
      ],
      "combined": 56,
-     "evidenceMinutes": 6233,
+     "evidenceMinutes": 6323,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 19
+       "percentile": 20
       },
       {
        "label": "xA / 90",
-       "percentile": 67
+       "percentile": 68
       },
       {
        "label": "Chances created / 90",
@@ -3269,7 +3266,7 @@
       },
       {
        "label": "Accurate crosses / 90",
-       "percentile": 97
+       "percentile": 96
       }
      ]
     },
@@ -3280,34 +3277,34 @@
      "age": 21,
      "status": "a",
      "news": "",
-     "minutes2627": 587,
-     "share2627": 38,
+     "minutes2627": 660,
+     "share2627": 41,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 587,
-       "share": 38,
-       "score": 58,
-       "poolSize": 168,
+       "minutes": 660,
+       "share": 41,
+       "score": 56,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.13,
-         "percentile": 43,
+         "value": 0.12,
+         "percentile": 41,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.09,
-         "percentile": 48,
+         "value": 0.08,
+         "percentile": 46,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.53,
-         "percentile": 69,
+         "value": 1.5,
+         "percentile": 70,
          "lowerIsBetter": false
         },
         {
@@ -3324,8 +3321,8 @@
         },
         {
          "label": "Accurate crosses / 90",
-         "value": 0.61,
-         "percentile": 70,
+         "value": 0.55,
+         "percentile": 66,
          "lowerIsBetter": false
         }
        ],
@@ -3476,16 +3473,16 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Mathys Tel\"]"
       }
      ],
-     "combined": 70,
-     "evidenceMinutes": 2847,
+     "combined": 69,
+     "evidenceMinutes": 2920,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 54
+       "percentile": 53
       },
       {
        "label": "xA / 90",
-       "percentile": 79
+       "percentile": 77
       },
       {
        "label": "Chances created / 90",
@@ -3501,7 +3498,7 @@
       },
       {
        "label": "Accurate crosses / 90",
-       "percentile": 83
+       "percentile": 82
       }
      ]
     },
@@ -3513,27 +3510,27 @@
      "status": "i",
      "news": "Hamstring injury - Unknown return date",
      "minutes2627": 356,
-     "share2627": 23,
+     "share2627": 22,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
        "minutes": 356,
-       "share": 23,
+       "share": 22,
        "score": 84,
-       "poolSize": 168,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.15,
-         "percentile": 49,
+         "percentile": 48,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.24,
-         "percentile": 93,
+         "percentile": 94,
          "lowerIsBetter": false
         },
         {
@@ -3696,34 +3693,34 @@
      "age": 20,
      "status": "a",
      "news": "",
-     "minutes2627": 251,
-     "share2627": 16,
+     "minutes2627": 324,
+     "share2627": 20,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 251,
-       "share": 16,
-       "score": 40,
-       "poolSize": 168,
+       "minutes": 324,
+       "share": 20,
+       "score": 35,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.06,
-         "percentile": 23,
+         "value": 0.07,
+         "percentile": 24,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.11,
-         "percentile": 59,
+         "value": 0.09,
+         "percentile": 49,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.72,
-         "percentile": 23,
+         "value": 0.56,
+         "percentile": 13,
          "lowerIsBetter": false
         },
         {
@@ -3740,8 +3737,8 @@
         },
         {
          "label": "Accurate crosses / 90",
-         "value": 0.36,
-         "percentile": 56,
+         "value": 0.28,
+         "percentile": 52,
          "lowerIsBetter": false
         }
        ],
@@ -3844,8 +3841,8 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Lucas Bergvall\"]"
       }
      ],
-     "combined": 46,
-     "evidenceMinutes": 2428,
+     "combined": 45,
+     "evidenceMinutes": 2501,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -3857,7 +3854,7 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 24
+       "percentile": 22
       },
       {
        "label": "Successful dribbles / 90",
@@ -3869,7 +3866,7 @@
       },
       {
        "label": "Accurate crosses / 90",
-       "percentile": 58
+       "percentile": 57
       }
      ]
     },
@@ -4202,34 +4199,35 @@
      {
       "heading": "Most-used this season: Mohammed Kudus",
       "paragraphs": [
-       "Mohammed Kudus (26) has played 1,099 of 1,530 Premier League minutes this season (72%). Across 5,224 minutes since 2024/25 he combines to the 67th percentile for the position.",
+       "Mohammed Kudus (26) has played 1,099 of 1,620 Premier League minutes this season (68%). Across 5,224 minutes since 2024/25 he combines to the 67th percentile for the position.",
        "Season by season: 2024/25 62 (West Ham, 2,590 min); 2025/26 74 (Tottenham, 1,535 min); 2026/27 67 (Tottenham, 1,099 min). His level has been steady (62 in 2024/25, 67 in 2026/27).",
        "Strongest areas: successful dribbles / 90 (99th) and accurate crosses / 90 (83rd).",
-       "No stat falls below the 35th percentile."
+       "No stat falls below the 35th percentile.",
+       "Current status: Knee injury - 75% chance of playing."
       ]
      },
      {
       "heading": "Best-rated option: Mathys Tel",
       "paragraphs": [
-       "Mathys Tel played 39% of league minutes in 2025/26 and 38% this season.",
-       "Mathys Tel (21) has played 587 of 1,530 Premier League minutes this season (38%). Across 2,847 minutes since 2024/25 he combines to the 70th percentile for the position.",
-       "Season by season: 2024/25 59 (Tottenham, 911 min); 2025/26 83 (Tottenham, 1,349 min); 2026/27 58 (Tottenham, 587 min). His level has been steady (59 in 2024/25, 58 in 2026/27).",
-       "Strongest areas: successful dribbles / 90 (91st), accurate crosses / 90 (83rd) and xA / 90 (79th).",
+       "Mathys Tel played 39% of league minutes in 2025/26 and 41% this season.",
+       "Mathys Tel (21) has played 660 of 1,620 Premier League minutes this season (41%). Across 2,920 minutes since 2024/25 he combines to the 69th percentile for the position.",
+       "Season by season: 2024/25 59 (Tottenham, 911 min); 2025/26 83 (Tottenham, 1,349 min); 2026/27 56 (Tottenham, 660 min). His level has been steady (59 in 2024/25, 56 in 2026/27).",
+       "Strongest areas: successful dribbles / 90 (91st), accurate crosses / 90 (82nd) and xA / 90 (77th).",
        "No stat falls below the 35th percentile."
       ]
      },
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Mathys Tel, actually scores 3 points higher than the most-used player."
+       "The best backup, Mathys Tel, actually scores 2 points higher than the most-used player."
       ],
       "bullets": [
-       "Mateus Fernandes (cover, listed as Central Midfielder, 22): 55th percentile over 6,801 minutes, highest stat dribble success % (74th).",
-       "Omar Marmoush (cover, listed as Striker, 27): 67th percentile over 3,018 minutes, highest stat successful dribbles / 90 (91st).",
-       "Pedro Porro (cover, listed as Right-Back, 27): 56th percentile over 6,233 minutes, highest stat accurate crosses / 90 (97th).",
-       "Mathys Tel (Left Winger, 21): 70th percentile over 2,847 minutes, highest stat successful dribbles / 90 (91st).",
+       "Mateus Fernandes (cover, listed as Central Midfielder, 22): 55th percentile over 6,891 minutes, highest stat dribble success % (74th).",
+       "Omar Marmoush (cover, listed as Striker, 27): 67th percentile over 3,090 minutes, highest stat successful dribbles / 90 (91st). Ineligible to face parent club - Expected back 6 Jan.",
+       "Pedro Porro (cover, listed as Right-Back, 27): 56th percentile over 6,323 minutes, highest stat accurate crosses / 90 (96th).",
+       "Mathys Tel (Left Winger, 21): 69th percentile over 2,920 minutes, highest stat successful dribbles / 90 (91st).",
        "Savinho (Right Winger): only 356 minutes of evidence, too few to judge.",
-       "Lucas Bergvall (cover, listed as Central Midfielder, 20): 46th percentile over 2,428 minutes, highest stat successful dribbles / 90 (84th).",
+       "Lucas Bergvall (cover, listed as Central Midfielder, 20): 45th percentile over 2,501 minutes, highest stat successful dribbles / 90 (84th).",
        "Xavi Simons (cover, listed as Attacking Midfielder, 23): 68th percentile over 2,240 minutes, highest stat xA / 90 (86th). Knee injury - Unknown return date.",
        "Wilson Odobert (Right Winger, 21): 63rd percentile over 1,835 minutes, highest stat successful dribbles / 90 (83rd). Knee injury - Unknown return date."
       ]
@@ -4237,7 +4235,7 @@
      {
       "heading": "Where the data says this group is weakest",
       "paragraphs": [
-       "Weighted across Mohammed Kudus, Mathys Tel, Savinho and Wilson Odobert, the position group is weakest in dribble success % (54th), non-penalty xG / 90 (55th) and xA / 90 (62nd). By the data, a player strong in those areas would add the most here."
+       "Weighted across Mohammed Kudus, Mathys Tel, Savinho and Wilson Odobert, the position group is weakest in dribble success % (54th), non-penalty xG / 90 (55th) and xA / 90 (61st). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -4255,7 +4253,7 @@
      {
       "key": "xa",
       "label": "xA / 90",
-      "percentile": 62
+      "percentile": 61
      }
     ],
     "caveat": "Wingers are compared with all midfielders and forwards, because the league data has no separate winger position."
@@ -4300,34 +4298,34 @@
      "age": 22,
      "status": "a",
      "news": "",
-     "minutes2627": 876,
-     "share2627": 57,
+     "minutes2627": 966,
+     "share2627": 60,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 876,
-       "share": 57,
-       "score": 50,
-       "poolSize": 168,
+       "minutes": 966,
+       "share": 60,
+       "score": 48,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.04,
-         "percentile": 12,
+         "percentile": 10,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.12,
-         "percentile": 59,
+         "value": 0.11,
+         "percentile": 58,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.44,
-         "percentile": 65,
+         "value": 1.3,
+         "percentile": 62,
          "lowerIsBetter": false
         },
         {
@@ -4338,14 +4336,14 @@
         },
         {
          "label": "Final-third passes / 90",
-         "value": 7.91,
+         "value": 7.92,
          "percentile": 87,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
-         "value": 1.23,
-         "percentile": 29,
+         "value": 1.12,
+         "percentile": 25,
          "lowerIsBetter": false
         }
        ],
@@ -4449,7 +4447,7 @@
       }
      ],
      "combined": 46,
-     "evidenceMinutes": 6801,
+     "evidenceMinutes": 6891,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -4473,7 +4471,7 @@
       },
       {
        "label": "Shots / 90",
-       "percentile": 28
+       "percentile": 27
       }
      ]
     },
@@ -4482,36 +4480,36 @@
      "primary": "Striker",
      "role": "cover",
      "age": 27,
-     "status": "a",
-     "news": "",
-     "minutes2627": 870,
-     "share2627": 57,
+     "status": "n",
+     "news": "Ineligible to face parent club - Expected back 6 Jan",
+     "minutes2627": 942,
+     "share2627": 58,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 870,
-       "share": 57,
-       "score": 38,
-       "poolSize": 168,
+       "minutes": 942,
+       "share": 58,
+       "score": 42,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.13,
-         "percentile": 44,
+         "value": 0.2,
+         "percentile": 57,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.05,
-         "percentile": 20,
+         "value": 0.04,
+         "percentile": 19,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.03,
-         "percentile": 46,
+         "value": 1.05,
+         "percentile": 47,
          "lowerIsBetter": false
         },
         {
@@ -4522,14 +4520,14 @@
         },
         {
          "label": "Final-third passes / 90",
-         "value": 0.93,
-         "percentile": 4,
+         "value": 0.86,
+         "percentile": 5,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
-         "value": 2.69,
-         "percentile": 78,
+         "value": 2.77,
+         "percentile": 81,
          "lowerIsBetter": false
         }
        ],
@@ -4681,15 +4679,15 @@
       }
      ],
      "combined": 74,
-     "evidenceMinutes": 3018,
+     "evidenceMinutes": 3090,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 79
+       "percentile": 82
       },
       {
        "label": "xA / 90",
-       "percentile": 75
+       "percentile": 73
       },
       {
        "label": "Chances created / 90",
@@ -4701,11 +4699,11 @@
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 46
+       "percentile": 45
       },
       {
        "label": "Shots / 90",
-       "percentile": 95
+       "percentile": 96
       }
      ]
     },
@@ -4716,34 +4714,34 @@
      "age": 29,
      "status": "a",
      "news": "",
-     "minutes2627": 679,
-     "share2627": 44,
+     "minutes2627": 724,
+     "share2627": 45,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 679,
-       "share": 44,
+       "minutes": 724,
+       "share": 45,
        "score": 28,
-       "poolSize": 168,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.08,
-         "percentile": 27,
+         "value": 0.07,
+         "percentile": 26,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.03,
+         "value": 0.04,
          "percentile": 13,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.4,
-         "percentile": 7,
+         "value": 0.37,
+         "percentile": 6,
          "lowerIsBetter": false
         },
         {
@@ -4754,14 +4752,14 @@
         },
         {
          "label": "Final-third passes / 90",
-         "value": 6.36,
-         "percentile": 76,
+         "value": 6.59,
+         "percentile": 79,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
-         "value": 0.8,
-         "percentile": 18,
+         "value": 0.75,
+         "percentile": 15,
          "lowerIsBetter": false
         }
        ],
@@ -4865,7 +4863,7 @@
       }
      ],
      "combined": 26,
-     "evidenceMinutes": 4207,
+     "evidenceMinutes": 4252,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -4885,11 +4883,11 @@
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 60
+       "percentile": 61
       },
       {
        "label": "Shots / 90",
-       "percentile": 20
+       "percentile": 19
       }
      ]
     },
@@ -4900,34 +4898,34 @@
      "age": 29,
      "status": "a",
      "news": "",
-     "minutes2627": 645,
-     "share2627": 42,
+     "minutes2627": 662,
+     "share2627": 41,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 645,
-       "share": 42,
-       "score": 78,
-       "poolSize": 168,
+       "minutes": 662,
+       "share": 41,
+       "score": 77,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.37,
-         "percentile": 86,
+         "value": 0.36,
+         "percentile": 85,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.16,
-         "percentile": 74,
+         "value": 0.15,
+         "percentile": 73,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.12,
-         "percentile": 53,
+         "value": 1.09,
+         "percentile": 51,
          "lowerIsBetter": false
         },
         {
@@ -4938,14 +4936,14 @@
         },
         {
          "label": "Final-third passes / 90",
-         "value": 8.37,
+         "value": 8.43,
          "percentile": 91,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
-         "value": 2.93,
-         "percentile": 88,
+         "value": 2.85,
+         "percentile": 84,
          "lowerIsBetter": false
         }
        ],
@@ -5049,15 +5047,15 @@
       }
      ],
      "combined": 80,
-     "evidenceMinutes": 2491,
+     "evidenceMinutes": 2508,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 75
+       "percentile": 74
       },
       {
        "label": "xA / 90",
-       "percentile": 87
+       "percentile": 86
       },
       {
        "label": "Chances created / 90",
@@ -5073,7 +5071,7 @@
       },
       {
        "label": "Shots / 90",
-       "percentile": 69
+       "percentile": 68
       }
      ]
     },
@@ -5084,34 +5082,34 @@
      "age": 26,
      "status": "a",
      "news": "",
-     "minutes2627": 472,
-     "share2627": 31,
+     "minutes2627": 517,
+     "share2627": 32,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 472,
-       "share": 31,
-       "score": 44,
-       "poolSize": 168,
+       "minutes": 517,
+       "share": 32,
+       "score": 41,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.27,
-         "percentile": 73,
+         "value": 0.25,
+         "percentile": 70,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.06,
-         "percentile": 30,
+         "percentile": 29,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.38,
-         "percentile": 6,
+         "value": 0.35,
+         "percentile": 3,
          "lowerIsBetter": false
         },
         {
@@ -5122,14 +5120,14 @@
         },
         {
          "label": "Final-third passes / 90",
-         "value": 4.58,
-         "percentile": 58,
+         "value": 4.35,
+         "percentile": 57,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
-         "value": 1.91,
-         "percentile": 51,
+         "value": 1.74,
+         "percentile": 46,
          "lowerIsBetter": false
         }
        ],
@@ -5281,7 +5279,7 @@
       }
      ],
      "combined": 37,
-     "evidenceMinutes": 3968,
+     "evidenceMinutes": 4013,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -5293,7 +5291,7 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 20
+       "percentile": 19
       },
       {
        "label": "Successful dribbles / 90",
@@ -5305,7 +5303,7 @@
       },
       {
        "label": "Shots / 90",
-       "percentile": 37
+       "percentile": 36
       }
      ]
     },
@@ -5316,34 +5314,34 @@
      "age": 18,
      "status": "a",
      "news": "",
-     "minutes2627": 417,
+     "minutes2627": 434,
      "share2627": 27,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 417,
+       "minutes": 434,
        "share": 27,
-       "score": 45,
-       "poolSize": 168,
+       "score": 49,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.27,
-         "percentile": 72,
+         "value": 0.44,
+         "percentile": 92,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.14,
-         "percentile": 69,
+         "percentile": 68,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.65,
-         "percentile": 18,
+         "value": 0.62,
+         "percentile": 16,
          "lowerIsBetter": false
         },
         {
@@ -5354,34 +5352,34 @@
         },
         {
          "label": "Final-third passes / 90",
-         "value": 1.29,
-         "percentile": 10,
+         "value": 1.24,
+         "percentile": 9,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
-         "value": 2.16,
-         "percentile": 55,
+         "value": 2.28,
+         "percentile": 61,
          "lowerIsBetter": false
         }
        ],
        "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Luca Williams-Barnett\"]"
       }
      ],
-     "combined": 45,
-     "evidenceMinutes": 417,
+     "combined": 49,
+     "evidenceMinutes": 434,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
-       "percentile": 72
+       "percentile": 92
       },
       {
        "label": "xA / 90",
-       "percentile": 69
+       "percentile": 68
       },
       {
        "label": "Chances created / 90",
-       "percentile": 18
+       "percentile": 16
       },
       {
        "label": "Successful dribbles / 90",
@@ -5389,11 +5387,11 @@
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 10
+       "percentile": 9
       },
       {
        "label": "Shots / 90",
-       "percentile": 55
+       "percentile": 61
       }
      ]
     },
@@ -5404,34 +5402,34 @@
      "age": 20,
      "status": "a",
      "news": "",
-     "minutes2627": 251,
-     "share2627": 16,
+     "minutes2627": 324,
+     "share2627": 20,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 251,
-       "share": 16,
-       "score": 34,
-       "poolSize": 168,
+       "minutes": 324,
+       "share": 20,
+       "score": 29,
+       "poolSize": 170,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
-         "value": 0.06,
-         "percentile": 23,
+         "value": 0.07,
+         "percentile": 24,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.11,
-         "percentile": 59,
+         "value": 0.09,
+         "percentile": 49,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.72,
-         "percentile": 23,
+         "value": 0.56,
+         "percentile": 13,
          "lowerIsBetter": false
         },
         {
@@ -5442,14 +5440,14 @@
         },
         {
          "label": "Final-third passes / 90",
-         "value": 3.23,
-         "percentile": 42,
+         "value": 2.78,
+         "percentile": 36,
          "lowerIsBetter": false
         },
         {
          "label": "Shots / 90",
-         "value": 1.08,
-         "percentile": 23,
+         "value": 1.11,
+         "percentile": 25,
          "lowerIsBetter": false
         }
        ],
@@ -5553,7 +5551,7 @@
       }
      ],
      "combined": 37,
-     "evidenceMinutes": 2428,
+     "evidenceMinutes": 2501,
      "metricSummary": [
       {
        "label": "Non-penalty xG / 90",
@@ -5565,7 +5563,7 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 24
+       "percentile": 22
       },
       {
        "label": "Successful dribbles / 90",
@@ -5573,7 +5571,7 @@
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 56
+       "percentile": 55
       },
       {
        "label": "Shots / 90",
@@ -5910,9 +5908,9 @@
      {
       "heading": "Most-used this season: James Maddison",
       "paragraphs": [
-       "James Maddison (29) has played 645 of 1,530 Premier League minutes this season (42%). Across 2,491 minutes since 2024/25 he combines to the 80th percentile for the position.",
-       "Season by season: 2024/25 82 (Tottenham, 1,809 min); 2025/26 50 (Tottenham, 37 min); 2026/27 78 (Tottenham, 645 min). His level has been steady (82 in 2024/25, 78 in 2026/27).",
-       "Strongest areas: final-third passes / 90 (95th), xA / 90 (87th) and successful dribbles / 90 (83rd).",
+       "James Maddison (29) has played 662 of 1,620 Premier League minutes this season (41%). Across 2,508 minutes since 2024/25 he combines to the 80th percentile for the position.",
+       "Season by season: 2024/25 82 (Tottenham, 1,809 min); 2025/26 50 (Tottenham, 37 min); 2026/27 77 (Tottenham, 662 min). His level has been steady (82 in 2024/25, 77 in 2026/27).",
+       "Strongest areas: final-third passes / 90 (95th), xA / 90 (86th) and successful dribbles / 90 (83rd).",
        "No stat falls below the 35th percentile."
       ]
      },
@@ -5922,12 +5920,12 @@
        "The best backup, Omar Marmoush, is 6 points below the most-used player."
       ],
       "bullets": [
-       "Mateus Fernandes (cover, listed as Central Midfielder, 22): 46th percentile over 6,801 minutes, highest stat successful dribbles / 90 (70th).",
-       "Omar Marmoush (cover, listed as Striker, 27): 74th percentile over 3,018 minutes, highest stat shots / 90 (95th).",
-       "Rodrigo Bentancur (cover, listed as Defensive Midfielder, 29): 26th percentile over 4,207 minutes, highest stat final-third passes / 90 (60th).",
-       "Conor Gallagher (Attacking Midfielder, 26): 37th percentile over 3,968 minutes, highest stat final-third passes / 90 (59th).",
-       "Luca Williams-Barnett (Attacking Midfielder): only 417 minutes of evidence, too few to judge.",
-       "Lucas Bergvall (cover, listed as Central Midfielder, 20): 37th percentile over 2,428 minutes, highest stat successful dribbles / 90 (84th).",
+       "Mateus Fernandes (cover, listed as Central Midfielder, 22): 46th percentile over 6,891 minutes, highest stat successful dribbles / 90 (70th).",
+       "Omar Marmoush (cover, listed as Striker, 27): 74th percentile over 3,090 minutes, highest stat shots / 90 (96th). Ineligible to face parent club - Expected back 6 Jan.",
+       "Rodrigo Bentancur (cover, listed as Defensive Midfielder, 29): 26th percentile over 4,252 minutes, highest stat final-third passes / 90 (61st).",
+       "Conor Gallagher (Attacking Midfielder, 26): 37th percentile over 4,013 minutes, highest stat final-third passes / 90 (59th).",
+       "Luca Williams-Barnett (Attacking Midfielder): only 434 minutes of evidence, too few to judge.",
+       "Lucas Bergvall (cover, listed as Central Midfielder, 20): 37th percentile over 2,501 minutes, highest stat successful dribbles / 90 (84th).",
        "Xavi Simons (Attacking Midfielder, 23): 74th percentile over 3,995 minutes, highest stat xA / 90 (86th). Knee injury - Unknown return date.",
        "Wilson Odobert (cover, listed as Right Winger, 21): 62nd percentile over 1,835 minutes, highest stat successful dribbles / 90 (83rd). Knee injury - Unknown return date."
       ]
@@ -5935,7 +5933,7 @@
      {
       "heading": "Where the data says this group is weakest",
       "paragraphs": [
-       "Weighted across James Maddison, Conor Gallagher, Luca Williams-Barnett and Xavi Simons, the position group is weakest in shots / 90 (56th), chances created / 90 (57th) and non-penalty xG / 90 (60th). By the data, a player strong in those areas would add the most here."
+       "Weighted across James Maddison, Conor Gallagher, Luca Williams-Barnett and Xavi Simons, the position group is weakest in shots / 90 (55th), chances created / 90 (57th) and non-penalty xG / 90 (60th). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -5943,7 +5941,7 @@
      {
       "key": "shots",
       "label": "Shots / 90",
-      "percentile": 56
+      "percentile": 55
      },
      {
       "key": "keyPasses",
@@ -5983,7 +5981,7 @@
     "dribbledPast"
    ],
    "firstChoice": "Jan Paul van Hecke",
-   "firstScore": 65,
+   "firstScore": 64,
    "backup": "Tosin Adarabioyo",
    "backupScore": 71,
    "bestRated": "Tosin Adarabioyo",
@@ -5997,64 +5995,64 @@
      "age": 26,
      "status": "a",
      "news": "",
-     "minutes2627": 1395,
-     "share2627": 91,
+     "minutes2627": 1485,
+     "share2627": 92,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 1395,
-       "share": 91,
-       "score": 73,
+       "minutes": 1485,
+       "share": 92,
+       "score": 72,
        "poolSize": 105,
        "metrics": [
         {
          "label": "Aerial duels won %",
-         "value": 65.49,
-         "percentile": 75,
+         "value": 67.77,
+         "percentile": 81,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won / 90",
-         "value": 4.77,
-         "percentile": 96,
+         "value": 4.97,
+         "percentile": 97,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
-         "value": 1.48,
-         "percentile": 46,
+         "value": 1.39,
+         "percentile": 41,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 1.35,
-         "percentile": 71,
+         "value": 1.33,
+         "percentile": 68,
          "lowerIsBetter": false
         },
         {
          "label": "Clearances / 90",
-         "value": 4.84,
-         "percentile": 61,
+         "value": 5.03,
+         "percentile": 62,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
-         "value": 91.39,
+         "value": 91.11,
          "percentile": 93,
          "lowerIsBetter": false
         },
         {
          "label": "Accurate long balls / 90",
-         "value": 3.68,
+         "value": 3.58,
          "percentile": 90,
          "lowerIsBetter": false
         },
         {
          "label": "Dribbled past / 90",
-         "value": 0.52,
-         "percentile": 55,
+         "value": 0.55,
+         "percentile": 47,
          "lowerIsBetter": true
         }
        ],
@@ -6181,12 +6179,12 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Brighton\",\"Jan Paul van Hecke\"]"
       }
      ],
-     "combined": 65,
-     "evidenceMinutes": 7563,
+     "combined": 64,
+     "evidenceMinutes": 7653,
      "metricSummary": [
       {
        "label": "Aerial duels won %",
-       "percentile": 69
+       "percentile": 70
       },
       {
        "label": "Aerial duels won / 90",
@@ -6194,7 +6192,7 @@
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 37
+       "percentile": 36
       },
       {
        "label": "Interceptions / 90",
@@ -6214,7 +6212,7 @@
       },
       {
        "label": "Dribbled past / 90",
-       "percentile": 41
+       "percentile": 40
       }
      ]
     },
@@ -6225,52 +6223,52 @@
      "age": 25,
      "status": "a",
      "news": "",
-     "minutes2627": 1276,
-     "share2627": 83,
+     "minutes2627": 1366,
+     "share2627": 84,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 1276,
-       "share": 83,
-       "score": 53,
+       "minutes": 1366,
+       "share": 84,
+       "score": 54,
        "poolSize": 105,
        "metrics": [
         {
          "label": "Aerial duels won %",
-         "value": 62.96,
-         "percentile": 63,
-         "lowerIsBetter": false
-        },
-        {
-         "label": "Aerial duels won / 90",
-         "value": 2.4,
+         "value": 63.49,
          "percentile": 66,
          "lowerIsBetter": false
         },
         {
+         "label": "Aerial duels won / 90",
+         "value": 2.64,
+         "percentile": 71,
+         "lowerIsBetter": false
+        },
+        {
          "label": "Tackles won / 90",
-         "value": 0.99,
-         "percentile": 24,
+         "value": 1.12,
+         "percentile": 29,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 0.63,
+         "value": 0.66,
          "percentile": 8,
          "lowerIsBetter": false
         },
         {
          "label": "Clearances / 90",
-         "value": 4.16,
+         "value": 4.15,
          "percentile": 55,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
-         "value": 95.42,
-         "percentile": 100,
+         "value": 94.72,
+         "percentile": 99,
          "lowerIsBetter": false
         },
         {
@@ -6281,7 +6279,7 @@
         },
         {
          "label": "Dribbled past / 90",
-         "value": 0.21,
+         "value": 0.2,
          "percentile": 91,
          "lowerIsBetter": true
         }
@@ -6409,20 +6407,20 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Micky van de Ven\"]"
       }
      ],
-     "combined": 45,
-     "evidenceMinutes": 5332,
+     "combined": 46,
+     "evidenceMinutes": 5422,
      "metricSummary": [
       {
        "label": "Aerial duels won %",
-       "percentile": 28
+       "percentile": 29
       },
       {
        "label": "Aerial duels won / 90",
-       "percentile": 48
+       "percentile": 49
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 12
+       "percentile": 14
       },
       {
        "label": "Interceptions / 90",
@@ -6438,7 +6436,7 @@
       },
       {
        "label": "Accurate long balls / 90",
-       "percentile": 46
+       "percentile": 45
       },
       {
        "label": "Dribbled past / 90",
@@ -6453,64 +6451,64 @@
      "age": 29,
      "status": "a",
      "news": "",
-     "minutes2627": 359,
+     "minutes2627": 370,
      "share2627": 23,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 359,
+       "minutes": 370,
        "share": 23,
-       "score": 66,
+       "score": 67,
        "poolSize": 105,
        "metrics": [
         {
          "label": "Aerial duels won %",
          "value": 50,
-         "percentile": 26,
+         "percentile": 27,
          "lowerIsBetter": false
         },
         {
          "label": "Aerial duels won / 90",
-         "value": 2.51,
-         "percentile": 68,
+         "value": 2.43,
+         "percentile": 66,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
-         "value": 3.01,
-         "percentile": 93,
+         "value": 2.92,
+         "percentile": 92,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 1.25,
+         "value": 1.22,
          "percentile": 65,
          "lowerIsBetter": false
         },
         {
          "label": "Clearances / 90",
-         "value": 5.52,
-         "percentile": 68,
+         "value": 6.08,
+         "percentile": 76,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
-         "value": 89.97,
+         "value": 89.76,
          "percentile": 89,
          "lowerIsBetter": false
         },
         {
          "label": "Accurate long balls / 90",
-         "value": 4.01,
-         "percentile": 96,
+         "value": 3.89,
+         "percentile": 94,
          "lowerIsBetter": false
         },
         {
          "label": "Dribbled past / 90",
-         "value": 0.75,
-         "percentile": 25,
+         "value": 0.73,
+         "percentile": 27,
          "lowerIsBetter": true
         }
        ],
@@ -6638,7 +6636,7 @@
       }
      ],
      "combined": 57,
-     "evidenceMinutes": 4753,
+     "evidenceMinutes": 4764,
      "metricSummary": [
       {
        "label": "Aerial duels won %",
@@ -6658,7 +6656,7 @@
       },
       {
        "label": "Clearances / 90",
-       "percentile": 84
+       "percentile": 85
       },
       {
        "label": "Pass accuracy %",
@@ -6670,7 +6668,7 @@
       },
       {
        "label": "Dribbled past / 90",
-       "percentile": 17
+       "percentile": 18
       }
      ]
     },
@@ -6682,14 +6680,14 @@
      "status": "i",
      "news": "Calf injury - Expected back 6 Jan",
      "minutes2627": 121,
-     "share2627": 8,
+     "share2627": 7,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
        "minutes": 121,
-       "share": 8,
+       "share": 7,
        "score": 71,
        "poolSize": 105,
        "metrics": [
@@ -6732,7 +6730,7 @@
         {
          "label": "Accurate long balls / 90",
          "value": 0.74,
-         "percentile": 9,
+         "percentile": 10,
          "lowerIsBetter": false
         },
         {
@@ -7139,8 +7137,8 @@
      {
       "heading": "Most-used this season: Jan Paul van Hecke",
       "paragraphs": [
-       "Jan Paul van Hecke (26) has played 1,395 of 1,530 Premier League minutes this season (91%). Across 7,563 minutes since 2024/25 he combines to the 65th percentile for the position.",
-       "Season by season: 2024/25 60 (Brighton, 2,958 min); 2025/26 65 (Brighton, 3,210 min); 2026/27 73 (Tottenham, 1,395 min). He is improving: 60 in 2024/25 to 73 in 2026/27.",
+       "Jan Paul van Hecke (26) has played 1,485 of 1,620 Premier League minutes this season (92%). Across 7,653 minutes since 2024/25 he combines to the 64th percentile for the position.",
+       "Season by season: 2024/25 60 (Brighton, 2,958 min); 2025/26 65 (Brighton, 3,210 min); 2026/27 72 (Tottenham, 1,485 min). He is improving: 60 in 2024/25 to 72 in 2026/27.",
        "Strongest areas: accurate long balls / 90 (94th), aerial duels won / 90 (84th) and pass accuracy % (73rd).",
        "No stat falls below the 35th percentile."
       ]
@@ -7148,8 +7146,8 @@
      {
       "heading": "Best-rated option: Tosin Adarabioyo",
       "paragraphs": [
-       "Tosin Adarabioyo played 23% of league minutes in 2025/26 and 8% this season and is currently out (Calf injury - Expected back 6 Jan).",
-       "Tosin Adarabioyo (29) has played 121 of 1,530 Premier League minutes this season (8%). Across 2,325 minutes since 2024/25 he combines to the 71st percentile for the position.",
+       "Tosin Adarabioyo played 23% of league minutes in 2025/26 and 7% this season and is currently out (Calf injury - Expected back 6 Jan).",
+       "Tosin Adarabioyo (29) has played 121 of 1,620 Premier League minutes this season (7%). Across 2,325 minutes since 2024/25 he combines to the 71st percentile for the position.",
        "Season by season: 2024/25 66 (Chelsea, 1,409 min); 2025/26 79 (Chelsea, 795 min); 2026/27 71 (Tottenham, 121 min). There isn't enough playing time across seasons to judge a trend.",
        "Strongest areas: aerial duels won / 90 (90th), pass accuracy % (89th) and dribbled past / 90 (89th).",
        "Weakest areas: interceptions / 90 (28th).",
@@ -7159,11 +7157,11 @@
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Tosin Adarabioyo, actually scores 6 points higher than the most-used player."
+       "The best backup, Tosin Adarabioyo, actually scores 7 points higher than the most-used player."
       ],
       "bullets": [
-       "Micky van de Ven (Center-Back, 25): 45th percentile over 5,332 minutes, highest stat pass accuracy % (92nd).",
-       "Marcos Senesi (Center-Back, 29): 57th percentile over 4,753 minutes, highest stat accurate long balls / 90 (98th).",
+       "Micky van de Ven (Center-Back, 25): 46th percentile over 5,422 minutes, highest stat pass accuracy % (92nd).",
+       "Marcos Senesi (Center-Back, 29): 57th percentile over 4,764 minutes, highest stat accurate long balls / 90 (98th).",
        "Tosin Adarabioyo (Center-Back, 29): 71st percentile over 2,325 minutes, highest stat aerial duels won / 90 (90th). Calf injury - Expected back 6 Jan.",
        "Ben Davies (Center-Back, 33): 57th percentile over 1,490 minutes, highest stat aerial duels won / 90 (95th)."
       ]
@@ -7171,7 +7169,7 @@
      {
       "heading": "If Spurs did recruit here",
       "paragraphs": [
-       "Weighted across Jan Paul van Hecke, Micky van de Ven, Marcos Senesi, Tosin Adarabioyo and Ben Davies, the position group is weakest in tackles won / 90 (35th), interceptions / 90 (47th) and aerial duels won % (48th). By the data, a player strong in those areas would add the most here."
+       "Weighted across Jan Paul van Hecke, Micky van de Ven, Marcos Senesi, Tosin Adarabioyo and Ben Davies, the position group is weakest in tackles won / 90 (35th), interceptions / 90 (47th) and aerial duels won % (49th). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -7189,7 +7187,7 @@
      {
       "key": "aerialPct",
       "label": "Aerial duels won %",
-      "percentile": 48
+      "percentile": 49
      }
     ],
     "caveat": "Centre-backs are compared with all defenders, including fullbacks, so their aerial and clearance percentiles run high and their crossing-type numbers would run low (crossing is not scored here)."
@@ -7221,9 +7219,9 @@
    "firstChoice": "Sandro Tonali",
    "firstScore": 68,
    "backup": "Rodrigo Bentancur",
-   "backupScore": 70,
+   "backupScore": 71,
    "bestRated": "Rodrigo Bentancur",
-   "bestRatedScore": 70,
+   "bestRatedScore": 71,
    "flags": [],
    "players": [
     {
@@ -7231,19 +7229,19 @@
      "primary": "Central Midfielder",
      "role": "primary",
      "age": 26,
-     "status": "a",
-     "news": "",
+     "status": "d",
+     "news": "Illness - 75% chance of playing",
      "minutes2627": 1326,
-     "share2627": 87,
+     "share2627": 82,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
        "minutes": 1326,
-       "share": 87,
+       "share": 82,
        "score": 64,
-       "poolSize": 139,
+       "poolSize": 140,
        "metrics": [
         {
          "label": "Accurate passes / 90",
@@ -7254,13 +7252,13 @@
         {
          "label": "Pass accuracy %",
          "value": 88.29,
-         "percentile": 82,
+         "percentile": 83,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
          "value": 6.45,
-         "percentile": 72,
+         "percentile": 71,
          "lowerIsBetter": false
         },
         {
@@ -7461,64 +7459,64 @@
      "age": 20,
      "status": "a",
      "news": "",
-     "minutes2627": 978,
-     "share2627": 64,
+     "minutes2627": 1068,
+     "share2627": 66,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 978,
-       "share": 64,
+       "minutes": 1068,
+       "share": 66,
        "score": 60,
-       "poolSize": 139,
+       "poolSize": 140,
        "metrics": [
         {
          "label": "Accurate passes / 90",
-         "value": 36.44,
-         "percentile": 62,
+         "value": 35.73,
+         "percentile": 60,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
-         "value": 90.62,
-         "percentile": 95,
+         "value": 89.08,
+         "percentile": 86,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 5.06,
-         "percentile": 54,
+         "value": 4.97,
+         "percentile": 53,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.64,
-         "percentile": 15,
+         "value": 0.59,
+         "percentile": 12,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
-         "value": 1.66,
-         "percentile": 46,
+         "value": 1.69,
+         "percentile": 48,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 1.2,
-         "percentile": 82,
+         "value": 1.35,
+         "percentile": 87,
          "lowerIsBetter": false
         },
         {
          "label": "Ball recoveries / 90",
-         "value": 3.96,
+         "value": 3.88,
          "percentile": 40,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
-         "value": 0.46,
-         "percentile": 86,
+         "value": 0.42,
+         "percentile": 90,
          "lowerIsBetter": true
         }
        ],
@@ -7645,16 +7643,16 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Archie Gray\"]"
       }
      ],
-     "combined": 44,
-     "evidenceMinutes": 4207,
+     "combined": 45,
+     "evidenceMinutes": 4297,
      "metricSummary": [
       {
        "label": "Accurate passes / 90",
-       "percentile": 67
+       "percentile": 66
       },
       {
        "label": "Pass accuracy %",
-       "percentile": 77
+       "percentile": 75
       },
       {
        "label": "Final-third passes / 90",
@@ -7662,15 +7660,15 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 7
+       "percentile": 6
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 16
+       "percentile": 17
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 74
+       "percentile": 75
       },
       {
        "label": "Ball recoveries / 90",
@@ -7678,7 +7676,7 @@
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 73
+       "percentile": 74
       }
      ]
     },
@@ -7689,64 +7687,64 @@
      "age": 22,
      "status": "a",
      "news": "",
-     "minutes2627": 876,
-     "share2627": 57,
+     "minutes2627": 966,
+     "share2627": 60,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 876,
-       "share": 57,
+       "minutes": 966,
+       "share": 60,
        "score": 76,
-       "poolSize": 139,
+       "poolSize": 140,
        "metrics": [
         {
          "label": "Accurate passes / 90",
-         "value": 65.14,
-         "percentile": 96,
+         "value": 62.89,
+         "percentile": 95,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
-         "value": 92.83,
+         "value": 92.34,
          "percentile": 99,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 7.91,
+         "value": 7.92,
          "percentile": 85,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.44,
-         "percentile": 58,
+         "value": 1.3,
+         "percentile": 55,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
-         "value": 3.6,
-         "percentile": 97,
+         "value": 3.63,
+         "percentile": 98,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 0.92,
-         "percentile": 64,
+         "value": 1.02,
+         "percentile": 69,
          "lowerIsBetter": false
         },
         {
          "label": "Ball recoveries / 90",
-         "value": 5.65,
+         "value": 5.68,
          "percentile": 83,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
-         "value": 1.44,
-         "percentile": 23,
+         "value": 1.49,
+         "percentile": 21,
          "lowerIsBetter": true
         }
        ],
@@ -7874,7 +7872,7 @@
       }
      ],
      "combined": 67,
-     "evidenceMinutes": 6801,
+     "evidenceMinutes": 6891,
      "metricSummary": [
       {
        "label": "Accurate passes / 90",
@@ -7882,7 +7880,7 @@
       },
       {
        "label": "Pass accuracy %",
-       "percentile": 74
+       "percentile": 75
       },
       {
        "label": "Final-third passes / 90",
@@ -7894,11 +7892,11 @@
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 86
+       "percentile": 87
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 68
+       "percentile": 69
       },
       {
        "label": "Ball recoveries / 90",
@@ -7906,7 +7904,7 @@
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 50
+       "percentile": 49
       }
      ]
     },
@@ -7917,64 +7915,64 @@
      "age": 29,
      "status": "a",
      "news": "",
-     "minutes2627": 679,
-     "share2627": 44,
+     "minutes2627": 724,
+     "share2627": 45,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 679,
-       "share": 44,
-       "score": 71,
-       "poolSize": 139,
+       "minutes": 724,
+       "share": 45,
+       "score": 73,
+       "poolSize": 140,
        "metrics": [
         {
          "label": "Accurate passes / 90",
-         "value": 56.6,
+         "value": 56.06,
          "percentile": 92,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
-         "value": 90.27,
-         "percentile": 91,
+         "value": 90.2,
+         "percentile": 93,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 6.36,
-         "percentile": 71,
+         "value": 6.59,
+         "percentile": 75,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.4,
-         "percentile": 6,
+         "value": 0.37,
+         "percentile": 5,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
-         "value": 2.92,
-         "percentile": 90,
+         "value": 2.73,
+         "percentile": 88,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 0.8,
-         "percentile": 56,
+         "value": 0.99,
+         "percentile": 68,
          "lowerIsBetter": false
         },
         {
          "label": "Ball recoveries / 90",
-         "value": 6.1,
-         "percentile": 90,
+         "value": 5.97,
+         "percentile": 88,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
-         "value": 0.66,
-         "percentile": 70,
+         "value": 0.62,
+         "percentile": 73,
          "lowerIsBetter": true
         }
        ],
@@ -8101,8 +8099,8 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Rodrigo Bentancur\"]"
       }
      ],
-     "combined": 70,
-     "evidenceMinutes": 4207,
+     "combined": 71,
+     "evidenceMinutes": 4252,
      "metricSummary": [
       {
        "label": "Accurate passes / 90",
@@ -8114,7 +8112,7 @@
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 53
+       "percentile": 54
       },
       {
        "label": "Chances created / 90",
@@ -8126,11 +8124,11 @@
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 92
+       "percentile": 93
       },
       {
        "label": "Ball recoveries / 90",
-       "percentile": 95
+       "percentile": 94
       },
       {
        "label": "Dispossessed / 90",
@@ -8145,64 +8143,64 @@
      "age": 26,
      "status": "a",
      "news": "",
-     "minutes2627": 472,
-     "share2627": 31,
+     "minutes2627": 517,
+     "share2627": 32,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 472,
-       "share": 31,
-       "score": 60,
-       "poolSize": 139,
+       "minutes": 517,
+       "share": 32,
+       "score": 59,
+       "poolSize": 140,
        "metrics": [
         {
          "label": "Accurate passes / 90",
-         "value": 45.95,
+         "value": 46.13,
          "percentile": 75,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
-         "value": 86.69,
-         "percentile": 74,
+         "value": 86.32,
+         "percentile": 73,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 4.58,
-         "percentile": 49,
+         "value": 4.35,
+         "percentile": 48,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.38,
-         "percentile": 5,
+         "value": 0.35,
+         "percentile": 3,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
-         "value": 3.62,
-         "percentile": 98,
+         "value": 3.31,
+         "percentile": 97,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 1.14,
-         "percentile": 79,
+         "value": 1.04,
+         "percentile": 72,
          "lowerIsBetter": false
         },
         {
          "label": "Ball recoveries / 90",
-         "value": 5.72,
-         "percentile": 84,
+         "value": 5.74,
+         "percentile": 86,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
-         "value": 1.72,
-         "percentile": 14,
+         "value": 1.57,
+         "percentile": 18,
          "lowerIsBetter": true
         }
        ],
@@ -8389,8 +8387,8 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Conor Gallagher\"]"
       }
      ],
-     "combined": 64,
-     "evidenceMinutes": 2784,
+     "combined": 63,
+     "evidenceMinutes": 2829,
      "metricSummary": [
       {
        "label": "Accurate passes / 90",
@@ -8398,7 +8396,7 @@
       },
       {
        "label": "Pass accuracy %",
-       "percentile": 79
+       "percentile": 78
       },
       {
        "label": "Final-third passes / 90",
@@ -8414,7 +8412,7 @@
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 81
+       "percentile": 80
       },
       {
        "label": "Ball recoveries / 90",
@@ -8422,7 +8420,7 @@
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 28
+       "percentile": 29
       }
      ]
     },
@@ -8433,72 +8431,72 @@
      "age": 18,
      "status": "a",
      "news": "",
-     "minutes2627": 417,
+     "minutes2627": 434,
      "share2627": 27,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 417,
+       "minutes": 434,
        "share": 27,
-       "score": 20,
-       "poolSize": 139,
+       "score": 18,
+       "poolSize": 140,
        "metrics": [
         {
          "label": "Accurate passes / 90",
-         "value": 24.39,
+         "value": 23.85,
          "percentile": 26,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
-         "value": 79.02,
-         "percentile": 29,
+         "value": 79.31,
+         "percentile": 30,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 1.29,
+         "value": 1.24,
          "percentile": 4,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.65,
-         "percentile": 17,
+         "value": 0.62,
+         "percentile": 14,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
-         "value": 1.29,
-         "percentile": 27,
+         "value": 1.24,
+         "percentile": 25,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 0.22,
+         "value": 0.21,
          "percentile": 8,
          "lowerIsBetter": false
         },
         {
          "label": "Ball recoveries / 90",
-         "value": 3.88,
-         "percentile": 39,
+         "value": 3.73,
+         "percentile": 34,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
-         "value": 1.94,
-         "percentile": 9,
+         "value": 2.07,
+         "percentile": 5,
          "lowerIsBetter": true
         }
        ],
        "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Luca Williams-Barnett\"]"
       }
      ],
-     "combined": 20,
-     "evidenceMinutes": 417,
+     "combined": 18,
+     "evidenceMinutes": 434,
      "metricSummary": [
       {
        "label": "Accurate passes / 90",
@@ -8506,7 +8504,7 @@
       },
       {
        "label": "Pass accuracy %",
-       "percentile": 29
+       "percentile": 30
       },
       {
        "label": "Final-third passes / 90",
@@ -8514,11 +8512,11 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 17
+       "percentile": 14
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 27
+       "percentile": 25
       },
       {
        "label": "Interceptions / 90",
@@ -8526,11 +8524,11 @@
       },
       {
        "label": "Ball recoveries / 90",
-       "percentile": 39
+       "percentile": 34
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 9
+       "percentile": 5
       }
      ]
     },
@@ -8541,64 +8539,64 @@
      "age": 20,
      "status": "a",
      "news": "",
-     "minutes2627": 251,
-     "share2627": 16,
+     "minutes2627": 324,
+     "share2627": 20,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 251,
-       "share": 16,
-       "score": 58,
-       "poolSize": 139,
+       "minutes": 324,
+       "share": 20,
+       "score": 53,
+       "poolSize": 140,
        "metrics": [
         {
          "label": "Accurate passes / 90",
-         "value": 37.29,
-         "percentile": 62,
+         "value": 33.89,
+         "percentile": 56,
          "lowerIsBetter": false
         },
         {
          "label": "Pass accuracy %",
-         "value": 85.95,
-         "percentile": 69,
+         "value": 85.31,
+         "percentile": 64,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 3.23,
-         "percentile": 32,
+         "value": 2.78,
+         "percentile": 26,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 0.72,
-         "percentile": 21,
+         "value": 0.56,
+         "percentile": 11,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
-         "value": 2.51,
-         "percentile": 84,
+         "value": 1.94,
+         "percentile": 64,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 1.43,
-         "percentile": 88,
+         "value": 1.11,
+         "percentile": 78,
          "lowerIsBetter": false
         },
         {
          "label": "Ball recoveries / 90",
-         "value": 5.74,
-         "percentile": 86,
+         "value": 5.28,
+         "percentile": 78,
          "lowerIsBetter": false
         },
         {
          "label": "Dispossessed / 90",
-         "value": 1.43,
-         "percentile": 24,
+         "value": 1.11,
+         "percentile": 43,
          "lowerIsBetter": true
         }
        ],
@@ -8726,11 +8724,11 @@
       }
      ],
      "combined": 54,
-     "evidenceMinutes": 2428,
+     "evidenceMinutes": 2501,
      "metricSummary": [
       {
        "label": "Accurate passes / 90",
-       "percentile": 59
+       "percentile": 58
       },
       {
        "label": "Pass accuracy %",
@@ -8738,15 +8736,15 @@
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 50
+       "percentile": 48
       },
       {
        "label": "Chances created / 90",
-       "percentile": 21
+       "percentile": 20
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 69
+       "percentile": 67
       },
       {
        "label": "Interceptions / 90",
@@ -8754,11 +8752,11 @@
       },
       {
        "label": "Ball recoveries / 90",
-       "percentile": 59
+       "percentile": 58
       },
       {
        "label": "Dispossessed / 90",
-       "percentile": 51
+       "percentile": 52
       }
      ]
     }
@@ -8771,40 +8769,41 @@
      {
       "heading": "Most-used this season: Sandro Tonali",
       "paragraphs": [
-       "Sandro Tonali (26) has played 1,326 of 1,530 Premier League minutes this season (87%). Across 6,490 minutes since 2024/25 he combines to the 68th percentile for the position.",
+       "Sandro Tonali (26) has played 1,326 of 1,620 Premier League minutes this season (82%). Across 6,490 minutes since 2024/25 he combines to the 68th percentile for the position.",
        "Season by season: 2024/25 68 (Newcastle, 2,630 min); 2025/26 69 (Newcastle, 2,534 min); 2026/27 64 (Tottenham, 1,326 min). His level has been steady (68 in 2024/25, 64 in 2026/27).",
        "Strongest areas: accurate passes / 90 (85th), ball recoveries / 90 (79th) and final-third passes / 90 (74th).",
-       "No stat falls below the 35th percentile."
+       "No stat falls below the 35th percentile.",
+       "Current status: Illness - 75% chance of playing."
       ]
      },
      {
       "heading": "Best-rated option: Rodrigo Bentancur",
       "paragraphs": [
-       "Rodrigo Bentancur played 55% of league minutes in 2025/26 and 44% this season.",
-       "Rodrigo Bentancur (29) has played 679 of 1,530 Premier League minutes this season (44%). Across 4,207 minutes since 2024/25 he combines to the 70th percentile for the position.",
-       "Season by season: 2024/25 70 (Tottenham, 1,645 min); 2025/26 70 (Tottenham, 1,883 min); 2026/27 71 (Tottenham, 679 min). His level has been steady (70 in 2024/25, 71 in 2026/27).",
-       "Strongest areas: ball recoveries / 90 (95th), interceptions / 90 (92nd) and accurate passes / 90 (86th).",
+       "Rodrigo Bentancur played 55% of league minutes in 2025/26 and 45% this season.",
+       "Rodrigo Bentancur (29) has played 724 of 1,620 Premier League minutes this season (45%). Across 4,252 minutes since 2024/25 he combines to the 71st percentile for the position.",
+       "Season by season: 2024/25 70 (Tottenham, 1,645 min); 2025/26 70 (Tottenham, 1,883 min); 2026/27 73 (Tottenham, 724 min). His level has been steady (70 in 2024/25, 73 in 2026/27).",
+       "Strongest areas: ball recoveries / 90 (94th), interceptions / 90 (93rd) and accurate passes / 90 (86th).",
        "Weakest areas: chances created / 90 (7th)."
       ]
      },
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Rodrigo Bentancur, actually scores 2 points higher than the most-used player."
+       "The best backup, Rodrigo Bentancur, actually scores 3 points higher than the most-used player."
       ],
       "bullets": [
-       "Archie Gray (Defensive Midfielder, 20): 44th percentile over 4,207 minutes, highest stat pass accuracy % (77th).",
-       "Mateus Fernandes (Central Midfielder, 22): 67th percentile over 6,801 minutes, highest stat tackles won / 90 (86th).",
-       "Rodrigo Bentancur (Defensive Midfielder, 29): 70th percentile over 4,207 minutes, highest stat ball recoveries / 90 (95th).",
-       "Conor Gallagher (cover, listed as Attacking Midfielder, 26): 64th percentile over 2,784 minutes, highest stat tackles won / 90 (94th).",
-       "Luca Williams-Barnett (cover, listed as Attacking Midfielder): only 417 minutes of evidence, too few to judge.",
-       "Lucas Bergvall (Central Midfielder, 20): 54th percentile over 2,428 minutes, highest stat tackles won / 90 (69th)."
+       "Archie Gray (Defensive Midfielder, 20): 45th percentile over 4,297 minutes, highest stat pass accuracy % (75th).",
+       "Mateus Fernandes (Central Midfielder, 22): 67th percentile over 6,891 minutes, highest stat tackles won / 90 (87th).",
+       "Rodrigo Bentancur (Defensive Midfielder, 29): 71st percentile over 4,252 minutes, highest stat ball recoveries / 90 (94th).",
+       "Conor Gallagher (cover, listed as Attacking Midfielder, 26): 63rd percentile over 2,829 minutes, highest stat tackles won / 90 (94th).",
+       "Luca Williams-Barnett (cover, listed as Attacking Midfielder): only 434 minutes of evidence, too few to judge.",
+       "Lucas Bergvall (Central Midfielder, 20): 54th percentile over 2,501 minutes, highest stat tackles won / 90 (67th)."
       ]
      },
      {
       "heading": "If Spurs did recruit here",
       "paragraphs": [
-       "Weighted across Sandro Tonali, Archie Gray, Mateus Fernandes, Rodrigo Bentancur and Lucas Bergvall, the position group is weakest in chances created / 90 (29th), final-third passes / 90 (53rd) and tackles won / 90 (61st). By the data, a player strong in those areas would add the most here."
+       "Weighted across Sandro Tonali, Archie Gray, Mateus Fernandes, Rodrigo Bentancur and Lucas Bergvall, the position group is weakest in chances created / 90 (28th), final-third passes / 90 (53rd) and tackles won / 90 (61st). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -8812,7 +8811,7 @@
      {
       "key": "keyPasses",
       "label": "Chances created / 90",
-      "percentile": 29
+      "percentile": 28
      },
      {
       "key": "finalThird",
@@ -8852,11 +8851,11 @@
     "xa"
    ],
    "firstChoice": "Pedro Porro",
-   "firstScore": 70,
+   "firstScore": 69,
    "backup": "Archie Gray",
    "backupScore": 40,
    "bestRated": "Pedro Porro",
-   "bestRatedScore": 70,
+   "bestRatedScore": 69,
    "flags": [],
    "players": [
     {
@@ -8866,40 +8865,40 @@
      "age": 20,
      "status": "a",
      "news": "",
-     "minutes2627": 978,
-     "share2627": 64,
+     "minutes2627": 1068,
+     "share2627": 66,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 978,
-       "share": 64,
-       "score": 49,
+       "minutes": 1068,
+       "share": 66,
+       "score": 50,
        "poolSize": 105,
        "metrics": [
         {
          "label": "Tackles won / 90",
-         "value": 1.66,
-         "percentile": 55,
+         "value": 1.69,
+         "percentile": 56,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 1.2,
-         "percentile": 63,
+         "value": 1.35,
+         "percentile": 70,
          "lowerIsBetter": false
         },
         {
          "label": "Ground duels won %",
-         "value": 58.73,
-         "percentile": 66,
+         "value": 59.09,
+         "percentile": 67,
          "lowerIsBetter": false
         },
         {
          "label": "Dribbled past / 90",
-         "value": 0.92,
-         "percentile": 10,
+         "value": 0.84,
+         "percentile": 20,
          "lowerIsBetter": true
         },
         {
@@ -8910,20 +8909,20 @@
         },
         {
          "label": "Chances created / 90",
-         "value": 0.64,
-         "percentile": 60,
+         "value": 0.59,
+         "percentile": 58,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 5.06,
-         "percentile": 50,
+         "value": 4.97,
+         "percentile": 46,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
          "value": 0.07,
-         "percentile": 68,
+         "percentile": 64,
          "lowerIsBetter": false
         }
        ],
@@ -9051,23 +9050,23 @@
       }
      ],
      "combined": 40,
-     "evidenceMinutes": 4207,
+     "evidenceMinutes": 4297,
      "metricSummary": [
       {
        "label": "Tackles won / 90",
-       "percentile": 16
-      },
-      {
-       "label": "Interceptions / 90",
-       "percentile": 54
-      },
-      {
-       "label": "Ground duels won %",
        "percentile": 17
       },
       {
+       "label": "Interceptions / 90",
+       "percentile": 56
+      },
+      {
+       "label": "Ground duels won %",
+       "percentile": 18
+      },
+      {
        "label": "Dribbled past / 90",
-       "percentile": 59
+       "percentile": 60
       },
       {
        "label": "Accurate crosses / 90",
@@ -9079,11 +9078,11 @@
       },
       {
        "label": "Final-third passes / 90",
-       "percentile": 39
+       "percentile": 38
       },
       {
        "label": "xA / 90",
-       "percentile": 49
+       "percentile": 48
       }
      ]
     },
@@ -9094,34 +9093,34 @@
      "age": 27,
      "status": "a",
      "news": "",
-     "minutes2627": 827,
-     "share2627": 54,
+     "minutes2627": 917,
+     "share2627": 57,
      "seasons": [
       {
        "season": "2026/27",
        "club": "Tottenham",
        "league": "Premier League",
-       "minutes": 827,
-       "share": 54,
-       "score": 59,
+       "minutes": 917,
+       "share": 57,
+       "score": 58,
        "poolSize": 105,
        "metrics": [
         {
          "label": "Tackles won / 90",
-         "value": 1.96,
-         "percentile": 67,
+         "value": 1.86,
+         "percentile": 63,
          "lowerIsBetter": false
         },
         {
          "label": "Interceptions / 90",
-         "value": 0.65,
-         "percentile": 9,
+         "value": 0.69,
+         "percentile": 11,
          "lowerIsBetter": false
         },
         {
          "label": "Ground duels won %",
-         "value": 43.42,
-         "percentile": 7,
+         "value": 40.91,
+         "percentile": 5,
          "lowerIsBetter": false
         },
         {
@@ -9132,26 +9131,26 @@
         },
         {
          "label": "Accurate crosses / 90",
-         "value": 0.98,
-         "percentile": 94,
+         "value": 0.88,
+         "percentile": 92,
          "lowerIsBetter": false
         },
         {
          "label": "Chances created / 90",
-         "value": 1.52,
+         "value": 1.57,
          "percentile": 97,
          "lowerIsBetter": false
         },
         {
          "label": "Final-third passes / 90",
-         "value": 9.58,
+         "value": 9.32,
          "percentile": 97,
          "lowerIsBetter": false
         },
         {
          "label": "xA / 90",
-         "value": 0.16,
-         "percentile": 96,
+         "value": 0.18,
+         "percentile": 97,
          "lowerIsBetter": false
         }
        ],
@@ -9278,20 +9277,20 @@
        "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Pedro Porro\"]"
       }
      ],
-     "combined": 70,
-     "evidenceMinutes": 6233,
+     "combined": 69,
+     "evidenceMinutes": 6323,
      "metricSummary": [
       {
        "label": "Tackles won / 90",
-       "percentile": 85
+       "percentile": 84
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 57
+       "percentile": 56
       },
       {
        "label": "Ground duels won %",
-       "percentile": 25
+       "percentile": 24
       },
       {
        "label": "Dribbled past / 90",
@@ -9299,7 +9298,7 @@
       },
       {
        "label": "Accurate crosses / 90",
-       "percentile": 99
+       "percentile": 98
       },
       {
        "label": "Chances created / 90",
@@ -9324,25 +9323,25 @@
      {
       "heading": "Most-used this season: Pedro Porro",
       "paragraphs": [
-       "Pedro Porro (27) has played 827 of 1,530 Premier League minutes this season (54%). Across 6,233 minutes since 2024/25 he combines to the 70th percentile for the position.",
-       "Season by season: 2024/25 73 (Tottenham, 2,610 min); 2025/26 70 (Tottenham, 2,796 min); 2026/27 59 (Tottenham, 827 min). His output has dropped: 73 in 2024/25 to 59 in 2026/27.",
-       "Strongest areas: accurate crosses / 90 (99th), chances created / 90 (98th) and xA / 90 (94th).",
-       "Weakest areas: dribbled past / 90 (8th) and ground duels won % (25th)."
+       "Pedro Porro (27) has played 917 of 1,620 Premier League minutes this season (57%). Across 6,323 minutes since 2024/25 he combines to the 69th percentile for the position.",
+       "Season by season: 2024/25 73 (Tottenham, 2,610 min); 2025/26 70 (Tottenham, 2,796 min); 2026/27 58 (Tottenham, 917 min). His output has dropped: 73 in 2024/25 to 58 in 2026/27.",
+       "Strongest areas: accurate crosses / 90 (98th), chances created / 90 (98th) and xA / 90 (94th).",
+       "Weakest areas: dribbled past / 90 (8th) and ground duels won % (24th)."
       ]
      },
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Archie Gray, is 30 points below the most-used player."
+       "The best backup, Archie Gray, is 29 points below the most-used player."
       ],
       "bullets": [
-       "Archie Gray (cover, listed as Defensive Midfielder, 20): 40th percentile over 4,207 minutes, highest stat dribbled past / 90 (59th)."
+       "Archie Gray (cover, listed as Defensive Midfielder, 20): 40th percentile over 4,297 minutes, highest stat dribbled past / 90 (60th)."
       ]
      },
      {
       "heading": "If Spurs did recruit here",
       "paragraphs": [
-       "Weighted across Pedro Porro, the position group is weakest in dribbled past / 90 (8th), ground duels won % (25th) and interceptions / 90 (57th). By the data, a player strong in those areas would add the most here."
+       "Weighted across Pedro Porro, the position group is weakest in dribbled past / 90 (8th), ground duels won % (24th) and interceptions / 90 (56th). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -9355,12 +9354,12 @@
      {
       "key": "groundPct",
       "label": "Ground duels won %",
-      "percentile": 25
+      "percentile": 24
      },
      {
       "key": "interceptions",
       "label": "Interceptions / 90",
-      "percentile": 57
+      "percentile": 56
      }
     ],
     "caveat": "Fullbacks are compared with all defenders, including centre-backs (the league data does not separate them), so their crossing and chance-creation percentiles run high and their interception and duel percentiles run low."
