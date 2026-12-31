@@ -136,7 +136,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Dominic Solanke-Mitchell\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Dominic Solanke-Mitchell\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -190,7 +191,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Dominic Solanke\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Dominic Solanke\"]",
+       "nation": "ENG"
       },
       {
        "season": "2025/26",
@@ -244,7 +246,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Dominic Solanke\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Dominic Solanke\"]",
+       "nation": "ENG"
       }
      ],
      "combined": 43,
@@ -342,7 +345,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Omar Marmoush\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -396,7 +400,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"Frankfurt\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"Frankfurt\",\"Omar Marmoush\"]",
+       "nation": "EGY"
       },
       {
        "season": "2024/25",
@@ -450,7 +455,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Manchester City\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Manchester City\",\"Omar Marmoush\"]",
+       "nation": "EGY"
       },
       {
        "season": "2025/26",
@@ -504,7 +510,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Omar Marmoush\"]",
+       "nation": "EGY"
       }
      ],
      "combined": 59,
@@ -602,7 +609,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mathys Tel\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mathys Tel\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -656,7 +664,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"Bayern Munich\",\"Mathys Tel\"]"
+       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"Bayern Munich\",\"Mathys Tel\"]",
+       "nation": "FRA"
       },
       {
        "season": "2024/25",
@@ -710,7 +719,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Mathys Tel\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Mathys Tel\"]",
+       "nation": "FRA"
       },
       {
        "season": "2025/26",
@@ -764,7 +774,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Mathys Tel\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Mathys Tel\"]",
+       "nation": "FRA"
       }
      ],
      "combined": 45,
@@ -971,7 +982,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Micky van de Ven\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Micky van de Ven\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -1031,7 +1043,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Micky van de Ven\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Micky van de Ven\"]",
+       "nation": "NED"
       },
       {
        "season": "2025/26",
@@ -1091,7 +1104,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Micky van de Ven\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Micky van de Ven\"]",
+       "nation": "NED"
       }
      ],
      "combined": 35,
@@ -1199,7 +1213,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Andrew Robertson\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Andrew Robertson\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -1259,7 +1274,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Liverpool\",\"Andy Robertson\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Liverpool\",\"Andy Robertson\"]",
+       "nation": "SCO"
       },
       {
        "season": "2025/26",
@@ -1319,7 +1335,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Liverpool\",\"Andy Robertson\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Liverpool\",\"Andy Robertson\"]",
+       "nation": "SCO"
       }
      ],
      "combined": 63,
@@ -1427,7 +1444,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Destiny Udogie\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Destiny Udogie\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -1487,7 +1505,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Destiny Udogie\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Destiny Udogie\"]",
+       "nation": "ITA"
       },
       {
        "season": "2025/26",
@@ -1547,7 +1566,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Destiny Udogie\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Destiny Udogie\"]",
+       "nation": "ITA"
       }
      ],
      "combined": 62,
@@ -1655,7 +1675,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Ben Davies\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Ben Davies\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -1715,7 +1736,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Ben Davies\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Ben Davies\"]",
+       "nation": "WAL"
       },
       {
        "season": "2025/26",
@@ -1775,7 +1797,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Ben Davies\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Ben Davies\"]",
+       "nation": "WAL"
       }
      ],
      "combined": 30,
@@ -1964,7 +1987,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Antonín Kinský\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Antonín Kinský\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -2018,7 +2042,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Antonín Kinský\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Antonín Kinský\"]",
+       "nation": "CZE"
       },
       {
        "season": "2025/26",
@@ -2072,7 +2097,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Antonín Kinský\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Antonín Kinský\"]",
+       "nation": "CZE"
       }
      ],
      "combined": 51,
@@ -2170,7 +2196,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Newcastle\",\"Martin Dúbravka\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Newcastle\",\"Martin Dúbravka\"]",
+       "nation": "SVK"
       },
       {
        "season": "2025/26",
@@ -2224,7 +2251,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Burnley\",\"Martin Dúbravka\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Burnley\",\"Martin Dúbravka\"]",
+       "nation": "SVK"
       }
      ],
      "combined": 46,
@@ -2322,7 +2350,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Brandon Austin\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Brandon Austin\"]",
+       "nation": "ENG"
       }
      ],
      "combined": 45,
@@ -2542,7 +2571,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mohammed Kudus\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mohammed Kudus\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -2590,7 +2620,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"West Ham\",\"Mohammed Kudus\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"West Ham\",\"Mohammed Kudus\"]",
+       "nation": "GHA"
       },
       {
        "season": "2025/26",
@@ -2638,7 +2669,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Mohammed Kudus\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Mohammed Kudus\"]",
+       "nation": "GHA"
       }
      ],
      "combined": 67,
@@ -2726,7 +2758,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mateus Fernandes\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mateus Fernandes\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -2774,7 +2807,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Southampton\",\"Mateus Fernandes\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Southampton\",\"Mateus Fernandes\"]",
+       "nation": "POR"
       },
       {
        "season": "2025/26",
@@ -2822,7 +2856,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"West Ham\",\"Mateus Fernandes\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"West Ham\",\"Mateus Fernandes\"]",
+       "nation": "POR"
       }
      ],
      "combined": 55,
@@ -2910,7 +2945,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Omar Marmoush\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -2958,7 +2994,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"Frankfurt\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"Frankfurt\",\"Omar Marmoush\"]",
+       "nation": "EGY"
       },
       {
        "season": "2024/25",
@@ -3006,7 +3043,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Manchester City\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Manchester City\",\"Omar Marmoush\"]",
+       "nation": "EGY"
       },
       {
        "season": "2025/26",
@@ -3054,7 +3092,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Omar Marmoush\"]",
+       "nation": "EGY"
       }
      ],
      "combined": 67,
@@ -3142,7 +3181,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Pedro Porro Sauceda\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Pedro Porro Sauceda\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -3190,7 +3230,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Pedro Porro\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Pedro Porro\"]",
+       "nation": "ESP"
       },
       {
        "season": "2025/26",
@@ -3238,7 +3279,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Pedro Porro\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Pedro Porro\"]",
+       "nation": "ESP"
       }
      ],
      "combined": 56,
@@ -3326,7 +3368,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mathys Tel\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mathys Tel\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -3374,7 +3417,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"Bayern Munich\",\"Mathys Tel\"]"
+       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"Bayern Munich\",\"Mathys Tel\"]",
+       "nation": "FRA"
       },
       {
        "season": "2024/25",
@@ -3422,7 +3466,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Mathys Tel\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Mathys Tel\"]",
+       "nation": "FRA"
       },
       {
        "season": "2025/26",
@@ -3470,7 +3515,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Mathys Tel\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Mathys Tel\"]",
+       "nation": "FRA"
       }
      ],
      "combined": 69,
@@ -3558,7 +3604,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Sávio Moreira de Oliveira\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Sávio Moreira de Oliveira\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -3606,7 +3653,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Manchester City\",\"Sávio\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Manchester City\",\"Sávio\"]",
+       "nation": "BRA"
       },
       {
        "season": "2025/26",
@@ -3654,7 +3702,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Sávio\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Sávio\"]",
+       "nation": "BRA"
       }
      ],
      "combined": 84,
@@ -3742,7 +3791,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Lucas Bergvall\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Lucas Bergvall\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -3790,7 +3840,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Lucas Bergvall\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Lucas Bergvall\"]",
+       "nation": "SWE"
       },
       {
        "season": "2025/26",
@@ -3838,7 +3889,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Lucas Bergvall\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Lucas Bergvall\"]",
+       "nation": "SWE"
       }
      ],
      "combined": 45,
@@ -3926,7 +3978,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"RB Leipzig\",\"Xavi Simons\"]"
+       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"RB Leipzig\",\"Xavi Simons\"]",
+       "nation": "NED"
       },
       {
        "season": "2025/26",
@@ -3974,7 +4027,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"GER-Bundesliga\",\"2025/26\",\"RB Leipzig\",\"Xavi Simons\"]"
+       "sourceKey": "[\"GER-Bundesliga\",\"2025/26\",\"RB Leipzig\",\"Xavi Simons\"]",
+       "nation": "NED"
       },
       {
        "season": "2025/26",
@@ -4022,7 +4076,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Xavi Simons\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Xavi Simons\"]",
+       "nation": "NED"
       }
      ],
      "combined": 68,
@@ -4110,7 +4165,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Wilson Odobert\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Wilson Odobert\"]",
+       "nation": "FRA"
       },
       {
        "season": "2025/26",
@@ -4158,7 +4214,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Wilson Odobert\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Wilson Odobert\"]",
+       "nation": "FRA"
       }
      ],
      "combined": 63,
@@ -4347,7 +4404,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mateus Fernandes\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mateus Fernandes\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -4395,7 +4453,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Southampton\",\"Mateus Fernandes\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Southampton\",\"Mateus Fernandes\"]",
+       "nation": "POR"
       },
       {
        "season": "2025/26",
@@ -4443,7 +4502,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"West Ham\",\"Mateus Fernandes\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"West Ham\",\"Mateus Fernandes\"]",
+       "nation": "POR"
       }
      ],
      "combined": 46,
@@ -4531,7 +4591,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Omar Marmoush\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -4579,7 +4640,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"Frankfurt\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"Frankfurt\",\"Omar Marmoush\"]",
+       "nation": "EGY"
       },
       {
        "season": "2024/25",
@@ -4627,7 +4689,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Manchester City\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Manchester City\",\"Omar Marmoush\"]",
+       "nation": "EGY"
       },
       {
        "season": "2025/26",
@@ -4675,7 +4738,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Omar Marmoush\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Manchester City\",\"Omar Marmoush\"]",
+       "nation": "EGY"
       }
      ],
      "combined": 74,
@@ -4763,7 +4827,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Rodrigo Bentancur\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Rodrigo Bentancur\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -4811,7 +4876,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Rodrigo Bentancur\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Rodrigo Bentancur\"]",
+       "nation": "URU"
       },
       {
        "season": "2025/26",
@@ -4859,7 +4925,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Rodrigo Bentancur\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Rodrigo Bentancur\"]",
+       "nation": "URU"
       }
      ],
      "combined": 26,
@@ -4947,7 +5014,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"James Maddison\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"James Maddison\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -4995,7 +5063,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"James Maddison\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"James Maddison\"]",
+       "nation": "ENG"
       },
       {
        "season": "2025/26",
@@ -5043,7 +5112,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"James Maddison\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"James Maddison\"]",
+       "nation": "ENG"
       }
      ],
      "combined": 80,
@@ -5131,7 +5201,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Conor Gallagher\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Conor Gallagher\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -5179,7 +5250,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ESP-La Liga\",\"2024/25\",\"Atlético Madrid\",\"Conor Gallagher\"]"
+       "sourceKey": "[\"ESP-La Liga\",\"2024/25\",\"Atlético Madrid\",\"Conor Gallagher\"]",
+       "nation": "ENG"
       },
       {
        "season": "2025/26",
@@ -5227,7 +5299,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ESP-La Liga\",\"2025/26\",\"Atlético Madrid\",\"Conor Gallagher\"]"
+       "sourceKey": "[\"ESP-La Liga\",\"2025/26\",\"Atlético Madrid\",\"Conor Gallagher\"]",
+       "nation": "ENG"
       },
       {
        "season": "2025/26",
@@ -5275,7 +5348,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Conor Gallagher\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Conor Gallagher\"]",
+       "nation": "ENG"
       }
      ],
      "combined": 37,
@@ -5363,7 +5437,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Luca Williams-Barnett\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Luca Williams-Barnett\"]",
+       "nation": ""
       }
      ],
      "combined": 49,
@@ -5451,7 +5526,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Lucas Bergvall\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Lucas Bergvall\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -5499,7 +5575,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Lucas Bergvall\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Lucas Bergvall\"]",
+       "nation": "SWE"
       },
       {
        "season": "2025/26",
@@ -5547,7 +5624,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Lucas Bergvall\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Lucas Bergvall\"]",
+       "nation": "SWE"
       }
      ],
      "combined": 37,
@@ -5635,7 +5713,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"RB Leipzig\",\"Xavi Simons\"]"
+       "sourceKey": "[\"GER-Bundesliga\",\"2024/25\",\"RB Leipzig\",\"Xavi Simons\"]",
+       "nation": "NED"
       },
       {
        "season": "2025/26",
@@ -5683,7 +5762,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"GER-Bundesliga\",\"2025/26\",\"RB Leipzig\",\"Xavi Simons\"]"
+       "sourceKey": "[\"GER-Bundesliga\",\"2025/26\",\"RB Leipzig\",\"Xavi Simons\"]",
+       "nation": "NED"
       },
       {
        "season": "2025/26",
@@ -5731,7 +5811,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Xavi Simons\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Xavi Simons\"]",
+       "nation": "NED"
       }
      ],
      "combined": 74,
@@ -5819,7 +5900,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Wilson Odobert\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Wilson Odobert\"]",
+       "nation": "FRA"
       },
       {
        "season": "2025/26",
@@ -5867,7 +5949,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Wilson Odobert\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Wilson Odobert\"]",
+       "nation": "FRA"
       }
      ],
      "combined": 62,
@@ -6056,7 +6139,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Jan Paul van Hecke\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Jan Paul van Hecke\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -6116,7 +6200,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Brighton\",\"Jan Paul van Hecke\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Brighton\",\"Jan Paul van Hecke\"]",
+       "nation": "NED"
       },
       {
        "season": "2025/26",
@@ -6176,7 +6261,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Brighton\",\"Jan Paul van Hecke\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Brighton\",\"Jan Paul van Hecke\"]",
+       "nation": "NED"
       }
      ],
      "combined": 64,
@@ -6284,7 +6370,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Micky van de Ven\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Micky van de Ven\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -6344,7 +6431,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Micky van de Ven\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Micky van de Ven\"]",
+       "nation": "NED"
       },
       {
        "season": "2025/26",
@@ -6404,7 +6492,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Micky van de Ven\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Micky van de Ven\"]",
+       "nation": "NED"
       }
      ],
      "combined": 46,
@@ -6512,7 +6601,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Marcos Senesi Barón\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Marcos Senesi Barón\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -6572,7 +6662,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Bournemouth\",\"Marcos Senesi\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Bournemouth\",\"Marcos Senesi\"]",
+       "nation": "ARG"
       },
       {
        "season": "2025/26",
@@ -6632,7 +6723,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Bournemouth\",\"Marcos Senesi\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Bournemouth\",\"Marcos Senesi\"]",
+       "nation": "ARG"
       }
      ],
      "combined": 57,
@@ -6740,7 +6832,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Tosin Adarabioyo\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Tosin Adarabioyo\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -6800,7 +6893,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Chelsea\",\"Tosin Adarabioyo\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Chelsea\",\"Tosin Adarabioyo\"]",
+       "nation": "ENG"
       },
       {
        "season": "2025/26",
@@ -6860,7 +6954,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Chelsea\",\"Tosin Adarabioyo\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Chelsea\",\"Tosin Adarabioyo\"]",
+       "nation": "ENG"
       }
      ],
      "combined": 71,
@@ -6968,7 +7063,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Ben Davies\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Ben Davies\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -7028,7 +7124,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Ben Davies\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Ben Davies\"]",
+       "nation": "WAL"
       },
       {
        "season": "2025/26",
@@ -7088,7 +7185,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Ben Davies\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Ben Davies\"]",
+       "nation": "WAL"
       }
      ],
      "combined": 57,
@@ -7292,7 +7390,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Sandro Tonali\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Sandro Tonali\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -7352,7 +7451,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Newcastle\",\"Sandro Tonali\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Newcastle\",\"Sandro Tonali\"]",
+       "nation": "ITA"
       },
       {
        "season": "2025/26",
@@ -7412,7 +7512,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Newcastle\",\"Sandro Tonali\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Newcastle\",\"Sandro Tonali\"]",
+       "nation": "ITA"
       }
      ],
      "combined": 68,
@@ -7520,7 +7621,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Archie Gray\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Archie Gray\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -7580,7 +7682,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Archie Gray\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Archie Gray\"]",
+       "nation": "ENG"
       },
       {
        "season": "2025/26",
@@ -7640,7 +7743,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Archie Gray\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Archie Gray\"]",
+       "nation": "ENG"
       }
      ],
      "combined": 45,
@@ -7748,7 +7852,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mateus Fernandes\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Mateus Fernandes\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -7808,7 +7913,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Southampton\",\"Mateus Fernandes\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Southampton\",\"Mateus Fernandes\"]",
+       "nation": "POR"
       },
       {
        "season": "2025/26",
@@ -7868,7 +7974,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"West Ham\",\"Mateus Fernandes\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"West Ham\",\"Mateus Fernandes\"]",
+       "nation": "POR"
       }
      ],
      "combined": 67,
@@ -7976,7 +8083,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Rodrigo Bentancur\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Rodrigo Bentancur\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -8036,7 +8144,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Rodrigo Bentancur\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Rodrigo Bentancur\"]",
+       "nation": "URU"
       },
       {
        "season": "2025/26",
@@ -8096,7 +8205,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Rodrigo Bentancur\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Rodrigo Bentancur\"]",
+       "nation": "URU"
       }
      ],
      "combined": 71,
@@ -8204,7 +8314,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Conor Gallagher\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Conor Gallagher\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -8264,7 +8375,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ESP-La Liga\",\"2024/25\",\"Atlético Madrid\",\"Conor Gallagher\"]"
+       "sourceKey": "[\"ESP-La Liga\",\"2024/25\",\"Atlético Madrid\",\"Conor Gallagher\"]",
+       "nation": "ENG"
       },
       {
        "season": "2025/26",
@@ -8324,7 +8436,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ESP-La Liga\",\"2025/26\",\"Atlético Madrid\",\"Conor Gallagher\"]"
+       "sourceKey": "[\"ESP-La Liga\",\"2025/26\",\"Atlético Madrid\",\"Conor Gallagher\"]",
+       "nation": "ENG"
       },
       {
        "season": "2025/26",
@@ -8384,7 +8497,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Conor Gallagher\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Conor Gallagher\"]",
+       "nation": "ENG"
       }
      ],
      "combined": 63,
@@ -8492,7 +8606,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Luca Williams-Barnett\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Luca Williams-Barnett\"]",
+       "nation": ""
       }
      ],
      "combined": 18,
@@ -8600,7 +8715,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Lucas Bergvall\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Lucas Bergvall\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -8660,7 +8776,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Lucas Bergvall\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Lucas Bergvall\"]",
+       "nation": "SWE"
       },
       {
        "season": "2025/26",
@@ -8720,7 +8837,8 @@
          "lowerIsBetter": true
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Lucas Bergvall\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Lucas Bergvall\"]",
+       "nation": "SWE"
       }
      ],
      "combined": 54,
@@ -8926,7 +9044,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Archie Gray\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Archie Gray\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -8986,7 +9105,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Archie Gray\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Archie Gray\"]",
+       "nation": "ENG"
       },
       {
        "season": "2025/26",
@@ -9046,7 +9166,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Archie Gray\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Archie Gray\"]",
+       "nation": "ENG"
       }
      ],
      "combined": 40,
@@ -9154,7 +9275,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Pedro Porro Sauceda\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2026/27\",\"Tottenham\",\"Pedro Porro Sauceda\"]",
+       "nation": ""
       },
       {
        "season": "2024/25",
@@ -9214,7 +9336,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Pedro Porro\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2024/25\",\"Tottenham\",\"Pedro Porro\"]",
+       "nation": "ESP"
       },
       {
        "season": "2025/26",
@@ -9274,7 +9397,8 @@
          "lowerIsBetter": false
         }
        ],
-       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Pedro Porro\"]"
+       "sourceKey": "[\"ENG-Premier League\",\"2025/26\",\"Tottenham\",\"Pedro Porro\"]",
+       "nation": "ESP"
       }
      ],
      "combined": 69,

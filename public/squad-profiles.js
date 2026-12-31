@@ -1,7 +1,8 @@
 "use strict";
 
 // Squad page: selecting a player's name in a depth chart opens his full statistical profile
-// (the same charts as his Shortlist notes) under that position's depth chart.
+// (the same charts as his Shortlist notes) under that position's depth chart. Cards in the
+// squad directory open the same profile in a dialog, with his photo.
 (() => {
     const dataCore = globalThis.ScoutingDataCore;
     const profile = globalThis.PlayerProfile;
@@ -20,13 +21,15 @@
         return loaded.get(file);
     };
 
-    async function show(panel, name, seasons, key) {
+    async function show(panel, name, seasons, key, photo = "") {
         const tabs = seasons.map((season) => `<button type="button" class="profile-season" data-key="${escapeHtml(season.key)}"${season.key === key ? ' aria-pressed="true"' : ' aria-pressed="false"'}>${escapeHtml(season.label)}</button>`).join("");
-        const head = `<div class="profile-head"><h3>${escapeHtml(name)}</h3><div class="profile-seasons" role="group" aria-label="Season">${tabs}</div><button type="button" class="link-button profile-close">Close</button></div>`;
+        const head = `<div class="profile-head">${photo ? `<img class="profile-photo" src="${escapeHtml(photo)}" alt="">` : ""}<h3>${escapeHtml(name)}</h3><div class="profile-seasons" role="group" aria-label="Season">${tabs}</div><button type="button" class="link-button profile-close">Close</button></div>`;
         panel.hidden = false;
+        if (panel.showModal && !panel.open) panel.showModal(); // the directory's dialog
         panel.innerHTML = `${head}<p class="chart-caption">Loading the players he's compared with…</p>`;
         panel.dataset.name = name;
         panel.dataset.seasons = JSON.stringify(seasons);
+        panel.dataset.photo = photo;
         try {
             const rows = await rowsIn(fileFor(key));
             // The squad review stores each season's exact row, so this finds him without matching names.
@@ -43,20 +46,20 @@
         if (open) {
             const panel = document.getElementById(open.dataset.panel);
             const seasons = JSON.parse(open.dataset.seasons);
-            show(panel, open.dataset.name, seasons, seasons[0].key);
-            panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
+            show(panel, open.dataset.name, seasons, seasons[0].key, open.dataset.photo || "");
+            if (!panel.showModal) panel.scrollIntoView({ block: "nearest", behavior: "smooth" });
             return;
         }
         const season = event.target.closest(".profile-season");
         if (season) {
             const panel = season.closest(".squad-profile");
-            show(panel, panel.dataset.name, JSON.parse(panel.dataset.seasons), season.dataset.key);
+            show(panel, panel.dataset.name, JSON.parse(panel.dataset.seasons), season.dataset.key, panel.dataset.photo || "");
             return;
         }
         const close = event.target.closest(".profile-close");
         if (close) {
             const panel = close.closest(".squad-profile");
-            panel.hidden = true;
+            if (panel.close) panel.close(); else panel.hidden = true;
             panel.innerHTML = "";
             delete panel.dataset.name;
         }

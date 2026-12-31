@@ -21,7 +21,7 @@
 {% endblock %}
 
 {% block content %}
-    <main class="page-shell recruitment investigation">
+    <main class="page-shell recruitment investigation" data-photos='{{ photo_index|tojson }}'>
         <section class="page-heading">
             <p class="eyebrow">Players you're interested in</p>
             <h1>Your shortlist</h1>
@@ -53,12 +53,19 @@
                 <label>Switch player<select id="editor-switch"></select></label>
                 <button class="button button-primary" id="investigation-save-top" type="button">Save notes</button>
             </div>
-            <section class="panel recruitment-section">
-                <div class="section-heading"><div><p class="eyebrow">Player notes</p><h2 id="editor-title" tabindex="-1"></h2></div></div>
-                <p id="editor-context" class="chart-caption"></p>
+            <section class="panel dossier-masthead">
+                <div class="dossier-photo" id="dossier-photo" aria-hidden="true"></div>
+                <div class="dossier-title">
+                    <p class="eyebrow">Scouting dossier</p>
+                    <h2 id="editor-title" tabindex="-1"></h2>
+                    <p id="editor-context" class="dossier-club"></p>
+                    <div id="source-details"></div>
+                </div>
+                <div class="dossier-actions"><button class="button button-secondary" id="dossier-view-open" type="button">View as report</button></div>
+            </section>
+            <div class="dossier-source">
                 <p id="source-status" class="chart-caption" role="status"></p>
-                <p id="source-error" class="notice notice-warm" role="alert" hidden></p>
-                <div id="source-details"></div>
+                <p id="source-error" class="notice notice-warm" role="alert" hidden></p>
                 <details id="source-reload" hidden>
                     <summary>Load the data file by hand</summary>
                     <p class="chart-caption">If his numbers didn't load, choose the CSV file he came from.</p>
@@ -66,46 +73,17 @@
                         <input type="file" id="source-file" accept=".csv,text/csv">
                     </label>
                 </details>
+            </div>
+            <section class="panel recruitment-section dossier-notebook">
+                <div class="section-heading"><div><p class="eyebrow">Notebook</p><h2>Your notes</h2></div></div>
+                <details class="investigation-extra"><summary>How to evaluate a player</summary>
                 <ol class="evaluate-steps" aria-label="How to evaluate a player">
                     <li><strong>Data: what type of player is he?</strong> The numbers cover every minute of a season, so they're best for spotting what he does often and how he compares with others in his position.</li>
                     <li><strong>Film: is it real, and why?</strong> The data shows what happened; film shows how. Check that his strengths are repeatable and whether his weaknesses matter for the role you want.</li>
                     <li><strong>Your view: write it down.</strong> What would you tell a manager in two sentences, and what do you still need to find out?</li>
                 </ol>
-            </section>
-            <section class="panel recruitment-section">
-                <div class="section-heading"><div><p class="eyebrow">1 / The data</p><h2>What type of player is he?</h2></div></div>
-                <div id="statistical-profile"></div>
-            </section>
-            <section class="panel recruitment-section">
-                <div class="section-heading"><div><p class="eyebrow">2 / The film</p><h2>What to check on film</h2></div></div>
-                <p class="chart-caption">One question for each part of his game, starting with where the data says he's strongest or weakest. Write what you find in your notes below.</p>
-                <div id="film-checks"></div>
-                <details class="investigation-extra watch-guide" id="watch-guide">
-                    <summary>How to watch a game to profile a player</summary>
-                    <h4>Which games</h4>
-                    <ul>
-                        <li><strong>Against a top side</strong>, ideally a Premier League club in Europe: the closest test of Premier League intensity.</li>
-                        <li><strong>A game where his team had most of the ball</strong> against a deep defence: Spurs will face that most weeks.</li>
-                        <li><strong>A bad game.</strong> How he reacts when it isn't going well tells you as much as his best games.</li>
-                    </ul>
-                    <p>Pick them from his match log on FotMob or FBref, which lists every game with the opponent, minutes and a match rating. Full replays are on the league's broadcaster; official league and club YouTube channels have free extended highlights. Highlights only show the good moments, so watch at least two full games.</p>
-                    <h4>Watch each game twice</h4>
-                    <ol>
-                        <li><strong>Normal speed:</strong> get the overall picture of the game and how his team played.</li>
-                        <li><strong>Follow only him</strong>, even when he doesn't have the ball. Pause and rewind as much as you need.</li>
-                    </ol>
-                    <h4>Write it down</h4>
-                    <ul>
-                        <li><strong>Timestamp, what happened, ✓ or ✗</strong>, e.g. “34:10 dropped deep, first-time lay-off ✓”. Tallies like “lay-offs 7 ✓ 2 ✗” let you compare games.</li>
-                        <li><strong>Note the context:</strong> score, minute and opponent. Pressing at 0–0 isn't the same as pressing at 3–0 up.</li>
-                        <li><strong>Check your bias.</strong> Before you watch, write what would change your mind, then look for it.</li>
-                        <li><strong>Note his team's system.</strong> If he plays in a different system from the one Spurs use (for example in a strike partnership), ask whether he could do the job in theirs.</li>
-                    </ul>
                 </details>
-            </section>
-            <section class="panel recruitment-section">
-                <div class="section-heading"><div><p class="eyebrow">3 / Your view</p><h2>Your notes</h2></div></div>
-                <div class="investigation-grid">
+                                <div class="investigation-grid">
                     <label>Review status<select id="editor-status"></select></label>
                     <label>Role to consider (optional)<select id="editor-role"><option value="">No role selected</option></select></label>
                 </div>
@@ -152,6 +130,50 @@
                 <p id="save-status" class="chart-caption" role="status">Unsaved changes.</p>
                 <p id="save-error" class="notice notice-warm" role="alert" hidden></p>
             </section>
+            <details class="panel recruitment-section dossier-report" id="report-details">
+                <summary><span class="eyebrow">Optional</span><span class="dossier-section-title">Formal scouting report</span><span class="chart-caption">Nine sections for a full write-up. Leave any blank; your notebook above is always enough.</span></summary>
+                <div id="report-fields" class="report-fields"></div>
+                <label class="investigation-field report-recommendation">Recommendation<select id="report-recommendation"></select></label>
+                <p class="chart-caption">Saved with your notes. “View as report” lays it out as a document you can read or print.</p>
+            </details>
+            <section class="panel recruitment-section">
+                <div class="section-heading"><div><p class="eyebrow">The data</p><h2>What type of player is he?</h2></div></div>
+                <div id="statistical-profile"></div>
+            </section>
+            <section class="panel recruitment-section">
+                <div class="section-heading"><div><p class="eyebrow">Film</p><h2>What to check on film</h2></div></div>
+                <p class="chart-caption">One question for each part of his game, starting with where the data says he's strongest or weakest. Write what you find in your notes below.</p>
+                <div id="film-checks"></div>
+                <details class="investigation-extra watch-guide" id="watch-guide">
+                    <summary>How to watch a game to profile a player</summary>
+                    <h4>Which games</h4>
+                    <ul>
+                        <li><strong>Against a top side</strong>, ideally a Premier League club in Europe: the closest test of Premier League intensity.</li>
+                        <li><strong>A game where his team had most of the ball</strong> against a deep defence: Spurs will face that most weeks.</li>
+                        <li><strong>A bad game.</strong> How he reacts when it isn't going well tells you as much as his best games.</li>
+                    </ul>
+                    <p>Pick them from his match log on FotMob or FBref, which lists every game with the opponent, minutes and a match rating. Full replays are on the league's broadcaster; official league and club YouTube channels have free extended highlights. Highlights only show the good moments, so watch at least two full games.</p>
+                    <h4>Watch each game twice</h4>
+                    <ol>
+                        <li><strong>Normal speed:</strong> get the overall picture of the game and how his team played.</li>
+                        <li><strong>Follow only him</strong>, even when he doesn't have the ball. Pause and rewind as much as you need.</li>
+                    </ol>
+                    <h4>Write it down</h4>
+                    <ul>
+                        <li><strong>Timestamp, what happened, ✓ or ✗</strong>, e.g. “34:10 dropped deep, first-time lay-off ✓”. Tallies like “lay-offs 7 ✓ 2 ✗” let you compare games.</li>
+                        <li><strong>Note the context:</strong> score, minute and opponent. Pressing at 0–0 isn't the same as pressing at 3–0 up.</li>
+                        <li><strong>Check your bias.</strong> Before you watch, write what would change your mind, then look for it.</li>
+                        <li><strong>Note his team's system.</strong> If he plays in a different system from the one Spurs use (for example in a strike partnership), ask whether he could do the job in theirs.</li>
+                    </ul>
+                </details>
+            </section>
+        </section>
+        <section id="dossier-view" class="dossier-view" hidden aria-label="Scouting report">
+            <div class="dossier-view-bar">
+                <button class="button button-secondary" id="dossier-view-close" type="button">← Back to notes</button>
+                <button class="button button-primary" id="dossier-print" type="button">Print or save as PDF</button>
+            </div>
+            <article id="dossier-document" class="dossier-document"></article>
         </section>
     </main>
 {% endblock %}

@@ -346,7 +346,8 @@ function build() {
             // sourceKey: the exact data row, in the same form Player discovery uses, so the Squad
             // page can open this season's full profile without ever matching players by name.
             const sourceKey = JSON.stringify([row.league, row.season_label, row.team, row.player]);
-            return { season, club: row.team, league: row.league.replace(/^[A-Z]{3}-/, ""), minutes, share: Math.round(100 * minutes / available), score, poolSize, metrics, sourceKey };
+            // nation: from this exact row (2026/27 rows have none), so the server needn't read the CSV.
+            return { season, club: row.team, league: row.league.replace(/^[A-Z]{3}-/, ""), minutes, share: Math.round(100 * minutes / available), score, poolSize, metrics, sourceKey, nation: (row.nation || "").trim() };
         });
         const weighted = seasons.filter((s) => s.score !== null);
         const evidence = weighted.reduce((t, s) => t + s.minutes, 0);

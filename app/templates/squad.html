@@ -13,6 +13,7 @@
     <script src="/scouting-charts.js" defer></script>
     <script src="/player-profile.js" defer></script>
     <script src="/squad-profiles.js" defer></script>
+    <script src="/squad-directory.js" defer></script>
 {% endblock %}
 
 {% macro score(value) -%}
@@ -21,17 +22,129 @@
 {%- endif -%}
 {%- endmacro %}
 
+{% block body_class %}hub-dark{% endblock %}
+
+{# A player's availability as a dot colour: FPL's flag, or available when there's none. #}
+{% macro status(p) -%}
+{%- if not p.availability %}ok{% elif p.availability == "Doubtful" %}doubt{% else %}out{% endif -%}
+{%- endmacro %}
+
+{# The same attributes on every button that opens a player's profile dialog (squad-profiles.js). #}
+{% macro profile_attrs(p) -%}
+class="profile-open" data-panel="profile-directory" data-name="{{ p.name }}" data-photo="{{ p.photo.file if p.photo else '' }}" data-seasons='{{ p.profiles|tojson }}'
+{%- endmacro %}
+
 {% block content %}
+{% set everyone = directory|sum(attribute="players", start=[]) %}
 <main class="page-shell squad-page">
-    <section class="page-heading">
-        <p class="eyebrow">Tottenham · 2026/27 squad review</p>
-        <h1>What does the data say about the squad?</h1>
-        <p class="hero-copy">Every position, checked against the same fixed rules. This is what the statistics flag, not a verdict: they can't see everything a scout or coach can. Each player's stats are compared with players in the same position, league and season, then combined across 2024/25, 2025/26 and this season, weighted by minutes.</p>
-        <p class="chart-caption">Premier League data through {{ squad.dataThrough }} ({{ squad.spursMatches }} Spurs matches). Updated with each data refresh. <a href="#method">How it works</a></p>
+    <section class="hub-head">
+        <img class="hub-crest" src="/images/crests/tottenham.png" alt="" width="64" height="64">
+        <div class="hub-title">
+            <p class="hub-kicker">Tottenham Hotspur · 2026/27</p>
+            <h1>Squad hub</h1>
+        </div>
+        <ul class="hub-pills" aria-label="Squad summary">
+            <li><b>{{ everyone|length }}</b> players</li>
+            <li><span class="dot dot-ok" aria-hidden="true"></span><b>{{ everyone|rejectattr("availability")|list|length }}</b> available</li>
+            <li><b>{{ squad.spursMatches }}</b> league matches</li>
+            <li>Data to {{ squad.dataThrough }}</li>
+        </ul>
+        <p class="hub-intro">Every first-team player with his playing time and how the data rates him, the depth at each position, and further down, where the data flags a need. <a href="#method">How it works</a></p>
     </section>
+
+    <div class="hub-layout">
+    {# The squad directory: one card per player, grouped by line. squad-directory.js filters,
+       searches and sorts the cards; selecting one opens his full profile in a dialog. #}
+    <section class="squad-directory hub-panel" id="directory" aria-labelledby="directory-heading">
+        <div class="directory-toolbar">
+            <h2 id="directory-heading">Players</h2>
+            <label class="directory-search"><span class="visually-hidden">Search the squad</span><input type="search" id="directory-search" placeholder="Search a player"></label>
+            <label class="directory-sort"><span class="visually-hidden">Sort by</span><select id="directory-sort"><option value="share">Most minutes</option><option value="rating">Highest rated</option><option value="age">Youngest</option><option value="name">Name A–Z</option></select></label>
+            <div class="directory-filters" role="group" aria-label="Show players">
+                <button type="button" class="directory-filter" data-group="" aria-pressed="true">All <span>{{ everyone|length }}</span></button>
+                {% for group in directory %}<button type="button" class="directory-filter" data-group="{{ group.key }}" aria-pressed="false">{{ group.label }} <span>{{ group.players|length }}</span></button>{% endfor %}
+            </div>
+        </div>
+        {% for group in directory %}
+        <section class="directory-group" data-group="{{ group.key }}" aria-labelledby="group-{{ group.key }}">
+            <h3 id="group-{{ group.key }}">{{ group.label }} <span class="directory-count">{{ group.players|length }}</span></h3>
+            <ul class="squad-cards">
+                {% for p in group.players %}
+                <li class="squad-card{% if p.unplaced %} is-unplaced{% endif %}" data-name="{{ p.name|lower }}" data-share="{{ p.share }}" data-rating="{{ p.rating if p.rating is not none else -1 }}" data-age="{{ p.age if p.age is not none else 99 }}">
+                    {% set inner %}
+                        <span class="squad-photo">
+                            {% if p.photo %}<img src="{{ p.photo.file }}" alt="" loading="lazy">
+                            {% else %}<svg class="squad-silhouette" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17"></circle><path d="M16 100c2-22 16-34 34-34s32 12 34 34z"></path></svg>{% endif %}
+                            {% if p.rating is not none %}<span class="card-rating {% if p.rating >= 60 %}score-high{% elif p.rating < 40 %}score-low{% else %}score-mid{% endif %}" title="Combined percentile at his main position">{{ p.rating }}</span>{% endif %}
+                            {% if p.availability %}<span class="card-status" title="{{ p.news }}"><span class="dot dot-{{ status(p) }}" aria-hidden="true"></span>{{ p.availability }}</span>{% endif %}
+                        </span>
+                        <span class="squad-card-body">
+                            <strong class="squad-card-name">{{ p.name }}</strong>
+                            <span class="squad-card-pos">{{ p.position }}{% if p.covers %} <small>· also {{ p.covers|join(", ") }}</small>{% endif %}</span>
+                            {% if p.unplaced %}<span class="squad-card-note">Not rated: listed with a broad position only</span>
+                            {% else %}
+                            <span class="squad-card-meta">
+                                {% if p.nation %}<abbr class="squad-card-nation" title="Nationality (from the 2024/25–2025/26 data)">{{ p.nation }}</abbr>{% endif %}
+                                <span>{{ p.age if p.age is not none else "–" }} yrs</span>
+                                <span>{{ p.share }}% of minutes</span>
+                            </span>
+                            {{ charts.share_bar(p.share, p.name ~ " share of league minutes this season") }}
+                            {% endif %}
+                        </span>
+                    {% endset %}
+                    {% if p.profiles %}<button type="button" class="squad-card-open profile-open" data-panel="profile-directory" data-name="{{ p.name }}" data-photo="{{ p.photo.file if p.photo else '' }}" data-seasons='{{ p.profiles|tojson }}' aria-label="Open {{ p.name }}'s profile">{{ inner }}</button>
+                    {% else %}<div class="squad-card-open">{{ inner }}</div>{% endif %}
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endfor %}
+        <p class="chart-caption directory-empty" id="directory-empty" hidden>No player matches that search.</p>
+        <p class="chart-caption">The corner number is his combined percentile at his main position (50 is a typical player there; green 60+, red under 40). Minutes is his share of Spurs' league minutes this season. Photos: Wikimedia Commons, credited on the <a href="{{ url_for('about') }}#image-credits">About page</a>.</p>
+        {# One dialog for every card and depth-chart name: squad-profiles.js fills it. #}
+        <dialog class="squad-profile profile-dialog" id="profile-directory" aria-label="Player profile"></dialog>
+    </section>
+
+    {# Depth chart: every rated player at his main position, most minutes first. #}
+    <aside class="depth-board hub-panel" aria-labelledby="depth-board-heading">
+        <div class="board-head"><h2 id="depth-board-heading">Depth chart</h2><span class="board-shape">4-2-3-1</span></div>
+        <div class="board-pitch">
+            <svg class="board-lines" viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden="true">
+                <rect x="1" y="1" width="66" height="103"></rect><line x1="1" x2="67" y1="52.5" y2="52.5"></line>
+                <circle cx="34" cy="52.5" r="9.15"></circle>
+                <rect x="13.85" y="1" width="40.3" height="16"></rect><rect x="13.85" y="88" width="40.3" height="16"></rect>
+                <rect x="24.85" y="1" width="18.3" height="5.5"></rect><rect x="24.85" y="98.5" width="18.3" height="5.5"></rect>
+            </svg>
+            {% for spot in depth %}
+            <div class="board-spot spot-{{ spot.spot }}">
+                <a class="board-pos" href="#pos-{{ spot.key }}">{{ spot.key }}</a>
+                <ol>
+                    {% for p in spot.players %}
+                    <li>{% if p.profiles %}<button type="button" {{ profile_attrs(p) }} title="{{ p.name }}{% if p.availability %}: {{ p.availability }}{% endif %}"><span class="dot dot-{{ status(p) }}" aria-hidden="true"></span>{{ p.short }}</button>
+                        {% else %}<span title="{{ p.name }}"><span class="dot dot-{{ status(p) }}" aria-hidden="true"></span>{{ p.short }}</span>{% endif %}</li>
+                    {% endfor %}
+                </ol>
+            </div>
+            {% endfor %}
+        </div>
+        <ul class="board-legend" aria-label="Key">
+            <li><span class="dot dot-ok" aria-hidden="true"></span>Available</li>
+            <li><span class="dot dot-doubt" aria-hidden="true"></span>Doubtful</li>
+            <li><span class="dot dot-out" aria-hidden="true"></span>Injured or suspended</li>
+        </ul>
+        <p class="chart-caption">Each player at his main position, most minutes first. Centre-backs, central midfielders and wingers are one group each in the data, so they're shared across two spots in order of minutes, not by side. Not a predicted line-up.</p>
+    </aside>
+    </div>
+
+    <div class="section-divider" id="depth">
+        <p class="eyebrow">Depth &amp; needs</p>
+        <h2>What does the data say about each position?</h2>
+        <p>Every position, checked against the same fixed rules. This is what the statistics flag, not a verdict: they can't see everything a scout or coach can. Each player's stats are compared with players in the same position, league and season, then combined across 2024/25, 2025/26 and this season, weighted by minutes.</p>
+    </div>
 
     {# Stays at the top of the screen while scrolling, so any position is one click away. #}
     <nav class="squad-jump" aria-label="Jump to a position">
+        <a href="#directory">Squad</a>
         {% for position in squad.positions %}<a href="#pos-{{ position.key }}"><span class="need-dot need-dot-{{ position.need|lower }}" aria-hidden="true"></span>{{ position.label }}</a>{% endfor %}
         <a href="#method">How it works</a>
     </nav>

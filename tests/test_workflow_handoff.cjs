@@ -216,7 +216,7 @@ test("a saved player's notes find him again after a data refresh and show what t
     }
     assert.doesNotMatch(ui.element("source-error").textContent, /\S/, "no error");
     assert.match(ui.element("source-status").textContent, /2026\/27 Premier League data/);
-    assert.match(ui.element("source-details").innerHTML, /990 minutes/, "the refreshed numbers, not the saved ones");
+    assert.match(ui.element("source-details").innerHTML, /<dt>Minutes<\/dt><dd>990<\/dd>/, "the refreshed numbers, not the saved ones");
     const profile = ui.element("statistical-profile").innerHTML;
     assert.match(profile, /Ranked against 12 FW players in Premier League, 2026\/27/);
     assert.match(profile, /His game at a glance/);
@@ -308,4 +308,29 @@ test("a finished case is filed as a report, folds its first steps, and appears o
     assert.match(html, /Sign Example Player/);
     assert.match(html, /<p>One clear fit\.<\/p>/);
     assert.ok(html.includes(`/cases?open=${saved.id}`), "links back to its case");
+});
+
+test("the optional formal report is saved with the notes and laid out in the report view", async () => {
+    const shared = storage();
+    const doc = await savedInvestigation(shared);
+    // Notes saved before reports existed have none, and stay valid.
+    assert.equal(doc.report, undefined);
+    assert.throws(() => investigationCore.validate({ ...doc, report: { ...investigationCore.emptyReport(), recommendation: "Buy now" } }), /Invalid scouting report/);
+    const location = { protocol: "http:", hostname: "127.0.0.1", hash: `#${doc.id}`, pathname: "/investigations", href: "" };
+    const ui = page("player-investigation.js", shared, location);
+    assert.equal((ui.element("report-fields").innerHTML.match(/data-report="/g) || []).length, 9, "nine report sections");
+    await ui.element("report-fields").trigger("input", { target: { dataset: { report: "strengths" }, value: "Final-third passing" } });
+    await ui.element("report-recommendation").trigger("change", { target: { value: "Monitor" } });
+    await ui.element("investigation-save").trigger("click");
+    const saved = investigationCore.createStore(shared, locks).list()[0];
+    assert.equal(saved.report.strengths, "Final-third passing");
+    assert.equal(saved.report.recommendation, "Monitor");
+    await ui.element("dossier-view-open").trigger("click");
+    const report = ui.element("dossier-document").innerHTML;
+    assert.equal(ui.element("dossier-view").hidden, false);
+    assert.match(report, /Final-third passing/);
+    assert.match(report, /dossier-verdict-tag">Monitor/);
+    assert.equal((report.match(/class="dossier-section"/g) || []).length, 9);
+    await ui.element("dossier-view-close").trigger("click");
+    assert.equal(ui.element("dossier-view").hidden, true);
 });

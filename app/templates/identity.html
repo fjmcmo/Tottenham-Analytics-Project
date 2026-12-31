@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "charts.html" as charts %}
 
 {% block title %}Tottenham identity | Tottenham Analytics{% endblock %}
 {% block csp %}default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'{% endblock %}
@@ -13,29 +14,59 @@
     <script src="/recruitment-identity.js" defer></script>
 {% endblock %}
 
+{% block body_class %}hub-dark{% endblock %}
+
 {% block content %}
     <main class="page-shell identity-page">
-        <section class="photo-hero hero-identity">
-            <p class="eyebrow">Step 1 of the process · Tottenham identity</p>
-            <h1>How Spurs want to play, and who they sign</h1>
-            <p class="hero-copy">Roberto De Zerbi's game model, what it asks of every position, and what the club's recent signings look like.</p>
-            <nav class="identity-jump" aria-label="On this page"><a href="#style">How De Zerbi plays</a><a href="#roles">What each position does</a><a href="#recruitment">Who Spurs sign</a></nav>        </section>
+        <section class="hub-head">
+            <img class="hub-crest" src="/images/crests/tottenham.png" alt="" width="64" height="64">
+            <div class="hub-title">
+                <p class="hub-kicker">Club profile · 2026/27</p>
+                <h1>Tottenham identity</h1>
+            </div>
+            <p class="hub-intro">The game model under Roberto De Zerbi, what it asks of each position, the shape of the current squad, and the pattern of the club's recent signings.</p>
+            <nav class="identity-jump hub-tabs" aria-label="On this page"><a href="#style">Game model</a><a href="#roles">Positions</a><a href="#composition">The squad</a><a href="#recruitment">Recruitment</a><a href="#priorities">Priorities</a></nav>
+        </section>
 
-        <section class="identity-section" id="style" aria-labelledby="style-heading">
-            <p class="eyebrow">01 / Playing style</p>
-            <h2 id="style-heading">How De Zerbi likes to play</h2>
-            <ol class="principle-grid">
+        {# Key facts, worked out from the squad review (none are typed in by hand). #}
+        <dl class="identity-facts" aria-label="Key facts">
+            <div><dt>Head coach</dt><dd>Roberto De Zerbi</dd></div>
+            <div><dt>Rated first-team players</dt><dd>{{ composition.players }}</dd></div>
+            <div><dt>Average age, by minutes played</dt><dd>{{ composition.weighted_age }}</dd></div>
+            <div><dt>Positions the data flags High</dt><dd>{{ composition.high }} of {{ composition.positions|length }}</dd></div>
+        </dl>
+
+        <section class="identity-chapter" id="style" aria-labelledby="style-heading">
+            <header class="chapter-head"><span class="chapter-number">01</span><div><p class="eyebrow">Manager &amp; game model</p><h2 id="style-heading">How De Zerbi likes to play</h2></div></header>
+            <ol class="principle-list">
                 {% for principle in style.principles %}
-                <li class="principle-card"><span class="principle-number">{{ loop.index }}</span><h3>{{ principle.title }}</h3><p>{{ principle.text }}</p></li>
+                <li><span class="principle-number">{{ "%02d"|format(loop.index) }}</span><div><h3>{{ principle.title }}</h3><p>{{ principle.text }}</p></div></li>
                 {% endfor %}
             </ol>
             <p class="identity-caption">{{ style.caveat }} Source: <a href="{{ style.source.url }}">{{ style.source.label }}</a>.</p>
         </section>
 
-        <section class="identity-section" id="roles" aria-labelledby="roles-heading">
-            <p class="eyebrow">02 / The positions</p>
-            <h2 id="roles-heading">What each position has to do</h2>
-            <p>The same player can do different jobs in different phases, so these describe demands to look for, not fixed positions. For each one: what statistics can show, and what you need video for.</p>
+        <section class="identity-chapter" id="roles" aria-labelledby="roles-heading">
+            <header class="chapter-head"><span class="chapter-number">02</span><div><p class="eyebrow">Playing style by position</p><h2 id="roles-heading">What each position has to do</h2></div></header>
+            <p class="chapter-intro">The same player can do different jobs in different phases, so these describe demands to look for, not fixed positions. For each one: what statistics can show, and what you need video for.</p>
+            <div class="tactics">
+            <div class="board-pitch tactics-pitch">
+                <svg class="board-lines" viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden="true">
+                    <rect x="1" y="1" width="66" height="103"></rect><line x1="1" x2="67" y1="52.5" y2="52.5"></line>
+                    <circle cx="34" cy="52.5" r="9.15"></circle>
+                    <rect x="13.85" y="1" width="40.3" height="16"></rect><rect x="13.85" y="88" width="40.3" height="16"></rect>
+                    <rect x="24.85" y="1" width="18.3" height="5.5"></rect><rect x="24.85" y="98.5" width="18.3" height="5.5"></rect>
+                </svg>
+                {% for spot in board %}
+                {% set role = style.roles|selectattr("key", "equalto", spot.role)|first %}
+                {% set first = spot.players[0] if spot.players else none %}
+                <a class="tactic-spot spot-{{ spot.spot }}" href="#role-{{ spot.role }}" title="{{ role.label }}">
+                    <span class="tactic-face">{% if first and first.photo %}<img src="{{ first.photo.file }}" alt="" loading="lazy">{% else %}<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17"></circle><path d="M16 100c2-22 16-34 34-34s32 12 34 34z"></path></svg>{% endif %}</span>
+                    <span class="tactic-role">{{ role.key }}</span>
+                    <span class="tactic-player" title="{{ first.name if first else "" }}">{{ first.short if first else "No player" }}</span>
+                </a>
+                {% endfor %}
+            </div>
             <div class="role-grid">
                 {% for role in style.roles %}
                 <article class="role-card" id="role-{{ role.key }}">
@@ -51,11 +82,46 @@
                 </article>
                 {% endfor %}
             </div>
+            </div>
+            <p class="identity-caption">Select a position on the pitch to read its role. Names are the most-used player at each spot of the <a href="{{ url_for('squad') }}#directory">squad depth chart</a>: centre-backs, central midfielders and wingers are one group each in the data, so they're shared across two spots in order of minutes. Not a predicted line-up.</p>
         </section>
 
-        <section class="identity-section" id="recruitment" aria-labelledby="recruitment-heading">
-            <p class="eyebrow">03 / Recruitment history</p>
-            <h2 id="recruitment-heading">Who Spurs sign</h2>
+        <section class="identity-chapter" id="composition" aria-labelledby="composition-heading">
+            <header class="chapter-head"><span class="chapter-number">03</span><div><p class="eyebrow">Squad composition</p><h2 id="composition-heading">The shape of the current squad</h2></div></header>
+            <p class="chapter-intro">Worked out from the squad review: {{ composition.players }} rated players and the league minutes they've played this season (data through {{ squad.dataThrough }}). Minutes show who the team actually relies on, not just who is registered.</p>
+            <div class="composition-grid">
+                <section>
+                    <h3>Age profile</h3>
+                    <p class="identity-caption">Share of this season's league minutes, by age.</p>
+                    <ul class="bar-list">
+                        {% for band in composition.ages %}
+                        <li><span class="bar-label">{{ band.label }}</span>{{ charts.share_bar(band.share, band.label ~ " share of minutes") }}<span class="bar-value">{{ band.share }}% <small>· {{ band.players }} players</small></span></li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                <section>
+                    <h3>Minutes by line</h3>
+                    <p class="identity-caption">Share of this season's league minutes, by line of the team.</p>
+                    <ul class="bar-list">
+                        {% for line in composition.lines %}
+                        <li><span class="bar-label">{{ line.label }}</span>{{ charts.share_bar(line.share, line.label ~ " share of minutes") }}<span class="bar-value">{{ line.share }}% <small>· {{ line.players }} players</small></span></li>
+                        {% endfor %}
+                    </ul>
+                </section>
+                <section class="composition-wide">
+                    <h3>Where the data flags the squad</h3>
+                    <p class="identity-caption">Each position's signal from the squad review's fixed rules. Select one for its report.</p>
+                    <ol class="flag-strip">
+                        {% for position in composition.positions %}
+                        <li><a class="flag-tile flag-{{ position.need|lower }}" href="{{ url_for('squad') }}#pos-{{ position.key }}"><span>{{ position.label }}</span><b>{{ position.need }}</b></a></li>
+                        {% endfor %}
+                    </ol>
+                </section>
+            </div>
+        </section>
+
+        <section class="identity-chapter" id="recruitment" aria-labelledby="recruitment-heading">
+            <header class="chapter-head"><span class="chapter-number">04</span><div><p class="eyebrow">Recruitment profile</p><h2 id="recruitment-heading">Who Spurs sign</h2></div></header>
             <p>Every first-team signing from summer 2022 to November 2026: age, previous league, Premier League experience and reported fee when they joined.</p>
         </section>
         <section class="context-note" aria-label="What counts as a signing">
@@ -105,6 +171,26 @@
                 <a class="button button-secondary" href="{{ url_for('discovery') }}">Open Player Discovery</a>
             </section>
         </div>
+        <section class="identity-chapter" id="priorities" aria-labelledby="priorities-heading">
+            <header class="chapter-head"><span class="chapter-number">05</span><div><p class="eyebrow">Priorities the data points to</p><h2 id="priorities-heading">Short term and longer term</h2></div></header>
+            <p class="chapter-intro">These come from the squad review's fixed rules, not from anything the club has said. They are questions for recruitment to look into, not decisions.</p>
+            <div class="priority-columns">
+                <section>
+                    <h3>Now: quality or cover</h3>
+                    <p class="identity-caption">Positions where the most-used player rates below par, or no backup with enough evidence rates well.</p>
+                    {% for item in priorities.now %}
+                    <article class="priority-item"><h4><a href="{{ url_for('squad') }}#pos-{{ item.key }}">{{ item.label }}</a> <span class="need need-{{ item.need|lower }}">{{ item.need }}</span></h4><p>{{ item.verdict }}</p></article>
+                    {% else %}<p class="identity-caption">No position triggers these rules at the moment.</p>{% endfor %}
+                </section>
+                <section>
+                    <h3>Next few seasons: succession</h3>
+                    <p class="identity-caption">Positions where the most-used player is at the age the review treats as a succession question.</p>
+                    {% for item in priorities.later %}
+                    <article class="priority-item"><h4><a href="{{ url_for('squad') }}#pos-{{ item.key }}">{{ item.label }}</a> <span class="need need-{{ item.need|lower }}">{{ item.need }}</span></h4><p>{{ item.reason }}</p></article>
+                    {% else %}<p class="identity-caption">No position triggers the age rule at the moment.</p>{% endfor %}
+                </section>
+            </div>
+        </section>
         <noscript><p class="identity-error">JavaScript is required to calculate and show the recruitment history.</p></noscript>
     </main>
 {% endblock %}
