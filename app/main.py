@@ -1,6 +1,4 @@
-import csv
 import json
-from functools import lru_cache
 from pathlib import Path
 
 from flask import Flask, abort, redirect, render_template, request, url_for
@@ -77,24 +75,10 @@ LISTED_GROUP = {"Keeper": "GK", "Goalkeeper": "GK", "Defender": "DEF", "Midfield
 AVAILABILITY = {"d": "Doubtful", "i": "Injured", "s": "Suspended", "u": "Unavailable", "n": "Unavailable"}
 
 
-@lru_cache(maxsize=1)
-def nations_by_row():
-    """Nationality code (e.g. ENG) for each exact row of player_seasons.csv, keyed like sourceKey.
-
-    The 2026/27 file has no nationality, so a squad player's comes from his 2024/25 or
-    2025/26 row, found by the exact row key the squad review stores, never by name.
-    """
-    path = Path(__file__).resolve().parent.parent / "public" / "data" / "player_seasons.csv"
-    with path.open(encoding="utf-8", newline="") as handle:
-        return {
-            json.dumps([row["league"], row["season_label"], row["team"], row["player"]], ensure_ascii=False, separators=(",", ":")): row["nation"]
-            for row in csv.DictReader(handle) if row["nation"].strip()
-        }
-
-
 def nation_of(player):
-    nations = nations_by_row()
-    return next((nations[season["sourceKey"]] for season in player["seasons"] if season["sourceKey"] in nations), "")
+    # The 2026/27 rows have no nationality, so it comes from his own 2024/25 or 2025/26 row,
+    # saved next to that row's sourceKey by the squad build script (never matched by name).
+    return next((season["nation"] for season in player["seasons"] if season.get("nation")), "")
 
 
 def initials(name):

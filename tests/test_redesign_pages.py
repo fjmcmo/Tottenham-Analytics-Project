@@ -32,14 +32,18 @@ class SquadDirectoryTests(unittest.TestCase):
         # The review half of the page is still there.
         self.assertIn("Positions ranked by how strongly the data flags them", page)
 
-    def test_nationality_comes_from_exact_rows_not_names(self):
-        # Every code shown must come from one of the player's own recorded rows.
-        nations = web.nations_by_row()
+    def test_nationality_comes_from_the_players_own_rows(self):
+        # Every code shown must be one recorded on one of the player's own seasons, and the
+        # server must not need public/ (Vercel doesn't bundle it with the Python code).
+        shown = 0
         for position in self.review["positions"]:
             for player in position["players"]:
                 code = web.nation_of(player)
                 if code:
-                    self.assertIn(code, [nations.get(season["sourceKey"]) for season in player["seasons"]])
+                    shown += 1
+                    self.assertIn(code, [season.get("nation") for season in player["seasons"]])
+        self.assertGreater(shown, 20)
+        self.assertNotIn("player_seasons.csv", open(web.__file__, encoding="utf-8").read())
 
     def test_every_photo_is_free_licensed_and_credited_on_about(self):
         about = web.app.test_client().get("/about").get_data(as_text=True)
