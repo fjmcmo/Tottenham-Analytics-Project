@@ -86,6 +86,12 @@
             <li><a href="https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_new_stadium_2019.jpg">Tottenham Hotspur new stadium, 2019</a> (home page)</li>
             <li><a href="https://commons.wikimedia.org/wiki/File:Tottenham_Hotspur_Stadium_Dec_2022_-_DxO.jpg">Tottenham Hotspur Stadium, December 2022</a> (Tottenham identity)</li>
         </ul>
+        <p>Player photos (Squad page and player notes) are from Wikimedia Commons, each used under the licence shown and cropped to fit. Only freely licensed photos are used; official club, league and agency photos are not. Players without a free photo are shown with their initials.</p>
+        <ul class="plain-list photo-credits">
+            {% for name, photo in player_photos|dictsort %}
+            <li>{{ name }}: <a href="{{ photo.source }}">photo</a> by {{ photo.author }}, {% if photo.licenceUrl %}<a href="{{ photo.licenceUrl }}">{{ photo.licence }}</a>{% else %}{{ photo.licence }}{% endif %}</li>
+            {% endfor %}
+        </ul>
         <p>Club crests, including Tottenham Hotspur's, are shown only to identify each team. They belong to their clubs and are taken from each club's English Wikipedia article. This site isn't affiliated with Tottenham Hotspur or any other club.</p>
     </section>
 

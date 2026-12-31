@@ -8,6 +8,15 @@
     const priorities = ["", "Low", "Medium", "High"];
     // The text boxes in one match-notes entry (one entry per game watched).
     const matchFields = ["match", "beforeWatching", "withBall", "withoutBall", "transitions", "summary"];
+    // The optional formal scouting report: nine written sections plus a recommendation.
+    // Notes don't need one; it's for when a player is worth writing up properly.
+    const reportSections = [
+        ["overview", "Player overview"], ["playingStyle", "Playing style"], ["technical", "Technical assessment"],
+        ["physical", "Physical assessment"], ["tactical", "Tactical suitability"], ["strengths", "Strengths"],
+        ["weaknesses", "Weaknesses and concerns"], ["evidence", "Statistical evidence"], ["recommendationNotes", "Recruitment recommendation"],
+    ];
+    const recommendations = ["", "Sign", "Monitor", "Further scouting needed", "Do not pursue"];
+    const emptyReport = () => ({ ...Object.fromEntries(reportSections.map(([key]) => [key, ""])), recommendation: "" });
     const idPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
     function validReference(reference) {
@@ -66,6 +75,11 @@
             doc.matches.some((item) => !item || !identity(item.id) || !date(item.date) || !matchFields.every((field) => text(item[field]))) ||
             new Set(doc.matches.map((item) => item.id)).size !== doc.matches.length)) {
             throw new Error("Invalid match notes.");
+        }
+        // Formal reports were added later, so older notes don't have one.
+        if (doc.report !== undefined && (!doc.report || !reportSections.every(([key]) => text(doc.report[key])) ||
+            !recommendations.includes(doc.report.recommendation))) {
+            throw new Error("Invalid scouting report.");
         }
         return doc;
     }
@@ -146,7 +160,7 @@
         };
     }
 
-    const api = { storageKey, statuses, categories, priorities, matchFields, validReference, validVideoUrl, matchesSource, validate, create, parseCollection, createStore };
+    const api = { storageKey, reportSections, recommendations, emptyReport, statuses, categories, priorities, matchFields, validReference, validVideoUrl, matchesSource, validate, create, parseCollection, createStore };
     if (typeof module !== "undefined" && module.exports) module.exports = api;
     else root.InvestigationCore = api;
 })(globalThis);

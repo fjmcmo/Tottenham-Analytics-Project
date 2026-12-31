@@ -105,6 +105,7 @@ function renderFilmChecks() {
 function renderSource() {
     if (!current) return;
     $("#editor-title").textContent = current.source.name;
+    $("#dossier-photo").innerHTML = photoHtml(current);
     $("#editor-context").innerHTML = crest(current.source.team) + [current.source.team, dataCore.canonicalLeague(current.source.league) || current.source.league, current.source.season, current.source.position].map(escapeHtml).join(" · ");
     if (!sourceRow) {
         $("#source-details").innerHTML = "";
@@ -113,7 +114,9 @@ function renderSource() {
         return;
     }
     const value = (item) => item == null ? "not reported" : String(item);
-    $("#source-details").innerHTML = `<p class="chart-caption">Age ${escapeHtml(value(sourceRow.age))} · ${escapeHtml(value(sourceRow.minutes))} minutes · ${escapeHtml(value(sourceRow.appearances))} appearances (${escapeHtml(value(sourceRow.starts))} starts)</p>`;
+    // The masthead's key facts (nationality only where his data file has it).
+    const facts = [["Age", value(sourceRow.age)], ...(sourceRow.raw?.nation ? [["Nationality", sourceRow.raw.nation]] : []), ["Minutes", value(sourceRow.minutes)], ["Appearances", `${value(sourceRow.appearances)} (${value(sourceRow.starts)} starts)`]];
+    $("#source-details").innerHTML = `<dl class="dossier-facts">${facts.map(([label, item]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(item)}</dd></div>`).join("")}</dl>`;
     const merged = sourceRow.source === "Merged player seasons";
     const summary = [
         ["Goals", sourceRow.goals], ["Assists", sourceRow.assists],
@@ -212,6 +215,7 @@ function renderEditor() {
     ]) $(selector).value = current[key];
     renderRole();
     renderEntries();
+    renderReportFields();
     renderSource();
 }
 
@@ -265,6 +269,9 @@ async function loadAutomatic(version) {
 
 function openInvestigation(id) {
     loadVersion++;
+    $("#dossier-view").hidden = true;
+    $("#investigation-library").hidden = false;
+    document.body?.classList.remove("viewing-report");
     current = null;
     sourceRow = null;
     datasetRows = null;
@@ -350,6 +357,114 @@ async function saveInvestigation() {
         updateHandoffButtons();
     }
 }
+
+// ---------------------------------------------------------------------------
+// The dossier: photo masthead, the optional formal report and the report view.
+// ---------------------------------------------------------------------------
+
+// Photos of Spurs squad players, keyed by the exact data row (never by name); see main.py.
+const photoIndex = (() => {
+    try { return JSON.parse(document.querySelector("main")?.dataset?.photos || "{}"); } catch { return {}; }
+})();
+function photoFor(doc) {
+    try { return photoIndex[JSON.parse(doc.source.reference)[2]] || ""; } catch { return ""; }
+}
+const initialsOf = (name) => name.replace(/-/g, " ").split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+function photoHtml(doc) {
+    const photo = photoFor(doc);
+    return photo ? `<img src="${escapeHtml(photo)}" alt="">` : `<span class="dossier-initials">${escapeHtml(initialsOf(doc.source.name))}</span>${crest(doc.source.team)}`;
+}
+
+// A prompt for each report section, so a blank page isn't the starting point.
+const reportHints = {
+    overview: "Who he is: age, current role, career so far, contract situation if known.",
+    playingStyle: "How he plays: where he takes up positions, what he looks for on and off the ball.",
+    technical: "First touch, passing range, ball-carrying, finishing, weaker foot.",
+    physical: "Pace, acceleration, strength, stamina, aerial ability, injury record.",
+    tactical: "How he would fit the way Spurs play, and in which role.",
+    strengths: "What he does better than most at his position.",
+    weaknesses: "What worries you, and whether it matters for the role.",
+    evidence: "Which numbers back this up? The data section below has his percentiles.",
+    recommendationNotes: "Your recommendation in a few sentences, and what would change it.",
+};
+const reportOf = (doc) => doc.report || investigationCore.emptyReport();
+
+function renderReportFields() {
+    const box = $("#report-fields");
+    const report = reportOf(current);
+    box.innerHTML = investigationCore.reportSections.map(([key, label], index) =>
+        `<label class="investigation-field report-field"><span class="report-label"><b>${index + 1}</b> ${escapeHtml(label)}</span><textarea rows="3" data-report="${key}" placeholder="${escapeHtml(reportHints[key])}">${escapeHtml(report[key])}</textarea></label>`).join("");
+    $("#report-recommendation").value = report.recommendation;
+    $("#report-details").open = investigationCore.reportSections.some(([key]) => report[key].trim()) || !!report.recommendation;
+}
+
+// The report view: the notes and formal report laid out as one document.
+function renderDossier() {
+    const doc = current, report = reportOf(doc);
+    const facts = [["Club", doc.source.team], ["League", dataCore.canonicalLeague(doc.source.league) || doc.source.league], ["Season", doc.source.season], ["Position", doc.source.position]];
+    if (sourceRow) {
+        if (sourceRow.age != null) facts.push(["Age", sourceRow.age]);
+        if (sourceRow.raw?.nation) facts.push(["Nationality", sourceRow.raw.nation]);
+        if (sourceRow.minutes != null) facts.push(["Minutes", sourceRow.minutes]);
+    }
+    const paragraphs = (value) => value.trim() ? value.trim().split(/\n{2,}/).map((part) => `<p>${escapeHtml(part).replace(/\n/g, "<br>")}</p>`).join("") : "";
+    const observed = (category) => doc.observations.filter((item) => item.category === category && item.text.trim())
+        .map((item) => `<li>${escapeHtml(item.text)}${item.evidence ? ` <span class="dossier-muted">(${escapeHtml(item.evidence)})</span>` : ""}</li>`).join("");
+    const sections = investigationCore.reportSections.map(([key, label], index) => {
+        let body = paragraphs(report[key]);
+        // Strengths and weaknesses also gather the observations tagged that way in the notebook.
+        if (key === "strengths" && observed("Strength")) body += `<ul>${observed("Strength")}</ul>`;
+        if (key === "weaknesses" && observed("Weakness")) body += `<ul>${observed("Weakness")}</ul>`;
+        if (key === "evidence" && sourceRow && datasetRows && sourceRow.source === "Merged player seasons") body += `<div class="dossier-evidence">${globalThis.PlayerProfile.html(datasetRows, sourceRow)}</div>`;
+        if (key === "recommendationNotes" && report.recommendation) body = `<p class="dossier-verdict-tag">${escapeHtml(report.recommendation)}</p>${body}`;
+        return `<section class="dossier-section"><h3><span>${index + 1}</span>${escapeHtml(label)}</h3>${body || "<p class=\"dossier-muted\">Not written yet.</p>"}</section>`;
+    }).join("");
+    const matches = doc.matches.filter((item) => item.match.trim() || item.summary.trim()).map((item) =>
+        `<li><strong>${escapeHtml(item.match || "Match")}</strong>${item.date ? ` <span class="dossier-muted">${escapeHtml(item.date)}</span>` : ""}${item.summary ? `<br>${escapeHtml(item.summary)}` : ""}</li>`).join("");
+    const questions = [doc.tacticalQuestions, doc.outstandingQuestions].filter((value) => value.trim()).map(paragraphs).join("");
+    $("#dossier-document").innerHTML = `
+        <header class="dossier-doc-head">
+            <div class="dossier-photo">${photoHtml(doc)}</div>
+            <div>
+                <p class="eyebrow">Tottenham Analytics · Scouting report</p>
+                <h1>${escapeHtml(doc.source.name)}</h1>
+                <dl class="dossier-facts">${facts.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("")}</dl>
+                <p class="dossier-muted">Status: ${escapeHtml(doc.status)}${doc.priority ? ` · Priority: ${escapeHtml(doc.priority)}` : ""} · Last updated ${escapeHtml(doc.updatedAt.slice(0, 10))}</p>
+            </div>
+        </header>
+        ${doc.verdict.trim() ? `<blockquote class="dossier-summary"><p class="eyebrow">Summary</p>${paragraphs(doc.verdict)}</blockquote>` : ""}
+        ${sections}
+        ${doc.personalNotes.trim() ? `<section class="dossier-section dossier-appendix"><h3>Notebook</h3>${paragraphs(doc.personalNotes)}</section>` : ""}
+        ${matches ? `<section class="dossier-section dossier-appendix"><h3>Games watched</h3><ul>${matches}</ul></section>` : ""}
+        ${questions ? `<section class="dossier-section dossier-appendix"><h3>Open questions</h3>${questions}</section>` : ""}
+        <p class="dossier-muted dossier-foot">Written by the site's user from their own viewing and the site's data. Statistics: ${escapeHtml(sourceRow ? sourceDescription(sourceRow) : "not loaded")}</p>`;
+}
+
+function showDossier(open) {
+    $("#dossier-view").hidden = !open;
+    editor.hidden = open;
+    $("#investigation-library").hidden = open;
+    document.body?.classList.toggle("viewing-report", open); // hides the page title above the report
+    if (open) { renderDossier(); window.scrollTo?.(0, 0); }
+}
+
+if (investigationCore.recommendations) {
+    for (const option of investigationCore.recommendations) $("#report-recommendation").add(new Option(option || "Not decided", option));
+}
+$("#report-fields").addEventListener("input", (event) => {
+    const key = event.target?.dataset?.report;
+    if (!current || !key) return;
+    current.report = { ...reportOf(current), [key]: event.target.value };
+    markDirty();
+});
+$("#report-recommendation").addEventListener("change", (event) => {
+    if (!current) return;
+    current.report = { ...reportOf(current), recommendation: event.target.value };
+    markDirty();
+});
+$("#dossier-view-open").addEventListener("click", () => { if (current) showDossier(true); });
+$("#dossier-view-close").addEventListener("click", () => showDossier(false));
+$("#dossier-print").addEventListener("click", () => window.print?.());
 
 if (!local) {
     message(libraryError, "Investigations are available only on a local HTTP origin.");
@@ -506,3 +621,4 @@ window.addEventListener("storage", (event) => {
         } catch (error) { message(libraryError, error); }
     }
 });
+
