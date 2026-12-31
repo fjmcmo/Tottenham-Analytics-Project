@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-12-29",
+ "dataThrough": "2026-12-30",
  "positions": {
   "ST": {
    "label": "Striker",
@@ -15,7 +15,7 @@
     },
     {
      "label": "Aerial duels won %",
-     "squadPercentile": 42,
+     "squadPercentile": 43,
      "id": "merged-player-seasons:ss_aerialDuelsWonPercentage",
      "direction": "higher"
     },
@@ -73,7 +73,7 @@
     },
     {
      "label": "High claims / 90",
-     "squadPercentile": 46,
+     "squadPercentile": 47,
      "id": "advanced:merged-high-claims",
      "direction": "higher"
     }
@@ -113,7 +113,7 @@
    "stats": [
     {
      "label": "Shots / 90",
-     "squadPercentile": 55,
+     "squadPercentile": 56,
      "id": "advanced:shots",
      "direction": "higher"
     },
@@ -125,7 +125,7 @@
     },
     {
      "label": "Non-penalty xG / 90",
-     "squadPercentile": 60,
+     "squadPercentile": 61,
      "id": "advanced:merged-npxg",
      "direction": "higher"
     }
@@ -203,7 +203,7 @@
     },
     {
      "label": "Interceptions / 90",
-     "squadPercentile": 56,
+     "squadPercentile": 57,
      "id": "advanced:merged-interceptions",
      "direction": "higher"
     }
