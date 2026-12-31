@@ -23,7 +23,8 @@ class SquadDirectoryTests(unittest.TestCase):
 
     def test_squad_page_shows_cards_with_free_photos_and_one_profile_dialog(self):
         page = web.app.test_client().get("/squad").get_data(as_text=True)
-        self.assertIn('class="squad-directory"', page)
+        self.assertIn('id="directory"', page)
+        self.assertIn('class="depth-board hub-panel"', page)
         self.assertEqual(page.count('id="profile-directory"'), 1)
         for name, photo in self.photos.items():
             with self.subTest(name=name):
@@ -64,6 +65,23 @@ class SquadDirectoryTests(unittest.TestCase):
         self.assertIn('id="dossier-document"', page)
 
 
+    def test_depth_chart_places_every_rated_player_once(self):
+        directory = web.squad_directory(self.review, self.photos)
+        rated = {card["name"] for group in directory for card in group["players"] if not card.get("unplaced")}
+        spots = web.depth_chart(directory)
+        placed = [p["name"] for spot in spots for p in spot["players"]]
+        self.assertEqual(len(spots), 11)
+        self.assertEqual(len(placed), len(set(placed)), "nobody is on two spots")
+        self.assertEqual(set(placed), rated)
+        for spot in spots:
+            for p in spot["players"]:
+                self.assertEqual(p["key"], spot["key"], "each player sits at his own main position")
+
+    def test_short_names_keep_surname_particles(self):
+        self.assertEqual(web.short_name("Micky van de Ven"), "M. van de Ven")
+        self.assertEqual(web.short_name("Jan Paul van Hecke"), "J. van Hecke")
+        self.assertEqual(web.short_name("Savinho"), "Savinho")
+
 class IdentityProfileTests(unittest.TestCase):
     def test_identity_page_has_the_club_profile_chapters(self):
         page = web.app.test_client().get("/identity").get_data(as_text=True)
@@ -71,6 +89,11 @@ class IdentityProfileTests(unittest.TestCase):
             self.assertIn(f'id="{anchor}"', page)
         self.assertIn('class="identity-facts"', page)
         self.assertIn("not from anything the club has said", page)
+        # Every marker on the tactics board links to a role card on the same page.
+        import re
+        for role in set(re.findall(r'class="tactic-spot [^"]+" href="#role-(\w+)"', page)):
+            self.assertIn(f'id="role-{role}"', page)
+        self.assertEqual(page.count('class="tactic-spot '), 11)
 
     def test_priorities_follow_the_rule_codes(self):
         review = web.load_squad_review()

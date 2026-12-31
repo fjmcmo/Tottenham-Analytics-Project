@@ -85,6 +85,19 @@ def initials(name):
     return "".join(part[0] for part in name.replace("-", " ").split()[:2]).upper()
 
 
+# Surname particles that stay with the surname: "Micky van de Ven" -> "M. van de Ven".
+PARTICLES = {"van", "de", "da", "dos", "der", "di", "del", "le", "la"}
+
+
+def short_name(name):
+    """A pitch label: first initial and surname. Display only; never used to match players."""
+    parts = name.split()
+    if len(parts) == 1:
+        return name
+    start = next((i for i, part in enumerate(parts[1:], 1) if part in PARTICLES), len(parts) - 1)
+    return f"{parts[0][0]}. {' '.join(parts[start:])}"
+
+
 def squad_directory(review, photos):
     """One card per squad player, grouped GK / DEF / MID / ATT, for the top of the squad page.
 
@@ -95,7 +108,7 @@ def squad_directory(review, photos):
     for position in review["positions"]:
         for player in position["players"]:
             card = players.setdefault(player["name"], {
-                "name": player["name"], "initials": initials(player["name"]), "photo": photos.get(player["name"]),
+                "name": player["name"], "short": short_name(player["name"]), "initials": initials(player["name"]), "photo": photos.get(player["name"]),
                 "nation": nation_of(player), "age": player["age"], "share": player["share2627"], "minutes": player["minutes2627"],
                 "availability": AVAILABILITY.get(player["status"]), "news": player["news"],
                 "profiles": player.get("profiles", []), "covers": [],
@@ -173,6 +186,36 @@ def data_priorities(review):
     return {"now": now, "later": later}
 
 
+# The pitch used by the squad depth chart and the identity tactics board: a 4-2-3-1, listed
+# from the goalkeeper up. Each spot: (CSS spot name, squad review position, playing-style role).
+# The review has one group each for centre-backs, central midfielders and wingers, so those
+# groups fill two spots: the 1st, 3rd, 5th most-used on one, the 2nd, 4th on the other.
+# That's an order of minutes, not a claim about which side anyone plays.
+FORMATION = [
+    ("gk", "GK", "GK"),
+    ("lb", "LB", "FB"), ("lcb", "CB", "CB"), ("rcb", "CB", "CB"), ("rb", "RB", "FB"),
+    ("lcm", "CM", "DM"), ("rcm", "CM", "CM"),
+    ("lw", "W", "W"), ("am", "AM", "AM"), ("rw", "W", "W"),
+    ("st", "ST", "ST"),
+]
+
+
+def depth_chart(directory):
+    """The pitch spots with every rated player at his main position, most minutes first."""
+    by_key = {}
+    for group in directory:
+        for card in group["players"]:
+            if not card.get("unplaced"):
+                by_key.setdefault(card["key"], []).append(card)
+    spots = []
+    for spot, key, role in FORMATION:
+        players = by_key.get(key, [])
+        shared = [s for s, k, _ in FORMATION if k == key]  # the spots this position fills
+        spots.append({"spot": spot, "key": key, "role": role,
+                      "players": players[shared.index(spot)::len(shared)]})
+    return spots
+
+
 # The site author's own opinion, written by hand and always shown apart from the data.
 MY_TAKE_PATH = Path(__file__).resolve().parent / "data" / "my_take.json"
 
@@ -231,13 +274,15 @@ def squad():
                 {"label": f"{season['season']} · {season['club']}", "key": season["sourceKey"]}
                 for season in sorted(player["seasons"], key=lambda s: SEASONS.index(s["season"]), reverse=True)
             ]
+    directory = squad_directory(review, load_player_photos())
     return render_template(
         "squad.html",
         squad=review,
         my_take=load_my_take(),
         by_key={position["key"]: position for position in review["positions"]},
         coverage=coverage_matrix(review),
-        directory=squad_directory(review, load_player_photos()),
+        directory=directory,
+        depth=depth_chart(directory),
     )
 
 
@@ -285,7 +330,8 @@ PLAYING_STYLE_PATH = Path(__file__).resolve().parent / "data" / "playing_style.j
 def identity():
     style = json.loads(PLAYING_STYLE_PATH.read_text(encoding="utf-8"))
     review = load_squad_review()
-    return render_template("identity.html", style=style, squad=review,
+    board = depth_chart(squad_directory(review, load_player_photos()))
+    return render_template("identity.html", style=style, squad=review, board=board,
                            composition=squad_composition(review), priorities=data_priorities(review))
 
 

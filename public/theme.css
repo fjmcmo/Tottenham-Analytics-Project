@@ -1359,3 +1359,225 @@ button.squad-card-open:hover, button.squad-card-open:focus-visible { border-colo
     .dossier-section { break-inside: avoid; }
 }
 .viewing-report .page-heading, .viewing-report .context-note { display: none; }
+
+/* =============================================================================
+   30. Dark hub pages (Squad and Tottenham identity): navy panels, photo cards, a
+       depth chart and a tactics board on a striped pitch. Switched on with
+       body.hub-dark, so other pages keep the light theme.
+   ============================================================================= */
+.hub-dark {
+    color-scheme: dark;
+    --page: #0a1222;
+    --surface: #101a2d;
+    --surface-raised: #142039;
+    --ink: #f3f6fb;
+    --text: #d3d9e6;
+    --muted: #9aa6bd;
+    --subtle: #6f7d98;
+    --line: #1f2c46;
+    --line-strong: #2d3c5b;
+    --navy: #3157c8;
+    --navy-hover: #3d66de;
+    --accent: #7ea8ff;
+    --accent-soft: #172a52;
+    --good: #40cf8f;   --good-soft: #0f2f25;
+    --poor: #ff7b70;   --poor-soft: #3b1a1d;
+    --caution: #f2b84b; --caution-soft: #34290f;
+    --neutral-data: #7d8aa5;
+    --radius: 12px;
+    --radius-sm: 8px;
+    background: var(--page);
+}
+/* The older stylesheets paint some things white directly; give them the dark surface. */
+.hub-dark input, .hub-dark select, .hub-dark textarea, .hub-dark .button-secondary,
+.hub-dark .panel, .hub-dark .pitch-slot, .hub-dark .directory-filter, .hub-dark .squad-jump,
+.hub-dark .identity-charts section, .hub-dark .identity-table-wrap, .hub-dark .context-note,
+.hub-dark table, .hub-dark .role-card, .hub-dark .priority-item {
+    background-color: var(--surface-raised); color: var(--text); border-color: var(--line);
+}
+.hub-dark .squad-jump { background: rgba(10, 18, 34, 0.94); }
+/* The site-wide input rule is very specific (several :not()s), so match it here. */
+.hub-dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) { background-color: var(--surface-raised); color: var(--text); border-color: var(--line-strong); }
+.hub-dark a { color: var(--accent); }
+.hub-dark h1, .hub-dark h2, .hub-dark h3, .hub-dark h4 { color: var(--ink); }
+.hub-dark .pitch { background: var(--surface); }
+.hub-dark .pitch-lines rect, .hub-dark .pitch-lines line, .hub-dark .pitch-lines circle { stroke: #2a3a59; }
+
+/* The profile pop-up keeps the light theme: its charts were drawn for it. */
+.hub-dark .profile-dialog {
+    color-scheme: light;
+    --page: #ffffff; --surface: #f7f8fa; --surface-raised: #ffffff;
+    --ink: #0e1a3b; --text: #1c2740; --muted: #5b667d; --subtle: #8b94a7;
+    --line: #e4e8ee; --line-strong: #cbd2dd; --navy: #132257; --accent: #2456c8; --accent-soft: #eef2fb;
+    --good: #1d7a4e; --good-soft: #e8f4ee; --poor: #b3261e; --poor-soft: #fbeceb; --caution: #8a5a00; --caution-soft: #fbf3e2;
+    background: #fff; color: var(--text);
+}
+.hub-dark .profile-dialog h2, .hub-dark .profile-dialog h3 { color: var(--ink); }
+.hub-dark .profile-dialog a { color: var(--accent); }
+
+/* Status dots: available, doubtful, injured or suspended. */
+.dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--neutral-data); }
+.dot-ok { background: #40cf8f; }
+.dot-doubt { background: #f2b84b; }
+.dot-out { background: #ff6b6b; }
+
+/* Page header: crest, title, summary pills; a faint crest fills the right of the panel. */
+.hub-head {
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-5); padding: var(--space-5) var(--space-6);
+    border: 1px solid var(--line); border-radius: 16px;
+    background: linear-gradient(120deg, #13224a 0%, #0f1a33 55%, #0d1730 100%);
+}
+.hub-head::after {
+    content: ""; position: absolute; right: -40px; top: -30px; width: 260px; height: 260px;
+    background: url("/images/crests/tottenham.png") center / contain no-repeat; filter: brightness(0) invert(1); opacity: 0.05; pointer-events: none;
+}
+.hub-crest { width: 64px; height: 64px; padding: 8px; border-radius: 50%; background: #fff; object-fit: contain; }
+.hub-title h1 { margin: 2px 0 0; color: #fff; font-size: clamp(1.9rem, 3vw, 2.5rem); letter-spacing: -0.02em; }
+.hub-kicker { margin: 0; color: var(--accent); font-size: var(--text-sm); font-weight: 600; }
+.hub-pills { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; position: relative; z-index: 1; }
+.hub-pills li {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+    border: 1px solid var(--line-strong); border-radius: 999px; background: rgba(10, 18, 34, 0.55);
+    color: var(--muted); font-size: var(--text-sm); white-space: nowrap;
+}
+.hub-pills b { color: #fff; font-weight: 700; }
+.hub-intro { grid-column: 1 / -1; max-width: 75ch; margin: 0; color: var(--muted); }
+.hub-tabs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }
+.hub-tabs a {
+    padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 999px;
+    color: var(--text); font-size: var(--text-sm); font-weight: 600; text-decoration: none;
+}
+.hub-tabs a:hover, .hub-tabs a:focus-visible { border-color: var(--accent); color: #fff; }
+
+.hub-panel { padding: var(--space-5); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+
+/* Squad: player cards on the left, the depth chart beside them. */
+.hub-layout { display: grid; grid-template-columns: minmax(0, 1fr) 440px; align-items: start; gap: var(--space-4); margin-top: var(--space-4); }
+.hub-dark .squad-directory { margin-top: 0; }
+.hub-dark .directory-toolbar { border-bottom: 0; padding-bottom: 0; }
+.hub-dark .directory-toolbar h2 { font-size: var(--text-xl); }
+.hub-dark .directory-filters { width: 100%; }
+.hub-dark .directory-filter { min-height: 34px; border-radius: 999px; }
+.hub-dark .directory-filter[aria-pressed="true"] { background: #fff; border-color: #fff; color: #0a1222; }
+.hub-dark .directory-filter[aria-pressed="true"] span { color: #4a5671; }
+.hub-dark .directory-search input, .hub-dark .directory-sort select { min-height: 36px; border-radius: 10px; }
+.hub-dark .directory-group h3 { margin-top: var(--space-5); color: var(--muted); }
+.hub-dark .squad-cards { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-3); }
+.hub-dark .squad-card-open, .hub-dark .squad-card-open.profile-open {
+    border: 1px solid var(--line); border-radius: 14px; background: var(--surface-raised);
+    transition: border-color 0.15s, transform 0.15s;
+}
+.hub-dark button.squad-card-open:hover, .hub-dark button.squad-card-open:focus-visible {
+    border-color: var(--accent); box-shadow: none; transform: translateY(-2px);
+}
+.hub-dark .chart-rail { fill: #263552; }
+.hub-dark .squad-photo { aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 30%, #1d3270 0%, #0e1832 75%); }
+.squad-silhouette { display: block; width: 60%; height: 90%; margin: 10% auto 0; fill: #2a3d6b; }
+.card-rating {
+    position: absolute; top: 8px; right: 8px; min-width: 30px; padding: 3px 7px; border-radius: 8px;
+    background: rgba(8, 14, 30, 0.85); color: #fff; font-size: var(--text-sm); font-weight: 800; text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.card-rating.score-high { color: #5ce0a2; }
+.card-rating.score-low { color: #ff8f86; }
+.card-status {
+    position: absolute; left: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 5px;
+    padding: 3px 8px; border-radius: 999px; background: rgba(8, 14, 30, 0.85); color: #fff; font-size: 11px; font-weight: 600;
+}
+.hub-dark .squad-card-body { gap: 3px; padding: 10px 12px 12px; }
+.hub-dark .squad-card-name { color: #fff; font-size: 0.95rem; }
+.hub-dark .squad-card-pos { color: var(--accent); font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.squad-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 3px; color: var(--muted); font-size: var(--text-xs); }
+.hub-dark .squad-card-nation { padding: 0 5px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--text); font-weight: 700; text-decoration: none; }
+.hub-dark .squad-card.is-unplaced .squad-card-open { background: var(--surface); }
+
+/* The depth chart and tactics board share a striped pitch, own goal at the bottom. */
+.depth-board { position: sticky; top: 84px; }
+.board-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+.board-head h2 { margin: 0; font-size: var(--text-xl); }
+.board-shape { padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); font-size: var(--text-sm); font-weight: 600; }
+.board-pitch {
+    position: relative; aspect-ratio: 68 / 105; overflow: hidden; border-radius: 12px;
+    background: repeating-linear-gradient(180deg, #0f3b2a 0 10%, #12442f 10% 20%);
+}
+.board-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.board-lines rect, .board-lines line, .board-lines circle { fill: none; stroke: rgba(255, 255, 255, 0.35); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.board-spot, .tactic-spot { position: absolute; transform: translate(-50%, -50%); }
+.board-spot { display: grid; justify-items: center; gap: 2px; width: 23%; }
+.board-pos {
+    padding: 1px 8px; border-radius: 999px; background: #fff; color: #0a1222 !important;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-decoration: none;
+}
+.board-spot ol { display: grid; gap: 2px; width: 100%; margin: 0; padding: 0; list-style: none; }
+.board-spot li > button, .board-spot li > span {
+    display: flex; align-items: center; gap: 5px; width: 100%; padding: 2px 6px;
+    border: 0; border-radius: 6px; background: rgba(6, 12, 26, 0.82); color: #fff;
+    font: 600 11px/1.25 var(--font); text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
+}
+.board-spot li > span { cursor: default; }
+.board-spot li:first-child > * { background: rgba(6, 12, 26, 0.95); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+.board-spot li > button:hover, .board-spot li > button:focus-visible { box-shadow: inset 0 0 0 1px var(--accent); }
+.board-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: var(--space-3) 0 0; padding: 0; list-style: none; color: var(--muted); font-size: var(--text-xs); }
+.board-legend li { display: inline-flex; align-items: center; gap: 6px; }
+/* Spots, 4-2-3-1 from the goalkeeper up (left and top in % of the pitch). */
+.spot-gk { left: 50%; top: 91%; }
+.spot-lb { left: 13%; top: 69%; }
+.spot-lcb { left: 37.5%; top: 74%; }
+.spot-rcb { left: 62.5%; top: 74%; }
+.spot-rb { left: 87%; top: 69%; }
+.spot-lcm { left: 32%; top: 50%; }
+.spot-rcm { left: 68%; top: 50%; }
+.spot-lw { left: 15%; top: 26%; }
+.spot-am { left: 50%; top: 30%; }
+.spot-rw { left: 85%; top: 26%; }
+.spot-st { left: 50%; top: 9%; }
+
+/* Identity: the tactics board beside the role cards; each marker opens its card. */
+.hub-dark .identity-page .hub-head { margin-bottom: var(--space-4); }
+.tactics { display: grid; grid-template-columns: minmax(300px, 430px) minmax(0, 1fr); align-items: start; gap: var(--space-5); }
+.tactics-pitch { position: sticky; top: 84px; }
+.tactic-spot { display: grid; justify-items: center; gap: 2px; width: 25%; text-align: center; text-decoration: none; }
+.tactic-face {
+    display: block; width: 46px; height: 46px; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%;
+    background: #1b2b55;
+}
+.tactic-face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.tactic-face svg { display: block; width: 100%; height: 100%; fill: #3a4f85; }
+.tactic-role { padding: 1px 7px; border-radius: 999px; background: rgba(6, 12, 26, 0.9); color: #fff; font-size: 11px; font-weight: 700; }
+.tactic-player { color: rgba(255, 255, 255, 0.85); font-size: 11px; font-weight: 600; line-height: 1.2; }
+.tactic-spot:hover .tactic-face, .tactic-spot:focus-visible .tactic-face { border-color: var(--accent); }
+.tactics .role-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); margin: 0; }
+.hub-dark .role-card { border-radius: 14px; scroll-margin-top: 96px; }
+.hub-dark .role-card:target { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.hub-dark .composition-grid > section, .hub-dark .principle-card { background: var(--surface-raised); border-color: var(--line); color: var(--text); box-shadow: none; }
+.hub-dark .identity-charts section, .hub-dark .identity-table-wrap { border-color: var(--line); box-shadow: none; }
+.hub-dark .identity-track { background: #263552; }
+.hub-dark .flag-tile { background: var(--surface-raised); }
+.hub-dark .identity-warning, .hub-dark .identity-error { background: var(--caution-soft); color: var(--text); }
+.hub-dark .identity-facts { gap: var(--space-3); margin: 0 0 var(--space-5); border: 0; background: none; box-shadow: none; }
+.hub-dark .identity-facts div { display: flex; flex-direction: column-reverse; gap: 4px; padding: var(--space-4) var(--space-5); border: 1px solid var(--line); border-radius: 14px; background: var(--surface-raised); }
+.hub-dark .identity-facts dd { margin: 0; color: #fff; font-size: var(--text-xl); font-weight: 700; }
+.hub-dark .identity-facts dt { color: var(--muted); }
+.hub-dark .evidence-table thead th, .hub-dark .squad-table thead th, .hub-dark .identity-table-wrap thead th, .hub-dark .comparison-table thead th { background: var(--surface); color: var(--muted); }
+.hub-dark .squad-page > .hub-head, .hub-dark .identity-page > .hub-head { margin-top: var(--space-4); }
+
+@media (max-width: 1100px) {
+    .hub-layout { grid-template-columns: 1fr; }
+    .depth-board { position: static; }
+    .depth-board .board-pitch { max-width: 460px; margin: 0 auto; }
+}
+@media (max-width: 860px) {
+    .tactics { grid-template-columns: 1fr; }
+    .tactics-pitch { position: relative; top: 0; max-width: 430px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+    .hub-head { grid-template-columns: auto minmax(0, 1fr); padding: var(--space-4); }
+    .hub-pills { grid-column: 1 / -1; }
+    .hub-crest { width: 48px; height: 48px; }
+    .hub-panel { padding: var(--space-4); }
+    .hub-dark .squad-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tactic-face { width: 36px; height: 36px; }
+    .board-spot li > button, .board-spot li > span { font-size: 10px; padding: 2px 4px; }
+}

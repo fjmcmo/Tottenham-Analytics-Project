@@ -14,13 +14,18 @@
     <script src="/recruitment-identity.js" defer></script>
 {% endblock %}
 
+{% block body_class %}hub-dark{% endblock %}
+
 {% block content %}
     <main class="page-shell identity-page">
-        <section class="photo-hero hero-identity">
-            <p class="eyebrow">Club profile · Tottenham Hotspur · 2026/27</p>
-            <h1>How Spurs play, who they have, and who they sign</h1>
-            <p class="hero-copy">The game model under Roberto De Zerbi, what it asks of each position, the shape of the current squad, and the pattern of the club's recent signings.</p>
-            <nav class="identity-jump" aria-label="On this page"><a href="#style">Game model</a><a href="#roles">Positions</a><a href="#composition">The squad</a><a href="#recruitment">Recruitment</a><a href="#priorities">Priorities</a></nav>
+        <section class="hub-head">
+            <img class="hub-crest" src="/images/crests/tottenham.png" alt="" width="64" height="64">
+            <div class="hub-title">
+                <p class="hub-kicker">Club profile · 2026/27</p>
+                <h1>Tottenham identity</h1>
+            </div>
+            <p class="hub-intro">The game model under Roberto De Zerbi, what it asks of each position, the shape of the current squad, and the pattern of the club's recent signings.</p>
+            <nav class="identity-jump hub-tabs" aria-label="On this page"><a href="#style">Game model</a><a href="#roles">Positions</a><a href="#composition">The squad</a><a href="#recruitment">Recruitment</a><a href="#priorities">Priorities</a></nav>
         </section>
 
         {# Key facts, worked out from the squad review (none are typed in by hand). #}
@@ -44,6 +49,24 @@
         <section class="identity-chapter" id="roles" aria-labelledby="roles-heading">
             <header class="chapter-head"><span class="chapter-number">02</span><div><p class="eyebrow">Playing style by position</p><h2 id="roles-heading">What each position has to do</h2></div></header>
             <p class="chapter-intro">The same player can do different jobs in different phases, so these describe demands to look for, not fixed positions. For each one: what statistics can show, and what you need video for.</p>
+            <div class="tactics">
+            <div class="board-pitch tactics-pitch">
+                <svg class="board-lines" viewBox="0 0 68 105" preserveAspectRatio="none" aria-hidden="true">
+                    <rect x="1" y="1" width="66" height="103"></rect><line x1="1" x2="67" y1="52.5" y2="52.5"></line>
+                    <circle cx="34" cy="52.5" r="9.15"></circle>
+                    <rect x="13.85" y="1" width="40.3" height="16"></rect><rect x="13.85" y="88" width="40.3" height="16"></rect>
+                    <rect x="24.85" y="1" width="18.3" height="5.5"></rect><rect x="24.85" y="98.5" width="18.3" height="5.5"></rect>
+                </svg>
+                {% for spot in board %}
+                {% set role = style.roles|selectattr("key", "equalto", spot.role)|first %}
+                {% set first = spot.players[0] if spot.players else none %}
+                <a class="tactic-spot spot-{{ spot.spot }}" href="#role-{{ spot.role }}" title="{{ role.label }}">
+                    <span class="tactic-face">{% if first and first.photo %}<img src="{{ first.photo.file }}" alt="" loading="lazy">{% else %}<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="38" r="17"></circle><path d="M16 100c2-22 16-34 34-34s32 12 34 34z"></path></svg>{% endif %}</span>
+                    <span class="tactic-role">{{ role.key }}</span>
+                    <span class="tactic-player" title="{{ first.name if first else "" }}">{{ first.short if first else "No player" }}</span>
+                </a>
+                {% endfor %}
+            </div>
             <div class="role-grid">
                 {% for role in style.roles %}
                 <article class="role-card" id="role-{{ role.key }}">
@@ -59,6 +82,8 @@
                 </article>
                 {% endfor %}
             </div>
+            </div>
+            <p class="identity-caption">Select a position on the pitch to read its role. Names are the most-used player at each spot of the <a href="{{ url_for('squad') }}#directory">squad depth chart</a>: centre-backs, central midfielders and wingers are one group each in the data, so they're shared across two spots in order of minutes. Not a predicted line-up.</p>
         </section>
 
         <section class="identity-chapter" id="composition" aria-labelledby="composition-heading">
