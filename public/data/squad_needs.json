@@ -1,11 +1,11 @@
 {
- "dataThrough": "2026-12-30",
+ "dataThrough": "2027-01-01",
  "positions": {
   "ST": {
    "label": "Striker",
    "need": "High",
    "position": "FW",
-   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 59), but Omar Marmoush played 20% of league minutes in 2025/26 and 58% this season and is currently out (Ineligible to face parent club - Expected back 6 Jan). To the data, the gap looks like availability more than quality.",
+   "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 60), but Omar Marmoush played 20% of league minutes in 2025/26 and 58% this season and is currently out (Ineligible to face parent club - Expected back 6 Jan). To the data, the gap looks like availability more than quality.",
    "stats": [
     {
      "label": "Aerial duels won / 90",
@@ -165,7 +165,7 @@
    "stats": [
     {
      "label": "Chances created / 90",
-     "squadPercentile": 28,
+     "squadPercentile": 29,
      "id": "advanced:merged-key-passes",
      "direction": "higher"
     },

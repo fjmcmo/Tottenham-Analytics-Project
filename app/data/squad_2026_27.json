@@ -1,5 +1,5 @@
 {
- "dataThrough": "2026-12-30",
+ "dataThrough": "2027-01-01",
  "spursMatches": 18,
  "rules": {
   "qualityBelow": 50,
@@ -60,9 +60,9 @@
    "firstChoice": "Dominic Solanke",
    "firstScore": 43,
    "backup": "Omar Marmoush",
-   "backupScore": 59,
+   "backupScore": 60,
    "bestRated": "Omar Marmoush",
-   "bestRatedScore": 59,
+   "bestRatedScore": 60,
    "flags": [
     {
      "code": "quality",
@@ -299,7 +299,7 @@
        "league": "Premier League",
        "minutes": 942,
        "share": 58,
-       "score": 35,
+       "score": 36,
        "poolSize": 30,
        "metrics": [
         {
@@ -323,7 +323,7 @@
         {
          "label": "xA / 90",
          "value": 0.04,
-         "percentile": 48,
+         "percentile": 52,
          "lowerIsBetter": false
         },
         {
@@ -514,7 +514,7 @@
        "nation": "EGY"
       }
      ],
-     "combined": 59,
+     "combined": 60,
      "evidenceMinutes": 3090,
      "metricSummary": [
       {
@@ -531,7 +531,7 @@
       },
       {
        "label": "xA / 90",
-       "percentile": 83
+       "percentile": 84
       },
       {
        "label": "Aerial duels won / 90",
@@ -815,7 +815,7 @@
    "rank": 1,
    "need": "High",
    "report": {
-    "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 59), but Omar Marmoush played 20% of league minutes in 2025/26 and 58% this season and is currently out (Ineligible to face parent club - Expected back 6 Jan). To the data, the gap looks like availability more than quality.",
+    "verdict": "The data flags this position on 2 rules: the most-used player's output is below a typical player in his position and the most-used player hasn't carried a full season's workload recently. Better-rated options are in the squad (Omar Marmoush, 60), but Omar Marmoush played 20% of league minutes in 2025/26 and 58% this season and is currently out (Ineligible to face parent club - Expected back 6 Jan). To the data, the gap looks like availability more than quality.",
     "sections": [
      {
       "heading": "Most-used this season: Dominic Solanke",
@@ -830,9 +830,9 @@
       "heading": "Best-rated option: Omar Marmoush",
       "paragraphs": [
        "Omar Marmoush played 20% of league minutes in 2025/26 and 58% this season and is currently out (Ineligible to face parent club - Expected back 6 Jan).",
-       "Omar Marmoush (27) has played 942 of 1,620 Premier League minutes this season (58%). Across 3,090 minutes since 2024/25 he combines to the 59th percentile for the position.",
-       "Season by season: 2024/25 72 (Frankfurt, 1,448 min); 2025/26 66 (Manchester City, 700 min); 2026/27 35 (Tottenham, 942 min). His output has dropped: 72 in 2024/25 to 35 in 2026/27.",
-       "Strongest areas: chances created / 90 (90th), shots / 90 (89th) and xA / 90 (83rd).",
+       "Omar Marmoush (27) has played 942 of 1,620 Premier League minutes this season (58%). Across 3,090 minutes since 2024/25 he combines to the 60th percentile for the position.",
+       "Season by season: 2024/25 72 (Frankfurt, 1,448 min); 2025/26 66 (Manchester City, 700 min); 2026/27 36 (Tottenham, 942 min). His output has dropped: 72 in 2024/25 to 36 in 2026/27.",
+       "Strongest areas: chances created / 90 (90th), shots / 90 (89th) and xA / 90 (84th).",
        "Weakest areas: aerial duels won / 90 (4th) and aerial duels won % (29th).",
        "Current status: Ineligible to face parent club - Expected back 6 Jan."
       ]
@@ -840,10 +840,10 @@
      {
       "heading": "Depth",
       "paragraphs": [
-       "The best backup, Omar Marmoush, actually scores 16 points higher than the most-used player."
+       "The best backup, Omar Marmoush, actually scores 17 points higher than the most-used player."
       ],
       "bullets": [
-       "Omar Marmoush (Striker, 27): 59th percentile over 3,090 minutes, highest stat chances created / 90 (90th). Ineligible to face parent club - Expected back 6 Jan.",
+       "Omar Marmoush (Striker, 27): 60th percentile over 3,090 minutes, highest stat chances created / 90 (90th). Ineligible to face parent club - Expected back 6 Jan.",
        "Mathys Tel (cover, listed as Left Winger, 21): 45th percentile over 2,920 minutes, highest stat chances created / 90 (91st)."
       ]
      },
@@ -936,7 +936,7 @@
         {
          "label": "Tackles won / 90",
          "value": 1.12,
-         "percentile": 28,
+         "percentile": 27,
          "lowerIsBetter": false
         },
         {
@@ -954,7 +954,7 @@
         {
          "label": "Dribbled past / 90",
          "value": 0.2,
-         "percentile": 94,
+         "percentile": 93,
          "lowerIsBetter": true
         },
         {
@@ -966,7 +966,7 @@
         {
          "label": "Chances created / 90",
          "value": 0.46,
-         "percentile": 47,
+         "percentile": 48,
          "lowerIsBetter": false
         },
         {
@@ -978,7 +978,7 @@
         {
          "label": "xA / 90",
          "value": 0.02,
-         "percentile": 26,
+         "percentile": 27,
          "lowerIsBetter": false
         }
        ],
@@ -1113,7 +1113,7 @@
      "metricSummary": [
       {
        "label": "Tackles won / 90",
-       "percentile": 14
+       "percentile": 13
       },
       {
        "label": "Interceptions / 90",
@@ -1141,7 +1141,7 @@
       },
       {
        "label": "xA / 90",
-       "percentile": 42
+       "percentile": 43
       }
      ]
     },
@@ -1167,7 +1167,7 @@
         {
          "label": "Tackles won / 90",
          "value": 1.15,
-         "percentile": 30,
+         "percentile": 29,
          "lowerIsBetter": false
         },
         {
@@ -1179,13 +1179,13 @@
         {
          "label": "Ground duels won %",
          "value": 54.29,
-         "percentile": 46,
+         "percentile": 47,
          "lowerIsBetter": false
         },
         {
          "label": "Dribbled past / 90",
          "value": 0.41,
-         "percentile": 68,
+         "percentile": 67,
          "lowerIsBetter": true
         },
         {
@@ -1344,7 +1344,7 @@
      "metricSummary": [
       {
        "label": "Tackles won / 90",
-       "percentile": 27
+       "percentile": 26
       },
       {
        "label": "Interceptions / 90",
@@ -1352,7 +1352,7 @@
       },
       {
        "label": "Ground duels won %",
-       "percentile": 33
+       "percentile": 34
       },
       {
        "label": "Dribbled past / 90",
@@ -1404,7 +1404,7 @@
         {
          "label": "Interceptions / 90",
          "value": 0.79,
-         "percentile": 22,
+         "percentile": 21,
          "lowerIsBetter": false
         },
         {
@@ -1428,7 +1428,7 @@
         {
          "label": "Chances created / 90",
          "value": 0.79,
-         "percentile": 75,
+         "percentile": 74,
          "lowerIsBetter": false
         },
         {
@@ -1850,7 +1850,7 @@
        "Andrew Robertson (32) has played 1,096 of 1,620 Premier League minutes this season (68%). Across 4,754 minutes since 2024/25 he combines to the 63rd percentile for the position.",
        "Season by season: 2024/25 59 (Liverpool, 2,482 min); 2025/26 67 (Liverpool, 1,176 min); 2026/27 68 (Tottenham, 1,096 min). His level has been steady (59 in 2024/25, 68 in 2026/27).",
        "Strongest areas: chances created / 90 (96th), accurate crosses / 90 (94th) and final-third passes / 90 (93rd).",
-       "Weakest areas: interceptions / 90 (20th), tackles won / 90 (27th) and ground duels won % (33rd)."
+       "Weakest areas: interceptions / 90 (20th), tackles won / 90 (26th) and ground duels won % (34th)."
       ]
      },
      {
@@ -1983,7 +1983,7 @@
         {
          "label": "High claims / 90",
          "value": 0.56,
-         "percentile": 40,
+         "percentile": 43,
          "lowerIsBetter": false
         }
        ],
@@ -2130,7 +2130,7 @@
       },
       {
        "label": "High claims / 90",
-       "percentile": 44
+       "percentile": 45
       }
      ]
     },
@@ -2531,7 +2531,7 @@
        "league": "Premier League",
        "minutes": 1099,
        "share": 68,
-       "score": 68,
+       "score": 67,
        "poolSize": 171,
        "metrics": [
         {
@@ -2567,7 +2567,7 @@
         {
          "label": "Accurate crosses / 90",
          "value": 1.23,
-         "percentile": 92,
+         "percentile": 91,
          "lowerIsBetter": false
         }
        ],
@@ -2911,7 +2911,7 @@
         {
          "label": "Non-penalty xG / 90",
          "value": 0.2,
-         "percentile": 58,
+         "percentile": 59,
          "lowerIsBetter": false
         },
         {
@@ -3564,13 +3564,13 @@
        "league": "Premier League",
        "minutes": 356,
        "share": 22,
-       "score": 83,
+       "score": 82,
        "poolSize": 171,
        "metrics": [
         {
          "label": "Non-penalty xG / 90",
          "value": 0.15,
-         "percentile": 47,
+         "percentile": 46,
          "lowerIsBetter": false
         },
         {
@@ -3706,7 +3706,7 @@
        "nation": "BRA"
       }
      ],
-     "combined": 83,
+     "combined": 82,
      "evidenceMinutes": 356,
      "metricSummary": [
       {
@@ -4257,7 +4257,7 @@
       "heading": "Most-used this season: Mohammed Kudus",
       "paragraphs": [
        "Mohammed Kudus (26) has played 1,099 of 1,620 Premier League minutes this season (68%). Across 5,224 minutes since 2024/25 he combines to the 67th percentile for the position.",
-       "Season by season: 2024/25 62 (West Ham, 2,590 min); 2025/26 74 (Tottenham, 1,535 min); 2026/27 68 (Tottenham, 1,099 min). His level has been steady (62 in 2024/25, 68 in 2026/27).",
+       "Season by season: 2024/25 62 (West Ham, 2,590 min); 2025/26 74 (Tottenham, 1,535 min); 2026/27 67 (Tottenham, 1,099 min). His level has been steady (62 in 2024/25, 67 in 2026/27).",
        "Strongest areas: successful dribbles / 90 (99th) and accurate crosses / 90 (83rd).",
        "No stat falls below the 35th percentile.",
        "Current status: Knee injury - 75% chance of playing."
@@ -4557,7 +4557,7 @@
         {
          "label": "Non-penalty xG / 90",
          "value": 0.2,
-         "percentile": 58,
+         "percentile": 59,
          "lowerIsBetter": false
         },
         {
@@ -5197,7 +5197,7 @@
         {
          "label": "Shots / 90",
          "value": 1.74,
-         "percentile": 48,
+         "percentile": 47,
          "lowerIsBetter": false
         }
        ],
@@ -5522,7 +5522,7 @@
         {
          "label": "Shots / 90",
          "value": 1.11,
-         "percentile": 27,
+         "percentile": 26,
          "lowerIsBetter": false
         }
        ],
@@ -6105,7 +6105,7 @@
         {
          "label": "Tackles won / 90",
          "value": 1.39,
-         "percentile": 40,
+         "percentile": 39,
          "lowerIsBetter": false
         },
         {
@@ -6330,13 +6330,13 @@
         {
          "label": "Aerial duels won / 90",
          "value": 2.64,
-         "percentile": 74,
+         "percentile": 75,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
          "value": 1.12,
-         "percentile": 28,
+         "percentile": 27,
          "lowerIsBetter": false
         },
         {
@@ -6366,7 +6366,7 @@
         {
          "label": "Dribbled past / 90",
          "value": 0.2,
-         "percentile": 94,
+         "percentile": 93,
          "lowerIsBetter": true
         }
        ],
@@ -6509,7 +6509,7 @@
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 14
+       "percentile": 13
       },
       {
        "label": "Interceptions / 90",
@@ -6573,7 +6573,7 @@
         {
          "label": "Interceptions / 90",
          "value": 1.22,
-         "percentile": 66,
+         "percentile": 65,
          "lowerIsBetter": false
         },
         {
@@ -6822,7 +6822,7 @@
         {
          "label": "Accurate long balls / 90",
          "value": 0.74,
-         "percentile": 7,
+         "percentile": 6,
          "lowerIsBetter": false
         },
         {
@@ -7362,13 +7362,13 @@
         {
          "label": "Chances created / 90",
          "value": 1.15,
-         "percentile": 46,
+         "percentile": 47,
          "lowerIsBetter": false
         },
         {
          "label": "Tackles won / 90",
          "value": 2.1,
-         "percentile": 73,
+         "percentile": 72,
          "lowerIsBetter": false
         },
         {
@@ -7380,7 +7380,7 @@
         {
          "label": "Ball recoveries / 90",
          "value": 4.62,
-         "percentile": 58,
+         "percentile": 59,
          "lowerIsBetter": false
         },
         {
@@ -7533,11 +7533,11 @@
       },
       {
        "label": "Chances created / 90",
-       "percentile": 42
+       "percentile": 43
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 52
+       "percentile": 51
       },
       {
        "label": "Interceptions / 90",
@@ -7569,7 +7569,7 @@
        "league": "Premier League",
        "minutes": 1068,
        "share": 66,
-       "score": 59,
+       "score": 60,
        "poolSize": 141,
        "metrics": [
         {
@@ -7599,7 +7599,7 @@
         {
          "label": "Tackles won / 90",
          "value": 1.69,
-         "percentile": 47,
+         "percentile": 49,
          "lowerIsBetter": false
         },
         {
@@ -7747,7 +7747,7 @@
        "nation": "ENG"
       }
      ],
-     "combined": 44,
+     "combined": 45,
      "evidenceMinutes": 4297,
      "metricSummary": [
       {
@@ -7768,7 +7768,7 @@
       },
       {
        "label": "Tackles won / 90",
-       "percentile": 17
+       "percentile": 18
       },
       {
        "label": "Interceptions / 90",
@@ -8067,7 +8067,7 @@
         {
          "label": "Interceptions / 90",
          "value": 0.99,
-         "percentile": 68,
+         "percentile": 69,
          "lowerIsBetter": false
         },
         {
@@ -8262,7 +8262,7 @@
        "league": "Premier League",
        "minutes": 517,
        "share": 32,
-       "score": 59,
+       "score": 58,
        "poolSize": 141,
        "metrics": [
         {
@@ -8298,7 +8298,7 @@
         {
          "label": "Interceptions / 90",
          "value": 1.04,
-         "percentile": 73,
+         "percentile": 72,
          "lowerIsBetter": false
         },
         {
@@ -8310,7 +8310,7 @@
         {
          "label": "Dispossessed / 90",
          "value": 1.57,
-         "percentile": 17,
+         "percentile": 16,
          "lowerIsBetter": true
         }
        ],
@@ -8669,7 +8669,7 @@
         {
          "label": "Accurate passes / 90",
          "value": 33.89,
-         "percentile": 55,
+         "percentile": 56,
          "lowerIsBetter": false
         },
         {
@@ -8699,7 +8699,7 @@
         {
          "label": "Interceptions / 90",
          "value": 1.11,
-         "percentile": 78,
+         "percentile": 77,
          "lowerIsBetter": false
         },
         {
@@ -8866,7 +8866,7 @@
       },
       {
        "label": "Interceptions / 90",
-       "percentile": 60
+       "percentile": 59
       },
       {
        "label": "Ball recoveries / 90",
@@ -8910,7 +8910,7 @@
        "The best backup, Rodrigo Bentancur, actually scores 4 points higher than the most-used player."
       ],
       "bullets": [
-       "Archie Gray (Defensive Midfielder, 20): 44th percentile over 4,297 minutes, highest stat pass accuracy % (76th).",
+       "Archie Gray (Defensive Midfielder, 20): 45th percentile over 4,297 minutes, highest stat pass accuracy % (76th).",
        "Mateus Fernandes (Central Midfielder, 22): 67th percentile over 6,891 minutes, highest stat tackles won / 90 (87th).",
        "Rodrigo Bentancur (Defensive Midfielder, 29): 71st percentile over 4,252 minutes, highest stat ball recoveries / 90 (94th).",
        "Conor Gallagher (cover, listed as Attacking Midfielder, 26): 63rd percentile over 2,829 minutes, highest stat tackles won / 90 (94th).",
@@ -8921,7 +8921,7 @@
      {
       "heading": "If Spurs did recruit here",
       "paragraphs": [
-       "Weighted across Sandro Tonali, Archie Gray, Mateus Fernandes, Rodrigo Bentancur and Lucas Bergvall, the position group is weakest in chances created / 90 (28th), final-third passes / 90 (53rd) and tackles won / 90 (61st). By the data, a player strong in those areas would add the most here."
+       "Weighted across Sandro Tonali, Archie Gray, Mateus Fernandes, Rodrigo Bentancur and Lucas Bergvall, the position group is weakest in chances created / 90 (29th), final-third passes / 90 (53rd) and tackles won / 90 (61st). By the data, a player strong in those areas would add the most here."
       ]
      }
     ],
@@ -8929,7 +8929,7 @@
      {
       "key": "keyPasses",
       "label": "Chances created / 90",
-      "percentile": 28
+      "percentile": 29
      },
      {
       "key": "finalThird",
@@ -8992,13 +8992,13 @@
        "league": "Premier League",
        "minutes": 1068,
        "share": 66,
-       "score": 49,
+       "score": 48,
        "poolSize": 108,
        "metrics": [
         {
          "label": "Tackles won / 90",
          "value": 1.69,
-         "percentile": 53,
+         "percentile": 52,
          "lowerIsBetter": false
         },
         {
@@ -9010,7 +9010,7 @@
         {
          "label": "Ground duels won %",
          "value": 59.09,
-         "percentile": 66,
+         "percentile": 65,
          "lowerIsBetter": false
         },
         {
@@ -9040,7 +9040,7 @@
         {
          "label": "xA / 90",
          "value": 0.07,
-         "percentile": 63,
+         "percentile": 62,
          "lowerIsBetter": false
         }
        ],
@@ -9183,7 +9183,7 @@
       },
       {
        "label": "Ground duels won %",
-       "percentile": 18
+       "percentile": 17
       },
       {
        "label": "Dribbled past / 90",
@@ -9229,7 +9229,7 @@
         {
          "label": "Tackles won / 90",
          "value": 1.86,
-         "percentile": 61,
+         "percentile": 62,
          "lowerIsBetter": false
         },
         {
